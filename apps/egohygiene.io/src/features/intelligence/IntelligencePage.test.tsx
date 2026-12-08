@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { IntelligenceExportProviders } from "./export/providers";
 import { IntelligencePage } from "./IntelligencePage";
+import type { IntelligenceItem } from "./types";
 
 const fixture = vi.hoisted(() => {
   const revision = "a".repeat(40);
@@ -42,7 +43,12 @@ const fixture = vi.hoisted(() => {
         observedAt: null,
       },
     ],
-    now: { state: "unavailable", currentFocus: [], blockers: [], nextReady: [] },
+    now: {
+      state: "unavailable",
+      currentFocus: [] as IntelligenceItem[],
+      blockers: [],
+      nextReady: [],
+    },
   });
   return {
     state: "partial",
@@ -110,11 +116,29 @@ it("keeps future registered views, their source states and URL context reachable
   ).toHaveTextContent("2026-11-13T03:23:31Z");
 });
 
-it("retains repository filtering and selected evidence links without leaking fleet filters to publications", () => {
-  render(<Page route="/intelligence/?q=alpha&evidence=partial&entity=kept" />);
+it("retains repository filtering and forwards bounded common context without organization selectors", () => {
+  render(
+    <Page route="/intelligence/?q=alpha&state=open&evidence=partial&entity=kept&graph=module-audits&repository=egohygiene%2Falpha&dir_q=private" />,
+  );
   expect(document.querySelector(".oi-results")).toHaveTextContent("Showing 1 of 2");
   const primary = screen.getByRole("link", { name: "Open repository Intelligence" });
-  expect(primary).toHaveAttribute("href", "https://egohygiene.github.io/alpha/intelligence/");
+  expect(primary).toHaveAttribute(
+    "href",
+    "https://egohygiene.github.io/alpha/intelligence/?q=alpha&state=open&evidence=partial&entity=kept",
+  );
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    ".oi-publication-routes a, .oi-repository h3 a",
+  )) {
+    expect([...new URL(link.href).searchParams]).toEqual([
+      ["q", "alpha"],
+      ["state", "open"],
+      ["evidence", "partial"],
+      ["entity", "kept"],
+    ]);
+  }
+  expect(
+    document.querySelector('.oi-publication-links a[href="https://github.com/egohygiene/alpha"]'),
+  ).not.toBeNull();
   fireEvent.click(screen.getByRole("link", { name: "Inspect fleet snapshot context" }));
   expect(document.querySelector("#repository-egohygiene--alpha")).toHaveAttribute("open");
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
@@ -122,8 +146,37 @@ it("retains repository filtering and selected evidence links without leaking fle
   expect(document.querySelector("#repository-egohygiene--alpha")).toHaveAttribute("open");
   expect(screen.getAllByRole("link", { name: "Future registered view" })[0]).toHaveAttribute(
     "href",
-    "/future_view/?entity=kept&repository=egohygiene%2Falpha",
+    "/future_view/?state=open&entity=kept&graph=module-audits&repository=egohygiene%2Falpha&dir_q=private",
   );
+});
+
+it("Now links preserve common context and prefer the native item entity", () => {
+  const now = fixture.repositories[0]!.now;
+  now.state = "available";
+  now.currentFocus.push({
+    id: "issue:alpha/42",
+    title: "Selected native work",
+    state: "open",
+    assertion: "observed",
+    freshness: "current",
+    url: null,
+  });
+  try {
+    render(
+      <Page route="/intelligence/?q=alpha&state=open&evidence=partial&entity=organization-selection&graph=module-audits" />,
+    );
+    expect(screen.getByRole("link", { name: "Selected native work" })).toHaveAttribute(
+      "href",
+      "https://egohygiene.github.io/alpha/intelligence/now/?q=alpha&state=open&evidence=partial&entity=issue%3Aalpha%2F42",
+    );
+    const source = document.querySelector<HTMLAnchorElement>(".oi-item-source a");
+    expect(source?.getAttribute("href")).toBe(
+      "https://egohygiene.github.io/alpha/intelligence/?q=alpha&state=open&evidence=partial&entity=organization-selection",
+    );
+  } finally {
+    now.state = "unavailable";
+    now.currentFocus.length = 0;
+  }
 });
 
 it("starts with the relationship graph visible and retains shared graph context after hydration", () => {
@@ -139,7 +192,9 @@ it("starts with the relationship graph visible and retains shared graph context 
 });
 
 it("server output keeps charts and the graph visible with native evidence disclosures", () => {
-  const markup = renderToString(<Page />);
+  const markup = renderToString(
+    <Page route="/intelligence/?q=alpha&state=open&evidence=partial&entity=kept" />,
+  );
   const template = document.createElement("template");
   template.innerHTML = markup;
   expect(template.content.querySelector(".oi-map-disclosure")?.hasAttribute("open")).toBe(true);
@@ -153,4 +208,9 @@ it("server output keeps charts and the graph visible with native evidence disclo
   );
   expect(markup).toContain("2026-11-13T03:23:31Z");
   expect(markup).toContain("Uncollected");
+  expect(template.content.querySelectorAll(".oi-publication-primary")).toHaveLength(2);
+  for (const link of template.content.querySelectorAll<HTMLAnchorElement>(
+    ".oi-publication-primary, .oi-publication-routes a, .oi-repository h3 a",
+  ))
+    expect(new URL(link.href).search).toBe("");
 });
