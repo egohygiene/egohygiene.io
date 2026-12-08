@@ -145,6 +145,29 @@ class CurrentPublicScope(unittest.TestCase):
             with self.assertRaises(SUBJECT.SelectionError):
                 SUBJECT.public_scope(capsule)
 
+    def test_coherent_unreviewed_catalog_and_lock_are_denied_before_provider_lookup(self):
+        with tempfile.TemporaryDirectory(prefix="ri-forged-public-scope-") as directory:
+            root = Path(directory)
+            capsule = root / "contracts/organization-intelligence/export/public-scope"
+            shutil.copytree(ROOT / "contracts/organization-intelligence/export/public-scope", capsule)
+            catalog_path = capsule / "catalog/public-repositories.json"
+            catalog = json.loads(catalog_path.read_bytes())
+            row = json.loads(json.dumps(catalog["repositories"][0]))
+            row.update(name="unreviewed-probe", full_name="egohygiene/unreviewed-probe",
+                source_url="https://github.com/egohygiene/unreviewed-probe", repository_id=9007199254740000)
+            catalog["repositories"].append(row)
+            catalog["repositories"].sort(key=lambda item: item["full_name"])
+            catalog_path.write_bytes(SUBJECT.encoded(catalog))
+            lock_path = capsule / "input-lock.json"
+            lock = json.loads(lock_path.read_bytes())
+            lock["revision"] = "f" * 40
+            lock["files"]["catalog/public-repositories.json"] = SUBJECT.digest(catalog_path.read_bytes())
+            lock_path.write_bytes(SUBJECT.encoded(lock))
+            with patch.object(SUBJECT, "ROOT", root), patch.object(SUBJECT.Provider, "capture") as lookup:
+                with self.assertRaises(SUBJECT.SelectionError):
+                    SUBJECT.public_names()
+                lookup.assert_not_called()
+
     def test_retained_helper_ignores_valid_bytecode_cache(self):
         with tempfile.TemporaryDirectory(prefix="ri-current-owner-cache-") as directory:
             capsule = self.capsule(Path(directory))

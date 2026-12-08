@@ -40,6 +40,7 @@ MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 PUBLIC_SCOPE_HELPER_SHA = "fd3bb2099f2b9040502f19a8e582e4c4100653bd6cf2ea640cc36338dcfc4273"
 PUBLIC_SCOPE_SCHEMA_SHA = "eeb88b6a99de987500b946bd71c987e1fb7d0bd7350f466885c11ac7603c96d8"
+PUBLIC_SCOPE_LOCK_SHA = "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c"
 
 
 class SelectionError(ValueError):
@@ -164,7 +165,9 @@ def public_scope(capsule=None):
     Both model acquisition and the static exporter use this exact boundary.
     """
     capsule = ROOT / "contracts/organization-intelligence/export/public-scope" if capsule is None else capsule
-    pin = closed(document(read(capsule / "input-lock.json")), {
+    lock_bytes = read(capsule / "input-lock.json")
+    require(digest(lock_bytes) == PUBLIC_SCOPE_LOCK_SHA)
+    pin = closed(document(lock_bytes), {
         "schema", "owner", "revision", "tree", "contract", "artifact_path",
         "helper_path", "schema_path", "files"})
     require(pin["schema"] == "egohygiene.relay.public-catalog-admission-lock/v1"
