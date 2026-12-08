@@ -12,10 +12,7 @@
         "sha256": "2b09505b0a19f7d0d0e114a4f352b9661f5ee97137c56ee32cf12714ef788edc"
       },
       "manifest": null,
-      "publications": {
-        "path": "repository-publications.json",
-        "sha256": "63031c1c5ce7ec9a0d73377c9ac81eda07447f32d37260103a3b92404809546e"
-      }
+      "publications": null
     },
     "sanity": {
       "path": "fleet-sanity.json",
