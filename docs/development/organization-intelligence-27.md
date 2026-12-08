@@ -1,5 +1,15 @@
 # Organization Intelligence foundation
 
+## Current actual source handoff — 2026-12-07 America/New_York
+
+The [real public-fleet source handoff](intelligence-public-fleet-source-handoff.md)
+qualifies populated Core with exact retained Audit/Sanity inputs through the
+existing website export and `.github` native receiver. It preserves the live
+publisher, directory/model clocks, unsupported custom-link gate and source-only
+Core acquisition boundary. The original foundation below remains dated scope;
+its deferred-check statements do not describe this new bounded qualification.
+
+
 Refs [site #27](https://github.com/egohygiene/egohygiene.io/issues/27),
 [organization acceptance #41](https://github.com/egohygiene/.github/issues/41),
 and [Relay fleet assembly #153](https://github.com/egohygiene/relay/issues/153).

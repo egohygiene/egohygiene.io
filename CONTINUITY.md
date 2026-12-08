@@ -7,25 +7,25 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-11-14T20:56:50.099Z'
+  updated_at: '2026-12-08T01:02:17.013917Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Record completed compact organization UI/directory delivery and canonical proof; continue bounded
-    parent acceptance without rerunning publication.
+  purpose: Record actual public Core plus retained Audit/Sanity source qualification through the existing website
+    export and .github native receiver.
   includes:
-  - Accepted website152/153 producerd573, organization directory68/selector69 and actual native export/review/publication.
-  - Independently admitted navigation, original dates/unknown states, compact UI and canonical served-byte/keyboard/browser
-    evidence.
+  - Actual immutable source selectors, retained-byte owner execution fix, exact export/native receiver and bounded
+    browser proof.
   excludes: &id001
-  - Original03:23:31Z model frame/03:36:14Z evaluation on November13, model hashes, one-target review scope,
-    partial execution and human-unavailable/unreviewed states unchanged; Core unavailable.
-  - Navigation28 is a reviewed public roster, not current org total or Core/fleet coverage. Two dated records,3
-    declared text custom domains/unknownpublication and23 unknown dashboards remain distinct.
-  - Two baseline tooling Vite type errors remain. Full accessibility/performance/device/fleet/privacy acceptance,
-    restore exercise and human ratification remain separate.
+  - Core is local source data, not a new hosted ordinary artifact or provider receipt; no dispatch, deployment,
+    host move or recovery exercise.
+  - Current public inventory 30, historical directory 28, two observed Core repositories and singleton Audit/Sanity
+    target remain distinct.
+  - Old review frames/partial execution/unreviewed governance and unavailable human evidence stay unchanged.
+  - Full parent privacy/fleet/AT/device/performance, custom-link intake compatibility and broader website type/budget/CI/store
+    gates remain open.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -34,95 +34,92 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - apps/egohygiene.io/AGENTS.md
-  - contracts/organization-intelligence/directory/README.md
-  - contracts/organization-intelligence/directory/input-lock.json
-  - docs/development/intelligence-independent-directory.md
-  - docs/development/reviews/intelligence-independent-directory/verification.json
+  - docs/development/intelligence-public-fleet-source-handoff.md
+  - docs/development/reviews/intelligence-public-fleet-source/verification.json
+  - contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-08.json
   - docs/context/current-state.md
   - docs/context/provenance.md
-  - https://github.com/egohygiene/.github/pull/68
   - https://github.com/egohygiene/egohygiene.io/issues/27
-  - https://github.com/egohygiene/.github/issues/42
-  - https://github.com/egohygiene/.github/issues/41
-  - https://github.com/egohygiene/.github/pull/70
-  - https://egohygiene.github.io/.github/organization-intelligence-publication.json
+  - https://github.com/egohygiene/relay/issues/153
+  - https://github.com/egohygiene/hygiene/issues/36
 work:
-  objective: Record completed compact organization UI/directory delivery and canonical proof; continue bounded
-    parent acceptance without rerunning publication.
+  objective: Record actual public Core plus retained Audit/Sanity source qualification through the existing website
+    export and .github native receiver.
   success_conditions:
-  - Accepted source exported and native reviewed unchanged, with actual authorized publication and complete
-    prior4814 recovery.
-  - Canonical browser confirms exact served bytes, compact navigation/keyboard/appearance/no-JavaScript
-    behavior and original evidence limits.
+  - Real Core data and exact old review models admit through existing client/SSR/export path.
+  - Selected receiver accepts unchanged sealed/public-scope bytes while retaining deployment denial.
+  - Current source and remaining provider/publication/platform gates remain reviewable.
   active_issue:
     provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
   next:
     kind: action
-    id: advance-bounded-parent-acceptance
-    description: Use actual live closeout to select remaining website27/org27/41/42 source coverage and
-      usability acceptance. Do not rerun completed publication or synthesize Core.
+    id: review-public-fleet-source-handoff
+    description: Review coordinated catalog/fleet/site source drafts, then qualify genuine ordinary Core acquisition
+      before any separately authorized published replacement.
     readiness: ready
     references:
     - https://github.com/egohygiene/egohygiene.io/issues/27
-    - https://github.com/egohygiene/.github/issues/41
-    - https://github.com/egohygiene/.github/issues/42
+    - https://github.com/egohygiene/relay/issues/153
     depends_on: []
 state:
   base:
-    revision: d5730066cf8645a927efcd6ff4f2170627bf4443
+    revision: 3f88d0e886f603fad3621e6b8286a76839fbd3a5
     ref: refs/heads/main
-    verified_at: '2026-11-14T20:56:50.099Z'
+    verified_at: '2026-12-08T01:02:17.013917Z'
   candidate:
-    branch: codex/intelligence-live-handoff
+    branch: feat/27-fleet-handoff-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-11-14T20:56:50.099Z'
-    default_branch_revision: d5730066cf8645a927efcd6ff4f2170627bf4443
+    observed_at: '2026-12-08T01:02:17.013917Z'
+    default_branch_revision: 3f88d0e886f603fad3621e6b8286a76839fbd3a5
     issue_state: open
     pull_request_state: not-applicable
-    notes: Actual combined UI/directory producerd573 and publisher5f02/run43639599345 verified publication0fcf249a;
-      original models and source dates unchanged. This docs-only candidate is later than the exported source.
+    notes: Main and unrelated store 169/170 were freshly observed. This source candidate has no new publication;
+      last live UI/export remains the dated November 14 handoff.
   parallel_changes:
   - provider: github
-    id: egohygiene/.github#42
-    url: https://github.com/egohygiene/.github/issues/42
+    id: egohygiene/egohygiene.io#169
+    url: https://github.com/egohygiene/egohygiene.io/pull/169
   - provider: github
-    id: egohygiene/egohygiene.io#25
-    url: https://github.com/egohygiene/egohygiene.io/issues/25
+    id: egohygiene/egohygiene.io#170
+    url: https://github.com/egohygiene/egohygiene.io/pull/170
   - provider: github
-    id: egohygiene/egohygiene.io#23
-    url: https://github.com/egohygiene/egohygiene.io/issues/23
+    id: egohygiene/hygiene#36
+    url: https://github.com/egohygiene/hygiene/issues/36
   - provider: github
-    id: egohygiene/egohygiene.io#11
-    url: https://github.com/egohygiene/egohygiene.io/issues/11
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
+  - provider: github
+    id: egohygiene/.github#80
+    url: https://github.com/egohygiene/.github/pull/80
 review:
   status: partial
-  reviewed_at: '2026-11-14T20:56:50.099Z'
+  reviewed_at: '2026-12-08T01:02:17.013917Z'
   reviewed_by: Codex
   evidence:
-  - command: Source qualification at functionalb105681:8 admission controls,20 UI cases,10 local browser
-      groups; native export/intake.
+  - command: Four Python exact-owner/private-state controls and 12 existing Node admission/schema cases
     outcome: passed
-    observed_at: '2026-11-14T20:16:27Z'
-    notes: Original source-bound review receipt unchanged. Broad tooling retains2 reproducible baseline
-      Vite type errors.
-  - command: Actual hosted export43637285216/1; native review43637764378/1; publisher43639599345/1.
+    observed_at: '2026-12-08T01:02:17.013917Z'
+    notes: Results inspected on this handoff; helper source unchanged since430bf; no real credentials or provider
+      writes in unit controls.
+  - command: Actual retained archive/native owner replay, clean client/SSR export and complete different-root repeat
     outcome: passed
-    observed_at: '2026-11-14T20:56:50.099Z'
-    notes: All44 producer files retained exact; nativeHTTPS20:50:59Z passed; full previous45-file4814 recovery
-      captured before replacement (no restore exercised). Configured provider acquisition actual.
-  - command: Actual canonical Chromium151/Node24.21 at20:56:39–50Z:11 groups,19 exact HTML views,9 layout
-      observations.
+    observed_at: '2026-12-08T01:02:17.013917Z'
+    notes: Producer a40fa42/manifest c1ec2ce;44 site files/39 routes; all45 directory files including manifest identical.
+  - command: Headless Chromium 151 exact sealed local HTTP replay
     outcome: passed
-    observed_at: '2026-11-14T20:56:50.099Z'
-    notes: NormalTLS/standard environment proxy; no interception/globalheaders. Actual query/directory/graph/keyboard/theme/no-JS
-      passed.390/1440 captures viewed; separate origin-rootfavicon404; no app/page/request errors.
+    observed_at: '2026-12-08T00:56:40.442Z'
+    notes: 10 groups/nine layout cases; keyboard/graph/URL/no-JS; no app/page errors; separate root favicon404.
+  - command: Exact receiver-selected native static/public admission
+    outcome: passed
+    observed_at: '2026-12-08T01:02:17.013917Z'
+    notes: Initial4032 custom-host/query anchors denied; existing null-publication selection passes without a policy
+      bypass. No provider receipt/deployment authority.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -142,54 +139,50 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live evidence and canonical sources outrank this checkpoint.
+User/runtime and scoped instructions, live evidence and canonical sources outrank this source checkpoint.
 
 ## Resume protocol
 
-Read current-state/provenance and the actual organization live closeout. Verify mutable main/issues/PRs. Older pending-export/publication records retain historical meaning; do not redispatch this completed delivery.
+Read current-state/provenance and the actual public-fleet source guide. Verify mutable refs/issues/PRs. Preserve old live publication and recovery records; this candidate performs no new publication.
 
 ## Current objective and success conditions
 
-Compact overview and independent repository navigation are actually published. Continue bounded parent coverage/usability acceptance with original model clocks and ownership intact.
+Actual public Core and exact retained Audit/Sanity now admit through existing website export and the selected .github native static/public receiver. Keep source-only and provider/deployment stages separate.
 
 ## State snapshot
 
-Accepted published producer and docs base is `d5730066cf8645a927efcd6ff4f2170627bf4443`. Actual publisher `5f02bfd6353b764513ef57a41bcf79db0f3c2e72`, run43639599345/1, verified publication `0fcf249a88e1b34fd111eed9155c8051ea6476a0f30cd980ba53b61734d58d15`. This later docs candidate keeps its containing revision null.
+Base is 3f88d0e; retained owner fix 430bf; qualified actual compatible producer a40fa42bd4b012ad1f43b2f056a9434d94da2eaf, manifest c1ec2ce58acfab2eaa715dc47124de853387afb2e855461d0d332c984ba4203d. This later handoff adds documentation only and leaves its own revision null.
 
 ## Completed and material changes
 
-Website152/153 compact the overview, group views and disclose graph/provenance. Directory68 pins organization834d/payloadd294 independently of Core. Actual retained-model export43637285216 and native review43637764378 passed; selector69 integrated and publisher43639599345 replaced the site after full previous4814 recovery.
+Existing Node/Core/export contracts consume two real observed rows, a fresh partial Relay Git/history capture and stale Akashic Work. The pinned Python review owner now executes retained checked bytes instead of an adjacent valid pyc or reopened file. Actual selectors retain original review models and stage-specific source proof.
 
 ## Validation and review evidence
 
-Original functionalb105 source review retains8 admission/20 UI cases and10 local browser groups. Actual44 producer files remain byte-identical through hosted export/review/publication. Native live20:50:59Z and canonical browser20:56:39–50Z pass:11 groups,19 exact served HTML bodies, nine narrow/RTL/enlarged-text observations, query/directory/keyboard/disclosures/graph/theme/no-JS.390/1440 captures viewed. See [actual delivery](https://github.com/egohygiene/.github/pull/70).
+Four Python controls and 12 existing Node cases pass; actual public archive matches the original ZIP digest and native owner receipt. Clean Node 24.21/pnpm 11.28 export retains44 site files/39 routes; all45 directory bytes including manifest repeat across different roots. Chromium 151 passes 10 groups/nine layout cases. Current receiver-selected native static/public admission passes with deployment denied. See the bounded receipt for source/clocks/hashes and proof limits.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Model frame03:23:31Z/evaluation03:36:14Z on November13, hashes and one-target Audit/Sanity scope remain fixed;28 Sanity components, partial execution, unreviewed governance and unavailable human evidence. Core unavailable. Directory28 is not org total/capturedfleet:2 dated links,3 text declarations/unknownpublication,23 unknown dashboards. Point-in-time Empathy link200 does not refresh its record.
+Core is a local native source candidate with manifest:null; no genuine new ordinary artifact/provider receipt exists. Current inventory 30, old directory 28, native Core 2 and singleton review scope remain distinct. Audit/Sanity keep November 13 frames and original partial/human states. The retained review archive expiresDecember 13; retain verified bytes for offline replay.
 
-Two baseline tooling Vite errors remain; no dependency/gate relaxed. Full accessibility/performance/physical devices/assistive technology/fullzoom/fleet/privacy and human ADR acceptance remain separate. Complete4814 recovery retained, restore unexercised. Automatic origin-rootfavicon404 explicit; no app/page/request errors. Initial direct-network browser request failed before page visits; task-local proxy correction changed no source/TLS/assertion.
+Akashic is actually published. Its verified custom canonical record remains unchanged but unselected because the current native receiver denies custom-host/query anchors. Missing destination admission is not an unpublished claim. No profile was relaxed. Broad privacy/fleet/AT/device/performance, new deployed replacement/recovery and existing website type/budget/CI/store gates remain open.
 
 ## Next dependency-ready work
 
-Use actual live evidence to assess remaining website27/org27/41/42 coverage and usability work. Preserve native d15 link policy: dated GitHub Pages links clickable, custom-domain declarations text with GitHub source fallback. No publication is needed for this docs closeout.
+Review coordinated source drafts. Qualify genuine ordinary Core artifact acquisition/receipt and the selected compatible route boundary before a separately authorized published replacement. Preserve the current .github hub and website rendering/export ownership.
 
 ## Parallel changes and reconciliation
 
-Organization source/publisher owns final project deployment/recovery; website owns UI/export. Empathy and other repositories retain independent dashboard/publication lanes. This handoff does not change company/store publishing, original owner capsules or prior proof.
-
-- Loopback preview and public artifact boundary [#149](https://github.com/egohygiene/egohygiene.io/pull/149). [Tested source handoff](docs/development/playground-exposure-25.md)
-- Private schema-owned knowledge query foundation [#150](https://github.com/egohygiene/egohygiene.io/pull/150). [Tested source handoff](docs/development/knowledge-boundary-23.md)
-- Private article and feed projection foundation [#151](https://github.com/egohygiene/egohygiene.io/pull/151). [Tested source handoff](docs/development/blog-feed-foundation-11.md)
+Unrelated store 169/170 remain open drafts and are untouched. Hygiene 36 and Relay 153 supply the new public inventory and native source; .github 80 supplies retained-source receiver guards. Keep the prior live publisher and separate store queue intact.
 
 ## Privacy and redaction
 
-Public-safe source/run/artifact identities only; no signed URLs, credentials, private paths, personal data or unrelated context.
+Public-safe source/run/artifact IDs and hashes only. No signed URLs, credentials, private paths, protected inventory or unrelated context. Source evidence stays context-only and grants no authority.
 
 ## Handoff update protocol
 
-Update after the next authorized change with exact observed state/proof/limits. Keep later docs revisions distinct from actual exported producerd573 and publisher5f02.
+Refresh after the next authorized validated source change; preserve the actual qualified producer separately from later prose commits. Use strict schema plus URI/date-time and size checks before PR handoff.
 
 ## Compaction and supersession
 
-Git and dated guides retain source-review and earlier live chronology. This completed-delivery handoff supersedes pending publication instructions without rewriting historical receipts.
+Git, dated guides and the provenance ledger retain earlier chronology. This source checkpoint supersedes the stale current Core-unavailable development handoff without rewriting the actual unchanged live publication.

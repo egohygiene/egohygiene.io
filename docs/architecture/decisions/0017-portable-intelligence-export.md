@@ -56,3 +56,14 @@ bytes and its own publication/recovery evidence before any later deployment.
 Reverting this additive entry leaves the ordinary website build and all existing
 consumer recovery selections unchanged; it does not remove an already published
 consumer artifact. No historical source or approval state is rewritten.
+
+
+## Subsequent source qualification — 2026-12-07 America/New_York
+
+The [actual public-fleet handoff](../../development/intelligence-public-fleet-source-handoff.md)
+qualifies the existing isolated producer and the current `.github` native
+receiver with real public Core and exact historical Audit/Sanity bytes. Current
+`.github` hosting is preserved, not newly moved by this change. Core ordinary
+provider acquisition and a new deployment remain unqualified. The original
+November 10 evidence statement stays historical; this record remains proposed
+and this source proof supplies no human lifecycle disposition.
