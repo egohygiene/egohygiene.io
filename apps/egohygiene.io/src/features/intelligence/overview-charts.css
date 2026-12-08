@@ -316,7 +316,7 @@
 }
 .oi-core-state-bars > div {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
   font-size: 0.75rem;
@@ -326,11 +326,12 @@
   align-items: center;
   gap: 0.75rem;
   margin-inline: 0;
+  min-inline-size: 0;
 }
 .oi-core-bar {
   flex: 1;
   block-size: 0.45rem;
-  min-inline-size: 2rem;
+  min-inline-size: 0;
   border-radius: 1rem;
   background: var(--color-border);
 }

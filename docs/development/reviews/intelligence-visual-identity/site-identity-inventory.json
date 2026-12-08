@@ -1,0 +1,2155 @@
+{
+  "observed_at_utc": "2026-12-08T02:39:17.378124+00:00",
+  "scope": "30 explicitly public repositories in reviewed Hygiene catalog only",
+  "catalog_sha256": "d1fa14269a9589403cdf6d70d009174126b2440667cd9cba61a179793db0755e",
+  "limitations": [
+    "Source-only; no live availability or creative approval inferred",
+    "Icon/head references sampled in at most32 selected own HTML/config files per repository; script-generated head functions not exhaustively interpreted",
+    "Presence of generated icon files does not establish correct deployment or head wiring",
+    "Private rows excluded before repository access",
+    "Reference, staging, blueprint, vendor/theme and template icon/logo paths are retained separately and do not imply adoption by the hosting repository",
+    "Browser icon files are recognized by conventional filenames; a custom-named icon can still be referenced by a head template. A negative pattern match is not exhaustive proof of absence."
+  ],
+  "repositories": [
+    {
+      "repository": "egohygiene/.github",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "d120a7f1550461ad4edcff84c8158e11f796f853",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        "publication/organization-intelligence-selection.json",
+        "publication/organization-intelligence-source.json",
+        "publication/organization-site-surfaces.json"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/organization-intelligence-pages.yml",
+        ".github/workflows/organization-intelligence-review.yml",
+        ".github/workflows/repository-intelligence-canary.yml"
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/aether",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        ".staging/skills/code-review-skill/index.html"
+      ],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/holon",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "7de109e2da6f917d648330da9638f53cef65892a",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "blueprints/react-vite/files/public/site.webmanifest"
+      ],
+      "site_config_paths": [
+        "blueprints/launchkit/files/index.html",
+        "blueprints/react-vite/files/index.html",
+        "blueprints/react-vite/files/vite.config.ts",
+        "examples/deployment/static-docs/public/index.html",
+        "examples/deployment/static-docs/public/intelligence/index.html",
+        "examples/deployment/static-vite/public/index.html",
+        "examples/deployment/static-vite/public/intelligence/index.html",
+        "examples/repository-evolution/site/after/index.html",
+        "examples/repository-evolution/site/before/index.html",
+        "examples/repository-intelligence/index.html"
+      ],
+      "publisher_workflow_paths": [],
+      "read_limits": [
+        {
+          "path": "blueprints/launchkit/files/index.html",
+          "reason": "fatal: path 'blueprints/launchkit/files/index.html' exists on disk, but not in '7de109e2da6f917d648330da9638f53cef65892a'\n"
+        },
+        {
+          "path": "blueprints/react-vite/files/index.html",
+          "reason": "fatal: path 'blueprints/react-vite/files/index.html' exists on disk, but not in '7de109e2da6f917d648330da9638f53cef65892a'\n"
+        },
+        {
+          "path": "blueprints/react-vite/files/vite.config.ts",
+          "reason": "fatal: path 'blueprints/react-vite/files/vite.config.ts' exists on disk, but not in '7de109e2da6f917d648330da9638f53cef65892a'\n"
+        },
+        {
+          "path": "blueprints/zensical/files/site-docs/overrides/main.html",
+          "reason": "fatal: path 'blueprints/zensical/files/site-docs/overrides/main.html' exists on disk, but not in '7de109e2da6f917d648330da9638f53cef65892a'\n"
+        },
+        {
+          "path": "blueprints/zensical/files/site-docs/overrides/partials/source.html",
+          "reason": "fatal: path 'blueprints/zensical/files/site-docs/overrides/partials/source.html' does not exist in '7de109e2da6f917d648330da9638f53cef65892a'\n"
+        }
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": true,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [
+        "blueprints/react-vite/files/public/site.webmanifest"
+      ],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/hygiene",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        "publication/site.json"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/publish-pages.yml"
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/observatory",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "485c12bc8d0f829b9bdbe7ca2bab194476876faa",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/pace",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "3ce6b20ba9b4018ef1c0e41685dbbad65b8bd5d8",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/sanctuary",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "93bf4e96ea31c50b67812e4f1ed61df5f496f8b5",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/egolint",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "89b5e586d02a522289144a3f02fbf0841314541c",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [
+        ".identity/brief.md",
+        ".identity/candidates/README.md",
+        ".identity/defaults/organization.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/guidance/repository-presentation.json",
+        ".identity/guidance/usage.json",
+        ".identity/guidance/voice.json",
+        ".identity/identity.json",
+        ".identity/overrides/product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/sources/mark.svg",
+        ".identity/targets/profiles.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [
+        "assets/identity/.identity-manifest.json",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/docs/document.css",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/packages/brand-kit/brand-kit.zip",
+        "assets/identity/packages/brand-kit/checksums.json",
+        "assets/identity/packages/brand-kit/index.json",
+        "assets/identity/packages/guidance/README.md",
+        "assets/identity/packages/guidance/voice-and-usage.json",
+        "assets/identity/packages/metadata/metadata.json",
+        "assets/identity/packages/metadata/open-graph.html",
+        "assets/identity/packages/metadata/package.json",
+        "assets/identity/packages/renderer/brand-kit.view-model.json",
+        "assets/identity/packages/tokens/package.json",
+        "assets/identity/packages/tokens/tailwind.theme.json",
+        "assets/identity/packages/tokens/tokens.css",
+        "assets/identity/packages/tokens/tokens.d.ts",
+        "assets/identity/packages/tokens/tokens.js",
+        "assets/identity/packages/tokens/tokens.json",
+        "assets/identity/repository-presentation/SHA256SUMS",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg",
+        "assets/identity/repository-presentation/assets/hygienic-partial.png",
+        "assets/identity/repository-presentation/assets/hygienic-partial.svg",
+        "assets/identity/repository-presentation/repository-presentation-manifest.json",
+        "assets/identity/repository-presentation/repository-presentation.json"
+      ],
+      "logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg"
+      ],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "read_limits": [
+        {
+          "path": "assets/identity/packages/metadata/open-graph.html",
+          "reason": "fatal: path 'assets/identity/packages/metadata/open-graph.html' exists on disk, but not in '89b5e586d02a522289144a3f02fbf0841314541c'\n"
+        }
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": true,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [
+        ".identity/brief.md",
+        ".identity/candidates/README.md",
+        ".identity/defaults/organization.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/guidance/usage.json",
+        ".identity/guidance/voice.json",
+        ".identity/identity.json",
+        ".identity/identity.toml",
+        ".identity/overrides/product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/sources/README.md",
+        ".identity/sources/mark.svg",
+        ".identity/targets/profiles.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        ".staging/hygiene/markup_7991.png",
+        ".staging/hygiene/markup_8948.png",
+        ".staging/hygiene/markup_8964.png",
+        ".staging/hygiene/markup_8966.png",
+        ".staging/hygiene/markup_9109.png",
+        ".staging/hygiene/markup_9250.png",
+        "beacon/.staging/latex/Conference Posters/a0poster-landscape-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/a0poster-portrait-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/baposter-landscape-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/baposter-portrait-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/jacobs-landscape-poster/logo.png",
+        "beacon/.staging/latex/Formal Letters/professional-formal-letter/logo.jpg",
+        "beacon/.staging/latex/Miscellaneous/engineering-calculation-paper/logo.png",
+        "beacon/.staging/latex/Miscellaneous/memo/logo.png",
+        "beacon/.staging/latex/Miscellaneous/press-release/logo.png",
+        "beacon/.staging/latex/Newsletters/professional-newsletter/logo.png"
+      ],
+      "browser_icon_paths": [
+        ".staging/renderflow/favicon-full.png",
+        "holon/packs/react-vite/template/apps/docs/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/docs/public/site.webmanifest",
+        "holon/packs/react-vite/template/apps/playground/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/storefront/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/web/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/web/public/site.webmanifest"
+      ],
+      "site_config_paths": [
+        ".staging/.github/skills/geofeed-tuner/scripts/templates/index.html",
+        ".staging/devenvironment/containers/services/apache/index.html",
+        ".staging/mkdocs.yml",
+        "beacon/.staging/latex/Academic Journals/american-geophysical-union/April 16 2019/trackchanges-0.7.0/documentation/web/index.html",
+        "holon/packs/react-vite/template/apps/docs/index.html",
+        "holon/packs/react-vite/template/apps/docs/vite.config.ts",
+        "holon/packs/react-vite/template/apps/playground/index.html",
+        "holon/packs/react-vite/template/apps/playground/vite.config.ts",
+        "holon/packs/react-vite/template/apps/storefront/index.html",
+        "holon/packs/react-vite/template/apps/storefront/vite.config.ts",
+        "holon/packs/react-vite/template/apps/web/index.html",
+        "holon/packs/react-vite/template/apps/web/vite.config.ts",
+        "holon/packs/react-vite/template/packages/ui/vite.config.ts",
+        "holon/packs/react-vite/template/vite.config.ts"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/mindgarden-pages.yml",
+        ".github/workflows/repository-intelligence-checks.yml",
+        ".github/workflows/repository-intelligence-failure.yml",
+        ".github/workflows/repository-intelligence-gates.yml",
+        ".github/workflows/repository-intelligence.yml"
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": true,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [
+        ".staging/renderflow/favicon-full.png",
+        "holon/packs/react-vite/template/apps/docs/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/docs/public/site.webmanifest",
+        "holon/packs/react-vite/template/apps/playground/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/storefront/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/web/public/favicon.svg",
+        "holon/packs/react-vite/template/apps/web/public/site.webmanifest"
+      ],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [
+        ".staging/hygiene/markup_7991.png",
+        ".staging/hygiene/markup_8948.png",
+        ".staging/hygiene/markup_8964.png",
+        ".staging/hygiene/markup_8966.png",
+        ".staging/hygiene/markup_9109.png",
+        ".staging/hygiene/markup_9250.png",
+        "beacon/.staging/latex/Conference Posters/a0poster-landscape-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/a0poster-portrait-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/baposter-landscape-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/baposter-portrait-poster/figures/logo.png",
+        "beacon/.staging/latex/Conference Posters/jacobs-landscape-poster/logo.png",
+        "beacon/.staging/latex/Formal Letters/professional-formal-letter/logo.jpg",
+        "beacon/.staging/latex/Miscellaneous/engineering-calculation-paper/logo.png",
+        "beacon/.staging/latex/Miscellaneous/memo/logo.png",
+        "beacon/.staging/latex/Miscellaneous/press-release/logo.png",
+        "beacon/.staging/latex/Newsletters/professional-newsletter/logo.png"
+      ],
+      "own_logo_variant_paths": [
+        ".identity/sources/mark.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/mantle",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "dc6a6985e0da23cd026fb0b651372fe0e5116dd5",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [
+        ".identity/brief.md",
+        ".identity/candidates/README.md",
+        ".identity/defaults/organization.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/guidance/repository-presentation.json",
+        ".identity/guidance/usage.json",
+        ".identity/guidance/voice.json",
+        ".identity/identity.json",
+        ".identity/overrides/product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/sources/mark.svg",
+        ".identity/targets/profiles.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [
+        "assets/identity/.identity-manifest.json",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/docs/document.css",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/packages/brand-kit/brand-kit.zip",
+        "assets/identity/packages/brand-kit/checksums.json",
+        "assets/identity/packages/brand-kit/index.json",
+        "assets/identity/packages/guidance/README.md",
+        "assets/identity/packages/guidance/voice-and-usage.json",
+        "assets/identity/packages/metadata/metadata.json",
+        "assets/identity/packages/metadata/open-graph.html",
+        "assets/identity/packages/metadata/package.json",
+        "assets/identity/packages/renderer/brand-kit.view-model.json",
+        "assets/identity/packages/tokens/package.json",
+        "assets/identity/packages/tokens/tailwind.theme.json",
+        "assets/identity/packages/tokens/tokens.css",
+        "assets/identity/packages/tokens/tokens.d.ts",
+        "assets/identity/packages/tokens/tokens.js",
+        "assets/identity/packages/tokens/tokens.json",
+        "assets/identity/repository-presentation/SHA256SUMS",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg",
+        "assets/identity/repository-presentation/assets/hygienic-partial.png",
+        "assets/identity/repository-presentation/assets/hygienic-partial.svg",
+        "assets/identity/repository-presentation/repository-presentation-manifest.json",
+        "assets/identity/repository-presentation/repository-presentation.json"
+      ],
+      "logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg"
+      ],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "read_limits": [
+        {
+          "path": "assets/identity/packages/metadata/open-graph.html",
+          "reason": "fatal: path 'assets/identity/packages/metadata/open-graph.html' exists on disk, but not in 'dc6a6985e0da23cd026fb0b651372fe0e5116dd5'\n"
+        }
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": true,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "assets/identity/brand/mark.svg",
+        "assets/identity/github/social-preview.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.png",
+        "assets/identity/repository-presentation/assets/banner-dark-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-dark-640.png",
+        "assets/identity/repository-presentation/assets/banner-dark-640.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.png",
+        "assets/identity/repository-presentation/assets/banner-high-contrast-640.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1000.png",
+        "assets/identity/repository-presentation/assets/banner-light-1000.svg",
+        "assets/identity/repository-presentation/assets/banner-light-1600.png",
+        "assets/identity/repository-presentation/assets/banner-light-1600.svg",
+        "assets/identity/repository-presentation/assets/banner-light-640.png",
+        "assets/identity/repository-presentation/assets/banner-light-640.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/realm",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "920b185e2ffe98f42319baa131b7130891869991",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/relay",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "5af71bda51fd5ae72996b591f7a460c966f462d2",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [
+        ".github/workflows/publication-pages.yml",
+        ".github/workflows/repository-intelligence-captures.yml",
+        ".github/workflows/repository-intelligence.yml"
+      ],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/filament",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "c3eb64b8087face7504e7571dc8396c19525649f",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/aniflow",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "d5290bef8ec77901010ac9e69be541fc122c21ac",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/beacon",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "1d53983ee1ed760d59802dcb472be4481710d507",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        ".staging/latex/Conference Posters/a0poster-landscape-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/a0poster-portrait-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/baposter-landscape-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/baposter-portrait-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/jacobs-landscape-poster/logo.png",
+        ".staging/latex/Formal Letters/professional-formal-letter/logo.jpg",
+        ".staging/latex/Miscellaneous/engineering-calculation-paper/logo.png",
+        ".staging/latex/Miscellaneous/memo/logo.png",
+        ".staging/latex/Miscellaneous/press-release/logo.png",
+        ".staging/latex/Newsletters/professional-newsletter/logo.png",
+        "templates/publication-hub/scaffold/assets/logo.svg"
+      ],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        ".staging/latex/Academic Journals/american-geophysical-union/April 16 2019/trackchanges-0.7.0/documentation/web/index.html"
+      ],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [
+        ".staging/latex/Conference Posters/a0poster-landscape-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/a0poster-portrait-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/baposter-landscape-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/baposter-portrait-poster/figures/logo.png",
+        ".staging/latex/Conference Posters/jacobs-landscape-poster/logo.png",
+        ".staging/latex/Formal Letters/professional-formal-letter/logo.jpg",
+        ".staging/latex/Miscellaneous/engineering-calculation-paper/logo.png",
+        ".staging/latex/Miscellaneous/memo/logo.png",
+        ".staging/latex/Miscellaneous/press-release/logo.png",
+        ".staging/latex/Newsletters/professional-newsletter/logo.png",
+        "templates/publication-hub/scaffold/assets/logo.svg"
+      ],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/flow",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "f1c9e71e9b3db9c1ecb94eef913a5d65096bd8b9",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        "docs/integrations/showcase/index.html"
+      ],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/optiflow",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "23f0c16936890f0b8a26c61dae7180040a59570c",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [
+        ".identity/brief.md",
+        ".identity/candidates/README.md",
+        ".identity/defaults/organization.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/guidance/usage.json",
+        ".identity/guidance/voice.json",
+        ".identity/identity.json",
+        ".identity/overrides/product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/sources/mark.svg",
+        ".identity/targets/profiles.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "web/landing/assets/mark.svg"
+      ],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        "web/landing/index.html",
+        "zensical.toml"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/docs.yml",
+        ".github/workflows/pages.yml"
+      ],
+      "read_limits": [
+        {
+          "path": "web/landing/index.html",
+          "reason": "fatal: path 'web/landing/index.html' exists on disk, but not in '23f0c16936890f0b8a26c61dae7180040a59570c'\n"
+        },
+        {
+          "path": "zensical.toml",
+          "reason": "fatal: path 'zensical.toml' exists on disk, but not in '23f0c16936890f0b8a26c61dae7180040a59570c'\n"
+        }
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "web/landing/index.html",
+          "line": 22,
+          "text": "<link rel=\"icon\" href=\"assets/mark.svg\" type=\"image/svg+xml\">"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": [
+        ".identity/sources/mark.svg",
+        "web/landing/assets/mark.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/renderflow",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "08a074c6a69a8895e52a3523f5493a1d610211bd",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        "examples/svg/mark.svg"
+      ],
+      "browser_icon_paths": [
+        "apps/web/public/favicon.svg",
+        "apps/web/public/site.webmanifest",
+        "assets/branding/favicon.ico",
+        "assets/branding/favicon.png"
+      ],
+      "site_config_paths": [
+        "apps/web/index.html",
+        "apps/web/vite.config.ts",
+        "mkdocs.yml"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/docs.yml"
+      ],
+      "read_limits": [
+        {
+          "path": "apps/web/index.html",
+          "reason": "fatal: path 'apps/web/index.html' exists on disk, but not in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        },
+        {
+          "path": "apps/web/vite.config.ts",
+          "reason": "fatal: path 'apps/web/vite.config.ts' exists on disk, but not in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        },
+        {
+          "path": "crates/renderflow-core/data/editorial/article.html",
+          "reason": "fatal: path 'crates/renderflow-core/data/editorial/article.html' does not exist in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        },
+        {
+          "path": "mkdocs.yml",
+          "reason": "fatal: path 'mkdocs.yml' exists on disk, but not in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        },
+        {
+          "path": "templates/default.html",
+          "reason": "fatal: path 'templates/default.html' exists on disk, but not in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        },
+        {
+          "path": "templates/research/research.html",
+          "reason": "fatal: path 'templates/research/research.html' exists on disk, but not in '08a074c6a69a8895e52a3523f5493a1d610211bd'\n"
+        }
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "apps/web/index.html",
+          "line": 10,
+          "text": "<link rel=\"icon\" type=\"image/svg+xml\" href=\"%BASE_URL%favicon.svg\" />"
+        },
+        {
+          "path": "apps/web/index.html",
+          "line": 11,
+          "text": "<link rel=\"manifest\" href=\"%BASE_URL%site.webmanifest\" />"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "apps/web/public/favicon.svg",
+        "apps/web/public/site.webmanifest",
+        "assets/branding/favicon.ico",
+        "assets/branding/favicon.png"
+      ],
+      "non_consumer_reference_logo_paths": [
+        "examples/svg/mark.svg"
+      ],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/akashic",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "site/assets/favicon.svg"
+      ],
+      "site_config_paths": [
+        "site/index.html"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/pages.yml",
+        ".github/workflows/repository-intelligence-failure-evidence.yml",
+        ".github/workflows/repository-intelligence-gates.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "site/index.html",
+          "line": 15,
+          "text": "<link rel=\"icon\" href=\"assets/favicon.svg\" type=\"image/svg+xml\">"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "site/assets/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/athena",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "5c0221deab24a17b007c9aba8217b64fed2f04de",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        "athenaeum/badges/for-the-badge/markdown.svg"
+      ],
+      "browser_icon_paths": [
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/apple-touch-icon.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon-16x16.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon-32x32.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon.ico",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/site.webmanifest"
+      ],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": true,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/apple-touch-icon.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon-16x16.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon-32x32.png",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/favicon.ico",
+        "athenaeum/themes/keycloak/material-keycloak-theme/material/login/resources/img/site.webmanifest"
+      ],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [
+        "athenaeum/badges/for-the-badge/markdown.svg"
+      ],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/mindcap",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "4c1b3e7436723fb87ca185a04e6c97855ef04725",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [],
+      "publisher_workflow_paths": [],
+      "bounded_head_icon_references": [],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": false,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": false
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/mindgarden",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "410e038a693e94568c2e4e1b4c14d5d08abd5232",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [],
+      "site_config_paths": [
+        "experiments/next-rendering/next.config.ts",
+        "src/mindgarden/interfaces/web/index.html",
+        "web/index.html",
+        "web/vite.config.ts"
+      ],
+      "publisher_workflow_paths": [],
+      "read_limits": [
+        {
+          "path": "experiments/next-rendering/next.config.ts",
+          "reason": "fatal: path 'experiments/next-rendering/next.config.ts' does not exist in '410e038a693e94568c2e4e1b4c14d5d08abd5232'\n"
+        },
+        {
+          "path": "src/mindgarden/interfaces/web/index.html",
+          "reason": "fatal: path 'src/mindgarden/interfaces/web/index.html' does not exist in '410e038a693e94568c2e4e1b4c14d5d08abd5232'\n"
+        },
+        {
+          "path": "web/index.html",
+          "reason": "fatal: path 'web/index.html' does not exist in '410e038a693e94568c2e4e1b4c14d5d08abd5232'\n"
+        },
+        {
+          "path": "web/vite.config.ts",
+          "reason": "fatal: path 'web/vite.config.ts' does not exist in '410e038a693e94568c2e4e1b4c14d5d08abd5232'\n"
+        }
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "web/index.html",
+          "line": 10,
+          "text": "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/garden-icon.svg\" />"
+        },
+        {
+          "path": "src/mindgarden/interfaces/web/index.html",
+          "line": 9,
+          "text": "<link rel=\"icon\" href=\"/garden-icon.svg\" type=\"image/svg+xml\">"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": false,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/reflector",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "869ea05a8544d0b265a7fd39027a13611ceeb43b",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "docs/apple-touch-icon.png",
+        "docs/favicon-192.png",
+        "docs/favicon-512.png",
+        "docs/favicon.ico",
+        "docs/site.webmanifest"
+      ],
+      "site_config_paths": [
+        "docs/CNAME",
+        "docs/downloads/index.html",
+        "docs/index.html",
+        "docs/magazine/index.html",
+        "docs/magazine/print/index.html",
+        "docs/paper/index.html",
+        "paper/examples/canonical/publication/00README.json",
+        "template/docs/index.html"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/pages.yml"
+      ],
+      "read_limits": [
+        {
+          "path": "template/docs/index.html",
+          "reason": "fatal: path 'template/docs/index.html' exists on disk, but not in '869ea05a8544d0b265a7fd39027a13611ceeb43b'\n"
+        }
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "docs/index.html",
+          "line": 20,
+          "text": "<link rel=\"icon\" href=\"./favicon.ico\" sizes=\"any\">"
+        },
+        {
+          "path": "docs/index.html",
+          "line": 21,
+          "text": "<link rel=\"icon\" href=\"./favicon-192.png\" type=\"image/png\" sizes=\"192x192\">"
+        },
+        {
+          "path": "docs/index.html",
+          "line": 22,
+          "text": "<link rel=\"apple-touch-icon\" href=\"./apple-touch-icon.png\">"
+        },
+        {
+          "path": "docs/index.html",
+          "line": 23,
+          "text": "<link rel=\"manifest\" href=\"./site.webmanifest\">"
+        },
+        {
+          "path": "docs/downloads/index.html",
+          "line": 20,
+          "text": "<link rel=\"icon\" href=\"../favicon.ico\" sizes=\"any\">"
+        },
+        {
+          "path": "docs/downloads/index.html",
+          "line": 21,
+          "text": "<link rel=\"icon\" href=\"../favicon-192.png\" type=\"image/png\" sizes=\"192x192\">"
+        },
+        {
+          "path": "docs/downloads/index.html",
+          "line": 22,
+          "text": "<link rel=\"apple-touch-icon\" href=\"../apple-touch-icon.png\">"
+        },
+        {
+          "path": "docs/downloads/index.html",
+          "line": 23,
+          "text": "<link rel=\"manifest\" href=\"../site.webmanifest\">"
+        },
+        {
+          "path": "docs/magazine/index.html",
+          "line": 20,
+          "text": "<link rel=\"icon\" href=\"../favicon.ico\" sizes=\"any\">"
+        },
+        {
+          "path": "docs/magazine/index.html",
+          "line": 21,
+          "text": "<link rel=\"icon\" href=\"../favicon-192.png\" type=\"image/png\" sizes=\"192x192\">"
+        },
+        {
+          "path": "docs/magazine/index.html",
+          "line": 22,
+          "text": "<link rel=\"apple-touch-icon\" href=\"../apple-touch-icon.png\">"
+        },
+        {
+          "path": "docs/magazine/index.html",
+          "line": 23,
+          "text": "<link rel=\"manifest\" href=\"../site.webmanifest\">"
+        },
+        {
+          "path": "docs/paper/index.html",
+          "line": 20,
+          "text": "<link rel=\"icon\" href=\"../favicon.ico\" sizes=\"any\">"
+        },
+        {
+          "path": "docs/paper/index.html",
+          "line": 21,
+          "text": "<link rel=\"icon\" href=\"../favicon-192.png\" type=\"image/png\" sizes=\"192x192\">"
+        },
+        {
+          "path": "docs/paper/index.html",
+          "line": 22,
+          "text": "<link rel=\"apple-touch-icon\" href=\"../apple-touch-icon.png\">"
+        },
+        {
+          "path": "docs/paper/index.html",
+          "line": 23,
+          "text": "<link rel=\"manifest\" href=\"../site.webmanifest\">"
+        },
+        {
+          "path": "docs/magazine/print/index.html",
+          "line": 20,
+          "text": "<link rel=\"icon\" href=\"../../favicon.ico\" sizes=\"any\">"
+        },
+        {
+          "path": "docs/magazine/print/index.html",
+          "line": 21,
+          "text": "<link rel=\"icon\" href=\"../../favicon-192.png\" type=\"image/png\" sizes=\"192x192\">"
+        },
+        {
+          "path": "docs/magazine/print/index.html",
+          "line": 22,
+          "text": "<link rel=\"apple-touch-icon\" href=\"../../apple-touch-icon.png\">"
+        },
+        {
+          "path": "docs/magazine/print/index.html",
+          "line": 23,
+          "text": "<link rel=\"manifest\" href=\"../../site.webmanifest\">"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "docs/apple-touch-icon.png",
+        "docs/favicon-192.png",
+        "docs/favicon-512.png",
+        "docs/favicon.ico",
+        "docs/site.webmanifest"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/identity",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "3f77b1b045b05e702686ba3375024d6f0f76d375",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [
+        ".identity/brief.md",
+        ".identity/candidates/masters/emblem.svg",
+        ".identity/candidates/masters/lockup-horizontal.svg",
+        ".identity/defaults/organization-empty.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/guidance/usage.json",
+        ".identity/identity.json",
+        ".identity/overrides/identity-local-product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/sources/README.md",
+        ".identity/sources/emblem.svg",
+        ".identity/sources/lockup-horizontal.svg",
+        ".identity/targets/profiles.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [
+        "assets/identity/README.md",
+        "assets/identity/brand/LOGO_USE.md",
+        "assets/identity/brand/avatar-square.svg",
+        "assets/identity/brand/banner-hires.webp",
+        "assets/identity/brand/banner-readme.svg",
+        "assets/identity/brand/banner-readme.webp",
+        "assets/identity/brand/emblem.svg",
+        "assets/identity/brand/lockup-horizontal.svg",
+        "assets/identity/brand/open-graph.svg",
+        "assets/identity/brand/social-preview.svg",
+        "assets/identity/guidelines/color-palette.svg",
+        "assets/identity/guidelines/design-system.svg",
+        "assets/identity/guidelines/usage-guidelines.svg",
+        "assets/identity/manifest.json",
+        "assets/identity/mascot/README.md",
+        "assets/identity/mascot/kern-full.png",
+        "assets/identity/mascot/kern-icon.png",
+        "assets/identity/mascot/kern-portrait.png",
+        "assets/identity/mascot/manifest.json",
+        "assets/identity/reference/avatar-square.webp",
+        "assets/identity/reference/color-palette.webp",
+        "assets/identity/reference/design-system.webp",
+        "assets/identity/reference/lockup.webp",
+        "assets/identity/reference/master-emblem.webp",
+        "assets/identity/reference/social-preview.webp",
+        "assets/identity/reference/usage-guidelines.webp",
+        "assets/identity/web/apple-touch-icon.png",
+        "assets/identity/web/favicon-16x16.png",
+        "assets/identity/web/favicon-32x32.png",
+        "assets/identity/web/favicon-48x48.png",
+        "assets/identity/web/favicon-64x64.png",
+        "assets/identity/web/favicon.png",
+        "assets/identity/web/icon-192x192.png",
+        "assets/identity/web/icon.svg",
+        "assets/identity/web/identity-palette.css",
+        "assets/identity/web/maskable-icon.svg",
+        "assets/identity/web/site.webmanifest"
+      ],
+      "logo_variant_paths": [
+        ".identity/candidates/masters/emblem.svg",
+        ".identity/candidates/masters/lockup-horizontal.svg",
+        ".identity/sources/emblem.svg",
+        ".identity/sources/lockup-horizontal.svg",
+        "assets/identity/brand/avatar-square.svg",
+        "assets/identity/brand/banner-hires.webp",
+        "assets/identity/brand/banner-readme.svg",
+        "assets/identity/brand/banner-readme.webp",
+        "assets/identity/brand/emblem.svg",
+        "assets/identity/brand/lockup-horizontal.svg",
+        "assets/identity/brand/open-graph.svg",
+        "assets/identity/brand/social-preview.svg",
+        "assets/identity/reference/avatar-square.webp",
+        "assets/identity/reference/lockup.webp",
+        "assets/identity/reference/social-preview.webp",
+        "examples/v1/expanded/.identity/sources/mark.svg",
+        "examples/v1/minimal/.identity/sources/mark.svg"
+      ],
+      "browser_icon_paths": [
+        "assets/identity/web/apple-touch-icon.png",
+        "assets/identity/web/favicon-16x16.png",
+        "assets/identity/web/favicon-32x32.png",
+        "assets/identity/web/favicon-48x48.png",
+        "assets/identity/web/favicon-64x64.png",
+        "assets/identity/web/favicon.png",
+        "assets/identity/web/icon-192x192.png",
+        "assets/identity/web/maskable-icon.svg",
+        "assets/identity/web/site.webmanifest"
+      ],
+      "site_config_paths": [
+        "examples/visuals/kern-static/index.html",
+        "publication/CNAME",
+        "publication/channel-registry.v1.json",
+        "publication/decisions-rollback.json",
+        "publication/identity-brand-kit.config.json",
+        "publication/identity-experience.architecture.json",
+        "publication/identity-experience.content.json",
+        "publication/routes/brand-kit/index.html",
+        "renderer/vite.config.js"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/publish-brand-kit.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 156,
+          "text": "\"path\": \"web/apple-touch-icon.png\","
+        },
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 161,
+          "text": "\"path\": \"web/favicon-16x16.png\","
+        },
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 166,
+          "text": "\"path\": \"web/favicon-32x32.png\","
+        },
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 171,
+          "text": "\"path\": \"web/favicon-48x48.png\","
+        },
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 176,
+          "text": "\"path\": \"web/favicon-64x64.png\","
+        },
+        {
+          "path": "publication/decisions-rollback.json",
+          "line": 181,
+          "text": "\"path\": \"web/favicon.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 7,
+          "text": "\"appleTouchIcon\": \"web/apple-touch-icon.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 163,
+          "text": "\"id\": \"apple-touch-icon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 165,
+          "text": "\"sourcePath\": \"web/apple-touch-icon.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 181,
+          "text": "\"id\": \"favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 182,
+          "text": "\"label\": \"Browser favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 183,
+          "text": "\"sourcePath\": \"web/favicon.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 185,
+          "text": "\"altText\": \"The identity crystal prism favicon.\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 187,
+          "text": "\"intendedUse\": \"Browser favicon.\""
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 190,
+          "text": "\"id\": \"favicon-16\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 191,
+          "text": "\"label\": \"16-pixel favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 192,
+          "text": "\"sourcePath\": \"web/favicon-16x16.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 194,
+          "text": "\"altText\": \"The identity crystal prism favicon.\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 196,
+          "text": "\"intendedUse\": \"Browser favicon.\""
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 199,
+          "text": "\"id\": \"favicon-32\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 200,
+          "text": "\"label\": \"32-pixel favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 201,
+          "text": "\"sourcePath\": \"web/favicon-32x32.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 203,
+          "text": "\"altText\": \"The identity crystal prism favicon.\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 205,
+          "text": "\"intendedUse\": \"Browser favicon.\""
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 208,
+          "text": "\"id\": \"favicon-48\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 209,
+          "text": "\"label\": \"48-pixel favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 210,
+          "text": "\"sourcePath\": \"web/favicon-48x48.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 212,
+          "text": "\"altText\": \"The identity crystal prism favicon.\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 214,
+          "text": "\"intendedUse\": \"Browser favicon.\""
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 217,
+          "text": "\"id\": \"favicon-64\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 218,
+          "text": "\"label\": \"64-pixel favicon\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 219,
+          "text": "\"sourcePath\": \"web/favicon-64x64.png\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 221,
+          "text": "\"altText\": \"The identity crystal prism favicon.\","
+        },
+        {
+          "path": "publication/identity-brand-kit.config.json",
+          "line": 223,
+          "text": "\"intendedUse\": \"Browser favicon.\""
+        },
+        {
+          "path": "publication/identity-experience.content.json",
+          "line": 14,
+          "text": "\"favicon\": \"assets/identity/web/favicon.png\","
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": true,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "assets/identity/web/apple-touch-icon.png",
+        "assets/identity/web/favicon-16x16.png",
+        "assets/identity/web/favicon-32x32.png",
+        "assets/identity/web/favicon-48x48.png",
+        "assets/identity/web/favicon-64x64.png",
+        "assets/identity/web/favicon.png",
+        "assets/identity/web/icon-192x192.png",
+        "assets/identity/web/maskable-icon.svg",
+        "assets/identity/web/site.webmanifest"
+      ],
+      "non_consumer_reference_logo_paths": [
+        "examples/v1/expanded/.identity/sources/mark.svg",
+        "examples/v1/minimal/.identity/sources/mark.svg"
+      ],
+      "own_logo_variant_paths": [
+        ".identity/candidates/masters/emblem.svg",
+        ".identity/candidates/masters/lockup-horizontal.svg",
+        ".identity/sources/emblem.svg",
+        ".identity/sources/lockup-horizontal.svg",
+        "assets/identity/brand/avatar-square.svg",
+        "assets/identity/brand/banner-hires.webp",
+        "assets/identity/brand/banner-readme.svg",
+        "assets/identity/brand/banner-readme.webp",
+        "assets/identity/brand/emblem.svg",
+        "assets/identity/brand/lockup-horizontal.svg",
+        "assets/identity/brand/open-graph.svg",
+        "assets/identity/brand/social-preview.svg",
+        "assets/identity/reference/avatar-square.webp",
+        "assets/identity/reference/lockup.webp",
+        "assets/identity/reference/social-preview.webp"
+      ]
+    },
+    {
+      "repository": "egohygiene/store",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "f81f8ab09e7cd2ce509ca158ccb1507f6f439b54",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "apps/storefront/public/favicon.svg"
+      ],
+      "site_config_paths": [
+        "apps/storefront/index.html",
+        "apps/storefront/vite.config.ts"
+      ],
+      "publisher_workflow_paths": [],
+      "read_limits": [
+        {
+          "path": "apps/storefront/index.html",
+          "reason": "fatal: path 'apps/storefront/index.html' exists on disk, but not in 'f81f8ab09e7cd2ce509ca158ccb1507f6f439b54'\n"
+        },
+        {
+          "path": "apps/storefront/vite.config.ts",
+          "reason": "fatal: path 'apps/storefront/vite.config.ts' exists on disk, but not in 'f81f8ab09e7cd2ce509ca158ccb1507f6f439b54'\n"
+        }
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "apps/storefront/index.html",
+          "line": 11,
+          "text": "<link rel=\"icon\" href=\"favicon.svg\" type=\"image/svg+xml\" />"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "apps/storefront/public/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/egohygiene.io",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "b84540e7d04702a33c18aa7ca8fc85ef801f6747",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [
+        "assets/identity/NOTICE.txt",
+        "assets/identity/exports.json",
+        "assets/identity/source/egohygiene.png",
+        "assets/identity/source/provenance.json"
+      ],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "apps/docs/public/favicon.ico",
+        "apps/docs/public/favicon.png",
+        "apps/docs/public/icons/apple-touch-icon.png",
+        "apps/docs/public/icons/icon-192x192.png",
+        "apps/docs/public/icons/icon-512x512.png",
+        "apps/docs/public/site.webmanifest",
+        "apps/egohygiene.io/public/favicon.ico",
+        "apps/egohygiene.io/public/favicon.png",
+        "apps/egohygiene.io/public/icons/apple-touch-icon.png",
+        "apps/egohygiene.io/public/icons/icon-192x192.png",
+        "apps/egohygiene.io/public/icons/icon-512x512.png",
+        "apps/egohygiene.io/public/site.webmanifest",
+        "apps/playground/public/favicon.ico",
+        "apps/playground/public/favicon.png",
+        "apps/playground/public/icons/apple-touch-icon.png",
+        "apps/playground/public/icons/icon-192x192.png",
+        "apps/playground/public/icons/icon-512x512.png",
+        "apps/playground/public/site.webmanifest"
+      ],
+      "site_config_paths": [
+        "apps/docs/index.html",
+        "apps/docs/vite.config.ts",
+        "apps/egohygiene.io/index.html",
+        "apps/egohygiene.io/public/CNAME",
+        "apps/egohygiene.io/src/features/intelligence/export/index.html",
+        "apps/egohygiene.io/vite.config.ts",
+        "apps/playground/index.html",
+        "apps/playground/vite.config.ts",
+        "vite.config.ts"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/intelligence-fleet-refresh.yml",
+        ".github/workflows/intelligence-model-artifacts-export.yml",
+        ".github/workflows/intelligence-static-export.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "apps/docs/index.html",
+          "line": 8,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.ico\" sizes=\"16x16 32x32 48x48\">"
+        },
+        {
+          "path": "apps/docs/index.html",
+          "line": 9,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.png\" type=\"image/png\" sizes=\"32x32\">"
+        },
+        {
+          "path": "apps/docs/index.html",
+          "line": 10,
+          "text": "<link rel=\"apple-touch-icon\" href=\"%BASE_URL%icons/apple-touch-icon.png\" sizes=\"180x180\">"
+        },
+        {
+          "path": "apps/docs/index.html",
+          "line": 11,
+          "text": "<link rel=\"manifest\" href=\"%BASE_URL%site.webmanifest\">"
+        },
+        {
+          "path": "apps/egohygiene.io/index.html",
+          "line": 14,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.ico\" sizes=\"16x16 32x32 48x48\">"
+        },
+        {
+          "path": "apps/egohygiene.io/index.html",
+          "line": 15,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.png\" type=\"image/png\" sizes=\"32x32\">"
+        },
+        {
+          "path": "apps/egohygiene.io/index.html",
+          "line": 16,
+          "text": "<link rel=\"apple-touch-icon\" href=\"%BASE_URL%icons/apple-touch-icon.png\" sizes=\"180x180\">"
+        },
+        {
+          "path": "apps/egohygiene.io/index.html",
+          "line": 17,
+          "text": "<link rel=\"manifest\" href=\"%BASE_URL%site.webmanifest\">"
+        },
+        {
+          "path": "apps/playground/index.html",
+          "line": 8,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.ico\" sizes=\"16x16 32x32 48x48\">"
+        },
+        {
+          "path": "apps/playground/index.html",
+          "line": 9,
+          "text": "<link rel=\"icon\" href=\"%BASE_URL%favicon.png\" type=\"image/png\" sizes=\"32x32\">"
+        },
+        {
+          "path": "apps/playground/index.html",
+          "line": 10,
+          "text": "<link rel=\"apple-touch-icon\" href=\"%BASE_URL%icons/apple-touch-icon.png\" sizes=\"180x180\">"
+        },
+        {
+          "path": "apps/playground/index.html",
+          "line": 11,
+          "text": "<link rel=\"manifest\" href=\"%BASE_URL%site.webmanifest\">"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": true,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "apps/docs/public/favicon.ico",
+        "apps/docs/public/favicon.png",
+        "apps/docs/public/icons/apple-touch-icon.png",
+        "apps/docs/public/icons/icon-192x192.png",
+        "apps/docs/public/icons/icon-512x512.png",
+        "apps/docs/public/site.webmanifest",
+        "apps/egohygiene.io/public/favicon.ico",
+        "apps/egohygiene.io/public/favicon.png",
+        "apps/egohygiene.io/public/icons/apple-touch-icon.png",
+        "apps/egohygiene.io/public/icons/icon-192x192.png",
+        "apps/egohygiene.io/public/icons/icon-512x512.png",
+        "apps/egohygiene.io/public/site.webmanifest",
+        "apps/playground/public/favicon.ico",
+        "apps/playground/public/favicon.png",
+        "apps/playground/public/icons/apple-touch-icon.png",
+        "apps/playground/public/icons/icon-192x192.png",
+        "apps/playground/public/icons/icon-512x512.png",
+        "apps/playground/public/site.webmanifest"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/antidote",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "34f7653469002c8f19c9adc87d4bfdcecc0eda33",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        "site/assets/social-preview.svg"
+      ],
+      "browser_icon_paths": [
+        "docs/site.webmanifest",
+        "site/assets/favicon.svg"
+      ],
+      "site_config_paths": [
+        "apps/desktop/index.html",
+        "apps/desktop/vite.config.ts",
+        "docs/downloads/index.html",
+        "docs/index.html",
+        "docs/magazine/index.html",
+        "publication/antidote-site-suite.lock.json",
+        "publication/antidote-site.content.json"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/pages.yml",
+        ".github/workflows/repository-intelligence.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "docs/index.html",
+          "line": 13,
+          "text": "<link rel=\"manifest\" href=\"./site.webmanifest\">"
+        },
+        {
+          "path": "docs/downloads/index.html",
+          "line": 13,
+          "text": "<link rel=\"manifest\" href=\"../site.webmanifest\">"
+        },
+        {
+          "path": "docs/magazine/index.html",
+          "line": 13,
+          "text": "<link rel=\"manifest\" href=\"../site.webmanifest\">"
+        },
+        {
+          "path": "publication/antidote-site.content.json",
+          "line": 11,
+          "text": "\"favicon\": \"site/assets/favicon.svg\","
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "docs/site.webmanifest",
+        "site/assets/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": [
+        "site/assets/social-preview.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/civics",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "bcd391f97b83eb24686ef888b83677932c152cf2",
+      "tree_source": "local Git object at fresh provider main SHA",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "public/favicon.svg"
+      ],
+      "site_config_paths": [
+        "index.html",
+        "public/CNAME",
+        "vite.config.js"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/pages.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "index.html",
+          "line": 19,
+          "text": "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\" />"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "public/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    },
+    {
+      "repository": "egohygiene/deckystream",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "aaa8eec4f3b75202fb82e6e2ab8f9fbcb2405c2f",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [
+        ".identity/README.md",
+        ".identity/brief.md",
+        ".identity/candidates/aurora/hero-generation.json",
+        ".identity/candidates/aurora/hero-master.png",
+        ".identity/candidates/aurora/inventory.json",
+        ".identity/candidates/aurora/mark-small.svg",
+        ".identity/candidates/aurora/mark.svg",
+        ".identity/candidates/aurora/palette.json",
+        ".identity/candidates/concepts/mint-signal-board.json",
+        ".identity/candidates/concepts/mint-signal-board.png",
+        ".identity/candidates/concepts/orbital-stream-board.json",
+        ".identity/candidates/concepts/orbital-stream-board.png",
+        ".identity/candidates/concepts/orbital-stream-color-alternatives.json",
+        ".identity/candidates/concepts/orbital-stream-color-alternatives.png",
+        ".identity/candidates/concepts/orbital-stream-gradient-icon.json",
+        ".identity/candidates/concepts/orbital-stream-gradient-icon.png",
+        ".identity/candidates/concepts/selection.json",
+        ".identity/candidates/decky-icon.svg",
+        ".identity/candidates/inventory.json",
+        ".identity/candidates/mark.svg",
+        ".identity/candidates/palette.json",
+        ".identity/defaults/organization.tokens.json",
+        ".identity/governance/approvals.json",
+        ".identity/governance/provenance.json",
+        ".identity/identity.json",
+        ".identity/overrides/product.tokens.json",
+        ".identity/references/README.md",
+        ".identity/references/specification-review.json",
+        ".identity/review/production-proposal.json",
+        ".identity/sources/README.md",
+        ".identity/targets/profiles.json",
+        ".identity/toolchain.lock.json"
+      ],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [
+        ".identity/candidates/aurora/mark-small.svg",
+        ".identity/candidates/aurora/mark.svg",
+        ".identity/candidates/mark.svg",
+        "branding/aurora/docs/wordmark.png",
+        "branding/aurora/docs/wordmark.svg",
+        "branding/aurora/github/avatar-256.png",
+        "branding/aurora/github/avatar-512.png",
+        "branding/aurora/github/social-preview.png",
+        "branding/aurora/github/social-preview.svg",
+        "branding/aurora/masters/mark-on-light.png",
+        "branding/aurora/masters/mark-on-light.svg",
+        "branding/aurora/masters/mark-small.png",
+        "branding/aurora/masters/mark-small.svg",
+        "branding/aurora/masters/mark-transparent.png",
+        "branding/aurora/masters/mark-transparent.svg",
+        "branding/aurora/masters/mark.png",
+        "branding/aurora/masters/mark.svg",
+        "branding/repository/avatar-256.png",
+        "branding/repository/avatar-512.png",
+        "branding/repository/logo-light.png",
+        "branding/repository/logo-light.svg",
+        "branding/repository/logo-transparent.png",
+        "branding/repository/logo-transparent.svg",
+        "branding/repository/logo.svg",
+        "branding/repository/social-preview.png",
+        "branding/repository/social-preview.svg",
+        "branding/repository/wordmark.png",
+        "branding/repository/wordmark.svg"
+      ],
+      "browser_icon_paths": [
+        "branding/aurora/web/favicon-16.png",
+        "branding/aurora/web/favicon-24.png",
+        "branding/aurora/web/favicon-32.png",
+        "branding/aurora/web/favicon-64.png",
+        "branding/aurora/web/favicon.svg",
+        "branding/repository/favicon-16.png",
+        "branding/repository/favicon-32.png",
+        "branding/repository/favicon-64.png",
+        "branding/repository/favicon.svg"
+      ],
+      "site_config_paths": [
+        "branding/aurora/index.html",
+        "branding/repository/index.html",
+        "site/content/index.html"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/docs-preview.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "branding/repository/index.html",
+          "line": 1,
+          "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Decky Stream \u2014 open the artwork</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b111b;color:#eef4fc}body{margin:0;line-height:1.6}main{max-width:1180px;margin:auto;padding:24px}h1{"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": true,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "branding/aurora/web/favicon-16.png",
+        "branding/aurora/web/favicon-24.png",
+        "branding/aurora/web/favicon-32.png",
+        "branding/aurora/web/favicon-64.png",
+        "branding/aurora/web/favicon.svg",
+        "branding/repository/favicon-16.png",
+        "branding/repository/favicon-32.png",
+        "branding/repository/favicon-64.png",
+        "branding/repository/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": [
+        ".identity/candidates/aurora/mark-small.svg",
+        ".identity/candidates/aurora/mark.svg",
+        ".identity/candidates/mark.svg",
+        "branding/aurora/docs/wordmark.png",
+        "branding/aurora/docs/wordmark.svg",
+        "branding/aurora/github/avatar-256.png",
+        "branding/aurora/github/avatar-512.png",
+        "branding/aurora/github/social-preview.png",
+        "branding/aurora/github/social-preview.svg",
+        "branding/aurora/masters/mark-on-light.png",
+        "branding/aurora/masters/mark-on-light.svg",
+        "branding/aurora/masters/mark-small.png",
+        "branding/aurora/masters/mark-small.svg",
+        "branding/aurora/masters/mark-transparent.png",
+        "branding/aurora/masters/mark-transparent.svg",
+        "branding/aurora/masters/mark.png",
+        "branding/aurora/masters/mark.svg",
+        "branding/repository/avatar-256.png",
+        "branding/repository/avatar-512.png",
+        "branding/repository/logo-light.png",
+        "branding/repository/logo-light.svg",
+        "branding/repository/logo-transparent.png",
+        "branding/repository/logo-transparent.svg",
+        "branding/repository/logo.svg",
+        "branding/repository/social-preview.png",
+        "branding/repository/social-preview.svg",
+        "branding/repository/wordmark.png",
+        "branding/repository/wordmark.svg"
+      ]
+    },
+    {
+      "repository": "egohygiene/ethics",
+      "source_only": true,
+      "live_site_checked": false,
+      "head": "cf47181b0d243ec9933844b36246e9cd32a8e6cd",
+      "tree_truncated": false,
+      "tree_source": "fresh provider immutable tree",
+      "canonical_v1_source_paths": [],
+      "legacy_identity_source_paths": [],
+      "identity_asset_paths": [],
+      "logo_variant_paths": [],
+      "browser_icon_paths": [
+        "public/favicon.svg"
+      ],
+      "site_config_paths": [
+        "index.html",
+        "public/CNAME",
+        "vite.config.js"
+      ],
+      "publisher_workflow_paths": [
+        ".github/workflows/pages.yml"
+      ],
+      "bounded_head_icon_references": [
+        {
+          "path": "index.html",
+          "line": 5,
+          "text": "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />"
+        }
+      ],
+      "source_interpretation": {
+        "v1_source_present": false,
+        "legacy_generated_identity_assets_present": false,
+        "favicon_wired_in_bounded_sample": true,
+        "only_reference_template_icons_found": false,
+        "recognized_browser_icon_files_present": true,
+        "site_or_publisher_source_detected_by_bounded_patterns": true
+      },
+      "non_consumer_reference_icon_paths": [],
+      "own_site_browser_icon_paths": [
+        "public/favicon.svg"
+      ],
+      "non_consumer_reference_logo_paths": [],
+      "own_logo_variant_paths": []
+    }
+  ]
+}

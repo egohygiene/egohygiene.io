@@ -335,6 +335,7 @@ try {
       "empathy",
     );
     await roster.getByRole("searchbox", { name: "Search repositories" }).fill("");
+    await expect(roster.locator(".oi-directory-entry")).toHaveCount(projected.entries.length);
     await roster.getByRole("combobox", { name: "Dashboard evidence" }).selectOption("unknown");
     const unknown = projected.entries.filter((entry) => entry.dashboard.link_state === "unknown");
     await expect(roster.locator(".oi-directory-entry")).toHaveCount(unknown.length);
