@@ -38,6 +38,9 @@ MAX_JSON = 1024 * 1024
 MAX_FILE = 16 * 1024 * 1024
 MAX_ARCHIVE = 64 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
+PUBLIC_SCOPE_HELPER_SHA = "fd3bb2099f2b9040502f19a8e582e4c4100653bd6cf2ea640cc36338dcfc4273"
+PUBLIC_SCOPE_SCHEMA_SHA = "eeb88b6a99de987500b946bd71c987e1fb7d0bd7350f466885c11ac7603c96d8"
+PUBLIC_SCOPE_LOCK_SHA = "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c"
 
 
 class SelectionError(ValueError):
@@ -155,18 +158,57 @@ def relative_path(value):
     return value
 
 
+def public_scope(capsule=None):
+    """Reuse the pinned Hygiene public projection without retiming review models.
+
+    This is a retained input capsule, not another catalog or policy engine.
+    Both model acquisition and the static exporter use this exact boundary.
+    """
+    capsule = ROOT / "contracts/organization-intelligence/export/public-scope" if capsule is None else capsule
+    lock_bytes = read(capsule / "input-lock.json")
+    require(digest(lock_bytes) == PUBLIC_SCOPE_LOCK_SHA)
+    pin = closed(document(lock_bytes), {
+        "schema", "owner", "revision", "tree", "contract", "artifact_path",
+        "helper_path", "schema_path", "files"})
+    require(pin["schema"] == "egohygiene.relay.public-catalog-admission-lock/v1"
+            and pin["owner"] == "egohygiene/hygiene"
+            and REVISION.fullmatch(pin["revision"]) and REVISION.fullmatch(pin["tree"])
+            and pin["contract"] == "egohygiene.repository-public-catalog/v1"
+            and pin["artifact_path"] == "catalog/public-repositories.json"
+            and pin["helper_path"] == "tools/public_inventory.py"
+            and pin["schema_path"] == "schemas/repository-public-catalog.v1.schema.json")
+    files = closed(pin["files"], {pin["artifact_path"], pin["helper_path"], pin["schema_path"]})
+    require(files[pin["helper_path"]] == PUBLIC_SCOPE_HELPER_SHA
+            and files[pin["schema_path"]] == PUBLIC_SCOPE_SCHEMA_SHA)
+    retained = {}
+    for name, expected in files.items():
+        require(isinstance(expected, str) and SHA.fullmatch(expected))
+        raw = read(capsule / name)
+        require(digest(raw) == expected)
+        retained[name] = raw
+    owner = types.ModuleType("website_public_scope_" + pin["revision"])
+    owner.__file__ = str(capsule / pin["helper_path"])
+    exec(compile(retained[pin["helper_path"]], owner.__file__, "exec"), owner.__dict__)
+    catalog = owner.plain(json.loads(retained[pin["artifact_path"]], object_pairs_hook=owner.pairs,
+        parse_constant=lambda _: require(False)))
+    require(catalog.get("schema") == owner.PUBLIC_SCHEMA and catalog.get("organization") == "egohygiene")
+    owner.instant(catalog.get("observed_at"))
+    # Native owner selection precedes inspecting identity, aliases, roles or counts.
+    rows = owner.selected_public_rows(catalog.get("repositories"))
+    require(all(isinstance(row, dict) and row.get("visibility") == "public"
+                for row in catalog["repositories"]))
+    identities = [owner.identity(row) for row in rows]
+    owner.uniqueness(identities)
+    require(rows == sorted(rows, key=lambda row: row["full_name"]))
+    proof = {"schema": "egohygiene.relay.public-catalog-admission/v1", "owner": pin["owner"],
+        "revision": pin["revision"], "artifact_path": pin["artifact_path"],
+        "artifact_sha256": files[pin["artifact_path"]], "helper_sha256": files[pin["helper_path"]],
+        "schema_sha256": files[pin["schema_path"]], "observed_at": catalog["observed_at"]}
+    return {"admission": proof, "repositories": rows}
+
+
 def public_names():
-    lock = document(read(ROOT / "contracts/organization-intelligence/reviews/input-lock.json"))
-    pin = lock["sources"]["catalog"]
-    require(pin["repository"] == "egohygiene/hygiene"
-            and pin["revision"] == lock["admission"]["revision"])
-    raw = read(ROOT / "contracts/organization-intelligence/reviews" / relative_path(pin["file"]))
-    require(digest(raw) == pin["sha256"] == lock["admission"]["artifact_sha256"])
-    catalog = document(raw)
-    require(catalog["schema"] == "egohygiene.repository-public-catalog/v1"
-            and catalog["organization"] == "egohygiene")
-    return {row["full_name"] for row in catalog["repositories"]
-            if type(row) is dict and row.get("visibility") == "public"}
+    return {row["full_name"] for row in public_scope()["repositories"]}
 
 
 def choice(value, allowed):
@@ -245,6 +287,11 @@ class Provider:
         require(instant(run.get("run_started_at"), provider=True) <= created
                 <= instant(run.get("updated_at"), provider=True) <= evaluated)
         require(instant(artifact.get("expires_at"), provider=True) > evaluated, "INPUT_STALE")
+        # A valid model cannot be newer than its producing artifact. Once the
+        # artifact itself exceeds the selected age policy, downloading it cannot
+        # make that model admissible. Preserve an honest stale state even when
+        # an old blob is no longer downloadable; do not infer a model clock.
+        require((evaluated - created).total_seconds() <= selected["maximum_age_seconds"], "INPUT_STALE")
         raw = self.capture(module, prefix + f"/actions/artifacts/{selected['artifact_id']}/zip", "archive.zip", MAX_ARCHIVE)
         require(digest(raw) == selected["archive_sha256"] and len(raw) == artifact["size_in_bytes"])
         return archive(raw, module), created, {"repository_id": repo.get("id"), "event_name": run.get("event")}
@@ -468,6 +515,7 @@ def finalize(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("public-scope", help="Read the exact pinned public roster; no provider access")
     initial = commands.add_parser("prepare")
     initial.add_argument("--selection", required=True)
     initial.add_argument("--selection-sha256", required=True)
@@ -482,7 +530,10 @@ def main():
     final.add_argument("--github-output")
     args = parser.parse_args()
     try:
-        (prepare if args.command == "prepare" else finalize)(args)
+        if args.command == "public-scope":
+            sys.stdout.buffer.write(encoded(public_scope()))
+        else:
+            (prepare if args.command == "prepare" else finalize)(args)
     except Exception:
         print("Organization model selection denied; no deployment performed", file=sys.stderr)
         return 1

@@ -1,5 +1,9 @@
 # Context provenance ledger
 
+## Connected Intelligence checkpoint — 2026-12-08T05:05:35Z
+
+[Connected handoff](../development/intelligence-connected-batch.md) / [verification](../development/reviews/intelligence-connected-batch/verification.json) bind functional `3e533ad9f2a8221ff0ba9db9b67f86095899464d` and exact export `6ff6f23ae683bfee02801b575e654c8763b26854eb5747a8a2655660b25cc6f7`. Current public30 directory and safe context/return navigation coexist with 1 genuine native Core row(s); Audit/Sanity remain unavailable under unchanged age policy. The genuine normalized provider seed feeds a genuine ordinary retained fleet artifact; website export remains local review. Canonical-main/live/release/recovery acceptance remains separate.
+
 ## Visual overview and browser identity local qualification — 2026-12-07 America/New_York
 
 Functional source `04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead` is qualified above

@@ -79,3 +79,26 @@ using the existing site publication process. A green artifact job alone does
 not establish usable evidence, current Pages content or completed publication.
 No dispatch, provider download/upload or native execution was performed while
 authoring this workflow; YAML/embedded Python/bash inspection is source evidence.
+
+## Current collector source adoption
+
+The refreshed source selects immutable Relay
+`71d3e4b2ec637751e71255618fbf9026b44e6cd8`. It includes the separately admitted
+current Hygiene public30 catalog and the exact private plan binder. The existing
+website preflight still supplies a checked file plan, so its inputs, outputs,
+explicit clock, optional read credential and ordinary retention remain
+compatible. The public/main-only job guard, timeout, concurrency, permissions,
+and absence of any site build or Pages/deployment step are unchanged.
+
+The same-repository Relay artifact-only continuation can qualify a genuine
+normalized seed and ordinary fleet without assuming cross-repository artifact
+credentials. That producer's branch source, run and artifact metadata remain
+branch evidence. The website's canonical-main provider selection continues to
+deny branch producers; this source pin does not waive that rule or dispatch the
+website main-only workflow before reviewed integration.
+
+The [bounded source receipt](reviews/intelligence-fleet-refresh-source/verification.json)
+records this exact pin-only workflow change and its source checks. Actual
+provider acquisition/upload is recorded separately when observed. The original
+source clocks and historical Audit/Sanity/publication/recovery evidence are not
+refreshed by adopting collector code.

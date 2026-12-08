@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { lstat, readFile } from "node:fs/promises";
-import { dirname, parse, resolve } from "node:path";
+import { lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join, parse, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type {
@@ -16,13 +17,20 @@ const root = fileURLToPath(
 const reviews = fileURLToPath(
   new URL("../contracts/organization-intelligence/reviews/", import.meta.url),
 );
-const files = [
+const legacyFiles = [
   "scripts/project_repository_directory.py",
   "docs/intelligence/repository-directory.json",
   "docs/intelligence/repository-directory.schema.json",
   "docs/intelligence/repositories.source.json",
   "docs/reviews/2026-11-13-organization-live-publication.json",
   "docs/reviews/2026-11-14-foundation-selected-ten.json",
+];
+const currentFiles = [
+  ...legacyFiles.slice(0, 4),
+  "docs/reviews/2026-11-14-organization-navigation-live.json",
+  "docs/reviews/2026-12-08-consumer-publication-evidence.json",
+  "docs/reviews/2026-12-08-directory-observations.json",
+  "catalog/public-repositories.json",
 ];
 const hash = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 const requireInput: (condition: unknown) => asserts condition = (condition) => {
@@ -58,17 +66,29 @@ export async function loadRepositoryDirectory(
 ): Promise<IntelligenceDirectory> {
   try {
     const directoryRoot = options.root ?? root;
-    const lock = closed(
+    const candidate = object(
       decodeReviewJson(await readRegular(resolve(directoryRoot, "input-lock.json"))),
-      ["schema", "owner", "revision", "payload_path", "schema_path", "validator_path", "files"],
     );
+    const current = Object.hasOwn(candidate, "catalog_path");
+    const files = current ? currentFiles : legacyFiles;
+    const lock = closed(candidate, [
+      "schema",
+      "owner",
+      "revision",
+      "payload_path",
+      "schema_path",
+      "validator_path",
+      "files",
+      ...(current ? ["catalog_path"] : []),
+    ]);
     requireInput(
       lock["schema"] === "egohygiene.website.repository-directory-input-lock/v1" &&
         lock["owner"] === "egohygiene/.github" &&
         /^[a-f0-9]{40}$/.test(String(lock["revision"])) &&
         lock["payload_path"] === files[1] &&
         lock["schema_path"] === files[2] &&
-        lock["validator_path"] === files[0],
+        lock["validator_path"] === files[0] &&
+        (!current || lock["catalog_path"] === "catalog/public-repositories.json"),
     );
     const pins = closed(lock["files"], files);
     const retained = new Map<string, Buffer>();
@@ -78,22 +98,42 @@ export async function loadRepositoryDirectory(
       requireInput(hash(bytes) === pins[path]);
       retained.set(path, bytes);
     }
-    // Execute only the exact reviewed owner helper, with its original immutable
-    // public inputs. It validates semantics and reproduces the entire projection.
-    // No network, provider discovery, schema engine or consumer code executes.
-    execFileSync("python3", ["-I", resolve(directoryRoot, "owner", files[0] ?? ""), "--check"], {
-      cwd: resolve(directoryRoot, "owner"),
-      timeout: 10000,
-      maxBuffer: 4096,
-      stdio: "pipe",
-    });
+    // Execute the retained verified bytes and resources, rather than reopening
+    // mutable source after checking it. The stdlib owner validates/reproduces
+    // the complete projection; no network or consumer code executes.
+    const snapshot = await mkdtemp(join(tmpdir(), "repository-directory-owner-"));
+    try {
+      for (const [path, bytes] of retained) {
+        const destination = join(snapshot, path);
+        await mkdir(dirname(destination), { recursive: true });
+        await writeFile(destination, bytes, { flag: "wx" });
+      }
+      execFileSync("python3", ["-I", join(snapshot, files[0] ?? ""), "--check"], {
+        cwd: snapshot,
+        timeout: 10000,
+        maxBuffer: 4096,
+        stdio: "pipe",
+      });
+    } finally {
+      await rm(snapshot, { recursive: true, force: true });
+    }
     const payload = object(decodeReviewJson(retained.get(files[1] ?? "") ?? new Uint8Array()));
-    const catalogLock = object(
-      decodeReviewJson(await readRegular(resolve(reviews, "input-lock.json"))),
+    const source = object(payload["catalog"]);
+    // Current directory admission is independent of historical Audit/Sanity
+    // catalog pins. Legacy capsules retain their original review-catalog check.
+    const catalogLock = current
+      ? null
+      : object(decodeReviewJson(await readRegular(resolve(reviews, "input-lock.json"))));
+    const catalogPin = current ? source : object(object(catalogLock!["sources"])["catalog"]);
+    const catalogBytes = current
+      ? retained.get("catalog/public-repositories.json")!
+      : await readRegular(resolve(reviews, "hygiene.public-repositories.v1.json"));
+    requireInput(
+      current
+        ? catalogPin["repository"] === "egohygiene/hygiene" &&
+            catalogPin["path"] === "catalog/public-repositories.json"
+        : catalogPin["file"] === "hygiene.public-repositories.v1.json",
     );
-    const catalogPin = object(object(catalogLock["sources"])["catalog"]);
-    requireInput(catalogPin["file"] === "hygiene.public-repositories.v1.json");
-    const catalogBytes = await readRegular(resolve(reviews, "hygiene.public-repositories.v1.json"));
     requireInput(hash(catalogBytes) === catalogPin["sha256"]);
     const catalog = object(decodeReviewJson(catalogBytes));
     requireInput(Array.isArray(catalog["repositories"]));
@@ -103,7 +143,6 @@ export async function loadRepositoryDirectory(
         .filter((row) => row["visibility"] === "public")
         .map((row) => [row["full_name"], row]),
     );
-    const source = object(payload["catalog"]);
     requireInput(
       source["repository"] === catalogPin["repository"] &&
         source["revision"] === catalogPin["revision"] &&

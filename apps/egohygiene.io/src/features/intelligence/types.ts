@@ -135,6 +135,12 @@ export interface RepositoryDirectoryEntry {
   readonly dashboard: {
     readonly url: string | null;
     readonly link_state: "publication-recorded" | "source-declared" | "unknown";
+    readonly availability?: {
+      readonly state: "reachable" | "unavailable" | "unchecked";
+      readonly status_code: number | null;
+      readonly observed_at: string | null;
+      readonly evidence: DirectorySourceReference | null;
+    };
     readonly publication: {
       readonly state: "recorded" | "unknown";
       readonly observed_at: string | null;

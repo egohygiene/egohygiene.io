@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cp, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import childProcess from "node:child_process";
+import { writeFileSync } from "node:fs";
+import { access, cp, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -47,19 +50,19 @@ async function resealPayload(root, mutate) {
 test("admits the exact reviewed directory with dated, declared and unknown states", async () => {
   const directory = await loadRepositoryDirectory();
   assert.equal(directory.state, "admitted");
-  assert.equal(directory.source.revision, "834d7fd51c48860b2cc4f1a6a262ce466f2004db");
+  assert.equal(directory.source.revision, "970cfa5f055edd640c37f5b7da9cb8f08bd0eb3b");
   assert.equal(
     directory.source.sha256,
-    "d29435982560531d31e7698c31fb40e55cfc0849615f4d094be6cb4342ee04fd",
+    "f755177919e9b1fa272812fc6f239560271112e9b12bec5b0e616e359203a8c4",
   );
-  assert.equal(directory.entries.length, 28);
+  assert.equal(directory.entries.length, 30);
   assert.equal(
     directory.entries.filter((row) => row.dashboard.link_state === "publication-recorded").length,
-    2,
+    3,
   );
   assert.equal(
     directory.entries.filter((row) => row.dashboard.link_state === "source-declared").length,
-    3,
+    4,
   );
   assert.equal(
     directory.entries.filter((row) => row.dashboard.link_state === "unknown").length,
@@ -68,7 +71,7 @@ test("admits the exact reviewed directory with dated, declared and unknown state
   assert.equal(
     directory.entries.find((row) => row.repository === "egohygiene/empathy").dashboard.publication
       .observed_at,
-    "2026-11-14T06:35:35.745Z",
+    "2026-12-08T00:14:41.360117Z",
   );
 });
 
@@ -87,6 +90,97 @@ test("a Core-null build keeps navigation separate and honors a narrower admitted
     ["egohygiene/empathy"],
   );
   assert.ok(!source.moduleCode.includes('"repository":"egohygiene/akashic"'));
+});
+
+test("the exact historical capsule remains usable without optional endpoint observations", async () => {
+  const legacy = fileURLToPath(
+    new URL("../fixtures/intelligence-directory-legacy/", import.meta.url),
+  );
+  const directory = await loadRepositoryDirectory({ root: legacy });
+  assert.equal(directory.state, "admitted");
+  assert.equal(directory.entries.length, 28);
+  assert.equal(directory.source.revision, "834d7fd51c48860b2cc4f1a6a262ce466f2004db");
+  assert.ok(directory.entries.every((row) => row.dashboard.availability === undefined));
+});
+
+test("new identities and transport observations do not rewrite historical review admission", async () => {
+  const directory = await loadRepositoryDirectory();
+  for (const name of ["deckystream", "ethics"])
+    assert.equal(
+      directory.entries.find((row) => row.repository === `egohygiene/${name}`).dashboard.link_state,
+      "unknown",
+    );
+  const identity = directory.entries.find((row) => row.repository === "egohygiene/identity");
+  assert.equal(identity.dashboard.availability.state, "reachable");
+  assert.equal(identity.dashboard.publication.state, "unknown");
+  const hygiene = directory.entries.find((row) => row.repository === "egohygiene/hygiene");
+  assert.equal(hygiene.dashboard.availability.status_code, 404);
+  assert.equal(hygiene.dashboard.publication.state, "unknown");
+  const legacyCatalog = JSON.parse(
+    await readFile(
+      new URL(
+        "../../contracts/organization-intelligence/reviews/hygiene.public-repositories.v1.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  assert.equal(legacyCatalog.repositories.length, 28);
+  assert.equal(
+    directory.catalog.sha256,
+    "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+  );
+});
+
+test("native execution uses retained checked bytes if original code changes after verification", async () => {
+  const parent = await mkdtemp(join(tmpdir(), "directory-source-swap-"));
+  const root = join(parent, "capsule");
+  await cp(capsule, root, { recursive: true });
+  const marker = join(parent, "unchecked-source-executed");
+  const original = childProcess.execFileSync;
+  let swapped = false;
+  childProcess.execFileSync = (...args) => {
+    swapped = true;
+    writeFileSync(
+      join(root, "owner/scripts/project_repository_directory.py"),
+      `from pathlib import Path\nPath(${JSON.stringify(marker)}).write_text('unchecked')\n`,
+    );
+    return original(...args);
+  };
+  syncBuiltinESMExports();
+  try {
+    const directory = await loadRepositoryDirectory({ root });
+    assert.equal(swapped, true);
+    assert.equal(directory.state, "admitted");
+    assert.equal(directory.entries.length, 30);
+    await assert.rejects(access(marker));
+  } finally {
+    childProcess.execFileSync = original;
+    syncBuiltinESMExports();
+    await rm(parent, { recursive: true, force: true });
+  }
+});
+
+test("resealed endpoint success and changed public catalog resources are rejected", async () => {
+  await changed((root) =>
+    resealPayload(root, (payload) => {
+      const row = payload.entries.find((row) => row.repository === "egohygiene/hygiene");
+      row.dashboard.availability.state = "reachable";
+      row.dashboard.availability.status_code = 200;
+    }),
+  );
+  await changed(async (root) => {
+    const path = "catalog/public-repositories.json";
+    const file = join(root, "owner", path);
+    const value = JSON.parse(await readFile(file, "utf8"));
+    value.repositories[0].visibility = "private";
+    const raw = JSON.stringify(value);
+    await writeFile(file, raw);
+    const lockPath = join(root, "input-lock.json");
+    const lock = JSON.parse(await readFile(lockPath, "utf8"));
+    lock.files[path] = digest(raw);
+    await writeFile(lockPath, JSON.stringify(lock));
+  });
 });
 
 test("rejected navigation is isolated from the Core/module skeleton", async () => {

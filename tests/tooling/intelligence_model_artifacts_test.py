@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import io
+import zipfile
 from unittest.mock import patch
 
 
@@ -111,6 +113,180 @@ class RetainedOwnerBoundary(unittest.TestCase):
             source.write_text("raise RuntimeError('unchecked-owner-source')\n")
             with self.assertRaises(SUBJECT.SelectionError):
                 SUBJECT.review_contract(capsule)
+
+
+class CurrentPublicScope(unittest.TestCase):
+    def capsule(self, root):
+        source = ROOT / "contracts/organization-intelligence/export/public-scope"
+        target = root / "public-scope"
+        shutil.copytree(source, target)
+        return target
+
+    def test_current_scope_is_native_public30_without_repinning_historical_reviews(self):
+        old = ROOT / "contracts/organization-intelligence/reviews/input-lock.json"
+        before = old.read_bytes()
+        with patch.object(SUBJECT.Provider, "capture", side_effect=AssertionError("no provider lookup")):
+            result = SUBJECT.public_scope()
+        self.assertEqual(len(result["repositories"]), 30)
+        names = {row["full_name"] for row in result["repositories"]}
+        self.assertTrue({"egohygiene/deckystream", "egohygiene/ethics"} <= names)
+        self.assertEqual(result["admission"]["artifact_sha256"],
+            "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201")
+        self.assertEqual(json.loads(before)["admission"]["artifact_sha256"],
+            "af9c7186ded0bb57b18741eaa5905314b96d6adb03736946c868e0fc4aa50b26")
+        self.assertEqual(old.read_bytes(), before)
+
+    def test_helper_cannot_self_reauthorize_changed_execution_bytes(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-") as directory:
+            capsule = self.capsule(Path(directory))
+            path = capsule / "tools/public_inventory.py"
+            path.write_text("raise RuntimeError('untrusted owner')\n")
+            lock = json.loads((capsule / "input-lock.json").read_bytes())
+            lock["files"]["tools/public_inventory.py"] = SUBJECT.digest(path.read_bytes())
+            (capsule / "input-lock.json").write_text(json.dumps(lock))
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+
+    def test_coherent_unreviewed_catalog_and_lock_are_denied_before_provider_lookup(self):
+        with tempfile.TemporaryDirectory(prefix="ri-forged-public-scope-") as directory:
+            root = Path(directory)
+            capsule = root / "contracts/organization-intelligence/export/public-scope"
+            shutil.copytree(ROOT / "contracts/organization-intelligence/export/public-scope", capsule)
+            catalog_path = capsule / "catalog/public-repositories.json"
+            catalog = json.loads(catalog_path.read_bytes())
+            row = json.loads(json.dumps(catalog["repositories"][0]))
+            row.update(name="unreviewed-probe", full_name="egohygiene/unreviewed-probe",
+                source_url="https://github.com/egohygiene/unreviewed-probe", repository_id=9007199254740000)
+            catalog["repositories"].append(row)
+            catalog["repositories"].sort(key=lambda item: item["full_name"])
+            catalog_path.write_bytes(SUBJECT.encoded(catalog))
+            lock_path = capsule / "input-lock.json"
+            lock = json.loads(lock_path.read_bytes())
+            lock["revision"] = "f" * 40
+            lock["files"]["catalog/public-repositories.json"] = SUBJECT.digest(catalog_path.read_bytes())
+            lock_path.write_bytes(SUBJECT.encoded(lock))
+            with patch.object(SUBJECT, "ROOT", root), patch.object(SUBJECT.Provider, "capture") as lookup:
+                with self.assertRaises(SUBJECT.SelectionError):
+                    SUBJECT.public_names()
+                lookup.assert_not_called()
+
+    def test_retained_helper_ignores_valid_bytecode_cache(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-cache-") as directory:
+            capsule = self.capsule(Path(directory))
+            source = capsule / "tools/public_inventory.py"
+            raw = source.read_bytes()
+            cache = Path(importlib.util.cache_from_source(str(source)))
+            cache.parent.mkdir()
+            cache.write_bytes(importlib.util.MAGIC_NUMBER + struct.pack(
+                "<III", 0, int(source.stat().st_mtime), len(raw)) + marshal.dumps(
+                compile("raise RuntimeError('unchecked cache')", str(source), "exec")))
+            loader = importlib.util.spec_from_file_location("ordinary_current_scope_cache", source)
+            with self.assertRaisesRegex(RuntimeError, "unchecked cache"):
+                loader.loader.exec_module(importlib.util.module_from_spec(loader))
+            self.assertEqual(len(SUBJECT.public_scope(capsule)["repositories"]), 30)
+
+    def test_retained_bytes_survive_source_replacement_after_checking(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-swap-") as directory:
+            capsule = self.capsule(Path(directory))
+            source = capsule / "tools/public_inventory.py"
+            original = SUBJECT.read
+            def replace_after_read(path, maximum=SUBJECT.MAX_JSON):
+                raw = original(path, maximum)
+                if path == source:
+                    source.write_text("raise RuntimeError('reopened source')\n")
+                return raw
+            with patch.object(SUBJECT, "read", side_effect=replace_after_read):
+                self.assertEqual(len(SUBJECT.public_scope(capsule)["repositories"]), 30)
+
+    def test_wrong_catalog_bytes_and_protected_projection_fail_closed(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-scope-") as directory:
+            capsule = self.capsule(Path(directory))
+            catalog = capsule / "catalog/public-repositories.json"
+            original = catalog.read_bytes()
+            catalog.write_bytes(original + b" ")
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+            value = json.loads(original)
+            value["repositories"].append({"visibility": "private", "full_name": "protected-marker"})
+            catalog.write_bytes(SUBJECT.encoded(value))
+            lock = json.loads((capsule / "input-lock.json").read_bytes())
+            lock["files"]["catalog/public-repositories.json"] = SUBJECT.digest(catalog.read_bytes())
+            (capsule / "input-lock.json").write_bytes(SUBJECT.encoded(lock))
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+
+    def test_cli_returns_only_the_same_public_scope(self):
+        command = [sys.executable, "-I", str(ROOT / "scripts/intelligence_model_artifacts.py"), "public-scope"]
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=10)
+        self.assertEqual(json.loads(result.stdout), SUBJECT.public_scope())
+        self.assertEqual(result.stderr, b"")
+
+
+class ArtifactAgeBoundary(unittest.TestCase):
+    """Synthetic transport controls, not provider executions or model evidence."""
+    def fixture(self, *, branch="main"):
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+            output.writestr("fleet-artifact.json", b"{}")
+        raw = archive.getvalue()
+        selected = {"producer_repository": "egohygiene/relay", "producer_revision": "a" * 40,
+            "workflow_path": ".github/workflows/fixture.yml", "run_id": 1, "run_attempt": 1,
+            "artifact_id": 2, "artifact_name": "fixture", "archive_sha256": SUBJECT.digest(raw),
+            "maximum_age_seconds": 3600}
+        values = {
+            "repository.json": {"full_name": "egohygiene/relay", "private": False,
+                "visibility": "public", "default_branch": "main", "id": 3},
+            "run.json": {"id": 1, "run_attempt": 1, "head_sha": "a" * 40, "head_branch": branch,
+                "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
+                "path": selected["workflow_path"], "head_repository": {"full_name": "egohygiene/relay"},
+                "run_started_at": "2026-12-08T00:00:00Z", "updated_at": "2026-12-08T00:00:02Z"},
+            "artifact.json": {"id": 2, "name": "fixture", "expired": False,
+                "digest": "sha256:" + SUBJECT.digest(raw), "size_in_bytes": len(raw),
+                "workflow_run": {"id": 1, "head_sha": "a" * 40},
+                "created_at": "2026-12-08T00:00:01Z", "expires_at": "2026-12-10T00:00:00Z"},
+        }
+        return selected, {name: SUBJECT.encoded(value) for name, value in values.items()}, raw
+
+    def test_known_old_artifact_is_stale_before_downloading_any_blob(self):
+        selected, values, _raw = self.fixture()
+        calls = []
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            calls.append(name)
+            self.assertNotEqual(name, "archive.zip", "an already stale artifact must not require blob access")
+            return values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                with self.assertRaises(SUBJECT.SelectionError) as error:
+                    provider.acquire("core", selected, SUBJECT.instant("2026-12-08T01:00:02Z"))
+        self.assertEqual(error.exception.code, "INPUT_STALE")
+        self.assertEqual(calls, ["repository.json", "run.json", "artifact.json"])
+
+    def test_age_equality_keeps_the_existing_inclusive_policy(self):
+        selected, values, raw = self.fixture()
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            return raw if name == "archive.zip" else values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                files, created, identity = provider.acquire(
+                    "core", selected, SUBJECT.instant("2026-12-08T01:00:01Z"))
+        self.assertEqual(files, {"fleet-artifact.json": b"{}"})
+        self.assertEqual(created, SUBJECT.instant("2026-12-08T00:00:01Z"))
+        self.assertEqual(identity["repository_id"], 3)
+
+    def test_real_branch_rule_is_not_relaxed_by_artifact_or_freshness_options(self):
+        selected, values, _raw = self.fixture(branch="review-candidate")
+        calls = []
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            calls.append(name)
+            return values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                with self.assertRaises(SUBJECT.SelectionError):
+                    provider.acquire("core", selected, SUBJECT.instant("2026-12-08T01:00:01Z"))
+        self.assertEqual(calls, ["repository.json", "run.json"])
 
 
 if __name__ == "__main__":

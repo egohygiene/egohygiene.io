@@ -377,16 +377,30 @@ export function IntelligencePage() {
                       {items.slice(0, 3).map(({ repository, item }) => (
                         <li key={`${repository.name}:${item.id}`}>
                           <p className="oi-item-source">
-                            {repositoryIntelligenceHref(repository) ? (
-                              <a href={repositoryIntelligenceHref(repository)!}>
+                            {repositoryIntelligenceHref(
+                              repository,
+                              "intelligence",
+                              undefined,
+                              params,
+                            ) ? (
+                              <a
+                                href={repositoryIntelligenceHref(
+                                  repository,
+                                  "intelligence",
+                                  undefined,
+                                  params,
+                                )!}
+                              >
                                 {repository.name}
                               </a>
                             ) : (
                               repository.name
                             )}
                           </p>
-                          {repositoryIntelligenceHref(repository, "now", item.id) ? (
-                            <a href={repositoryIntelligenceHref(repository, "now", item.id)!}>
+                          {repositoryIntelligenceHref(repository, "now", item.id, params) ? (
+                            <a
+                              href={repositoryIntelligenceHref(repository, "now", item.id, params)!}
+                            >
                               <bdi dir="auto">{item.title}</bdi>
                             </a>
                           ) : (
@@ -505,8 +519,20 @@ export function IntelligencePage() {
                   <header className="oi-section-heading">
                     <div>
                       <h3>
-                        {repositoryIntelligenceHref(repository) ? (
-                          <a href={repositoryIntelligenceHref(repository)!}>
+                        {repositoryIntelligenceHref(
+                          repository,
+                          "intelligence",
+                          undefined,
+                          params,
+                        ) ? (
+                          <a
+                            href={repositoryIntelligenceHref(
+                              repository,
+                              "intelligence",
+                              undefined,
+                              params,
+                            )!}
+                          >
                             <bdi dir="auto">{repository.title}</bdi>
                           </a>
                         ) : (
@@ -523,7 +549,7 @@ export function IntelligencePage() {
                       {t(`intelligence.evidence.${repository.evidenceState}`)}
                     </span>
                   </header>
-                  <RepositoryPublicationLinks repository={repository} />
+                  <RepositoryPublicationLinks repository={repository} context={params} />
                   <p className="oi-repository-source">
                     <span>
                       {t("intelligence.repository.revision")}:{" "}

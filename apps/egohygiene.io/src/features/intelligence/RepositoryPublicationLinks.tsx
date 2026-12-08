@@ -19,12 +19,14 @@ const surfaces = [
 /** Publication links belong to the consumer; source evidence remains secondary. */
 export function RepositoryPublicationLinks({
   repository,
+  context,
 }: {
   readonly repository: IntelligenceRepository;
+  readonly context?: URLSearchParams;
 }) {
   const { t } = useI18n();
   const publication = repository.publication;
-  const root = repositoryIntelligenceHref(repository);
+  const root = repositoryIntelligenceHref(repository, "intelligence", undefined, context);
   return (
     <section className="oi-publication-links" aria-label={t("intelligence.publication.label")}>
       {root ? (
@@ -39,7 +41,7 @@ export function RepositoryPublicationLinks({
           <summary>{t("intelligence.publication.routes")}</summary>
           <nav className="oi-publication-routes" aria-label={t("intelligence.publication.routes")}>
             {surfaces.flatMap((surface) => {
-              const href = repositoryIntelligenceHref(repository, surface);
+              const href = repositoryIntelligenceHref(repository, surface, undefined, context);
               return href
                 ? [
                     <a key={surface} href={href}>

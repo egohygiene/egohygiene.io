@@ -1,0 +1,237 @@
+{
+  "schema": "egohygiene.github.repository-directory-observations/v1",
+  "observed_at": "2026-12-08T04:08:20Z",
+  "scope": "Explicit reviewed public source-declared destinations only; bounded transport observations and retained publication evidence are distinct. No private lookup, model collection, workflow execution or publication.",
+  "transport": [
+    {
+      "repository": "egohygiene/.github",
+      "url": "https://egohygiene.github.io/.github/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 200,
+      "sha256": "ba40249dfc5b6c2549404effc119d322332be5c3a85dd5a4ee59228e1f45679e",
+      "bytes": 335925,
+      "state": "reachable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception",
+      "live_metadata": {
+        "url": "https://egohygiene.github.io/.github/organization-intelligence-publication.json",
+        "sha256": "0fcf249a88e1b34fd111eed9155c8051ea6476a0f30cd980ba53b61734d58d15",
+        "source_revision": "5f02bfd6353b764513ef57a41bcf79db0f3c2e72",
+        "model_generated_at": "2026-11-13T03:36:14Z"
+      }
+    },
+    {
+      "repository": "egohygiene/akashic",
+      "url": "https://akashic.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 200,
+      "sha256": "decb2d674209d4b9202ad781448b744218a4fb40589a8a2556d48c327a3c3568",
+      "bytes": 274676,
+      "state": "reachable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception",
+      "live_metadata": {
+        "url": "https://akashic.egohygiene.io/intelligence/provenance.json",
+        "sha256": "895e303d1fdd05f0be00dcd8b7eaf89f111741cbf91d181ae82c245b7648a430",
+        "source_revision": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+        "model_generated_at": "2026-12-06T09:54:31Z"
+      }
+    },
+    {
+      "repository": "egohygiene/civics",
+      "url": "https://civics.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 404,
+      "sha256": null,
+      "bytes": null,
+      "state": "unavailable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception"
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "url": "https://egohygiene.github.io/empathy/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 200,
+      "sha256": "21af2900a8676ba4f1e442d5ee80f49fa8244bdb80468fa2573748057736cf66",
+      "bytes": 276145,
+      "state": "reachable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception",
+      "live_metadata": {
+        "url": "https://egohygiene.github.io/empathy/intelligence/provenance.json",
+        "sha256": "fb8914c75cbb93f807a368c57e557795c9ead9ba85b32f170d7fd0c5cbe4299c",
+        "source_revision": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+        "model_generated_at": "2026-12-07T17:18:24Z"
+      }
+    },
+    {
+      "repository": "egohygiene/hygiene",
+      "url": "https://hygiene.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 404,
+      "sha256": null,
+      "bytes": null,
+      "state": "unavailable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception"
+    },
+    {
+      "repository": "egohygiene/identity",
+      "url": "https://identity.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T04:08:14Z",
+      "status_code": 200,
+      "sha256": "e996fb9c0930293ddd5e5a856f01f713d03d9164001a92ea08254210c2dd11a2",
+      "bytes": 10644,
+      "state": "reachable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception",
+      "live_metadata": {
+        "url": "https://identity.egohygiene.io/intelligence/provenance.json",
+        "sha256": "bcd01c62cd2aac5684d98af9f7dd36a9d35814375582e0dc1b0e7581fe0a8162",
+        "source_revision": "69d55c1caaa5b3959ed2ffdbbcd1fd69357d87dc",
+        "model_generated_at": "2026-10-18T12:14:06Z"
+      }
+    },
+    {
+      "repository": "egohygiene/optiflow",
+      "url": "https://optiflow.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T04:08:15Z",
+      "status_code": 200,
+      "sha256": "f6425b7ae5f532afa69a753056284e627aee44f925935605e97038d3ad079d54",
+      "bytes": 6227,
+      "state": "reachable",
+      "method": "normal-TLS HTTPS GET; redirects refused; no authentication or interception",
+      "live_metadata": {
+        "url": "https://optiflow.egohygiene.io/intelligence/provenance.json",
+        "sha256": "a1cca5a001db8f84fe4d19b1aefa6778b0830e1379a2479055de682dd38271ef",
+        "source_revision": "d03e53f2e397af03920070d9bb6c076d7827e12b",
+        "model_generated_at": "2026-10-21T07:08:19Z"
+      }
+    }
+  ],
+  "publications": [
+    {
+      "repository": "egohygiene/.github",
+      "url": "https://egohygiene.github.io/.github/intelligence/",
+      "observed_at": "2026-11-14T20:50:59Z",
+      "source_revision": "5f02bfd6353b764513ef57a41bcf79db0f3c2e72",
+      "run_id": 43639599345,
+      "run_attempt": 1,
+      "retained_native_evidence": {
+        "repository": "egohygiene/.github",
+        "revision": "8bd272a90c42751b98c2e7e8be4b68bc6d02fda5",
+        "path": "docs/reviews/2026-11-14-organization-navigation-live.json",
+        "sha256": "86d77f9c93f0819bfebc6d031c7832fca710fa89699b6e0dd332b37d22506064"
+      },
+      "provider_readback": {
+        "observed_at": "2026-12-08T04:08:17Z",
+        "run_metadata_sha256": "2a109f90b1c1acf456d1a9ab9d1b93da55fbab3648350318b5e830a95785cf87",
+        "jobs_sha256": "260af3c82d7ff4b3c5c5b11307dc7cfd71131a4faf250c9e326d6cdc0976e44c",
+        "head_sha": "5f02bfd6353b764513ef57a41bcf79db0f3c2e72",
+        "conclusion": "success",
+        "status": "completed",
+        "path": ".github/workflows/organization-intelligence-pages.yml",
+        "completed_jobs": [
+          {
+            "name": "prepare",
+            "conclusion": "success"
+          },
+          {
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "current_transport_source_matches": true
+    },
+    {
+      "repository": "egohygiene/akashic",
+      "url": "https://akashic.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T00:12:03.783243Z",
+      "source_revision": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "run_id": 47635455146,
+      "run_attempt": 1,
+      "retained_native_evidence": {
+        "repository": "egohygiene/relay",
+        "revision": "772c7282912899ff3d96d8f3a2b314fa00b634f5",
+        "path": "docs/evidence/2026-12-08-publication-acceptance.json",
+        "sha256": "58495c3231b596110534383454f274d766cdeebb951fc7a42f4ed12cf3aecb63"
+      },
+      "provider_readback": {
+        "observed_at": "2026-12-08T04:08:18Z",
+        "run_metadata_sha256": "ff02dcedfc1329535e3c8c7e1271a96fb28313c64f2bd954ca04c4aaab0b25c8",
+        "jobs_sha256": "3dea018cbeb0279f1a817683efc56f299881a2e17ef7e1618c5d7d7d15daf529",
+        "head_sha": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+        "conclusion": "success",
+        "status": "completed",
+        "path": ".github/workflows/pages.yml",
+        "completed_jobs": [
+          {
+            "name": "Retain read-only Repository Intelligence evidence / Generate Repository Intelligence site artifact",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and verify composed portal (current)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Deploy through Akashic GitHub Pages",
+            "conclusion": "success"
+          },
+          {
+            "name": "Record receipt and reassert deployment",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify canonical and fallback publication routes",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "current_transport_source_matches": true
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "url": "https://egohygiene.github.io/empathy/intelligence/",
+      "observed_at": "2026-12-08T00:14:41.360117Z",
+      "source_revision": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+      "run_id": 47877158250,
+      "run_attempt": 1,
+      "retained_native_evidence": {
+        "repository": "egohygiene/relay",
+        "revision": "772c7282912899ff3d96d8f3a2b314fa00b634f5",
+        "path": "docs/evidence/2026-12-08-publication-acceptance.json",
+        "sha256": "58495c3231b596110534383454f274d766cdeebb951fc7a42f4ed12cf3aecb63"
+      },
+      "provider_readback": {
+        "observed_at": "2026-12-08T04:08:20Z",
+        "run_metadata_sha256": "78d4c0bc74c9874e6910702695d2469dfa3565e7559c53a049fc00f9cf6c82b0",
+        "jobs_sha256": "e26f7a67e1542e7d542381ed23ad76d1b0bd351875b978d1630bd413a82e01f9",
+        "head_sha": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+        "conclusion": "success",
+        "status": "completed",
+        "path": ".github/workflows/mindgarden-pages.yml",
+        "completed_jobs": [
+          {
+            "name": "Validate and build public garden (current)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Deploy public garden",
+            "conclusion": "success"
+          },
+          {
+            "name": "Record separate deployment receipt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify served revision and public routes",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "current_transport_source_matches": true
+    }
+  ],
+  "limits": [
+    "HTTP200 establishes a dated reachable endpoint, not a normalized model, clean validation, source freshness or human approval.",
+    "HTTP404 is an unavailable endpoint observation; publication cause is not inferred.",
+    "Unprobed repositories remain unchecked, never observed-empty or nonexistent.",
+    "Retained native publication/model clocks stay original; fresh provider/HTTP readbacks do not redate them."
+  ]
+}

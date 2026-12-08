@@ -7,24 +7,25 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T03:00:43.607568Z'
+  updated_at: '2026-12-08T05:06:37.129694+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify visual-first organization Intelligence and approved organization browser identity within the existing
-    UI/export/intake boundary.
+  purpose: Connect reviewed public navigation and genuine retained fleet evidence to the existing visual compositor/export.
   includes:
-  - Source-bound immediate charts/open map and existing hash-checked organization browser assets.
-  - Actual sealed local export, bounded browser/theme and independent native-intake proof.
+  - Fresh public30 owner capsule, current30 directory, safe context/return focus, exact final export and native/browser
+    evidence.
+  - The genuine normalized provider seed feeds a genuine ordinary retained fleet artifact; website export remains
+    local review.
   excludes: &id001
-  - Local source/export qualification only; no hosted artifact, combined model receipt, live replacement, deployment or
-    recovery.
-  - Public30 inventory, historical28 directory, two Core rows and one-target Audit/Sanity scope remain distinct; original
-    clocks retained.
-  - Custom-host/query sidecar compatibility, full AT/device/performance/privacy/release and unrelated website type/budget/CI/store
-    gates remain open.
+  - The sealed website export is local review evidence; canonical-main producer/model receipt and live publication/recovery
+    remain separate.
+  - Public directory30 and normalized Core rows are independent. HTTP reachability does not establish collection
+    or fresh publication.
+  - Full Compare needs another compatible snapshot; native/AT/device/performance/private/multi-organization/release
+    and remaining parent acceptance stay open.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,89 +34,126 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - docs/architecture/decisions/0017-portable-intelligence-export.md
-  - docs/development/intelligence-visual-identity.md
-  - docs/development/reviews/intelligence-visual-identity/verification.json
+  - docs/development/intelligence-connected-batch.md
+  - docs/development/reviews/intelligence-connected-batch/verification.json
   - docs/context/current-state.md
   - docs/context/provenance.md
+  - docs/architecture/decisions/0017-portable-intelligence-export.md
   - https://github.com/egohygiene/egohygiene.io/issues/27
 work:
-  objective: Qualify visual-first organization Intelligence and approved organization browser identity within the existing
-    UI/export/intake boundary.
+  objective: Prepare a coherent current public navigation and real-data source export through the existing publication
+    boundary.
   success_conditions:
-  - Initial static charts and graph expose honest existing data with equivalent text and links.
-  - All canonical/alias/404 heads use sealed base-safe approved organization icon/touch/manifest resources.
-  - Current source/receipt, distinct data scopes and remaining provider/publication/acceptance gates are reviewable.
+  - Directory and Core scopes remain truthful and public-only before lookup/rendering.
+  - Exact provider seed/fleet and source clocks are retained; unavailable review models are not retimed.
+  - Final static bytes and context/return navigation pass exact native/browser qualification.
   active_issue:
     provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
   next:
     kind: action
-    id: review-visual-identity-source-and-consumer-packs
-    description: Review the visual/identity source and actual native packs, then select immutable receiver adoption through
-      the existing organization review boundary.
+    id: review-connected-intelligence-export
+    description: Review the dependency-ordered drafts, then obtain canonical-main producer/receipt and reviewed
+      publication proof without changing the existing publisher boundary.
     readiness: ready
     references:
     - https://github.com/egohygiene/egohygiene.io/issues/27
+    - https://github.com/egohygiene/egohygiene.io/pull/172
     depends_on: []
 state:
   base:
-    revision: b84540e7d04702a33c18aa7ca8fc85ef801f6747
-    ref: refs/heads/main
-    verified_at: '2026-12-08T03:00:43.607568Z'
+    revision: 0a87f8862e267be3a350294a3ce15783edf1eb42
+    ref: refs/heads/feat/intelligence-visual-identity-20261208
+    verified_at: '2026-12-08T05:05:35Z'
   candidate:
-    branch: feat/intelligence-visual-identity-20261208
-    revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    branch: feat/intelligence-retained-export-20261208
+    revision: 3e533ad9f2a8221ff0ba9db9b67f86095899464d
+    pull_request:
+      provider: github
+      id: egohygiene/egohygiene.io#173
+      url: https://github.com/egohygiene/egohygiene.io/pull/173
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T03:00:43.607568Z'
+    observed_at: '2026-12-08T05:05:35Z'
     default_branch_revision: b84540e7d04702a33c18aa7ca8fc85ef801f6747
     issue_state: open
-    pull_request_state: not-applicable
-    notes: 'Fresh provider main/issue/open-PR readback: this branch has no PR at the observation boundary; later root
-      review references remain separate.'
+    pull_request_state: draft
+    notes: 'Fresh PR173, issue27 and main readback at05:05UTC: candidate draft at3e533, issue open, mainb845. Actual
+      local export/native/browser proofs are separate from canonical-main producer or live publication.'
   parallel_changes:
   - provider: github
-    id: egohygiene/egohygiene.io#169
-    url: https://github.com/egohygiene/egohygiene.io/pull/169
+    id: egohygiene/egohygiene.io#172
+    url: https://github.com/egohygiene/egohygiene.io/pull/172
   - provider: github
-    id: egohygiene/egohygiene.io#170
-    url: https://github.com/egohygiene/egohygiene.io/pull/170
+    id: egohygiene/relay#200
+    url: https://github.com/egohygiene/relay/pull/200
   - provider: github
-    id: egohygiene/relay#101
-    url: https://github.com/egohygiene/relay/issues/101
+    id: egohygiene/relay#198
+    url: https://github.com/egohygiene/relay/pull/198
   - provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
+    id: egohygiene/relay#199
+    url: https://github.com/egohygiene/relay/pull/199
+  - provider: github
+    id: egohygiene/.github#82
+    url: https://github.com/egohygiene/.github/pull/82
+  - provider: github
+    id: egohygiene/.github#83
+    url: https://github.com/egohygiene/.github/pull/83
+  - provider: github
+    id: egohygiene/identity#187
+    url: https://github.com/egohygiene/identity/pull/187
 review:
   status: partial
-  reviewed_at: '2026-12-08T03:00:43.607568Z'
+  reviewed_at: '2026-12-08T05:06:37.129694+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Inspected exact-source feature/helper unit receipts
+  - command: Actual sealed source-preview organization to Identity to Work return loop
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 20 feature units and3 pack helper cases passed; pinned Node24.21; no dependency upgrade.
-  - command: Exact sealed export and Chromium151 overview/theme review
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Chromium151;16 groups, keyboard/context/focus/reload,320/390/768/1440, RTL200percent, no-JavaScript,40
+      branded heads, zero page/console/request failures; intercepted exact local artifacts are not live publication.
+  - command: Exact directory source/schema and consumer qualification
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Functional04dad54;53 files/39 routes;11 groups/nine layouts;40 initial heads; four theme viewports and two
-      contrast samples; zero errors.
-  - command: Independent ordinary Relay static-intake CLI replay
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: 14 owner methods,12 Node boundary cases and current30 source observations; publication clocks stay distinct
+      from transport.
+  - command: Actual ordinary fleet and exact native captured-input replay
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Manifest3e48; immutable Relay sourceae37; all native checks active, review-only and deployment_authorized=false.
-  - command: Fresh provider repository/main/issue/open-PR readback
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Hosted run47989660833/artifact16134774896; exact fleet46bb78 reproduced byte-for-byte, six explicitly
+      controlled recovery/expiry/privacy/missing-source groups;1 observed row and2 selected slots.
+  - command: Independent actual fleet provider/runtime/hash and main-branch boundary
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Public mainb84540e and site27 open; no PR for this branch at observed time; store169/170 drafts retained.
-  - command: New-head CI and complete hosted/publication/recovery/AT acceptance
-    outcome: not-run
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Not executed or established by this source handoff; unrelated prior CI findings remain visible.
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Actual ZIP979f67, original manifest0340a9 and exact71d owner/runtime bindings verified; real branch producer
+      denied before artifact lookup by unchanged website canonical-main selector.
+  - command: Independent complete final producer reproduction
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: All53 site files and manifest reproduced byte-identically;40 icon/touch/manifest heads, current30 scope
+      and exact nonnull hosted Core pair; old review models unselected.
+  - command: Both exact native CLI staging and retained publisher owner for final export
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Exact Relay97c receipt schema and current30 source; independent directory/publications/assessment retained,
+      both seams yield equal ca9105 receipt and deny deployment.
+  - command: Independent shared context/native return compatibility
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Six independent source/native cross-language cases; bounded encoded context and explicit native entity
+      priority, unchanged caller-owned admission.
+  - command: Actual normalized seed provider artifact and exact native normalization
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Run47986805057/1 with snapshot16135970225 and independent receipt16135561811;9 entities/8 events, original04:28:27
+      clock, record unknown and incomplete coverage remain.
+  - command: Focused source/acquisition/directory/context/UI checks
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: 14 acquisition,12 directory,6 context and23 render/SSR cases passed. Final producer adds one test-only
+      hidden-link locator correction after the feature check; application bytes unchanged.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -131,54 +169,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# egohygiene.io continuity
+# Website continuity
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, fresh Git/provider observations and canonical owners outrank this compact source handoff.
+User/runtime, scoped instructions, actual source and live tracker outrank this checkpoint. Hygiene owns catalog/public scope, Observatory models, Relay transport and website composition.
 
 ## Resume protocol
 
-Read the visual/identity guide, its verification record and the current-state/provenance ledger. Refresh main/issues/PRs and compare this candidate before selecting a next action.
+Read the connected guide/verification and current-state/provenance. Recheck mutable heads, actual provider attempts and remaining parent criteria.
 
 ## Current objective and success conditions
 
-Qualify a visual-first organization overview with approved Ego Hygiene browser identity through the existing sealed export and native intake.
+Keep reviewed current directory/navigation and genuine retained data connected to the existing visual overview with exact source/evaluation clocks.
 
 ## State snapshot
 
-Base b84540e7d04702a33c18aa7ca8fc85ef801f6747; functional source 04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead. The later metadata commit keeps its own revision and pre-PR reference null. Website27 remains open when observed.
+Functional source `3e533ad9f2a8221ff0ba9db9b67f86095899464d` and manifest `6ff6f23ae683bfee02801b575e654c8763b26854eb5747a8a2655660b25cc6f7` qualify this local export. The containing handoff is a later metadata change.
 
 ## Completed and material changes
 
-[The guide](docs/development/intelligence-visual-identity.md) owns implementation details: immediate18-view state matrix, dated roster donut, separately scoped Core bars and initially open bounded map. Existing approved organization PNG/ICO/touch/PWA derivatives are hash-checked and wired into every initial canonical/alias/404 head. No mark is redrawn and no dependency, model or publisher is added.
+Public owner EAEE/3d45 is exact; directory has 30 reviewed rows with 5 reachable, 2 unavailable and 23 unchecked destinations. The genuine normalized provider seed feeds a genuine ordinary retained fleet artifact; website export remains local review. Safe query/return-focus behavior remains source-bound.
 
 ## Validation and review evidence
 
-[The bounded receipt](docs/development/reviews/intelligence-visual-identity/verification.json) binds exact source and manifest 3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd:53 files/39 routes,40 initial heads,20 feature units and 3 identity cases. Chromium 151 passes 11 groups/nine layouts including 390px RTL/200% text, no-JS and zero page/console/request errors. Four light/dark viewport cases and System pass; sampled matrix contrast 15.59/14.45. Independent native CLI accepts unchanged bytes with deployment denied.
+Final sealed inventory has 53 files/39 routes. Hash-bound source/directory/navigation/seed/fleet/native/browser checks pass for their exact subjects; see the bounded verification.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No new ordinary Core artifact or combined provider receipt exists. Native Core retains2026-12-08T00:16:30Z and two observed rows; Audit/Sanity retain2026-11-13T03:23:31Z and partial/unreviewed/human-unavailable states. The actual current live organization selection remains the older d573 publication. Akashic canonical custom/query links remain preserved but unselected, not presumed unpublished.
-
-Known unrelated website formatting/dependency-review configuration/type/budget/store findings remain attributed to prior source. New-head CI, full AT/device/performance/privacy and deployed recovery are unqualified. The old review archive expires2026-12-13T03:23:32Z; retain verified evidence through the existing process.
+Canonical-main website producer/model-selection/provider acceptance and live publication/recovery are not supplied by a candidate export. Remaining AT/device/performance/Compare/release/private/multi-org scope stays open.
 
 ## Next dependency-ready work
 
-Review this bounded candidate and the five actual native project packs, then adopt the reviewed immutable receiver through the existing organization review/selection boundary. Genuine hosted model acquisition/export/receipt and authorized publication remain later stages under website #27 and organization #41.
+Review the stacked source and exact artifacts; then use the existing canonical-main export/review/selection/publication path. Do not waive its guards to promote branch evidence.
 
 ## Parallel changes and reconciliation
 
-Store drafts #169/#170 remain separate. Relay #101 owns the matching shared pack adapter/visual/static intake source; Identity #98 owns public pack delivery and the public 30 inventory retains missing/unready sources. Earlier #171 is merged on base; the older local44-file proof and historical live receipts keep their original subjects/clocks.
+Known dependency drafts are listed above. Reconcile source scope and root continuity semantically, preserving old review clocks and actual failed attempts.
 
 ## Privacy and redaction
 
-Only public-safe source/run/artifact hashes and bounded facts are retained. No credentials, signed URLs, private inventory, machine paths or conversation text are included. Evidence grants no authority.
+Public-safe source/run/artifact IDs, hashes and bounded results only. No credentials, signed URLs, private inventory, local absolute paths or raw unrestricted logs.
 
 ## Handoff update protocol
 
-After domain validation and before PR handoff, refresh actual state, preserve source-qualified commits separately from prose, and run strict schema/formats, closed-reference, size and link checks.
+Refresh after the next authorized validated change. Preserve base/candidate/live and local/provider/publication distinctions; verify strict schema/formats, twelve headings and budgets.
 
 ## Compaction and supersession
 
-Git, the dated guide/receipt and provenance ledger retain chronology. This snapshot replaces stale review-ready #171 prose without rewriting historical publication or acceptance evidence.
+Git and dated source evidence preserve older state. ADR not required: apply existing ADR0017 compositor/export/publication boundaries; no new host, registry, policy or human disposition.

@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-08T04:51:07.958955+00:00",
+  "base": "0a87f8862e267be3a350294a3ce15783edf1eb42",
+  "workflow": ".github/workflows/intelligence-fleet-refresh.yml",
+  "old_relay_revision": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
+  "new_relay_revision": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+  "before_sha256": "c7e64d9e40856089a67662057c6f76f0d67942a354798323731f41cb97efd3de",
+  "after_sha256": "8df3c04977ffddba3704693ee3a19587130df5ba1929d232a8ea0b7fa6472c2e",
+  "workflow_exact_except_immutable_action_pin": true,
+  "public_main_only_guard_unchanged": true,
+  "permissions_timeout_concurrency_inputs_outputs_and_steps_unchanged": true,
+  "yaml_parsed": true,
+  "embedded_bash_and_python_syntax": "passed",
+  "provider_action_source_resolves": true,
+  "provider_workflow_dispatch": "not-run by this source change",
+  "publication": "not-attempted",
+  "decision_impact": "ADR not required: immutable compatible source adoption within the existing artifact-only refresh boundary"
+}
