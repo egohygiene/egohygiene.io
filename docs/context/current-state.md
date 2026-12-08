@@ -1,5 +1,29 @@
 # Current handoff
 
+## Visual overview and browser identity source handoff — 2026-12-07 America/New_York
+
+The [visual/identity guide](../development/intelligence-visual-identity.md) and
+[bounded verification](../development/reviews/intelligence-visual-identity/verification.json)
+record functional source `04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead` above merged
+base `b84540e7d04702a33c18aa7ca8fc85ef801f6747`. The overview now leads with
+honest state/roster/Core charts and an open bounded relationship map. Approved
+Ego Hygiene icon/touch/manifest resources are sealed into every initial head.
+The actual local export has 53 files/39 routes, manifest `3e48f0fb…`; 20 feature
+units,3 pack-helper cases,11 browser groups/nine layouts, four theme viewports
+and independent native intake pass. The final 390px RTL/200% case passes; sampled
+matrix-label contrast is 15.59 light/14.45 dark. No page/console/request errors
+were observed in the bounded replay.
+
+This source change is ready for review. At the03:00:43Z provider observation no
+PR existed for this branch; website #27 stays open and store #169/#170 remain separate.
+Earlier #171 is incorporated in the base; its older44-file qualification and
+November live publication retain their exact subjects. The live organization
+selection remains unchanged. Genuine retained-model acquisition/export/receipt,
+reviewed receiver adoption, publication/recovery and full AT/device/performance
+acceptance remain open. Public 30 inventory, historical 28 directory, native Core 2
+and singleton Audit/Sanity scope keep their original clocks. Root CONTINUITY.md
+owns the compact next action; prior dated entries below are historical.
+
 ## Actual public-fleet source handoff — 2026-12-07 America/New_York
 
 Draft [#171](https://github.com/egohygiene/egohygiene.io/pull/171) remains open. Exact-head 31e CI stops at formatting: one new receipt is corrected in this metadata-only follow-up, while 14 byte-identical baseline paths remain untouched. Dependency review remains unsupported by repository configuration; CodeQL/analyze passed. No rerun, settings or gate change occurred; new-head CI is not assessed.

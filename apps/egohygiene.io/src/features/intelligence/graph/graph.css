@@ -229,6 +229,45 @@
   line-height: 1.55;
   font-size: 0.9rem;
 }
+.oi-graph-directory-disclosure > summary {
+  display: list-item;
+  cursor: pointer;
+  padding-block: 0.75rem;
+  min-block-size: 2.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.oi-graph-directory-disclosure[open] > summary {
+  margin-block-end: 0.75rem;
+}
+.oi-graph-compact {
+  gap: 0.75rem;
+}
+.oi-graph-compact > .oi-section-heading {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.oi-graph-compact > .oi-muted,
+.oi-graph-compact .oi-graph-legend {
+  font-size: 0.75rem;
+}
+.oi-graph-compact .oi-graph-canvas svg {
+  block-size: clamp(20rem, 38vw, 30rem);
+}
+.oi-graph-compact .oi-graph-inspector {
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+}
+.oi-graph-compact .oi-graph-controls {
+  font-size: 0.75rem;
+  gap: 0.6rem;
+}
+.oi-graph-compact .oi-graph-controls label:first-child {
+  flex: 1 1 14rem;
+}
 .oi-graph-directories button {
   margin-block-start: 0.5rem;
   font-size: 0.85rem;

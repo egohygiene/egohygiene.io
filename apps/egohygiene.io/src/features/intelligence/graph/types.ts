@@ -25,6 +25,7 @@ export interface GraphEdge {
 }
 
 export interface IntelligenceGraphProps {
+  readonly compact?: boolean;
   readonly nodes: readonly GraphNode[];
   readonly edges: readonly GraphEdge[];
   readonly publicationRoutes?: readonly string[];
