@@ -137,7 +137,7 @@ jobs:
           PY
       - name: Acquire and retain the exact public fleet handoff
         id: fleet
-        uses: egohygiene/relay/actions/repository-intelligence-fleet-artifact@981ddf4367c67fcd625e54321d95bab027f6c0f2
+        uses: egohygiene/relay/actions/repository-intelligence-fleet-artifact@71d3e4b2ec637751e71255618fbf9026b44e6cd8
         with:
           plan: ${{ steps.plan.outputs.path }}
           as-of: ${{ inputs.as_of }}
