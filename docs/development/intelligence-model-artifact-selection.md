@@ -107,7 +107,7 @@ or cross-repository access is assumed. There is no schedule, Pages upload,
 publisher, OIDC permission, DNS/CNAME operation or purchase/provider activation.
 The company/store build, strict budgets, recovery and business guards are intact.
 
-## Source review and remaining qualification
+## Historical source-only review — 2026-11-11
 
 The new receipt describes source transport and presentation admission; it does
 not prove report quality, conformance, full-fleet adoption or human ratification.
@@ -119,3 +119,40 @@ No helper/application/native execution, tests, builds, CI, provider capture,
 workflow dispatch, actual artifact export/intake, browser or publication check
 was performed. Real retained inputs, reproducibility, host/source declarations,
 failure canaries and exercised recovery still require their own evidence.
+
+## Canonical-main fleet selection — 2026-12-08
+
+The checked-in
+[`canonical-main-fleet-2026-12-08.json`](../../contracts/organization-intelligence/export/selections/canonical-main-fleet-2026-12-08.json)
+selects actual successful Relay main run
+[48072047943/1](https://github.com/egohygiene/relay/actions/runs/48072047943),
+source `7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9`, and ordinary artifact
+`16172267538`. This is the new canonical-main handoff; the earlier branch
+artifact remains separately dated evidence. The exact ZIP and manifest digests
+are in the selection, and the original fleet clock remains
+`2026-12-08T13:34:35Z`. The selection evaluation boundary is later than the
+actual producing run's completion; it does not change that model clock.
+
+The native captured-input replay admits a partial Core model with one actual
+Relay row and a nonnull fleet manifest. The missing Empathy collection slot is
+not a second observed row. The existing publication sidecar remains selected
+by its unchanged `63031c1c` hash; no Relay dashboard address is invented.
+Audit and Sanity stay null because the retained November inputs exceed the
+existing 86,400-second age policy. Fresh owner-qualified review evidence can
+be selected later without reclassifying these old records.
+
+The [source verification](reviews/intelligence-canonical-main-selection/verification.json)
+binds the real provider metadata, exact archive/manifest, closed schema and
+original clocks. A controlled non-default-branch run is still rejected before
+artifact lookup. Local captured inputs cannot mint the provider selection
+receipt. No workflow, helper, contract, runtime, publisher or guard changes
+are introduced by this data selection. ADR not required: apply the existing
+producer/consumer boundary while preserving all proposed decision states.
+
+After this exact selection is reviewed and integrated, dispatch registered
+workflow `416705004` on `main` with the selection path, raw SHA-256 and ordinary
+retention. A green workflow alone is insufficient: inspect both retained
+artifacts and require admitted partial/available Core, its original source
+clock, a nonnull presentation digest, and the separate selection receipt bound
+to the actual export manifest. This source checkpoint has not run that hosted
+export or published the organization page.

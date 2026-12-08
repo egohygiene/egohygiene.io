@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-12-08T13:42:09.369139+00:00",
+  "status": "passed",
+  "base_revision": "a629b4fd7d3b482000671966caf7bcdf7950b88a",
+  "selection_path": "contracts/organization-intelligence/export/selections/canonical-main-fleet-2026-12-08.json",
+  "selection_sha256": "3d339df78822cdcc90f7000319091f17516c5223306887c880004354bbaa0278",
+  "evaluation_as_of": "2026-12-08T13:40:38Z",
+  "producer": {
+    "repository": "egohygiene/relay",
+    "revision": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+    "workflow_path": ".github/workflows/repository-intelligence.yml",
+    "run_id": 48072047943,
+    "run_attempt": 1,
+    "artifact_id": 16172267538,
+    "archive_sha256": "dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+    "manifest_sha256": "67078590458f10cc88a65703d7a4abcf185876997fca793ceff8b2e0bcbf2423"
+  },
+  "original_fleet_clock": "2026-12-08T13:34:35Z",
+  "original_seed_clock": "2026-12-08T13:30:36Z",
+  "native_capture_replay": {
+    "state": "partial",
+    "code": "PARTIAL",
+    "actual_core_rows": 1,
+    "selected_slots": 2,
+    "manifest_nonnull": true,
+    "acquisition": "captured-inputs",
+    "cannot_mint_provider_receipt": true
+  },
+  "checks": {
+    "closed_model_selection_schema_formats": "passed",
+    "invalid_gregorian_date_rejected": true,
+    "actual_main_provider_and_manifest_bindings": "passed",
+    "controlled_nondefault_branch_denied_before_artifact_lookup": [
+      "repository.json",
+      "run.json"
+    ],
+    "unchanged_workflow_sha256": "5cad1b27531fe17392b9c240873d222030c8a58f328c2a634e9575c5ed5df904",
+    "unchanged_helper_sha256": "fff7b040641cf91c6e6c4c657181dd86e24b397ed4951fb92cf570722361fe07",
+    "captured_inputs_cannot_mint_provider_receipt": "passed; refused before export read or output"
+  },
+  "audits_and_sanity": "unselected; retained November clocks exceed existing86400-second policy",
+  "publications": {
+    "path": "contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-08.publications.json",
+    "sha256": "63031c1c5ce7ec9a0d73377c9ac81eda07447f32d37260103a3b92404809546e"
+  },
+  "hosted_export": "not-run",
+  "companion_selection_receipt": "not-produced",
+  "organization_publication": "not-performed",
+  "parent_acceptance": "open",
+  "decision_impact": "ADR not required: data selection within existing producer, native owner and consumer publication boundary; proposed ADR states preserved"
+}
