@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-08T00:16:30Z",
+  "contract_version": "1.0.0-alpha.1",
+  "models": {
+    "audits": {
+      "path": "fleet-audits.json",
+      "sha256": "5a47b55419617fa92be4cc76933c330f1d26a93379bb75a566da76cf7d8e109e"
+    },
+    "core": {
+      "fleet": {
+        "path": "fleet.json",
+        "sha256": "2b09505b0a19f7d0d0e114a4f352b9661f5ee97137c56ee32cf12714ef788edc"
+      },
+      "manifest": null,
+      "publications": null
+    },
+    "sanity": {
+      "path": "fleet-sanity.json",
+      "sha256": "913368c6e94008c07a5dc606747dfe0f3dafc38e68055a718ff3884d958ca88d"
+    }
+  },
+  "module_as_of": {
+    "audits": "2026-11-13T03:23:31Z",
+    "core": "2026-12-08T00:16:30Z",
+    "sanity": "2026-11-13T03:23:31Z"
+  },
+  "schema": "egohygiene.website.organization-intelligence-export-request/v1",
+  "target": {
+    "base_path": "/.github/",
+    "origin": "https://egohygiene.github.io"
+  }
+}

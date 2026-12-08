@@ -1,5 +1,20 @@
 # Current handoff
 
+## Actual public-fleet source handoff — 2026-12-07 America/New_York
+
+Draft [#171](https://github.com/egohygiene/egohygiene.io/pull/171) remains open. Exact-head 31e CI stops at formatting: one new receipt is corrected in this metadata-only follow-up, while 14 byte-identical baseline paths remain untouched. Dependency review remains unsupported by repository configuration; CodeQL/analyze passed. No rerun, settings or gate change occurred; new-head CI is not assessed.
+
+The [bounded source qualification](../development/intelligence-public-fleet-source-handoff.md)
+now connects real Core with exact retained Audit/Sanity through existing export
+and `.github` native static/public admission. Producer a40fa42/manifest c1ec2ce
+retains44 files/39 routes. Core has two observed rows; current inventory 30,
+historical directory 28 and singleton review scope remain distinct. Actual
+custom-domain publication is preserved as an unselected sidecar because the
+selected receiver profile denies its custom/query links. No provider receipt,
+dispatch, deployment or hosting move is claimed. Read root CONTINUITY.md for
+review-ready source and remaining acceptance; the separate store queue below
+retains its original owners and state.
+
 ## Storefront integration and follow-up queue — 2026-11-22
 
 The approved integration order is #149 → #150 → #151, then #155 → #156 → #157

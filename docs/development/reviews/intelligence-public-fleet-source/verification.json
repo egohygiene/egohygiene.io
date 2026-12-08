@@ -1,0 +1,229 @@
+{
+  "scope": "Local source qualification with real public inputs; review-only, no ordinary Core producer artifact or deployment qualification",
+  "observed_at_utc": "2026-12-08T00:58:55.790175Z",
+  "base_revision": "3f88d0e886f603fad3621e6b8286a76839fbd3a5",
+  "qualified_producer_revision": "a40fa42bd4b012ad1f43b2f056a9434d94da2eaf",
+  "functional_fix_revision": "430bf2eb91555326f8611fa11596552a1459b526",
+  "inputs": {
+    "relay_interface_revision": "d3f1df8d3de2bd680eed9b8eee65512752b671cd",
+    "hygiene_public_projection": {
+      "revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+      "sha256": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+      "public_inventory_rows": 30
+    },
+    "request_sha256": "13e60a710eedb8b6ea232f1e99a9377db45e5ecb0fb01de311629c283b69352c",
+    "core_sha256": "2b09505b0a19f7d0d0e114a4f352b9661f5ee97137c56ee32cf12714ef788edc",
+    "core_as_of": "2026-12-08T00:16:30Z",
+    "core_observed_repositories": {
+      "egohygiene/relay": {
+        "represented_commit": "615d058df0ff5be4cd646230ef368ec13072c879",
+        "state": "partial",
+        "observed_domains": ["git", "history"],
+        "entities": 9
+      },
+      "egohygiene/akashic": {
+        "represented_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+        "state": "stale",
+        "observed_domains": ["issues", "pull_requests"],
+        "entities": 233
+      }
+    },
+    "core_missing_selected_repository": "egohygiene/empathy",
+    "core_missing_representation": "Retained in Relay publication-denied review wrapper, absent from native fleet candidate; no fabricated empty row",
+    "retained_review_artifact": {
+      "repository": "egohygiene/.github",
+      "producer_revision": "281c3827378ae08bb44cde810ad6467fdb0c8adc",
+      "run_id": 43358630670,
+      "run_attempt": 1,
+      "artifact_id": 14007481492,
+      "archive_sha256": "6c0307435f17a03808ddb71da53216463d87fe2183aebb3380e795c45d1b94f5",
+      "expires_at": "2026-12-13T03:23:32Z",
+      "acquisition": "Actual public repo/run/artifact metadata plus GitHub connector archive download; native captured-input replay",
+      "model_frame": "2026-11-13T03:23:31Z",
+      "original_selection_evaluation": "2026-11-13T03:36:14Z",
+      "audits_sha256": "5a47b55419617fa92be4cc76933c330f1d26a93379bb75a566da76cf7d8e109e",
+      "sanity_sha256": "913368c6e94008c07a5dc606747dfe0f3dafc38e68055a718ff3884d958ca88d",
+      "historical_public_catalog_sha256": "af9c7186ded0bb57b18741eaa5905314b96d6adb03736946c868e0fc4aa50b26"
+    }
+  },
+  "output": {
+    "manifest_sha256": "c1ec2ce58acfab2eaa715dc47124de853387afb2e855461d0d332c984ba4203d",
+    "site_files": 44,
+    "routes": 39,
+    "core_presentation_sha256": "177825d6fb6aff2d95b510d9e94becea85b4577800c9f699864d9165699aae0c",
+    "audits_presentation_sha256": "480c4f0fee01dc68ff215b6a52f5d7e5b7c2a71954d732d0285518ef5a80e240",
+    "sanity_presentation_sha256": "ce1d3241f9e3a0eb923cf970ed6a7bd487407d481672ed42dcd2e29279eac5f7",
+    "models_admitted": ["core", "audits", "sanity"],
+    "navigation_rows": 28,
+    "navigation_scope": "Historical independent directory, not refreshed inventory or Core coverage"
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests/tooling -p intelligence_model_artifacts_test.py -v",
+      "outcome": "passed",
+      "tests": 4,
+      "scope": "Existing private process-state guard plus timestamp-valid malicious pyc, post-verification source swap and source-pin refusal"
+    },
+    {
+      "command": "node --test tests/tooling/intelligence-directory.test.mjs tests/tooling/intelligence-review-schema.test.mjs",
+      "outcome": "passed",
+      "tests": 12
+    },
+    {
+      "command": "Existing retained-model prepare against actual captured provider metadata and exact downloaded archive",
+      "outcome": "passed",
+      "modules": ["audits", "sanity"],
+      "source_frames_preserved": true
+    },
+    {
+      "command": "Existing clean-source build-intelligence-export.mts client/SSR export",
+      "outcome": "passed",
+      "node": "v24.21.0",
+      "pnpm": "11.28.5",
+      "lockfile_changed": false
+    },
+    {
+      "command": "Existing tests/intelligence-overview/run.mts against exact compatible export",
+      "outcome": "passed",
+      "groups": 10,
+      "layouts": 9,
+      "browser": "151.0.7922.173",
+      "started_at": "2026-12-08T00:56:32.956Z",
+      "finished_at": "2026-12-08T00:56:40.442Z",
+      "page_errors": 0,
+      "unexpected_console_errors": 0,
+      "origin_root_favicon404": true,
+      "scope": "Headless local HTTP, not canonical HTTPS, full AT/device review or publication"
+    },
+    {
+      "command": "Actual receiver-selected native Relay static/public admission",
+      "outcome": "passed",
+      "relay_owner_revision": "d15cacd987ef1f98a6b94b051a42925eb91f8cc7",
+      "receiver_functional_revision": "0b71bbf1660e236684e5a7830cd115dcbbe08877",
+      "deployment_authorized": false
+    },
+    {
+      "command": "Complete export repeat from differently named captured-input/output roots",
+      "outcome": "passed",
+      "files_including_manifest": 45,
+      "complete_directory_bytes_equal": true
+    },
+    {
+      "command": "Pinned Aether dc8 continuity schema with jsonschema[format]4.26.0 and URI/date-time negative controls; request/publication schemas, links and whitespace",
+      "outcome": "passed",
+      "negative_controls": 2,
+      "local_link_targets": 352,
+      "continuity_schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916"
+    }
+  ],
+  "compatibility": {
+    "initial_candidate": {
+      "producer": "4032e6ce3ea46c8e6ae5fb6d299ab3a835f52dcd",
+      "manifest_sha256": "1b421fcd7f36cae4b99ab523789f134e7792c0031a2046e7f2e8d970d5a28950",
+      "native_intake": "rejected",
+      "reason": "Optional Akashic custom-host and entity-query links exceed the selected receiver profile"
+    },
+    "resolution": "Existing optional publications binding is null in compatible selection; actual canonical publication sidecar remains unchanged and unselected. Source links and existing independent directory remain usable. No receiver or rendering policy was relaxed.",
+    "publication_unselected_is_not_unpublished": true
+  },
+  "limitations": [
+    "Core uses real local normalized source bytes, not a newly hosted ordinary artifact; provider model-selection receipt and deploy gates remain unqualified.",
+    "No new workflow dispatch, Pages publication, hosting move, release, registry operation or human ratification.",
+    "Historical one-target Audit/Sanity frames and directory28 remain distinct from current public inventory30 and native Core2.",
+    "Original partial execution, unreviewed governance and unavailable human verification stay unchanged.",
+    "Native CLI archive redirect failed403; connector download matched exact archive hash. No signed URLs or credentials retained in this receipt.",
+    "Existing broader website type/budget/CI/store/native-device gates remain outside this scoped source qualification.",
+    "No official released EgoLint continuity conformance is claimed; the strict pinned source schema and format checks are structural proof."
+  ],
+  "acceptance_matrix": [
+    {
+      "criterion": 1,
+      "requirement": "ADR records ownership",
+      "status": "Source boundary clarified under existing proposed0017; website renders/exports, .github retains publication; no lifecycle ratification",
+      "evidence_or_gate": "Source handoff and0017 dated outcome"
+    },
+    {
+      "criterion": 2,
+      "requirement": "Shared shell and baseline",
+      "status": "Bounded source qualification; full parent UX acceptance remains open",
+      "evidence_or_gate": "Existing compact shell,10 browser groups"
+    },
+    {
+      "criterion": 3,
+      "requirement": "Configuration-driven routes",
+      "status": "Source-qualified against unchanged pinned registry",
+      "evidence_or_gate": "39 exact route/alias declarations; native receiver"
+    },
+    {
+      "criterion": 4,
+      "requirement": "Versioned normalized inputs",
+      "status": "Source-qualified",
+      "evidence_or_gate": "Native Core alpha.2 plus exact Audit/Sanity alpha.1; no second normalizer"
+    },
+    {
+      "criterion": 5,
+      "requirement": "Equivalent output",
+      "status": "Source-qualified",
+      "evidence_or_gate": "45 complete directory files including manifest equal across different roots"
+    },
+    {
+      "criterion": 6,
+      "requirement": "Static public architecture",
+      "status": "Source-qualified",
+      "evidence_or_gate": "No browser credentials/authenticated API/backend; existing isolated source/CSP boundary"
+    },
+    {
+      "criterion": 7,
+      "requirement": "Protected metadata exclusion",
+      "status": "Bounded controls retained; full fleet/privacy acceptance remains open",
+      "evidence_or_gate": "Existing12 admission/schema cases; public native source and approved scope intersection"
+    },
+    {
+      "criterion": 8,
+      "requirement": "Failure isolation",
+      "status": "Existing module/repository isolation retained; broad adversarial matrix not rerun",
+      "evidence_or_gate": "Missing Empathy remains unavailable in Relay wrapper; source preview exposes only actual native rows"
+    },
+    {
+      "criterion": 9,
+      "requirement": "Provenance and drill-down",
+      "status": "Source-qualified within admitted profile",
+      "evidence_or_gate": "Exact source hashes/commits/clocks, source links; custom destination sidecar unselected, not unpublished"
+    },
+    {
+      "criterion": 10,
+      "requirement": "Real-host routes and discovery",
+      "status": "Local source/route proof qualified; new real-host publication remains open",
+      "evidence_or_gate": "44 site files/39 declared routes, local navigation/refresh; current host unchanged"
+    },
+    {
+      "criterion": 11,
+      "requirement": "Responsive and accessibility",
+      "status": "Bounded local browser qualified; full AT/device/performance acceptance open",
+      "evidence_or_gate": "320\u20131440 layouts, RTL/200% text, keyboard, URL/graph state and no-JavaScript"
+    },
+    {
+      "criterion": 12,
+      "requirement": "Deployment and recovery",
+      "status": "Open for this new source candidate",
+      "evidence_or_gate": "No hosted Core producer/combined provider receipt/new deployment/restore exercise"
+    },
+    {
+      "criterion": 13,
+      "requirement": "Independent module delivery",
+      "status": "Source-qualified",
+      "evidence_or_gate": "New Core composed through existing interface while old Audit/Sanity frames/presentations stay exact"
+    }
+  ],
+  "hosted_ci_observation": {
+    "head": "31e131829ba3ee0065e3e21b399d5c21e5677fdf",
+    "validate": "failed at repository formatting: 15 paths, one new owned receipt and 14 byte-identical baseline paths; only owned receipt corrected in this follow-up",
+    "dependency_review": "failed: dependency review unsupported / Dependency graph configuration",
+    "codeql": "analyze and CodeQL successful",
+    "later_browser_steps": "skipped after formatting failure",
+    "scope": "One failed-step/log inspection per job; no manual dispatch/rerun, broader checks, baseline reformat or gate/settings change",
+    "validate_run_url": "https://github.com/egohygiene/egohygiene.io/actions/runs/47959622219",
+    "dependency_review_run_url": "https://github.com/egohygiene/egohygiene.io/actions/runs/47959621934",
+    "new_head_ci": "not assessed"
+  }
+}

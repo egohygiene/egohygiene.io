@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
-import importlib.util
 import io
 import json
 import math
@@ -24,6 +23,7 @@ import stat
 import subprocess
 import sys
 import time
+import types
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -321,19 +321,26 @@ def review_bundle(files, selected, module, evaluated):
     return clock, partial, {f"fleet-{module}.json": files[f"fleet-{module}.json"]}
 
 
-def validate_review_receipt(receipt, files, selected, clock):
-    capsule = ROOT / "contracts/organization-intelligence/model-selection"
+def review_contract(capsule):
+    """Compile the exact checked owner bytes, never caller caches or a reopened file."""
     pin = closed(document(read(capsule / "input-lock.json")),
         {"schema", "repository", "revision", "helper", "implementation", "source_files"})
     require(pin["schema"] == "egohygiene.website.typed-review-feed-input-lock/v1"
             and pin["repository"] == "egohygiene/relay" and REVISION.fullmatch(pin["revision"]))
     helper = closed(pin["helper"], {"file", "sha256"})
-    require(helper["file"] == "review_feed_contract.py"
-            and digest(read(capsule / helper["file"])) == helper["sha256"] == pin["implementation"]["contract_sha256"])
+    require(helper["file"] == "review_feed_contract.py")
+    helper_path = capsule / helper["file"]
+    helper_raw = read(helper_path)
+    require(digest(helper_raw) == helper["sha256"] == pin["implementation"]["contract_sha256"])
     name = "website_review_feed_contract_" + pin["revision"]
-    spec = importlib.util.spec_from_file_location(name, capsule / helper["file"])
-    contract = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(contract)
+    contract = types.ModuleType(name)
+    contract.__file__ = str(helper_path)
+    exec(compile(helper_raw, str(helper_path), "exec"), contract.__dict__)
+    return contract, pin
+
+
+def validate_review_receipt(receipt, files, selected, clock):
+    contract, pin = review_contract(ROOT / "contracts/organization-intelligence/model-selection")
     source_lock = document(read(ROOT / "contracts/organization-intelligence/reviews/input-lock.json"))
     catalog_pin = source_lock["sources"]["catalog"]
     catalog_raw = read(ROOT / "contracts/organization-intelligence/reviews" / relative_path(catalog_pin["file"]))

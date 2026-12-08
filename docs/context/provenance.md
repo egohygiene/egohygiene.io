@@ -1,5 +1,21 @@
 # Context provenance ledger
 
+## Actual public-fleet source qualification — 2026-12-07 America/New_York
+
+Draft [#171](https://github.com/egohygiene/egohygiene.io/pull/171) remains open. Exact-head 31e CI stops at formatting: one new receipt is corrected in this metadata-only follow-up, while 14 byte-identical baseline paths remain untouched. Dependency review remains unsupported by repository configuration; CodeQL/analyze passed. No rerun, settings or gate change occurred; new-head CI is not assessed.
+
+Base `3f88d0e886f603fad3621e6b8286a76839fbd3a5`; retained-owner fix
+`430bf2eb91555326f8611fa11596552a1459b526`; actual input selector4032; compatible
+selector/qualified producer `a40fa42bd4b012ad1f43b2f056a9434d94da2eaf`.
+[Source handoff](../development/intelligence-public-fleet-source-handoff.md) and
+[receipt](../development/reviews/intelligence-public-fleet-source/verification.json)
+retain exact inputs, model clocks, failed initial native link admission, final
+44-file/39-route export, complete repeat, four Python / twelve Node cases,
+headless browser and exact native receiver proof. This source evidence does not
+replace the actual November 14 live publication or its recovery history. No
+host, default route, store/product state, workflow authority or human decision
+changed. Broad acceptance remains with the original parent owners.
+
 ## Combined storefront integration — 2026-11-22
 
 Reconciled Playground #149, knowledge #150 and blog/feed #151 with `04d8163`
