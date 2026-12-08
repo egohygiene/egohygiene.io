@@ -59,6 +59,8 @@ const report = {
   }[],
   pageErrors: [] as string[],
   consoleErrors: [] as { text: string; url: string }[],
+  failedRequests: [] as { url: string; error: string | null }[],
+  assetResponses: [] as { path: string; status: number; type: string; sha256: string }[],
   startedAt: new Date().toISOString(),
 };
 const types: Record<string, string> = {
@@ -67,6 +69,10 @@ const types: Record<string, string> = {
   css: "text/css",
   json: "application/json",
   svg: "image/svg+xml",
+  png: "image/png",
+  ico: "image/x-icon",
+  webmanifest: "application/manifest+json",
+  txt: "text/plain",
 };
 const base = manifest.target.base_path;
 assert.equal(base, "/.github/", "This qualification covers the org project Pages mount");
@@ -104,6 +110,9 @@ try {
   });
   const page = await context.newPage();
   page.on("pageerror", (error) => report.pageErrors.push(error.message));
+  page.on("requestfailed", (request) =>
+    report.failedRequests.push({ url: request.url(), error: request.failure()?.errorText ?? null }),
+  );
   page.on("console", (message) => {
     if (message.type() === "error")
       report.consoleErrors.push({ text: message.text(), url: message.location().url });
@@ -111,12 +120,136 @@ try {
   await page.goto(url);
   await expect(page.getByRole("combobox", { name: "Appearance" })).toBeEnabled();
   const graph = page.locator(".oi-map-disclosure");
-  await expect(graph).not.toHaveAttribute("open");
+  await expect(graph).toHaveAttribute("open");
   await expect(page.locator(".oi-view-group")).toHaveCount(4);
   await expect(page.locator(".oi-view-list > li")).toHaveCount(endpointCount);
-  await expect(page.locator(".oi-graph-canvas")).not.toBeVisible();
+  await expect(page.locator(".oi-graph-canvas")).toBeVisible();
+  await expect(page.locator(".oi-graph-directory-disclosure")).not.toHaveAttribute("open");
+  const charts = page.locator(".oi-visual-overview");
+  await expect(
+    charts.getByRole("heading", { name: "Evidence landscape", exact: true }),
+  ).toBeVisible();
+  await expect(charts.locator(".oi-module-matrix > li")).toHaveCount(endpointCount);
+  for (const card of await charts.locator(".oi-chart-card").all()) {
+    const box = await card.boundingBox();
+    assert.ok(box && box.y < 1000, "Initial chart panels start inside the desktop viewport");
+  }
+  await expect(page.getByRole("img", { name: "Ego Hygiene", exact: true })).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .getByRole("img", { name: "Ego Hygiene", exact: true })
+        .evaluate(
+          (image) =>
+            (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0,
+        ),
+    )
+    .toBe(true);
+  if (await charts.locator(".oi-destination-ring").count()) {
+    await expect(
+      charts.getByRole("img", { name: "Dashboard destinations in the reviewed navigation roster" }),
+    ).toHaveAccessibleDescription(/Publication recorded:/);
+    await expect(charts.locator(".oi-destination-key")).toBeVisible();
+    await expect(charts.locator(".oi-destination-landscape")).toContainText("Dated records");
+  }
+  const coreBars = charts.locator(".oi-core-state-bars");
+  if (await coreBars.count()) {
+    const counts = await coreBars.locator("dd strong").allTextContents();
+    const represented = counts.reduce((total, count) => total + Number(count), 0);
+    assert.equal(
+      represented,
+      await page.locator(".oi-repositories > .oi-repository").count(),
+      "Core state bars count only represented snapshot rows",
+    );
+  } else await expect(charts).toContainText("Core repository evidence is unavailable");
   report.checks.push(
-    `Default overview has four compact view groups, all ${endpointCount} endpoints and a closed optional graph.`,
+    `Default overview starts with native chart panels for all ${endpointCount} view states, a dated independent roster chart, approved loaded organization mark and an open relationship graph; detailed graph directories stay optional.`,
+  );
+
+  const headLinks = await page
+    .locator('head link[rel="icon"], head link[rel="apple-touch-icon"], head link[rel="manifest"]')
+    .evaluateAll((links) =>
+      links.map((link) => ({
+        rel: link.getAttribute("rel")!,
+        href: link.getAttribute("href")!,
+        sizes: link.getAttribute("sizes"),
+      })),
+    );
+  assert.equal(headLinks.filter((link) => link.rel === "icon").length, 2);
+  assert.equal(headLinks.filter((link) => link.rel === "apple-touch-icon").length, 1);
+  assert.equal(headLinks.filter((link) => link.rel === "manifest").length, 1);
+  let manifestHref = "";
+  const readAsset = async (href: string) => {
+    const target = new URL(href, origin);
+    assert.equal(target.origin, origin);
+    assert.ok(target.pathname.startsWith(`${base}assets/identity/`));
+    assert.equal(target.search, "");
+    assert.equal(target.hash, "");
+    const path = target.pathname.slice(base.length);
+    const expected = content.get(path);
+    assert.ok(expected, `Identity asset is sealed in the export: ${path}`);
+    const response = await context.request.get(target.href);
+    assert.equal(response.status(), 200);
+    const body = await response.body();
+    assert.equal(sha(body), sha(expected));
+    const type = types[path.split(".").at(-1) ?? ""];
+    assert.ok(type);
+    assert.equal(response.headers()["content-type"], type);
+    report.assetResponses.push({ path, status: response.status(), type, sha256: sha(body) });
+    return body;
+  };
+  for (const link of headLinks) {
+    const bytes = await readAsset(link.href);
+    if (link.rel === "manifest") manifestHref = link.href;
+    else if (link.href.endsWith(".ico")) {
+      assert.equal(bytes.readUInt16LE(0), 0);
+      assert.equal(bytes.readUInt16LE(2), 1);
+      assert.equal(bytes.readUInt16LE(4), 3);
+      assert.equal(link.sizes, "16x16 32x32 48x48");
+    } else {
+      assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+      const size = link.rel === "apple-touch-icon" ? 180 : 32;
+      assert.equal(bytes.readUInt32BE(16), size);
+      assert.equal(bytes.readUInt32BE(20), size);
+    }
+  }
+  const webManifest = JSON.parse(
+    content.get(new URL(manifestHref, origin).pathname.slice(base.length))!.toString("utf8"),
+  ) as {
+    name: string;
+    short_name: string;
+    id: string;
+    start_url: string;
+    scope: string;
+    display: string;
+    icons: { src: string; type: string; sizes: string; purpose: string }[];
+  };
+  assert.equal(webManifest.name, "Ego Hygiene · Organization Intelligence");
+  assert.equal(webManifest.short_name, "Ego Hygiene");
+  assert.equal(webManifest.id, `${base}intelligence/`);
+  assert.equal(webManifest.start_url, `${base}intelligence/`);
+  assert.equal(webManifest.scope, base);
+  assert.equal(webManifest.display, "browser");
+  assert.deepEqual(
+    webManifest.icons.map((icon) => icon.sizes),
+    ["192x192", "512x512"],
+  );
+  for (const icon of webManifest.icons) {
+    assert.equal(icon.type, "image/png");
+    assert.equal(icon.purpose, "any");
+    const bytes = await readAsset(icon.src);
+    const size = Number(icon.sizes.split("x")[0]);
+    assert.equal(bytes.readUInt32BE(16), size);
+    assert.equal(bytes.readUInt32BE(20), size);
+  }
+  const htmlFiles = [...content.entries()].filter(([path]) => path.endsWith(".html"));
+  for (const [path, bytes] of htmlFiles) {
+    const head = bytes.toString("utf8").split("</head>", 1)[0]!;
+    for (const link of headLinks)
+      assert.ok(head.includes(`href="${link.href}"`), `Shared identity head on ${path}`);
+  }
+  report.checks.push(
+    `All ${htmlFiles.length} HTML documents, including aliases and404, reference the same sealed base-safe ICO/PNG/touch/manifest assets; actual HTTP MIME, bytes, dimensions and browser-scoped manifest pass.`,
   );
 
   const groups = page.locator(".oi-view-group .oi-view-scope");
@@ -209,14 +342,15 @@ try {
     for (const link of await roster.locator(".oi-directory-entry-heading > a").all())
       assert.match((await link.getAttribute("href")) ?? "", /^https:\/\/github\.com\/egohygiene\//);
     report.checks.push(
-      "Independent roster binds its accepted org source/payload, preserves dated/declaration/unknown states and consumer links, and filters/reloads through URL state without Core rows.",
+      "Independent roster binds its accepted org source/payload, preserves dated/declaration/unknown states and consumer links, and filters/reloads through URL state independently of Core rows.",
     );
     await page.goto(url);
   }
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
-    for (const graphOpen of [false, true]) {
-      if (graphOpen) await graph.locator(":scope > summary").click();
+    for (const graphOpen of [true, false]) {
+      if ((await graph.evaluate((element) => (element as HTMLDetailsElement).open)) !== graphOpen)
+        await graph.locator(":scope > summary").click();
       const layout = await page.evaluate(() => ({
         width: innerWidth,
         document: document.documentElement.scrollWidth,
@@ -228,15 +362,16 @@ try {
         layout.document <= width,
         `No horizontal overflow at ${width}px, graph ${graphOpen}`,
       );
-      if (!graphOpen && [390, 1440].includes(width))
+      if (graphOpen && [390, 1440].includes(width))
         await page.screenshot({ path: join(output, `overview-${width}.png`), fullPage: true });
-      if (graphOpen) await graph.locator(":scope > summary").click();
     }
   }
   report.checks.push(
     "320/390/768/1440px layouts stay within the viewport with the graph closed and open.",
   );
 
+  if (!(await graph.evaluate((element) => (element as HTMLDetailsElement).open)))
+    await graph.locator(":scope > summary").click();
   await page.setViewportSize({ width: 390, height: 1000 });
   await page.evaluate(() => {
     document.documentElement.dir = "rtl";
@@ -248,14 +383,14 @@ try {
     direction: document.documentElement.dir,
     fontScale: getComputedStyle(document.documentElement).fontSize,
   }));
-  report.layouts.push({ ...expanded, graphOpen: false });
+  report.layouts.push({ ...expanded, graphOpen: true });
   assert.ok(expanded.document <= expanded.width);
   report.checks.push(
-    "The overview also remains bounded at 390px with RTL flow and 200% root text size.",
+    "The charts and open graph also remain bounded at 390px with RTL flow and 200% root text size.",
   );
 
   await page.goto(url);
-  await graph.locator(":scope > summary").click();
+  await expect(graph).toHaveAttribute("open");
   const select = page.locator(".oi-graph-controls select").first();
   const node = await select.locator("option").nth(1).getAttribute("value");
   assert.ok(node);
@@ -264,7 +399,7 @@ try {
   await page.reload();
   await expect(graph).toHaveAttribute("open");
   report.checks.push(
-    "Selecting a graph node writes shared graph state and reload reopens the optional map.",
+    "Selecting a graph node writes shared graph state; reload preserves selection in the visible map.",
   );
 
   const noScript = await browser.newContext({
@@ -277,10 +412,13 @@ try {
   const nativeScope = staticPage.locator(".oi-view-group .oi-view-scope").first();
   await nativeScope.locator("summary").click();
   await expect(nativeScope.locator("dl")).toBeVisible();
-  await staticPage.locator(".oi-map-disclosure > summary").click();
+  await expect(staticPage.locator(".oi-map-disclosure")).toHaveAttribute("open");
+  await expect(staticPage.locator(".oi-module-matrix > li")).toHaveCount(endpointCount);
+  await expect(staticPage.locator(".oi-graph-canvas")).toBeVisible();
+  await staticPage.locator(".oi-graph-directory-disclosure > summary").click();
   await expect(staticPage.locator(".oi-graph-directories")).toBeVisible();
   report.checks.push(
-    "Without JavaScript all view links, native scope disclosures and the map's text directory remain usable.",
+    "Without JavaScript the initial charts, visible graph, all view links, native scope disclosures and optional text directories remain usable.",
   );
   if (await staticPage.locator("#intelligence-directory").count()) {
     const group = staticPage.locator(".oi-directory-group").last();
@@ -292,10 +430,8 @@ try {
   }
   await noScript.close();
   assert.deepEqual(report.pageErrors, []);
-  assert.deepEqual(
-    report.consoleErrors.filter((error) => error.url !== `${origin}/favicon.ico`),
-    [],
-  );
+  assert.deepEqual(report.consoleErrors, []);
+  assert.deepEqual(report.failedRequests, []);
   for (const file of manifest.files)
     assert.equal(sha(await readFile(join(root, "site", file.path))), file.sha256);
   assert.equal(
@@ -303,7 +439,7 @@ try {
     report.exportManifestSha256,
   );
   report.checks.push(
-    "No page exceptions or application console errors; sealed manifest and all files remain byte-identical after review. An origin-root favicon404, if requested, is recorded separately in consoleErrors.",
+    "No page exceptions, console errors or failed browser requests; no missing favicon exception. Sealed manifest and every file remain byte-identical after review.",
   );
   report.status = "passed";
 } catch (error) {
