@@ -1,11 +1,13 @@
 import { useI18n } from "@egohygiene/i18n";
 import { useLocation, useSearchParams } from "react-router-dom";
+import organizationMark from "../../../../../assets/identity/source/egohygiene.png";
 import { PageMetadata } from "../../components/PageMetadata/PageMetadata";
 import { useBrowserSnapshot } from "../../hooks/useBrowserSnapshot";
 import { LocaleLink as Link } from "../../i18n/LocaleLink";
 import { intelligenceData } from "./data";
 import { IntelligenceHub } from "./graph/IntelligenceHub";
 import { IntelligenceViews } from "./IntelligenceViews";
+import { IntelligenceOverviewCharts } from "./IntelligenceOverviewCharts";
 import { repositoryIntelligenceHref } from "./publication";
 import { RepositoryDirectory } from "./RepositoryDirectory";
 import { RepositoryPublicationLinks } from "./RepositoryPublicationLinks";
@@ -277,9 +279,20 @@ export function IntelligencePage() {
     <article className="oi-page oi-overview">
       <PageMetadata title={t("intelligence.title")} description={t("intelligence.description")} />
       <header className="oi-intro">
-        <p className="site-eyebrow">{t("intelligence.kicker")}</p>
-        <h1>{t("intelligence.title")}</h1>
-        <p className="oi-lede">{t("intelligence.description")}</p>
+        <div className="oi-brand-hero">
+          <img
+            className="oi-brand-mark"
+            src={organizationMark}
+            alt="Ego Hygiene"
+            width="80"
+            height="80"
+          />
+          <div>
+            <p className="site-eyebrow">{t("intelligence.kicker")}</p>
+            <h1>{t("intelligence.title")}</h1>
+            <p className="oi-lede">{t("intelligence.description")}</p>
+          </div>
+        </div>
       </header>
 
       <nav className="oi-section-nav" aria-label={t("intelligence.navigation.label")}>
@@ -297,6 +310,10 @@ export function IntelligencePage() {
         <a href="#intelligence-map">{t("intelligence.navigation.map")}</a>
         <a href="#intelligence-provenance">{t("intelligence.navigation.provenance")}</a>
       </nav>
+
+      <IntelligenceOverviewCharts search={params.toString()} />
+
+      <IntelligenceHub />
 
       <section
         id="module-intelligence"
@@ -552,8 +569,6 @@ export function IntelligencePage() {
       </section>
 
       <IntelligenceViews search={params.toString()} />
-
-      <IntelligenceHub />
 
       <section
         className="oi-section"

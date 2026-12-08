@@ -126,9 +126,9 @@ it("retains repository filtering and selected evidence links without leaking fle
   );
 });
 
-it("starts with optional graph closed but opens shared graph context after hydration", () => {
+it("starts with the relationship graph visible and retains shared graph context after hydration", () => {
   const { unmount } = render(<Page />);
-  expect(document.querySelector(".oi-map-disclosure")).not.toHaveAttribute("open");
+  expect(document.querySelector(".oi-map-disclosure")).toHaveAttribute("open");
   unmount();
   render(<Page route="/intelligence/?graph=module-audits" />);
   expect(document.querySelector(".oi-map-disclosure")).toHaveAttribute("open");
@@ -138,11 +138,15 @@ it("starts with optional graph closed but opens shared graph context after hydra
   );
 });
 
-it("server output keeps all native disclosures and source links with the optional graph collapsed by default", () => {
+it("server output keeps charts and the graph visible with native evidence disclosures", () => {
   const markup = renderToString(<Page />);
   const template = document.createElement("template");
   template.innerHTML = markup;
-  expect(template.content.querySelector(".oi-map-disclosure")?.hasAttribute("open")).toBe(false);
+  expect(template.content.querySelector(".oi-map-disclosure")?.hasAttribute("open")).toBe(true);
+  expect(template.content.querySelector(".oi-visual-overview")).not.toBeNull();
+  expect(
+    template.content.querySelector(".oi-graph-directory-disclosure")?.hasAttribute("open"),
+  ).toBe(false);
   expect(template.content.querySelectorAll(".oi-view-list a")).toHaveLength(3);
   expect(template.content.querySelector(".oi-publication-disclosure summary")?.textContent).toBe(
     "Published repository Intelligence views",

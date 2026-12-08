@@ -235,7 +235,12 @@ function edgePath(source: Point, target: Point) {
 }
 
 /** A navigation aid over already-admitted records, with no layout-derived claims. */
-export function IntelligenceGraph({ nodes, edges, publicationRoutes }: IntelligenceGraphProps) {
+export function IntelligenceGraph({
+  nodes,
+  edges,
+  publicationRoutes,
+  compact = false,
+}: IntelligenceGraphProps) {
   const mountRoot = useHref("/").replace(/\/$/, "");
   const mountedHref = (href: string) => (href.startsWith("/") ? `${mountRoot}${href}` : href);
   const ready = useBrowserSnapshot();
@@ -390,7 +395,10 @@ export function IntelligenceGraph({ nodes, edges, publicationRoutes }: Intellige
   const nodeLink = (node: PositionedNode) => linkWithContext(node.safeHref, params, publications);
 
   return (
-    <section className="oi-graph" aria-labelledby={headingId}>
+    <section
+      className={`oi-graph${compact ? " oi-graph-compact" : ""}`}
+      aria-labelledby={headingId}
+    >
       <header className="oi-section-heading">
         <div>
           <p className="site-eyebrow">Connected views</p>
@@ -691,68 +699,71 @@ export function IntelligenceGraph({ nodes, edges, publicationRoutes }: Intellige
               </p>
             )}
           </aside>
-          <div className="oi-graph-directories">
-            <section aria-labelledby={`oi-graph-nodes-${instance}`}>
-              <h3 id={`oi-graph-nodes-${instance}`}>Node directory</h3>
-              <ul>
-                {data.nodes.map((node) => (
-                  <li key={node.id}>
-                    <p>
-                      {nodeLink(node) ? (
-                        <a href={mountedHref(nodeLink(node)!)}>
-                          <bdi dir="auto">{node.label}</bdi>
-                        </a>
-                      ) : (
-                        <bdi dir="auto">{node.label}</bdi>
-                      )}
-                    </p>
-                    {node.safeSourceHref ? (
-                      <p>
-                        <a href={node.safeSourceHref}>GitHub source</a>
-                      </p>
-                    ) : null}
-                    <p className="oi-muted">
-                      {node.kind} · {node.state}
-                      {node.repository ? ` · ${node.repository}` : ""}
-                    </p>
-                    <button disabled={!ready} type="button" onClick={() => select(node.id)}>
-                      Inspect connections
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section aria-labelledby={`oi-graph-relations-${instance}`}>
-              <h3 id={`oi-graph-relations-${instance}`}>Relationship directory</h3>
-              {data.edges.length ? (
+          <details className="oi-graph-directory-disclosure" open={!compact}>
+            <summary>Node and relationship directories</summary>
+            <div className="oi-graph-directories">
+              <section aria-labelledby={`oi-graph-nodes-${instance}`}>
+                <h3 id={`oi-graph-nodes-${instance}`}>Node directory</h3>
                 <ul>
-                  {data.edges.map((edge) => (
-                    <li key={edge.id}>
+                  {data.nodes.map((node) => (
+                    <li key={node.id}>
                       <p>
-                        <bdi dir="auto">{data.byId.get(edge.source)!.label}</bdi> →{" "}
-                        <bdi dir="auto">{data.byId.get(edge.target)!.label}</bdi>
+                        {nodeLink(node) ? (
+                          <a href={mountedHref(nodeLink(node)!)}>
+                            <bdi dir="auto">{node.label}</bdi>
+                          </a>
+                        ) : (
+                          <bdi dir="auto">{node.label}</bdi>
+                        )}
                       </p>
-                      <p>
-                        {edge.label} · <b>{edge.kind}</b> · {edge.assertion} · Captured freshness:{" "}
-                        {edge.freshness}
-                        {sourceContext(edge)}
-                      </p>
-                      {safeGraphHref(edge.evidenceHref, publications) ? (
-                        <a href={mountedHref(safeGraphHref(edge.evidenceHref, publications)!)}>
-                          Open declared relationship evidence
-                        </a>
+                      {node.safeSourceHref ? (
+                        <p>
+                          <a href={node.safeSourceHref}>GitHub source</a>
+                        </p>
                       ) : null}
+                      <p className="oi-muted">
+                        {node.kind} · {node.state}
+                        {node.repository ? ` · ${node.repository}` : ""}
+                      </p>
+                      <button disabled={!ready} type="button" onClick={() => select(node.id)}>
+                        Inspect connections
+                      </button>
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <p>
-                  No relationship records are admitted. Navigation remains available through the
-                  node directory.
-                </p>
-              )}
-            </section>
-          </div>
+              </section>
+              <section aria-labelledby={`oi-graph-relations-${instance}`}>
+                <h3 id={`oi-graph-relations-${instance}`}>Relationship directory</h3>
+                {data.edges.length ? (
+                  <ul>
+                    {data.edges.map((edge) => (
+                      <li key={edge.id}>
+                        <p>
+                          <bdi dir="auto">{data.byId.get(edge.source)!.label}</bdi> →{" "}
+                          <bdi dir="auto">{data.byId.get(edge.target)!.label}</bdi>
+                        </p>
+                        <p>
+                          {edge.label} · <b>{edge.kind}</b> · {edge.assertion} · Captured freshness:{" "}
+                          {edge.freshness}
+                          {sourceContext(edge)}
+                        </p>
+                        {safeGraphHref(edge.evidenceHref, publications) ? (
+                          <a href={mountedHref(safeGraphHref(edge.evidenceHref, publications)!)}>
+                            Open declared relationship evidence
+                          </a>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    No relationship records are admitted. Navigation remains available through the
+                    node directory.
+                  </p>
+                )}
+              </section>
+            </div>
+          </details>
         </>
       )}
     </section>

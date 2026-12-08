@@ -14,6 +14,7 @@ import { loadOrganizationIntelligence } from "./vite-organization-intelligence.m
 import type { OrganizationIntelligenceOptions } from "./vite-organization-intelligence.mts";
 import { createIntelligenceExportConfig } from "../apps/egohygiene.io/vite.intelligence-export.config.ts";
 import { themeInitializationScript } from "../packages/themes/src/initialization-script.ts";
+import { loadOrganizationIdentity, organizationIdentityHead } from "./intelligence-identity.mts";
 
 type RecordValue = Record<string, unknown>;
 interface Target { readonly origin: string; readonly base_path: string }
@@ -24,7 +25,7 @@ const contractRoot = join(repositoryRoot, "contracts/organization-intelligence")
 const version = "1.0.0-alpha.1";
 const maximumFile = 16 * 1024 * 1024;
 const maximumTotal = 64 * 1024 * 1024;
-const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">`;
+const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">`;
 const sha = /^[a-f0-9]{64}$/;
 const requireInput: (condition: unknown) => asserts condition = (condition) => { if (!condition) throw new Error("Intelligence export input is incompatible"); };
 const object = (value: unknown): RecordValue => {
@@ -114,12 +115,12 @@ async function inputs(request: RecordValue, inputRoot: string): Promise<Organiza
   return options as OrganizationIntelligenceOptions;
 }
 
-function head(title: string, description: string, canonical: string): string {
-  return `<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escape(canonical)}">`;
+function head(title: string, description: string, canonical: string, identity: string): string {
+  return `<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escape(canonical)}">${identity}`;
 }
-function redirect(target: Target, canonicalPath: string): string {
+function redirect(target: Target, canonicalPath: string, identity: string): string {
   const destination = `${target.origin}${mounted(target, canonicalPath)}`;
-  return `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${head("Organization Intelligence", "Open the canonical organization Intelligence view.", destination)}<meta http-equiv="refresh" content="0; url=${escape(destination)}"></head><body><p>This route moved to <a href="${escape(destination)}">Organization Intelligence</a>.</p></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${head("Organization Intelligence", "Open the canonical organization Intelligence view.", destination, identity)}<meta http-equiv="refresh" content="0; url=${escape(destination)}"></head><body><p>This route moved to <a href="${escape(destination)}">Organization Intelligence</a>.</p></body></html>\n`;
 }
 async function inventory(site: string): Promise<{ path: string; sha256: string; size_bytes: number }[]> {
   const files: { path: string; sha256: string; size_bytes: number }[] = []; let total = 0;
@@ -151,6 +152,8 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     ...(Object.hasOwn(parsed, "module_as_of") ? ["module_as_of"] : [])]);
   requireInput(request["schema"] === "egohygiene.website.organization-intelligence-export-request/v1" && request["contract_version"] === version);
   const target = targetInput(request["target"]); const asOf = text(request["as_of"]);
+  const identity = await loadOrganizationIdentity((path) => readBounded(join(repositoryRoot, path)), target);
+  const identityHead = organizationIdentityHead(identity);
   requireInput(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(asOf) && new Date(asOf).toISOString().replace(".000Z", "Z") === asOf);
   const inputRoot = resolve(values["input-root"] ?? dirname(requestPath)); await noSymlinks(inputRoot);
   const output = resolve(values.output); await noSymlinks(output, false);
@@ -205,20 +208,24 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     const template = rawTemplate.replace("<!-- intelligence-export-theme -->", themeStartup(target));
     await mkdir(join(site, "assets"), { recursive: true });
     await writeFile(join(site, "assets/theme-preference.js"), themeInitializationScript, { flag: "wx" });
+    for (const asset of identity.files) {
+      const destination = join(site, asset.path); await mkdir(dirname(destination), { recursive: true });
+      await writeFile(destination, asset.content, { flag: "wx" });
+    }
     for (const route of routeInventory) {
       const destination = join(site, route.file); await mkdir(dirname(destination), { recursive: true });
-      if (route.path !== route.canonical_path) await writeFile(destination, redirect(target, route.canonical_path));
+      if (route.path !== route.canonical_path) await writeFile(destination, redirect(target, route.canonical_path, identityHead));
       else {
         const entry = intelligenceEndpointRoutes.find((item) => item.id === route.id);
         const title = entry?.title ?? "Organization Intelligence";
         const description = entry?.question ?? "Explore admitted public repository evidence and its canonical owners.";
         const markup = renderer.renderIntelligenceExport(route.path);
-        const html = template.replace("<!-- intelligence-export-head -->", head(title, description, `${target.origin}${mounted(target, route.path)}`))
+        const html = template.replace("<!-- intelligence-export-head -->", head(title, description, `${target.origin}${mounted(target, route.path)}`, identityHead))
           .replace('<div id="root"></div>', `<div id="root" data-intelligence-export-path="${escape(mounted(target, route.path))}">${markup}</div>`);
         requireInput(Buffer.byteLength(html) <= maximumFile); await writeFile(destination, html);
       }
     }
-    await writeFile(join(site, "404.html"), `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}<title>Intelligence route unavailable</title><meta name="robots" content="noindex,follow"></head><body><h1>Intelligence route unavailable</h1><p><a href="${escape(`${target.origin}${mounted(target, "/intelligence/")}`)}">Open Organization Intelligence</a>.</p></body></html>\n`);
+    await writeFile(join(site, "404.html"), `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${identityHead}<title>Intelligence route unavailable</title><meta name="robots" content="noindex,follow"></head><body><h1>Intelligence route unavailable</h1><p><a href="${escape(`${target.origin}${mounted(target, "/intelligence/")}`)}">Open Organization Intelligence</a>.</p></body></html>\n`);
     await writeFile(join(site, ".nojekyll"), "");
     const manifest = { schema: "egohygiene.website.organization-intelligence-export/v1", contract_version: version, visibility: "public",
       producer: { repository: "egohygiene/egohygiene.io", revision: producerRevision }, target, as_of: asOf,

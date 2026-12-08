@@ -191,9 +191,9 @@
     }
   },
   "map": {
-    "kicker": "Optional exploration",
+    "kicker": "Connected exploration",
     "heading": "Relationship map",
-    "description": "Explore the connections when you need the bigger picture. The same views and evidence remain reachable from the links above.",
+    "description": "Follow the admitted connections between views, repositories and evidence. Open a destination, inspect a node, or explore the text directories.",
     "bounded": "This map is bounded to 140 nodes and 320 links. The view directory and repository pages retain the remaining admitted context.",
     "unavailable": "No map source is admitted yet. Use the view and repository links above."
   },
@@ -276,5 +276,26 @@
     "coreUnavailable": "Core model evidence remains unavailable. Repository navigation above is independently sourced.",
     "resultStatus": "Reviewed roster search results",
     "declaredDestination": "Declared destination (text only):"
+  },
+  "visual": {
+    "kicker": "The ecosystem at a glance",
+    "heading": "See the landscape. Follow the evidence.",
+    "sources": "Inspect sources ↗",
+    "inputs": "Evidence landscape",
+    "inputScope": "Registered views, grouped by their admitted input state.",
+    "inputCount": "of {{total}} views have inputs",
+    "matrixLabel": "View input availability",
+    "inputLegend": "View counts by input state",
+    "destinations": "Dashboard destinations",
+    "destinationScope": "Dated records in the independent reviewed roster.",
+    "destinationChart": "Dashboard destinations in the reviewed navigation roster",
+    "reviewedRows": "reviewed rows",
+    "rosterClock": "Catalog observation:",
+    "openDirectory": "Explore repositories",
+    "noDirectory": "No reviewed directory is admitted. Dashboard coverage is unknown.",
+    "core": "Snapshot coverage",
+    "coreScope": "{{count}} represented public repositories; independent of the navigation roster.",
+    "inspectCore": "Inspect repository evidence",
+    "noCore": "Core repository evidence is unavailable. The navigation roster and per-view inputs above remain independent; missing input is not zero work or a health score."
   }
 }
