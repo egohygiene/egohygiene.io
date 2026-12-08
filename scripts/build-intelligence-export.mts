@@ -170,11 +170,12 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
   const producerRevision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: repositoryRoot, encoding: "utf8" }).trim();
   requireInput(/^[a-f0-9]{40}$/.test(producerRevision)
     && execFileSync("git", ["status", "--porcelain", "--untracked-files=all"], { cwd: repositoryRoot, encoding: "utf8" }).trim() === "");
-  const lock = object(decodeReviewJson(await readBounded(join(contractRoot, "reviews/input-lock.json"))));
-  const catalogPin = object(object(lock["sources"])["catalog"]);
-  const catalogRaw = await readBounded(join(contractRoot, "reviews", text(catalogPin["file"])));
-  requireInput(hash(catalogRaw) === catalogPin["sha256"]);
-  const catalog = object(decodeReviewJson(catalogRaw)); requireInput(Array.isArray(catalog["repositories"]));
+  // Current public visibility and historical review-model normalization are
+  // independent pins. Reuse the same native owner boundary as acquisition.
+  const catalog = closed(decodeReviewJson(execFileSync("python3", ["-I",
+    join(repositoryRoot, "scripts/intelligence_model_artifacts.py"), "public-scope"],
+    { cwd: repositoryRoot, timeout: 10000, maxBuffer: maximumFile })), ["admission", "repositories"]);
+  requireInput(Array.isArray(catalog["repositories"]));
   const publicRows = new Map<string, RecordValue>();
   for (const raw of catalog["repositories"]) if (raw && typeof raw === "object" && !Array.isArray(raw) && (raw as RecordValue)["visibility"] === "public") {
     const row = object(raw); publicRows.set(text(row["full_name"]), row);
@@ -229,7 +230,7 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     await writeFile(join(site, ".nojekyll"), "");
     const manifest = { schema: "egohygiene.website.organization-intelligence-export/v1", contract_version: version, visibility: "public",
       producer: { repository: "egohygiene/egohygiene.io", revision: producerRevision }, target, as_of: asOf,
-      scope: { kind: "organization", repositories: selectedNames, admission: { ...object(lock["admission"]), selected_sha256: hash(bytes(selected)) } },
+      scope: { kind: "organization", repositories: selectedNames, admission: { ...object(catalog["admission"]), selected_sha256: hash(bytes(selected)) } },
       models: { core: model("core"), audits: model("audits"), sanity: model("sanity") }, routes: routeInventory, files: await inventory(site), publication: "review-only" };
     await writeFile(join(output, "export-manifest.json"), bytes(manifest));
     if (selectionEvidence) {

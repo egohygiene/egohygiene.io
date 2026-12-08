@@ -113,5 +113,89 @@ class RetainedOwnerBoundary(unittest.TestCase):
                 SUBJECT.review_contract(capsule)
 
 
+class CurrentPublicScope(unittest.TestCase):
+    def capsule(self, root):
+        source = ROOT / "contracts/organization-intelligence/export/public-scope"
+        target = root / "public-scope"
+        shutil.copytree(source, target)
+        return target
+
+    def test_current_scope_is_native_public30_without_repinning_historical_reviews(self):
+        old = ROOT / "contracts/organization-intelligence/reviews/input-lock.json"
+        before = old.read_bytes()
+        with patch.object(SUBJECT.Provider, "capture", side_effect=AssertionError("no provider lookup")):
+            result = SUBJECT.public_scope()
+        self.assertEqual(len(result["repositories"]), 30)
+        names = {row["full_name"] for row in result["repositories"]}
+        self.assertTrue({"egohygiene/deckystream", "egohygiene/ethics"} <= names)
+        self.assertEqual(result["admission"]["artifact_sha256"],
+            "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201")
+        self.assertEqual(json.loads(before)["admission"]["artifact_sha256"],
+            "af9c7186ded0bb57b18741eaa5905314b96d6adb03736946c868e0fc4aa50b26")
+        self.assertEqual(old.read_bytes(), before)
+
+    def test_helper_cannot_self_reauthorize_changed_execution_bytes(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-") as directory:
+            capsule = self.capsule(Path(directory))
+            path = capsule / "tools/public_inventory.py"
+            path.write_text("raise RuntimeError('untrusted owner')\n")
+            lock = json.loads((capsule / "input-lock.json").read_bytes())
+            lock["files"]["tools/public_inventory.py"] = SUBJECT.digest(path.read_bytes())
+            (capsule / "input-lock.json").write_text(json.dumps(lock))
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+
+    def test_retained_helper_ignores_valid_bytecode_cache(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-cache-") as directory:
+            capsule = self.capsule(Path(directory))
+            source = capsule / "tools/public_inventory.py"
+            raw = source.read_bytes()
+            cache = Path(importlib.util.cache_from_source(str(source)))
+            cache.parent.mkdir()
+            cache.write_bytes(importlib.util.MAGIC_NUMBER + struct.pack(
+                "<III", 0, int(source.stat().st_mtime), len(raw)) + marshal.dumps(
+                compile("raise RuntimeError('unchecked cache')", str(source), "exec")))
+            loader = importlib.util.spec_from_file_location("ordinary_current_scope_cache", source)
+            with self.assertRaisesRegex(RuntimeError, "unchecked cache"):
+                loader.loader.exec_module(importlib.util.module_from_spec(loader))
+            self.assertEqual(len(SUBJECT.public_scope(capsule)["repositories"]), 30)
+
+    def test_retained_bytes_survive_source_replacement_after_checking(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-owner-swap-") as directory:
+            capsule = self.capsule(Path(directory))
+            source = capsule / "tools/public_inventory.py"
+            original = SUBJECT.read
+            def replace_after_read(path, maximum=SUBJECT.MAX_JSON):
+                raw = original(path, maximum)
+                if path == source:
+                    source.write_text("raise RuntimeError('reopened source')\n")
+                return raw
+            with patch.object(SUBJECT, "read", side_effect=replace_after_read):
+                self.assertEqual(len(SUBJECT.public_scope(capsule)["repositories"]), 30)
+
+    def test_wrong_catalog_bytes_and_protected_projection_fail_closed(self):
+        with tempfile.TemporaryDirectory(prefix="ri-current-scope-") as directory:
+            capsule = self.capsule(Path(directory))
+            catalog = capsule / "catalog/public-repositories.json"
+            original = catalog.read_bytes()
+            catalog.write_bytes(original + b" ")
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+            value = json.loads(original)
+            value["repositories"].append({"visibility": "private", "full_name": "protected-marker"})
+            catalog.write_bytes(SUBJECT.encoded(value))
+            lock = json.loads((capsule / "input-lock.json").read_bytes())
+            lock["files"]["catalog/public-repositories.json"] = SUBJECT.digest(catalog.read_bytes())
+            (capsule / "input-lock.json").write_bytes(SUBJECT.encoded(lock))
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.public_scope(capsule)
+
+    def test_cli_returns_only_the_same_public_scope(self):
+        command = [sys.executable, "-I", str(ROOT / "scripts/intelligence_model_artifacts.py"), "public-scope"]
+        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=10)
+        self.assertEqual(json.loads(result.stdout), SUBJECT.public_scope())
+        self.assertEqual(result.stderr, b"")
+
+
 if __name__ == "__main__":
     unittest.main()
