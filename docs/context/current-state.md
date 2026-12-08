@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fresh enriched model selection — 2026-12-08
+
+[The enriched selection](../../contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-08.json) adds actual fresh Audit/Sanity canary48077296449 to unchanged good Core and publication inputs. [Native/frontend admission](../development/reviews/intelligence-enriched-main-selection/verification.json) passes all3 models with original clocks and nonnull presentation identities. The prior Core-only selection and hosted proof remain dated and unchanged; enriched hosted export/companion and live publication are next. Review availability does not ratify architecture or establish a clean audit.
+
 ## Canonical-main fleet selection source — 2026-12-08
 
 [The selected main-fleet input](../../contracts/organization-intelligence/export/selections/canonical-main-fleet-2026-12-08.json) and [source verification](../development/reviews/intelligence-canonical-main-selection/verification.json) bind actual Relay48072047943/1 artifact16172267538 through the unchanged website model-export boundary. Native replay yields partial Core with1 actual Relay row and original13:34:35Z fleet clock; Audit/Sanity remain unselected under the existing age policy. Hosted export, companion receipt and new live publication remain the next separately verified steps. Prior dated source/publication records below are preserved.
