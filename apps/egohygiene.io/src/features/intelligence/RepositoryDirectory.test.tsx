@@ -8,12 +8,10 @@ import { RepositoryDirectory } from "./RepositoryDirectory";
 // Actual pinned public projection as a rendering fixture; native admission is
 // exercised separately by the Node consumer controls, outside jsdom/Vite URLs.
 vi.mock("./data", async () => {
-  const { default: payload } = await import(
-    "../../../../../contracts/organization-intelligence/directory/owner/docs/intelligence/repository-directory.json"
-  );
-  const { default: lock } = await import(
-    "../../../../../contracts/organization-intelligence/directory/input-lock.json"
-  );
+  const { default: payload } =
+    await import("../../../../../contracts/organization-intelligence/directory/owner/docs/intelligence/repository-directory.json");
+  const { default: lock } =
+    await import("../../../../../contracts/organization-intelligence/directory/input-lock.json");
   return {
     intelligenceData: {
       directory: {
@@ -79,7 +77,7 @@ it("searches the reviewed roster with URL context and an exact consumer-owned de
   );
   expect(screen.getByRole("link", { name: "egohygiene/empathy" })).toHaveAttribute(
     "href",
-    "https://egohygiene.github.io/empathy/intelligence/",
+    "https://egohygiene.github.io/empathy/intelligence/?entity=retained",
   );
   expect(screen.getByLabelText("URL context")).toHaveTextContent(
     "entity=retained&roster_q=empathy",
@@ -126,6 +124,26 @@ it("focuses an exact admitted return repository independently of missing Core an
   expect(document.querySelectorAll('[data-repository-focus="true"]')).toHaveLength(1);
   expect(document.querySelector(".oi-directory-group")).toHaveAttribute("open");
   expect(screen.getByLabelText("URL context")).toHaveTextContent("q=shared-search");
+});
+it("forwards common context only to admitted navigable dashboard roots", () => {
+  render(
+    <Page route="/intelligence/?repository=egohygiene%2Fidentity&q=shared-search&state=open&evidence=partial&entity=issue%3A42&graph=module-work&directory=unknown" />,
+  );
+  expect(screen.getByRole("link", { name: "egohygiene/identity" })).toHaveAttribute(
+    "href",
+    "https://identity.egohygiene.io/intelligence/?q=shared-search&state=open&evidence=partial&entity=issue%3A42",
+  );
+  cleanup();
+  render(
+    <Page route="/intelligence/?repository=egohygiene%2Fhygiene&q=shared-search&entity=keep" />,
+  );
+  expect(document.querySelector(".oi-directory-entry-heading > a")).toHaveAttribute(
+    "href",
+    "https://github.com/egohygiene/hygiene",
+  );
+  expect(document.querySelector('[data-endpoint-state="unavailable"]')).toHaveTextContent(
+    "HTTP 404",
+  );
 });
 it("an explicit roster query overrides a return hint and search clearing does not resurrect it", () => {
   render(

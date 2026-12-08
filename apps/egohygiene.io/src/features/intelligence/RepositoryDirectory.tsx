@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { useBrowserSnapshot } from "../../hooks/useBrowserSnapshot";
 import { intelligenceData } from "./data";
+import { intelligenceHrefWithContext } from "./publication";
 import type { DirectorySourceReference, RepositoryDirectoryEntry } from "./types";
 
 const states = ["publication-recorded", "source-declared", "unknown"] as const;
@@ -13,9 +14,11 @@ function sourceHref(source: DirectorySourceReference): string {
 function DirectoryEntry({
   entry,
   focused = false,
+  context,
 }: {
   readonly entry: RepositoryDirectoryEntry;
   readonly focused?: boolean;
+  readonly context?: URLSearchParams;
 }) {
   const { t } = useI18n();
   const { dashboard, source_observation: observation } = entry;
@@ -25,6 +28,9 @@ function DirectoryEntry({
     dashboard.url &&
     availability?.state !== "unavailable" &&
     (dashboard.link_state === "publication-recorded" || availability?.state === "reachable");
+  const destination = dashboardLink
+    ? intelligenceHrefWithContext(dashboard.url!, undefined, context)
+    : null;
   return (
     <li
       className="oi-directory-entry"
@@ -32,10 +38,7 @@ function DirectoryEntry({
       data-repository-focus={focused ? "true" : undefined}
     >
       <div className="oi-directory-entry-heading">
-        <a
-          href={dashboardLink ? (dashboard.url ?? entry.repository_url) : entry.repository_url}
-          aria-current={focused ? "true" : undefined}
-        >
+        <a href={destination ?? entry.repository_url} aria-current={focused ? "true" : undefined}>
           <bdi dir="auto">{focused ? <strong>{entry.repository}</strong> : entry.repository}</bdi>
         </a>
         <span className="oi-view-state">
@@ -236,6 +239,7 @@ export function RepositoryDirectory() {
                 key={entry.repository}
                 entry={entry}
                 focused={entry.repository === focused?.repository}
+                context={params}
               />
             ))}
           </ul>

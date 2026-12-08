@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { repositoryIntelligenceHref } from "../../apps/egohygiene.io/src/features/intelligence/publication.ts";
+import {
+  intelligenceHrefWithContext,
+  repositoryIntelligenceHref,
+} from "../../apps/egohygiene.io/src/features/intelligence/publication.ts";
 
 const destination = "https://egohygiene.github.io/alpha/intelligence/";
 const repository = (route = destination, state = "available") => ({
@@ -36,7 +39,18 @@ test("outbound publication links preserve only unambiguous common context withou
 });
 
 test("invalid or duplicate context is omitted independently of valid context", () => {
-  for (const value of ["", "x".repeat(513), "a\\b", "a\nb", "a\tb", "a\u0000b", "a\u007fb"]) {
+  for (const value of [
+    "",
+    "x".repeat(513),
+    "a\\b",
+    "a\nb",
+    "a\tb",
+    "a\u0000b",
+    "a\u007fb",
+    "%0A",
+    "%2f",
+    "%25",
+  ]) {
     for (const key of ["q", "state", "evidence", "entity"]) {
       const context = new URLSearchParams({ [key]: value });
       const url = new URL(
@@ -75,8 +89,22 @@ test("an explicit native entity wins while invalid explicit entities retain the 
     repositoryIntelligenceHref(repository(), "intelligence", "", inherited),
     destination,
   );
-  for (const entity of ["x".repeat(513), "a\\b", "a\nb", "a\u007fb"])
+  for (const entity of ["x".repeat(513), "a\\b", "a\nb", "a\u007fb", "%0A", "%2f", "%25"])
     assert.equal(repositoryIntelligenceHref(repository(), "now", entity, context), null);
+});
+
+test("the shared URL helper preserves native-compatible literal percent text but rejects residual escapes", () => {
+  const context = new URLSearchParams("q=100%25+complete&entity=issue%3Aalpha%2F42&state=%250A");
+  const href = intelligenceHrefWithContext(destination, undefined, context);
+  assert.deepEqual(
+    [...new URL(href).searchParams],
+    [
+      ["q", "100% complete"],
+      ["entity", "issue:alpha/42"],
+    ],
+  );
+  for (const [, value] of new URL(href).searchParams)
+    assert.equal(/%[a-f0-9]{2}/i.test(value), false);
 });
 
 test("context cannot turn unadmitted or unsafe publication routes into links", () => {
