@@ -10,7 +10,13 @@ function sourceHref(source: DirectorySourceReference): string {
   return `https://github.com/${source.repository}/blob/${source.revision}/${source.path}`;
 }
 
-function DirectoryEntry({ entry }: { readonly entry: RepositoryDirectoryEntry }) {
+function DirectoryEntry({
+  entry,
+  focused = false,
+}: {
+  readonly entry: RepositoryDirectoryEntry;
+  readonly focused?: boolean;
+}) {
   const { t } = useI18n();
   const { dashboard, source_observation: observation } = entry;
   const publication = dashboard.publication;
@@ -20,15 +26,25 @@ function DirectoryEntry({ entry }: { readonly entry: RepositoryDirectoryEntry })
     availability?.state !== "unavailable" &&
     (dashboard.link_state === "publication-recorded" || availability?.state === "reachable");
   return (
-    <li className="oi-directory-entry" data-link-state={dashboard.link_state}>
+    <li
+      className="oi-directory-entry"
+      data-link-state={dashboard.link_state}
+      data-repository-focus={focused ? "true" : undefined}
+    >
       <div className="oi-directory-entry-heading">
-        <a href={dashboardLink ? (dashboard.url ?? entry.repository_url) : entry.repository_url}>
-          <bdi dir="auto">{entry.repository}</bdi>
+        <a
+          href={dashboardLink ? (dashboard.url ?? entry.repository_url) : entry.repository_url}
+          aria-current={focused ? "true" : undefined}
+        >
+          <bdi dir="auto">{focused ? <strong>{entry.repository}</strong> : entry.repository}</bdi>
         </a>
         <span className="oi-view-state">
           {t(`intelligence.roster.states.${dashboard.link_state}`)}
         </span>
       </div>
+      {focused ? (
+        <p className="oi-directory-caption">{t("intelligence.roster.selectedRepository")}</p>
+      ) : null}
       {publication.state === "recorded" && publication.observed_at ? (
         <p className="oi-directory-caption">
           {t("intelligence.roster.recordedAt")}{" "}
@@ -117,23 +133,44 @@ export function RepositoryDirectory() {
   const [browserParams, setSearchParams] = useSearchParams();
   const browserReady = useBrowserSnapshot();
   const params = browserReady ? browserParams : new URLSearchParams();
-  const query = (params.get("q") ?? "").slice(0, 160);
-  const requested = params.get("directory") ?? "all";
-  const state = states.includes(requested as (typeof states)[number]) ? requested : "all";
   const directory = intelligenceData.directory;
   if (directory?.state !== "admitted" || !directory.source) return null;
+  // A return hint may select only a row that already passed public admission.
+  // It never creates a placeholder or echoes an unknown/protected identity.
+  const hints = params.getAll("repository");
+  const focused =
+    !params.has("roster_q") && hints.length === 1
+      ? directory.entries.find((entry) => entry.repository === hints[0])
+      : undefined;
+  const query = (params.get("roster_q") ?? focused?.repository ?? params.get("q") ?? "").slice(
+    0,
+    160,
+  );
+  const requested = params.get("directory") ?? "all";
+  const state = focused
+    ? "all"
+    : states.includes(requested as (typeof states)[number])
+      ? requested
+      : "all";
   const normalized = query.trim().normalize("NFKC").toLowerCase();
   const rows = directory.entries.filter(
     (entry) =>
-      (!normalized || entry.repository.normalize("NFKC").toLowerCase().includes(normalized)) &&
+      (focused
+        ? entry.repository === focused.repository
+        : !normalized || entry.repository.normalize("NFKC").toLowerCase().includes(normalized)) &&
       (state === "all" || state === entry.dashboard.link_state),
   );
   const filtering = Boolean(normalized || state !== "all");
   const source = directory.source;
   function filter(key: string, value: string) {
     const next = new URLSearchParams(params);
-    if (value && value !== "all") next.set(key, value);
+    next.delete("repository");
+    // Keep an explicit empty roster query when clearing. Otherwise a shared
+    // global q or a stale return hint could silently reapply the old selection.
+    if (key === "roster_q") next.set(key, value);
+    else if (value && value !== "all") next.set(key, value);
     else next.delete(key);
+    if (!next.has("roster_q")) next.set("roster_q", "");
     setSearchParams(next, { replace: true, preventScrollReset: true });
   }
   return (
@@ -158,7 +195,7 @@ export function RepositoryDirectory() {
             type="search"
             maxLength={160}
             value={query}
-            onChange={(event) => filter("q", event.target.value)}
+            onChange={(event) => filter("roster_q", event.target.value)}
           />
         </label>
         <label htmlFor="repository-roster-state">
@@ -195,7 +232,11 @@ export function RepositoryDirectory() {
         const list = (
           <ul className="oi-directory-list" key={linkState}>
             {entries.map((entry) => (
-              <DirectoryEntry key={entry.repository} entry={entry} />
+              <DirectoryEntry
+                key={entry.repository}
+                entry={entry}
+                focused={entry.repository === focused?.repository}
+              />
             ))}
           </ul>
         );

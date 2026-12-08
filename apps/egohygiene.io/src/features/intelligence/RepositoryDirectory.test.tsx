@@ -81,7 +81,9 @@ it("searches the reviewed roster with URL context and an exact consumer-owned de
     "href",
     "https://egohygiene.github.io/empathy/intelligence/",
   );
-  expect(screen.getByLabelText("URL context")).toHaveTextContent("entity=retained&q=empathy");
+  expect(screen.getByLabelText("URL context")).toHaveTextContent(
+    "entity=retained&roster_q=empathy",
+  );
 });
 it("shows dated endpoint results without promoting publication or linking observed404 destinations", () => {
   render(<Page />);
@@ -105,6 +107,76 @@ it("shows dated endpoint results without promoting publication or linking observ
   expect(screen.getAllByText(/HTTP 404/)).toHaveLength(2);
   expect(document.querySelectorAll('[data-link-state="publication-recorded"]')).toHaveLength(3);
   expect(screen.queryByText("Healthy")).not.toBeInTheDocument();
+});
+it("focuses an exact admitted return repository independently of missing Core and stale roster filters", () => {
+  render(
+    <Page route="/intelligence/?repository=egohygiene%2Fidentity&q=shared-search&directory=unknown" />,
+  );
+  expect(screen.getByRole("status", { name: "Reviewed roster search results" })).toHaveTextContent(
+    "Showing 1 of 30",
+  );
+  expect(screen.getByRole("searchbox", { name: "Search repositories" })).toHaveValue(
+    "egohygiene/identity",
+  );
+  expect(screen.getByRole("link", { name: "egohygiene/identity" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  expect(screen.getByText("Selected repository")).toBeInTheDocument();
+  expect(document.querySelectorAll('[data-repository-focus="true"]')).toHaveLength(1);
+  expect(document.querySelector(".oi-directory-group")).toHaveAttribute("open");
+  expect(screen.getByLabelText("URL context")).toHaveTextContent("q=shared-search");
+});
+it("an explicit roster query overrides a return hint and search clearing does not resurrect it", () => {
+  render(
+    <Page route="/intelligence/?repository=egohygiene%2Fidentity&q=shared-search&roster_q=optiflow" />,
+  );
+  expect(screen.getByRole("link", { name: "egohygiene/optiflow" })).toBeInTheDocument();
+  expect(document.querySelector('[data-repository-focus="true"]')).toBeNull();
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search repositories" }), {
+    target: { value: "" },
+  });
+  expect(screen.getByRole("status", { name: "Reviewed roster search results" })).toHaveTextContent(
+    "Showing 30 of 30",
+  );
+  expect(screen.getByLabelText("URL context")).toHaveTextContent("q=shared-search&roster_q=");
+  expect(screen.getByLabelText("URL context")).not.toHaveTextContent("repository=");
+  expect(screen.queryByText("Selected repository")).not.toBeInTheDocument();
+});
+it("editing a roster state clears implicit return focus and preserves global evidence context", () => {
+  render(
+    <Page route="/intelligence/?repository=egohygiene%2Foptiflow&q=shared-search&entity=keep" />,
+  );
+  fireEvent.change(screen.getByRole("combobox", { name: "Dashboard evidence" }), {
+    target: { value: "unknown" },
+  });
+  expect(screen.getByRole("status", { name: "Reviewed roster search results" })).toHaveTextContent(
+    "Showing 23 of 30",
+  );
+  expect(screen.getByRole("searchbox", { name: "Search repositories" })).toHaveValue("");
+  expect(screen.getByLabelText("URL context")).toHaveTextContent("q=shared-search&entity=keep");
+  expect(screen.getByLabelText("URL context")).not.toHaveTextContent("repository=");
+});
+it.each(["egohygiene/private-hidden", "egohygiene/iden", "egohygiene/IDENTITY"])(
+  "ignores unadmitted or inexact return hint %s without a placeholder",
+  (hint) => {
+    render(<Page route={`/intelligence/?repository=${encodeURIComponent(hint)}`} />);
+    expect(
+      screen.getByRole("status", { name: "Reviewed roster search results" }),
+    ).toHaveTextContent("Showing 30 of 30");
+    expect(screen.getByRole("searchbox", { name: "Search repositories" })).toHaveValue("");
+    expect(document.querySelector('[data-repository-focus="true"]')).toBeNull();
+    expect(screen.queryByText(hint)).not.toBeInTheDocument();
+  },
+);
+it("keeps the initial server/no-JavaScript roster baseline when a repository hint is present", () => {
+  const template = document.createElement("template");
+  template.innerHTML = renderToString(
+    <Page route="/intelligence/?repository=egohygiene%2Fidentity" />,
+  );
+  expect(template.content.querySelectorAll(".oi-directory-entry")).toHaveLength(30);
+  expect(template.content.querySelector('[data-repository-focus="true"]')).toBeNull();
+  expect(template.content.querySelectorAll(".oi-directory-group[open]")).toHaveLength(0);
 });
 it("opens matching unknown rows without inventing dashboard links or changing their publication state", () => {
   render(<Page />);

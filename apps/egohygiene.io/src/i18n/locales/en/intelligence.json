@@ -281,7 +281,8 @@
       "unavailable": "Endpoint unavailable at the recorded check",
       "unchecked": "Endpoint not checked"
     },
-    "endpointEvidence": "Endpoint observation evidence"
+    "endpointEvidence": "Endpoint observation evidence",
+    "selectedRepository": "Selected repository"
   },
   "visual": {
     "kicker": "The ecosystem at a glance",
