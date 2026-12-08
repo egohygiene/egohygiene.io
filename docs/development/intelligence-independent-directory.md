@@ -1,3 +1,40 @@
+# Current public directory refresh — 2026-12-08
+
+Refs [organization #15](https://github.com/egohygiene/.github/issues/15) and
+[website #27](https://github.com/egohygiene/egohygiene.io/issues/27).
+
+The current owner candidate `970cfa5f055edd640c37f5b7da9cb8f08bd0eb3b` refreshes
+the existing directory to reviewed public30, with exact current main-source
+inspections, three original-clock retained publication records, four source
+ declarations and23 unknown destinations. See the
+[capsule](../../contracts/organization-intelligence/directory/README.md).
+
+Optional transport observations make source-declared Identity and Optiflow
+reachable links without promoting their unknown publication. Hygiene and Civics
+retain their actual404 observations; their publication cause is not inferred.
+All other endpoints remain unchecked. Current catalog, source inspection,
+publication and model observations retain distinct clocks and scope.
+
+The loader admits the new directory through its own exact Hygiene catalog copy
+while historical Audit/Sanity review resources remain unchanged. Six-resource
+legacy capsules still admit. Every selected byte is retained before the native
+projector runs in a private snapshot, preventing original-source changes after
+verification from becoming executed code. The optional directory remains
+independent from Core, modules and findings, with sanitized isolated rejection.
+
+The parent batch owns fresh top-level public export admission and custom-host
+intake compatibility. This source checkpoint does not claim a new complete
+sealed/public artifact, provider run, live publication, whole-fleet model or
+parent-issue acceptance. The website still composes UI/export and `.github`
+still owns the reviewed Pages publisher.
+
+ADR not required: existing directory presentation and public input boundaries
+remain intact; the additive transport field and retained-byte execution repair
+change no semantic owner, registry, normalized model or publication authority.
+
+<details>
+<summary>Historical 28-row source and actual November14 delivery</summary>
+
 # Independent repository navigation
 
 Refs [website #27](https://github.com/egohygiene/egohygiene.io/issues/27),
@@ -127,3 +164,5 @@ unchanged. No new model collection or normalization occurred. Restore, full
 accessibility/fleet/privacy and broader website27/org27/41/42 acceptance remain
 open. This later documentation-only closeout is not the exported source and
 requires no new publication.
+
+</details>

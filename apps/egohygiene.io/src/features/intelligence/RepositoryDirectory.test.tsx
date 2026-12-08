@@ -88,16 +88,20 @@ it("shows dated endpoint results without promoting publication or linking observ
   expect(document.querySelectorAll('[data-endpoint-state="reachable"]')).toHaveLength(5);
   expect(document.querySelectorAll('[data-endpoint-state="unavailable"]')).toHaveLength(2);
   expect(document.querySelectorAll('[data-endpoint-state="unchecked"]')).toHaveLength(23);
+  const destination = (name: string) => {
+    const links = Array.from(document.querySelectorAll(".oi-directory-entry-heading > a")).filter(
+      (link) => link.textContent === `egohygiene/${name}`,
+    );
+    expect(links).toHaveLength(1);
+    return links[0];
+  };
   for (const name of ["identity", "optiflow"])
-    expect(screen.getByRole("link", { name: `egohygiene/${name}` })).toHaveAttribute(
+    expect(destination(name)).toHaveAttribute(
       "href",
       `https://${name}.egohygiene.io/intelligence/`,
     );
   for (const name of ["hygiene", "civics"])
-    expect(screen.getByRole("link", { name: `egohygiene/${name}` })).toHaveAttribute(
-      "href",
-      `https://github.com/egohygiene/${name}`,
-    );
+    expect(destination(name)).toHaveAttribute("href", `https://github.com/egohygiene/${name}`);
   expect(screen.getAllByText(/HTTP 404/)).toHaveLength(2);
   expect(document.querySelectorAll('[data-link-state="publication-recorded"]')).toHaveLength(3);
   expect(screen.queryByText("Healthy")).not.toBeInTheDocument();
