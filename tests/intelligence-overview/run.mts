@@ -380,6 +380,7 @@ try {
                 has: page.locator(".oi-directory-entry-heading").getByRole("link", {
                     name: row.repository,
                     exact: true,
+                    includeHidden: true,
                 }),
             });
             const availability = row.dashboard.availability;
