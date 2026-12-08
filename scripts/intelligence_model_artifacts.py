@@ -287,6 +287,11 @@ class Provider:
         require(instant(run.get("run_started_at"), provider=True) <= created
                 <= instant(run.get("updated_at"), provider=True) <= evaluated)
         require(instant(artifact.get("expires_at"), provider=True) > evaluated, "INPUT_STALE")
+        # A valid model cannot be newer than its producing artifact. Once the
+        # artifact itself exceeds the selected age policy, downloading it cannot
+        # make that model admissible. Preserve an honest stale state even when
+        # an old blob is no longer downloadable; do not infer a model clock.
+        require((evaluated - created).total_seconds() <= selected["maximum_age_seconds"], "INPUT_STALE")
         raw = self.capture(module, prefix + f"/actions/artifacts/{selected['artifact_id']}/zip", "archive.zip", MAX_ARCHIVE)
         require(digest(raw) == selected["archive_sha256"] and len(raw) == artifact["size_in_bytes"])
         return archive(raw, module), created, {"repository_id": repo.get("id"), "event_name": run.get("event")}

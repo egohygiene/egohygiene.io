@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import io
+import zipfile
 from unittest.mock import patch
 
 
@@ -218,6 +220,73 @@ class CurrentPublicScope(unittest.TestCase):
         result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=10)
         self.assertEqual(json.loads(result.stdout), SUBJECT.public_scope())
         self.assertEqual(result.stderr, b"")
+
+
+class ArtifactAgeBoundary(unittest.TestCase):
+    """Synthetic transport controls, not provider executions or model evidence."""
+    def fixture(self, *, branch="main"):
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+            output.writestr("fleet-artifact.json", b"{}")
+        raw = archive.getvalue()
+        selected = {"producer_repository": "egohygiene/relay", "producer_revision": "a" * 40,
+            "workflow_path": ".github/workflows/fixture.yml", "run_id": 1, "run_attempt": 1,
+            "artifact_id": 2, "artifact_name": "fixture", "archive_sha256": SUBJECT.digest(raw),
+            "maximum_age_seconds": 3600}
+        values = {
+            "repository.json": {"full_name": "egohygiene/relay", "private": False,
+                "visibility": "public", "default_branch": "main", "id": 3},
+            "run.json": {"id": 1, "run_attempt": 1, "head_sha": "a" * 40, "head_branch": branch,
+                "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
+                "path": selected["workflow_path"], "head_repository": {"full_name": "egohygiene/relay"},
+                "run_started_at": "2026-12-08T00:00:00Z", "updated_at": "2026-12-08T00:00:02Z"},
+            "artifact.json": {"id": 2, "name": "fixture", "expired": False,
+                "digest": "sha256:" + SUBJECT.digest(raw), "size_in_bytes": len(raw),
+                "workflow_run": {"id": 1, "head_sha": "a" * 40},
+                "created_at": "2026-12-08T00:00:01Z", "expires_at": "2026-12-10T00:00:00Z"},
+        }
+        return selected, {name: SUBJECT.encoded(value) for name, value in values.items()}, raw
+
+    def test_known_old_artifact_is_stale_before_downloading_any_blob(self):
+        selected, values, _raw = self.fixture()
+        calls = []
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            calls.append(name)
+            self.assertNotEqual(name, "archive.zip", "an already stale artifact must not require blob access")
+            return values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                with self.assertRaises(SUBJECT.SelectionError) as error:
+                    provider.acquire("core", selected, SUBJECT.instant("2026-12-08T01:00:02Z"))
+        self.assertEqual(error.exception.code, "INPUT_STALE")
+        self.assertEqual(calls, ["repository.json", "run.json", "artifact.json"])
+
+    def test_age_equality_keeps_the_existing_inclusive_policy(self):
+        selected, values, raw = self.fixture()
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            return raw if name == "archive.zip" else values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                files, created, identity = provider.acquire(
+                    "core", selected, SUBJECT.instant("2026-12-08T01:00:01Z"))
+        self.assertEqual(files, {"fleet-artifact.json": b"{}"})
+        self.assertEqual(created, SUBJECT.instant("2026-12-08T00:00:01Z"))
+        self.assertEqual(identity["repository_id"], 3)
+
+    def test_real_branch_rule_is_not_relaxed_by_artifact_or_freshness_options(self):
+        selected, values, _raw = self.fixture(branch="review-candidate")
+        calls = []
+        def capture(module, endpoint, name, maximum=SUBJECT.MAX_JSON):
+            calls.append(name)
+            return values[name]
+        with tempfile.TemporaryDirectory() as directory:
+            provider = SUBJECT.Provider(Path(directory))
+            with patch.object(provider, "capture", side_effect=capture):
+                with self.assertRaises(SUBJECT.SelectionError):
+                    provider.acquire("core", selected, SUBJECT.instant("2026-12-08T01:00:01Z"))
+        self.assertEqual(calls, ["repository.json", "run.json"])
 
 
 if __name__ == "__main__":
