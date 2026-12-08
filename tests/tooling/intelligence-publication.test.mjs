@@ -80,8 +80,8 @@ test("an explicit native entity wins while invalid explicit entities retain the 
   assert.deepEqual(
     [...url.searchParams],
     [
-      ["q", "alpha"],
       ["entity", "issue:alpha/42"],
+      ["q", "alpha"],
     ],
   );
   const inherited = new URLSearchParams("entity=organization-selection");
@@ -105,6 +105,29 @@ test("the shared URL helper preserves native-compatible literal percent text but
   );
   for (const [, value] of new URL(href).searchParams)
     assert.equal(/%[a-f0-9]{2}/i.test(value), false);
+});
+
+test("encoded aggregate context leaves room for native return fields and prioritizes explicit entity", () => {
+  const large = new URLSearchParams({ q: "☃".repeat(512), state: "open" });
+  const first = new URL(intelligenceHrefWithContext(destination, undefined, large));
+  assert.deepEqual([...first.searchParams], [["state", "open"]]);
+  assert.equal(intelligenceHrefWithContext(destination, "☃".repeat(512), large), null);
+  const combined = new URLSearchParams({
+    q: "x".repeat(512),
+    state: "open",
+    evidence: "y".repeat(512),
+    entity: "inherited",
+  });
+  const explicit = new URL(intelligenceHrefWithContext(destination, "☃".repeat(300), combined));
+  assert.equal(explicit.searchParams.get("entity"), "☃".repeat(300));
+  assert.equal(explicit.searchParams.get("q"), "x".repeat(512));
+  assert.equal(explicit.searchParams.get("evidence"), null);
+  const nativeReturn = new URLSearchParams({
+    repository: `${"a".repeat(510)}/a`,
+    view: "identity_intelligence",
+  });
+  for (const [key, value] of explicit.searchParams) nativeReturn.set(key, value);
+  assert.ok(nativeReturn.toString().length <= 4096);
 });
 
 test("context cannot turn unadmitted or unsafe publication routes into links", () => {

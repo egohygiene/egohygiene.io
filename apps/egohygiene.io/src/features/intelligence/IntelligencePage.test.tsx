@@ -167,7 +167,7 @@ it("Now links preserve common context and prefer the native item entity", () => 
     );
     expect(screen.getByRole("link", { name: "Selected native work" })).toHaveAttribute(
       "href",
-      "https://egohygiene.github.io/alpha/intelligence/now/?q=alpha&state=open&evidence=partial&entity=issue%3Aalpha%2F42",
+      "https://egohygiene.github.io/alpha/intelligence/now/?entity=issue%3Aalpha%2F42&q=alpha&state=open&evidence=partial",
     );
     const source = document.querySelector<HTMLAnchorElement>(".oi-item-source a");
     expect(source?.getAttribute("href")).toBe(

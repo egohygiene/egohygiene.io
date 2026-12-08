@@ -7,6 +7,13 @@ export function intelligenceHrefWithContext(
   entity?: string,
   context?: URLSearchParams,
 ): string | null {
+  // Reserve the native return's largest repository/view envelope within its 4096-byte query cap.
+  const returnEnvelope =
+    new URLSearchParams({
+      repository: `${"a".repeat(510)}/a`,
+      view: "identity_intelligence",
+    }).toString().length + 1;
+  const maximumQueryLength = 4096 - returnEnvelope;
   const validContext = (value: string) =>
     value.length <= 512 &&
     !hasAsciiControl(value) &&
@@ -16,15 +23,19 @@ export function intelligenceHrefWithContext(
     const url = new URL(destination);
     if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash)
       return null;
-    for (const key of ["q", "state", "evidence", "entity"] as const) {
-      const values = context?.getAll(key) ?? [];
-      const value = values[0];
-      if (values.length === 1 && value && validContext(value)) url.searchParams.set(key, value);
-    }
     if (entity !== undefined) {
       if (!validContext(entity)) return null;
       if (entity) url.searchParams.set("entity", entity);
-      else url.searchParams.delete("entity");
+      if (url.searchParams.toString().length > maximumQueryLength) return null;
+    }
+    for (const key of ["q", "state", "evidence", "entity"] as const) {
+      if (key === "entity" && entity !== undefined) continue;
+      const values = context?.getAll(key) ?? [];
+      const value = values[0];
+      if (values.length !== 1 || !value || !validContext(value)) continue;
+      const candidate = new URLSearchParams(url.searchParams);
+      candidate.set(key, value);
+      if (candidate.toString().length <= maximumQueryLength) url.search = candidate.toString();
     }
     return url.href;
   } catch {
