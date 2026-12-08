@@ -135,7 +135,7 @@
   --oi-state-color: var(--oi-quiet);
   min-inline-size: 0;
 }
-.oi-module-matrix a {
+.oi-overview .oi-module-matrix a {
   display: grid;
   align-content: start;
   justify-items: start;
@@ -153,7 +153,7 @@
     background-color 160ms ease,
     border-color 160ms ease;
 }
-.oi-module-matrix a:hover {
+.oi-overview .oi-module-matrix a:hover {
   border-color: var(--oi-state-color);
   background: color-mix(in srgb, var(--oi-state-color), transparent 87%);
 }
@@ -162,7 +162,7 @@
   font-weight: 600;
   line-height: 1.25;
 }
-.oi-module-matrix a > span:last-child {
+.oi-overview .oi-module-matrix a > span:last-child {
   font-size: 0.65rem;
   color: var(--color-muted);
   line-height: 1.25;
@@ -390,7 +390,7 @@
   .oi-module-matrix {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .oi-module-matrix a {
+  .oi-overview .oi-module-matrix a {
     min-block-size: 5.5rem;
     padding: 0.65rem;
   }
@@ -405,7 +405,7 @@
 @media (forced-colors: active) {
   .oi-chart-card,
   .oi-core-strip,
-  .oi-module-matrix a {
+  .oi-overview .oi-module-matrix a {
     border-color: CanvasText;
     background: Canvas;
   }
@@ -425,7 +425,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .oi-module-matrix a {
+  .oi-overview .oi-module-matrix a {
     transition: none;
   }
 }
