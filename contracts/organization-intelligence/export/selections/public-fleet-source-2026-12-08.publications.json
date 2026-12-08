@@ -1,0 +1,36 @@
+{
+  "publications": [
+    {
+      "configuration_url": "https://github.com/egohygiene/akashic/blob/37c05735a6b0bd05e2064dcb8fae1553777412ac/.github/workflows/pages.yml",
+      "evidence_url": "https://github.com/egohygiene/akashic/actions/runs/47635455146",
+      "generator_commit": "5de708368b42601e140c58f4ab8f305fe2dc5c82",
+      "intelligence_base_url": "https://akashic.egohygiene.io/intelligence/",
+      "observed_at": "2026-12-08T00:12:03Z",
+      "repository": "egohygiene/akashic",
+      "source_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "surfaces": [
+        "audits",
+        "compare",
+        "dashboard",
+        "decisions",
+        "dependencies",
+        "diagnostics",
+        "distribution",
+        "health",
+        "hygiene",
+        "identity_intelligence",
+        "intelligence",
+        "journey",
+        "now",
+        "releases",
+        "roadmap",
+        "sanity",
+        "search",
+        "work"
+      ],
+      "visibility": "public"
+    }
+  ],
+  "schema": "egohygiene.website.repository-publications/v1",
+  "visibility": "public"
+}
