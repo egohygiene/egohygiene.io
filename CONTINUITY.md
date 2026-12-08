@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T01:02:17.013917Z'
+  updated_at: '2026-12-08T01:15:14.198128Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -71,16 +71,19 @@ state:
   candidate:
     branch: feat/27-fleet-handoff-20261208
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egohygiene.io#171
+      url: https://github.com/egohygiene/egohygiene.io/pull/171
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T01:02:17.013917Z'
+    observed_at: '2026-12-08T01:15:14.198128Z'
     default_branch_revision: 3f88d0e886f603fad3621e6b8286a76839fbd3a5
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Main and unrelated store 169/170 were freshly observed. This source candidate has no new publication;
-      last live UI/export remains the dated November 14 handoff.
+    pull_request_state: open
+    notes: PR171 is open/draft at 31e and main remains 3f88 when freshly observed; this metadata-only follow-up preserves
+      source-qualified a40/c1ec. New-head CI is not assessed.
   parallel_changes:
   - provider: github
     id: egohygiene/egohygiene.io#169
@@ -99,7 +102,7 @@ state:
     url: https://github.com/egohygiene/.github/pull/80
 review:
   status: partial
-  reviewed_at: '2026-12-08T01:02:17.013917Z'
+  reviewed_at: '2026-12-08T01:15:14.198128Z'
   reviewed_by: Codex
   evidence:
   - command: Four Python exact-owner/private-state controls and 12 existing Node admission/schema cases
@@ -120,6 +123,12 @@ review:
     observed_at: '2026-12-08T01:02:17.013917Z'
     notes: Initial4032 custom-host/query anchors denied; existing null-publication selection passes without a policy
       bypass. No provider receipt/deployment authority.
+  - command: 'Exact-head 31e CI: validate 47959622219 and dependency-review 47959621934 failed-step/log inspection'
+    outcome: failed
+    observed_at: '2026-12-08T01:15:14.198128Z'
+    notes: 'Formatting 15 paths: one new receipt is corrected here; 14 other paths are byte-identical to base and
+      remain untouched. Dependency review is unsupported because of repository Dependency graph configuration. Browser
+      jobs skipped; CodeQL/analyze successful. No rerun/dispatch or gate/settings change.'
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -166,6 +175,8 @@ Four Python controls and 12 existing Node cases pass; actual public archive matc
 Core is a local native source candidate with manifest:null; no genuine new ordinary artifact/provider receipt exists. Current inventory 30, old directory 28, native Core 2 and singleton review scope remain distinct. Audit/Sanity keep November 13 frames and original partial/human states. The retained review archive expiresDecember 13; retain verified bytes for offline replay.
 
 Akashic is actually published. Its verified custom canonical record remains unchanged but unselected because the current native receiver denies custom-host/query anchors. Missing destination admission is not an unpublished claim. No profile was relaxed. Broad privacy/fleet/AT/device/performance, new deployed replacement/recovery and existing website type/budget/CI/store gates remain open.
+
+Exact-head 31e CI stops on 15 formatter paths (one new receipt corrected in this follow-up; 14 baseline files are byte-identical and untouched). Dependency review remains unsupported/configuration-blocked; CodeQL/analyze passed. Later browser steps skipped and new-head CI is not assessed.
 
 ## Next dependency-ready work
 

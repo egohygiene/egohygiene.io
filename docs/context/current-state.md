@@ -2,6 +2,8 @@
 
 ## Actual public-fleet source handoff — 2026-12-07 America/New_York
 
+Draft [#171](https://github.com/egohygiene/egohygiene.io/pull/171) remains open. Exact-head 31e CI stops at formatting: one new receipt is corrected in this metadata-only follow-up, while 14 byte-identical baseline paths remain untouched. Dependency review remains unsupported by repository configuration; CodeQL/analyze passed. No rerun, settings or gate change occurred; new-head CI is not assessed.
+
 The [bounded source qualification](../development/intelligence-public-fleet-source-handoff.md)
 now connects real Core with exact retained Audit/Sanity through existing export
 and `.github` native static/public admission. Producer a40fa42/manifest c1ec2ce

@@ -18,19 +18,13 @@
       "egohygiene/relay": {
         "represented_commit": "615d058df0ff5be4cd646230ef368ec13072c879",
         "state": "partial",
-        "observed_domains": [
-          "git",
-          "history"
-        ],
+        "observed_domains": ["git", "history"],
         "entities": 9
       },
       "egohygiene/akashic": {
         "represented_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
         "state": "stale",
-        "observed_domains": [
-          "issues",
-          "pull_requests"
-        ],
+        "observed_domains": ["issues", "pull_requests"],
         "entities": 233
       }
     },
@@ -59,11 +53,7 @@
     "core_presentation_sha256": "177825d6fb6aff2d95b510d9e94becea85b4577800c9f699864d9165699aae0c",
     "audits_presentation_sha256": "480c4f0fee01dc68ff215b6a52f5d7e5b7c2a71954d732d0285518ef5a80e240",
     "sanity_presentation_sha256": "ce1d3241f9e3a0eb923cf970ed6a7bd487407d481672ed42dcd2e29279eac5f7",
-    "models_admitted": [
-      "core",
-      "audits",
-      "sanity"
-    ],
+    "models_admitted": ["core", "audits", "sanity"],
     "navigation_rows": 28,
     "navigation_scope": "Historical independent directory, not refreshed inventory or Core coverage"
   },
@@ -82,10 +72,7 @@
     {
       "command": "Existing retained-model prepare against actual captured provider metadata and exact downloaded archive",
       "outcome": "passed",
-      "modules": [
-        "audits",
-        "sanity"
-      ],
+      "modules": ["audits", "sanity"],
       "source_frames_preserved": true
     },
     {
@@ -227,5 +214,16 @@
       "status": "Source-qualified",
       "evidence_or_gate": "New Core composed through existing interface while old Audit/Sanity frames/presentations stay exact"
     }
-  ]
+  ],
+  "hosted_ci_observation": {
+    "head": "31e131829ba3ee0065e3e21b399d5c21e5677fdf",
+    "validate": "failed at repository formatting: 15 paths, one new owned receipt and 14 byte-identical baseline paths; only owned receipt corrected in this follow-up",
+    "dependency_review": "failed: dependency review unsupported / Dependency graph configuration",
+    "codeql": "analyze and CodeQL successful",
+    "later_browser_steps": "skipped after formatting failure",
+    "scope": "One failed-step/log inspection per job; no manual dispatch/rerun, broader checks, baseline reformat or gate/settings change",
+    "validate_run_url": "https://github.com/egohygiene/egohygiene.io/actions/runs/47959622219",
+    "dependency_review_run_url": "https://github.com/egohygiene/egohygiene.io/actions/runs/47959621934",
+    "new_head_ci": "not assessed"
+  }
 }
