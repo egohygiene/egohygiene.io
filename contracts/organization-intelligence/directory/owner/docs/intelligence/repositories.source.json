@@ -1,151 +1,172 @@
 {
-  "limitations": [
-    "Only the exact reviewed public roster is in scope; no organization-wide total is asserted.",
-    "Source-declared destinations, builder calls and deployer code do not establish provider configuration, executed gates, deployed bytes or live publication.",
-    "Matching a Pages workflow and builder reference in one source file does not prove successful composition.",
-    "CNAME hostnames alone do not establish a URL scheme or base path.",
-    "Hygiene publication/site.json explicitly supplies its origin and absolute required routes; a separate base-path declaration was not found."
-  ],
-  "method": {
-    "canonical_mutations": "none",
-    "ci": "not-checked",
-    "consumer_code_execution": "none",
-    "publication": "not-checked",
-    "source": "anonymous-public-git-references-and-immutable-source-objects"
-  },
-  "observed_at": "2026-11-10T23:49:35Z",
+  "schema": "egohygiene.organization-home-repository-source-inventory/v1",
   "organization": "egohygiene",
+  "visibility": "public",
+  "observed_at": "2026-12-08T04:07:19Z",
+  "scope": {
+    "kind": "fixed-reviewed-public-roster",
+    "organization_total_claim": false,
+    "source_repository": "egohygiene/hygiene",
+    "source_revision": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+    "source_path": "catalog/public-repositories.json",
+    "source_sha256": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+    "catalog_observed_at": "2026-12-08T00:13:07Z"
+  },
+  "method": [
+    "Explicit reviewed public30 catalog; live public visibility checked before source tree/content lookup.",
+    "Read-only immutable main-source inspection, at most32 source entry/workflow/config files per repository; no consumer code execution.",
+    "Source declarations are not successful publication, current availability, normalized Core rows or model coverage."
+  ],
+  "limitations": [
+    "Source-only bounded inspection; no CI execution, private repository access, new hosting/approval or publication claim.",
+    "Each source observation retains its actual immutable revision and read clock."
+  ],
   "repositories": [
     {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/validate-label-contract.yml",
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:28Z",
-      "pages_workflows": [],
       "repo": "egohygiene/.github",
       "repository_id": 1196401336,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "ac2e4035173ed252d71d6655e723964ef93684df",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/.github/commit/ac2e4035173ed252d71d6655e723964ef93684df",
-        "repository": "https://github.com/egohygiene/.github"
-      },
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "d120a7f1550461ad4edcff84c8158e11f796f853",
+      "observed_at": "2026-12-08T04:03:45Z",
       "state": "source-inspected",
-      "visibility": "public"
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/.github",
+        "commit": "https://github.com/egohygiene/.github/commit/d120a7f1550461ad4edcff84c8158e11f796f853"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/organization-intelligence-pages.yml",
+          ".github/workflows/organization-intelligence-review.yml",
+          ".github/workflows/repository-intelligence-canary.yml",
+          ".github/workflows/validate-label-contract.yml",
+          "README.md",
+          "publication/organization-intelligence-selection.json"
+        ],
+        "source_sha256": {
+          ".github/workflows/organization-intelligence-pages.yml": "06e5d165306399367a6e01d80d270319a85dc4ab1d4cc0a6e9772f0732bb2727",
+          ".github/workflows/organization-intelligence-review.yml": "e55527ed925f93f70d749df3198eb62f008c9c65ae9522ccac3f716b52176b5b",
+          ".github/workflows/repository-intelligence-canary.yml": "d789756bfcd0654cecdc4cac24b4b61ce2789fbc00ef0faf7a009cb9c7781cf1",
+          ".github/workflows/validate-label-contract.yml": "de4a9fa458b131d2bd031066c210b0eb025bcd032e910afbeadf1662c03a752d",
+          "README.md": "5c97c9c8eb830a157e1d501151415f0132ad161a81db45df97267b8b909e3f2d",
+          "publication/organization-intelligence-selection.json": "1a1d18a87a7ac2b5dc586426c8d9255ec41d11a01c7185ae30f7d5c833f8e385"
+        },
+        "provider_metadata_sha256": "2e895186293d57441b72682daed0aa0b62c89fd087892657f12ca0b52243b4ad",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [
+        {
+          "path": ".github/workflows/organization-intelligence-pages.yml",
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
+          ]
+        }
+      ],
+      "repository_intelligence": {
+        "state": "pages-composition-source-declared",
+        "builders": [
+          {
+            "path": ".github/workflows/repository-intelligence-canary.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5d27be5ce1599df883e31f14cd894eb18622c18c"
+            ]
+          }
+        ],
+        "components": [
+          ".github/workflows/organization-intelligence-pages.yml"
+        ],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": "https://egohygiene.github.io",
+        "base_path": "/.github/",
+        "required_routes": [
+          "/intelligence/"
+        ],
+        "cname_domains": [],
+        "declarations": [
+          "publication/organization-intelligence-selection.json"
+        ],
+        "explicit_base_paths": [
+          "/.github/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
+      },
+      "gaps": []
     },
     {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
+      "repo": "egohygiene/aether",
+      "repository_id": 1315637692,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139",
+      "observed_at": "2026-12-08T04:03:46Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/aether",
+        "commit": "https://github.com/egohygiene/aether/commit/7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/pr-validation.yml",
           ".github/workflows/release-first-party-skills.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/pr-validation.yml": "367a82b9c7233da86c729eba1df47fbe8e7af1490082ead6daf01f5c980af21e",
+          ".github/workflows/release-first-party-skills.yml": "eddcddc3d5bba1b95aa45a7d8315e74a255c6079cd5c008ccfc69c8281d7e526",
+          "README.md": "66c2480006dd975de48869e7a1261baa2c0609812751a0722f9f725c0f31a66e"
+        },
+        "provider_metadata_sha256": "affebac63fe490709c6ca9ed4c2a70c057c655dca93df3add85eb25ec709fbc1",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:29Z",
       "pages_workflows": [],
-      "repo": "egohygiene/aether",
-      "repository_id": 1315637692,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "7ad20f3c73497ccc3aa9ee3b92d181b2436ef375",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/aether/commit/7ad20f3c73497ccc3aa9ee3b92d181b2436ef375",
-        "repository": "https://github.com/egohygiene/aether"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [],
-        "declarations": [
-          {
-            "base_path": "/",
-            "field": "CANONICAL_ORIGIN",
-            "host": "akashic.egohygiene.io",
-            "kind": "canonical-workflow-url",
-            "origin": "https://akashic.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "url": "https://akashic.egohygiene.io/"
-          },
-          {
-            "base_path": "/akashic/",
-            "field": "FALLBACK_ORIGIN",
-            "host": "egohygiene.github.io",
-            "kind": "fallback-workflow-url",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "url": "https://egohygiene.github.io/akashic/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://akashic.egohygiene.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/akashic",
+      "repository_id": 1320228396,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [],
+      "source_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "observed_at": "2026-12-08T04:03:46Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/akashic",
+        "commit": "https://github.com/egohygiene/akashic/commit/37c05735a6b0bd05e2064dcb8fae1553777412ac"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/awesome-lint.yml",
           ".github/workflows/freshness.yml",
@@ -155,402 +176,260 @@
           ".github/workflows/repository-intelligence-gates.yml",
           ".github/workflows/search-performance.yml",
           ".github/workflows/search-research.yml",
-          "README.md",
-          "package.json"
-        ]
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/awesome-lint.yml": "fd79172c87ebe97441b4ef1c0e08d3d804cc079b805664711e557d69db01b443",
+          ".github/workflows/freshness.yml": "d81ea1b3992f0b309687a1358008d4a9753ab70158c327d6379ff797c90f501a",
+          ".github/workflows/pages.yml": "d19761c33c859cd866d88aedb0568827b43d7d656f4a82fe4d33ccf270dccef6",
+          ".github/workflows/quality.yml": "b6daef72089255709dbefbff5b4c0bd8fddec513e8a1664dfc5386ad126857f7",
+          ".github/workflows/repository-intelligence-failure-evidence.yml": "a4aa0dedc523397801a97c5d66885a79501399ec1a9d120e114e0de0276902fe",
+          ".github/workflows/repository-intelligence-gates.yml": "6cd69218f0ad9d3cd76e98301f69ff25608351a20a651fb6f8144123bb831f59",
+          ".github/workflows/search-performance.yml": "19fdbbdf98a7f6856f4aa3b5cb50f472fbb56880e8ee9b6f908f6af5cbd156b3",
+          ".github/workflows/search-research.yml": "545a5c75ea98f9d50ad08860f4673f94c1c6c4216b858cd44371601c77108bf1",
+          "README.md": "9644dbcccba798b8c57e5828235e6fc846e6303d61ba0555989065ae06a7ad79"
+        },
+        "provider_metadata_sha256": "496390db40019fa5bc8fd265488dbc41e5671669b0d67338e395d5ac987c2c55",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:29Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/pages.yml",
-          "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
           ]
         }
       ],
-      "repo": "egohygiene/akashic",
-      "repository_id": 1320228396,
       "repository_intelligence": {
+        "state": "pages-composition-source-declared",
         "builders": [
           {
-            "action_path": ".github/workflows/repository-intelligence.yml",
-            "collectors": {
-              "collect-journey": true,
-              "search-attribution": true
-            },
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "intelligence-review",
-            "job_condition": "${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'rollback-v1.3' }}",
-            "name": "intelligence-review",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'rollback-v1.3' }}",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Generate current Repository Intelligence bundle",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'current'",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Rebuild current Repository Intelligence bundle",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'current'",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Generate fixed rollback Repository Intelligence bundle",
-            "pages_workflow_composition_declared": true,
-            "ref": "55587de4ff322931d401e964f5af0716633dd675",
-            "selection_context": "historical-rollback",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'rollback-v1.3'",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": ".github/workflows/repository-intelligence.yml",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "failure-evidence",
-            "job_condition": null,
-            "name": "failure-evidence",
-            "pages_workflow_composition_declared": false,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/repository-intelligence-failure-evidence.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/repository-intelligence-failure-evidence.yml"
+            "path": ".github/workflows/pages.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5de708368b42601e140c58f4ab8f305fe2dc5c82",
+              "egohygiene/relay/actions/repository-intelligence@5de708368b42601e140c58f4ab8f305fe2dc5c82",
+              "egohygiene/relay/actions/repository-intelligence@55587de4ff322931d401e964f5af0716633dd675"
+            ]
           }
         ],
         "components": [
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Capture consumer routes before composition",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'current'",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Capture public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'current' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ always() && (needs.intelligence-review.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-v1.3' && needs.intelligence-review.result == 'skipped')) }}",
-            "name": "Verify current composition provenance and non-clobber boundary",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "steps.identity.outputs.deployment-mode == 'current'",
-            "workflow_path": ".github/workflows/pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "finalize-deployment",
-            "job_condition": "${{ always() && github.event_name != 'pull_request' && needs.build.result == 'success' && needs.deploy.result != 'cancelled' && needs.deploy.result != 'skipped' }}",
-            "name": "Record separate consumer deployment receipt",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/akashic/blob/dc21c6a24506d748deb45f29ce54fc7e7bf69753/.github/workflows/pages.yml",
-            "step_condition": "${{ needs.build.outputs.deployment-mode == 'current' && steps.download_provenance.outcome == 'success' }}",
-            "workflow_path": ".github/workflows/pages.yml"
-          }
+          ".github/workflows/pages.yml"
         ],
-        "publication": "unknown",
-        "state": "pages-composition-source-declared"
+        "publication": "unknown"
       },
-      "source_commit": "dc21c6a24506d748deb45f29ce54fc7e7bf69753",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/akashic/commit/dc21c6a24506d748deb45f29ce54fc7e7bf69753",
-        "repository": "https://github.com/egohygiene/akashic"
+      "declared_pages": {
+        "origin": "https://akashic.egohygiene.io",
+        "base_path": "/",
+        "required_routes": [
+          "/intelligence/"
+        ],
+        "cname_domains": [],
+        "declarations": [
+          ".github/workflows/pages.yml"
+        ],
+        "explicit_base_paths": [
+          "/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": []
     },
     {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
+      "repo": "egohygiene/aniflow",
+      "repository_id": 1315637894,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "d5290bef8ec77901010ac9e69be541fc122c21ac",
+      "observed_at": "2026-12-08T04:03:48Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/aniflow",
+        "commit": "https://github.com/egohygiene/aniflow/commit/d5290bef8ec77901010ac9e69be541fc122c21ac"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/ci.yml",
           ".github/workflows/corpus.yml",
           ".github/workflows/release-candidate.yml",
           ".github/workflows/release-check.yml",
           ".github/workflows/release.yml",
+          ".github/workflows/workflow-lint.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "69eb3c7143c45d401abff3908bc81b0d56b7d985bba42c06498cc55507ebbbfb",
+          ".github/workflows/corpus.yml": "ff328918810326c8f7f29cd6a580444446ee1e6fb384a6b43a33d9753c4482e6",
+          ".github/workflows/release-candidate.yml": "a786fccf2ca4ccf46b4f1bf67c96bddf199a836eb94c0ca225b77ef594ffdbb2",
+          ".github/workflows/release-check.yml": "d1d18879bcd84479329e5ca1748f101af0f665ba5921c4e12da637cc54b8926e",
+          ".github/workflows/release.yml": "357299cc3cb8a568a38b2af8967529bee10ec660de8a5f8adb43e3c91c08596d",
+          ".github/workflows/workflow-lint.yml": "2185d6fe0a0d23c92e129bfb5985b4249bf2405337486ed624fd0f731dc29d3b",
+          "README.md": "d27f443cea895945a10d4a0e5e67a5a65f162a19e8454c704d96dadb8527e45a"
+        },
+        "provider_metadata_sha256": "543bf3dfb8cb057b360e79d7d8f3fa930581d5e6f8e6cb1e67ff67250735770b",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:28Z",
       "pages_workflows": [],
-      "repo": "egohygiene/aniflow",
-      "repository_id": 1315637894,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "8db708087f002aa6063c85faddb99bbc980ff732",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/aniflow/commit/8db708087f002aa6063c85faddb99bbc980ff732",
-        "repository": "https://github.com/egohygiene/aniflow"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [],
-        "declarations": [
-          {
-            "base_path": "/antidote/",
-            "field": "explicit-site-link",
-            "host": "egohygiene.github.io",
-            "kind": "readme-pages-link",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/antidote/blob/34f7653469002c8f19c9adc87d4bfdcecc0eda33/README.md",
-            "url": "https://egohygiene.github.io/antidote/"
-          },
-          {
-            "base_path": "/",
-            "field": "site.canonicalUrl/site.basePath",
-            "host": "antidote.egohygiene.io",
-            "kind": "local-primary-declaration",
-            "origin": "https://antidote.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/antidote/blob/34f7653469002c8f19c9adc87d4bfdcecc0eda33/publication/antidote-site.content.json",
-            "url": "https://antidote.egohygiene.io/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://antidote.egohygiene.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/antidote",
+      "repository_id": 1347532537,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "intelligence-pages-composition-not-declared-in-inspected-source"
-      ],
+      "source_commit": "34f7653469002c8f19c9adc87d4bfdcecc0eda33",
+      "observed_at": "2026-12-08T04:03:48Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/antidote",
+        "commit": "https://github.com/egohygiene/antidote/commit/34f7653469002c8f19c9adc87d4bfdcecc0eda33"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/mvp.yml",
           ".github/workflows/pages.yml",
           ".github/workflows/quality.yml",
           ".github/workflows/repository-intelligence.yml",
           ".github/workflows/research-paper.yml",
-          "README.md",
-          "package.json",
-          "publication/antidote-site.content.json"
-        ]
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/mvp.yml": "ff280ca3b67e72a69c4d0bb5d96f5a6048735987114050c8798f5122eb3a3e5b",
+          ".github/workflows/pages.yml": "0bf820a77e9f68832ad8378805c5930ada2dabccca37070f8c28939671f7b6f3",
+          ".github/workflows/quality.yml": "3e0cc06e4f9d92ee456030eda781975e8543a3e188687f48d63c65b8b44bec4b",
+          ".github/workflows/repository-intelligence.yml": "ca6ce77536b46b28a032abb7730b02d87793fe7766278abe4f3b529f365da67a",
+          ".github/workflows/research-paper.yml": "780d6f9891411f10f416fedb717dbdd40e8fa8ec8b525660199086ba91266439",
+          "README.md": "cd820685e035c0dc46ed84de3019d281fe05a2874f0db67552f702777f0d6cce"
+        },
+        "provider_metadata_sha256": "61d96c7e26aebd871d6719f2613e8c227b72c2af0f4fea1aff786cf21404aa9d",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:30Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/pages.yml",
-          "source_url": "https://github.com/egohygiene/antidote/blob/34f7653469002c8f19c9adc87d4bfdcecc0eda33/.github/workflows/pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
           ]
         }
       ],
-      "repo": "egohygiene/antidote",
-      "repository_id": 1347532537,
       "repository_intelligence": {
-        "builders": [
-          {
-            "action_path": ".github/workflows/repository-intelligence.yml",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "intelligence",
-            "job_condition": null,
-            "name": "intelligence",
-            "pages_workflow_composition_declared": false,
-            "ref": "46cf1d66a7e66ca5a35d2c99cbaed5ccfb67573f",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/antidote/blob/34f7653469002c8f19c9adc87d4bfdcecc0eda33/.github/workflows/repository-intelligence.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/repository-intelligence.yml"
-          }
-        ],
-        "components": [],
-        "publication": "unknown",
-        "state": "artifact-or-preview-source-declared"
-      },
-      "source_commit": "34f7653469002c8f19c9adc87d4bfdcecc0eda33",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/antidote/commit/34f7653469002c8f19c9adc87d4bfdcecc0eda33",
-        "repository": "https://github.com/egohygiene/antidote"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:30Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/athena",
-      "repository_id": 1315681605,
-      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "5c0221deab24a17b007c9aba8217b64fed2f04de",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/athena/commit/5c0221deab24a17b007c9aba8217b64fed2f04de",
-        "repository": "https://github.com/egohygiene/athena"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/athena",
+      "repository_id": 1315681605,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "5c0221deab24a17b007c9aba8217b64fed2f04de",
+      "observed_at": "2026-12-08T04:03:47Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/athena",
+        "commit": "https://github.com/egohygiene/athena/commit/5c0221deab24a17b007c9aba8217b64fed2f04de"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
+        "source_paths": [
+          "README.md"
+        ],
+        "source_sha256": {
+          "README.md": "ba60a48752863ff46614c3cb7097f8258dbad5a1b6c9df56cc9c160e00b825c2"
+        },
+        "provider_metadata_sha256": "efbc584578b8142c859eb610892a954b357b79b3013305fbd580faa72825147e",
+        "ci": "not-checked",
         "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/beacon",
+      "repository_id": 1315637921,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "1d53983ee1ed760d59802dcb472be4481710d507",
+      "observed_at": "2026-12-08T04:03:47Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/beacon",
+        "commit": "https://github.com/egohygiene/beacon/commit/1d53983ee1ed760d59802dcb472be4481710d507"
+      },
+      "inspection": {
+        "kind": "source-only",
         "source_paths": [
           ".github/workflows/core.yml",
           ".github/workflows/magazine.yml",
@@ -559,214 +438,269 @@
           ".github/workflows/research-paper.yml",
           ".github/workflows/technical-whitepaper.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/core.yml": "7ebe1aa89eecdbe215a9c713e2486c8a68d437904a1b74312af6813060afce41",
+          ".github/workflows/magazine.yml": "6da6b2b84ca4a34769e28cd43b5131b565b6603458abd4ca0384abca1bac8141",
+          ".github/workflows/nih-nimh-rpg.yml": "93be9293772bb385eb85bee071480a2261302ed7263a1e9f286d8c66036a600d",
+          ".github/workflows/publication-hub.yml": "6db19aa763c0d09d69030fefcc87485f01dce7728f5a899e0f047e95be906407",
+          ".github/workflows/research-paper.yml": "cf897a7bdcfaf71297025b3cf392c2d2fb03c3e48a231cf8dd1fb5e26e920caa",
+          ".github/workflows/technical-whitepaper.yml": "a73b186b47079be8dd2c5b2afcc0ed941e3fd809dca03ced6c1f4a52c9dbdaa5",
+          "README.md": "d341e3b7009d906b0fd0d34a52e660bd787d7b8e8606f622c88daa40c7dcc2c8"
+        },
+        "provider_metadata_sha256": "b49f9e8696f94ba63593cb5656deb27e981b237e5c63f3f54f0850dc235f4c8d",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:30Z",
       "pages_workflows": [],
-      "repo": "egohygiene/beacon",
-      "repository_id": 1315637921,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "1d53983ee1ed760d59802dcb472be4481710d507",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/beacon/commit/1d53983ee1ed760d59802dcb472be4481710d507",
-        "repository": "https://github.com/egohygiene/beacon"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [
-          {
-            "domain": "civics.egohygiene.io",
-            "path": "public/CNAME",
-            "source_url": "https://github.com/egohygiene/civics/blob/c95596afc206e38b3c5b1f80a3ccbae46326daa8/public/CNAME"
-          }
-        ],
-        "declarations": [
-          {
-            "base_path": "/",
-            "field": "explicit-site-link",
-            "host": "civics.egohygiene.io",
-            "kind": "readme-pages-link",
-            "origin": "https://civics.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/civics/blob/c95596afc206e38b3c5b1f80a3ccbae46326daa8/README.md",
-            "url": "https://civics.egohygiene.io"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://civics.egohygiene.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/civics",
+      "repository_id": 1344564036,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "bcd391f97b83eb24686ef888b83677932c152cf2",
+      "observed_at": "2026-12-08T04:03:48Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/civics",
+        "commit": "https://github.com/egohygiene/civics/commit/bcd391f97b83eb24686ef888b83677932c152cf2"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/pages.yml",
           ".github/workflows/quality.yml",
           ".github/workflows/refresh-civic-data.yml",
           "README.md",
-          "package.json",
-          "public/CNAME",
-          "vite.config.js"
-        ]
+          "public/CNAME"
+        ],
+        "source_sha256": {
+          ".github/workflows/pages.yml": "772a02fdd44fc14ccfea30b602ffb1858a8cd904063aa955eb1c620db650be81",
+          ".github/workflows/quality.yml": "3c3b7d47d71924dae1127dc59057091ddbcbdaa1279d50e773f8dd589b2936cc",
+          ".github/workflows/refresh-civic-data.yml": "9ab002c6a391ad9324dfc20e183d18652413d64e1a7e55fc27dc19a70826223e",
+          "README.md": "0486556c570c74f2546e4e0f860d8aeb38df027d602458ebb591d8c01207bd04",
+          "public/CNAME": "d8273098822d3e33afc0f2302531a9ba32a79509acdc4e91c301086e55ebeeac"
+        },
+        "provider_metadata_sha256": "338c74bb592a71a8251dccd554b52ce497ec0589c290219c22185bf77bed7a6b",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:30Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/pages.yml",
-          "source_url": "https://github.com/egohygiene/civics/blob/c95596afc206e38b3c5b1f80a3ccbae46326daa8/.github/workflows/pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
           ]
         }
       ],
-      "repo": "egohygiene/civics",
-      "repository_id": 1344564036,
       "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "c95596afc206e38b3c5b1f80a3ccbae46326daa8",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/civics/commit/c95596afc206e38b3c5b1f80a3ccbae46326daa8",
-        "repository": "https://github.com/egohygiene/civics"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [
+        "state": "pages-composition-source-declared",
+        "builders": [
           {
-            "domain": "egohygiene.io",
-            "path": "apps/egohygiene.io/public/CNAME",
-            "source_url": "https://github.com/egohygiene/egohygiene.io/blob/785aec3099b196cebe1e5d801297cb49258edc64/apps/egohygiene.io/public/CNAME"
+            "path": ".github/workflows/pages.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5d27be5ce1599df883e31f14cd894eb18622c18c"
+            ]
           }
+        ],
+        "components": [
+          ".github/workflows/pages.yml"
+        ],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": "https://civics.egohygiene.io",
+        "base_path": "/",
+        "required_routes": [
+          "/intelligence/"
+        ],
+        "cname_domains": [
+          "civics.egohygiene.io"
         ],
         "declarations": [
-          {
-            "base_path": "/",
-            "field": "homepage",
-            "host": "egohygiene.io",
-            "kind": "package-homepage",
-            "origin": "https://egohygiene.io",
-            "source_url": "https://github.com/egohygiene/egohygiene.io/blob/785aec3099b196cebe1e5d801297cb49258edc64/package.json",
-            "url": "https://egohygiene.io"
-          }
+          "public/CNAME"
         ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://egohygiene.io",
+        "explicit_base_paths": [
+          "/"
+        ],
         "provider_configuration": "not-checked",
-        "state": "source-declared"
+        "state": "source-declared",
+        "live_publication": "unknown"
       },
+      "gaps": []
+    },
+    {
+      "repo": "egohygiene/deckystream",
+      "repository_id": 1467389697,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "aaa8eec4f3b75202fb82e6e2ab8f9fbcb2405c2f",
+      "observed_at": "2026-12-08T04:03:50Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/deckystream",
+        "commit": "https://github.com/egohygiene/deckystream/commit/aaa8eec4f3b75202fb82e6e2ab8f9fbcb2405c2f"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/build.yml",
+          ".github/workflows/coverage.yml",
+          ".github/workflows/docs-preview.yml",
+          ".github/workflows/goreleaser.yml",
+          ".github/workflows/lint.yml",
+          ".github/workflows/release-proposal.yml",
+          ".github/workflows/release.yml",
+          ".github/workflows/steam-deck.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/build.yml": "8d9c52ca80535d2a278a9b473ca818d51c4132e0f3eed57c98de0930d7d54c34",
+          ".github/workflows/coverage.yml": "fe0bdc0d976e34c3102ccd4b6a08fc42c18d3cd0dfb1165bd2e5099ba1554b1c",
+          ".github/workflows/docs-preview.yml": "6c618a730f51f5b1ddfa98aada687626c0317345bdedcdf3af8b1e46c623e3e2",
+          ".github/workflows/goreleaser.yml": "a748717079f9cd5b4901fe3e4fdba3f00232b56b09fc4d64a770404db558f161",
+          ".github/workflows/lint.yml": "591f7d0e46d4f5d2b972aa3da27b44a41c8d98647d783a198e4eeb82396c799b",
+          ".github/workflows/release-proposal.yml": "7f117ac54c1c63918744401e8bdd3d71bd04397d321d986004933d030a987b42",
+          ".github/workflows/release.yml": "00f93d7716a40b6cc71e2aa8f2557d0f89d3f9ead1c91e778742450532baf362",
+          ".github/workflows/steam-deck.yml": "7a67889df7d112e0b86065b104fdc3ff5c771c21286d944f1b2ed6bb353984d8",
+          "README.md": "f788c234e47c3df75e64536dec5c33147d7f79b7642bd1e682bc568a01893eb6"
+        },
+        "provider_metadata_sha256": "f5f4f1c541d67fe7aeb6f88eed533bfb3cfe9c8927db1d9ea42e62e33a6bf589",
+        "ci": "not-checked",
         "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/egohygiene.io",
+      "repository_id": 1318535423,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "b84540e7d04702a33c18aa7ca8fc85ef801f6747",
+      "observed_at": "2026-12-08T04:03:49Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/egohygiene.io",
+        "commit": "https://github.com/egohygiene/egohygiene.io/commit/b84540e7d04702a33c18aa7ca8fc85ef801f6747"
+      },
+      "inspection": {
+        "kind": "source-only",
         "source_paths": [
           ".github/workflows/ci.yml",
           ".github/workflows/codeql.yml",
           ".github/workflows/dependency-review.yml",
           ".github/workflows/deploy.yml",
           ".github/workflows/intelligence-fleet-refresh.yml",
+          ".github/workflows/intelligence-model-artifacts-export.yml",
+          ".github/workflows/intelligence-static-export.yml",
           ".github/workflows/preview.yml",
           ".github/workflows/release.yml",
-          "README.md",
-          "apps/egohygiene.io/public/CNAME",
-          "apps/egohygiene.io/vite.config.ts",
-          "package.json",
-          "vite.config.ts"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:31Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/egohygiene.io",
-      "repository_id": 1318535423,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [
-          {
-            "action_path": "actions/repository-intelligence-fleet-artifact",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "fleet-artifact",
-            "job_condition": "github.repository == 'egohygiene/egohygiene.io' && github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'",
-            "name": "Acquire and retain the exact public fleet handoff",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/egohygiene.io/blob/785aec3099b196cebe1e5d801297cb49258edc64/.github/workflows/intelligence-fleet-refresh.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/intelligence-fleet-refresh.yml"
-          }
+          "README.md"
         ],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "source_sha256": {
+          ".github/workflows/ci.yml": "813b07fad35acd748094f741ea739168b509ebdd52f25ec1179967bffff22a95",
+          ".github/workflows/codeql.yml": "1b8e9cc29dcbbe0e0c3a3a5b773663f8c0dfb822d93b4af6a0d739bf987707f8",
+          ".github/workflows/dependency-review.yml": "5e8766b7a734d2c36c6cd20e9a8fed1e79f4f0ec5c43a1ea0a8376aa8a000d80",
+          ".github/workflows/deploy.yml": "9deb4695388e75bdde156f956fdd060c1b339a0ac31e0e0f6ab8ec7f7f13f5eb",
+          ".github/workflows/intelligence-fleet-refresh.yml": "c7e64d9e40856089a67662057c6f76f0d67942a354798323731f41cb97efd3de",
+          ".github/workflows/intelligence-model-artifacts-export.yml": "5cad1b27531fe17392b9c240873d222030c8a58f328c2a634e9575c5ed5df904",
+          ".github/workflows/intelligence-static-export.yml": "2967e97aee2ad2b593f100ff373a8e27f94d7262016b81c6d8e8b448627f437f",
+          ".github/workflows/preview.yml": "1e3e794f8239fb492df7a1dd195c8da61971f4869764e269e9931d493584046a",
+          ".github/workflows/release.yml": "f6343a5856a668dde6eb2a12f0c96354823e2ada37bb8a001113cfa3f9010677",
+          "README.md": "c1e469a7491f9a9dd9f897073dde5e0f84cae4797b33053e351d532002c3db1d"
+        },
+        "provider_metadata_sha256": "a55a090af864fc0bee41e30570041c2dcf71988d7f853b54f7fd3579d6025ecf",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "source_commit": "785aec3099b196cebe1e5d801297cb49258edc64",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/egohygiene.io/commit/785aec3099b196cebe1e5d801297cb49258edc64",
-        "repository": "https://github.com/egohygiene/egohygiene.io"
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/egolint",
+      "repository_id": 1315144197,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "89b5e586d02a522289144a3f02fbf0841314541c",
+      "observed_at": "2026-12-08T04:03:49Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/egolint",
+        "commit": "https://github.com/egohygiene/egolint/commit/89b5e586d02a522289144a3f02fbf0841314541c"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/ci.yml",
           ".github/workflows/dogfood.yml",
@@ -774,56 +708,60 @@
           ".github/workflows/javascript-architecture.yml",
           ".github/workflows/javascript-package-quality.yml",
           ".github/workflows/release.yml",
-          "README.md",
-          "package.json"
-        ]
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "6ee639161fbdebfffe682dc54a623aae977867da1ac7cbb801f5940f70d60961",
+          ".github/workflows/dogfood.yml": "b2259a425547afc0c93c94f93c25b18dcb84bc3b4c3b58bc92fac7f34794a788",
+          ".github/workflows/identity.yml": "c837d77edb133f43f3f45ac58897a687da6a08e70be66b2870f9ca1a3cd21e59",
+          ".github/workflows/javascript-architecture.yml": "10af18ff2dec4ad6b2ca14bff0611fdd6dcbd70455b0e3270a721e74d63d9942",
+          ".github/workflows/javascript-package-quality.yml": "f15423b9780baa7335e1762736a0eaa253abc4ed49521e6fa78f174910f37bae",
+          ".github/workflows/release.yml": "a21bcf8634e83b2cf7c4f97b6eabf095b5e78af66d74c2436d5ee0ce1c709342",
+          "README.md": "64f4cc2bf725d499cdca6a4e957037fd2baadacc18de6fae0e68d8115d0e1ada"
+        },
+        "provider_metadata_sha256": "928a1e28bb71e001d0f50f146c8026dd62c364f9eef75f73fbe0a7e6de5df0f1",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:31Z",
       "pages_workflows": [],
-      "repo": "egohygiene/egolint",
-      "repository_id": 1315144197,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "f14f7fd3ab0ce9e87c367352fcb3af11a32eda59",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/egolint/commit/f14f7fd3ab0ce9e87c367352fcb3af11a32eda59",
-        "repository": "https://github.com/egohygiene/egolint"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/empathy/",
-        "cname_domains": [],
-        "declarations": [
-          {
-            "base_path": "/empathy/",
-            "field": "CANONICAL_ORIGIN",
-            "host": "egohygiene.github.io",
-            "kind": "canonical-workflow-url",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "url": "https://egohygiene.github.io/empathy/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://egohygiene.github.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/empathy",
+      "repository_id": 1315637648,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [],
+      "source_commit": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+      "observed_at": "2026-12-08T04:03:50Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/empathy",
+        "commit": "https://github.com/egohygiene/empathy/commit/8d9857218236d6bb7065b8663aa5abe7abb8e63f"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/automation.yml",
           ".github/workflows/codeql.yml",
@@ -844,354 +782,372 @@
           ".github/workflows/repository-intelligence.yml",
           ".github/workflows/reusable-autofix.yml",
           ".github/workflows/reusable-flutter-build.yml",
-          "README.md",
-          "package.json"
-        ]
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/automation.yml": "b4a44a788666473087ae3683e317d36f039976d79203faa6d98b361a65f29018",
+          ".github/workflows/codeql.yml": "79c77dd3429e6690c90797c59a4783c5282e7f03c513beda38b3cbdfb33c1a8f",
+          ".github/workflows/commitlint.yml": "148c189d98bc119778a1a0e5e61e1c1a2c42ee30c919349efea755a1c62f9d75",
+          ".github/workflows/contributors.yml": "5822d2f306780c97df5fce1e3c50e2de8eae87ed603eadca9f0a308146412f9c",
+          ".github/workflows/copilot-setup-steps.yml": "a06490f005118a26f02ddfb781ced2dee0e2e7fbe953cafa766af3c726f5e4e8",
+          ".github/workflows/dependency-review.yml": "239cafa9caa00568a79f59e54911421b450de97faeda91ee810d352685a92d7f",
+          ".github/workflows/identity.yml": "5d97305a915b0bde208cfd470b6e0ca44ee3a3925e287fc5f10bbbaf78224d89",
+          ".github/workflows/lint-architecture.yml": "d4c8b5f12015ed5f54552df1f5c5f7b67c4d6d87d180f40945d5fa3618aa30b0",
+          ".github/workflows/megalinter-fix.yml": "34fb9135850c4d84ecb4d4e74a3209da378850273413287a930521fe9b5d737a",
+          ".github/workflows/megalinter.yml": "551b233d2919b30730d4abe553295f99bf7fc6e2acf511ba556a941045f6a0e4",
+          ".github/workflows/mindgarden-pages.yml": "de6f08fd7890d2862b0499e12c80384e987d694097e50b40c9bb6f6297f36d5d",
+          ".github/workflows/ossf-scorecard.yml": "eb9687fe602861138bd4b5d32e81f9144edb190cb8021f70e7ecb71f16263654",
+          ".github/workflows/osv-scan.yml": "f6086b0c14d6359b2dc3e5fa0d11795897950961e901f35cee909085a7fd21fd",
+          ".github/workflows/repository-intelligence-checks.yml": "6f1092d53c5fd9066ffa51bb82e932991f799e0c24cb0d971f35d2375eed9922",
+          ".github/workflows/repository-intelligence-failure.yml": "e7cf70b110da615c98668488144bddb69042398dcafbcba9ab6344f4a5fd8074",
+          ".github/workflows/repository-intelligence-gates.yml": "db37c100317723488d353920a09e1681ae7e93a64706b0cc925e5bc6ffd93dd8",
+          ".github/workflows/repository-intelligence.yml": "a6eea76634f9ccdd40f4d6a7a5b1b4764af6c4d5afbe1be6873a6e354dd1ca1b",
+          ".github/workflows/reusable-autofix.yml": "371ed14af5b03a63b6be3c8e8f84f9a059db78de7a42a3f45d353570cc2bb5f1",
+          ".github/workflows/reusable-flutter-build.yml": "c1e32df2c5e53b2344b8f783f73de4fae8e71c391dfa5aabb7ad29b35735eba1",
+          "README.md": "93c5fd624fec85260844cbca3b88957c0f8d06cd9bf9e0c3fdb7f0cc96198010"
+        },
+        "provider_metadata_sha256": "75e82d88f5f46f9102d5fc77d455e7e0ee5aea5b4657bccce96adcecbf9f2d0c",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:31Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/mindgarden-pages.yml",
-          "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch",
-            "workflow_run"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
           ]
         }
       ],
-      "repo": "egohygiene/empathy",
-      "repository_id": 1315637648,
       "repository_intelligence": {
+        "state": "pages-composition-source-declared",
         "builders": [
           {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": ".cache/mindgarden/site/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Generate repository intelligence dashboard",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'current'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
+            "path": ".github/workflows/mindgarden-pages.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5de708368b42601e140c58f4ab8f305fe2dc5c82",
+              "egohygiene/relay/actions/repository-intelligence@5de708368b42601e140c58f4ab8f305fe2dc5c82",
+              "egohygiene/relay/actions/repository-intelligence@b71b090406a3a9e4cd9f107e9d14a623bbecb127"
+            ]
           },
           {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": ".cache/mindgarden/site/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Rebuild identical Repository Intelligence inputs",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'current'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {},
-            "declared_output_directory": ".cache/mindgarden/site/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Generate historical Repository Intelligence dashboard",
-            "pages_workflow_composition_declared": true,
-            "ref": "b71b090406a3a9e4cd9f107e9d14a623bbecb127",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'rollback-v1.4'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": ".github/workflows/repository-intelligence.yml",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "reject-invalid-input",
-            "job_condition": null,
-            "name": "reject-invalid-input",
-            "pages_workflow_composition_declared": false,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/repository-intelligence-failure.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/repository-intelligence-failure.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": "${{ inputs.dashboard-output-root || '.cache/mindgarden/site/intelligence' }}",
-            "immutable": true,
-            "job": "generate",
-            "job_condition": null,
-            "name": "Generate intelligence artifacts and dashboard",
-            "pages_workflow_composition_declared": false,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/repository-intelligence.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/repository-intelligence.yml"
+            "path": ".github/workflows/repository-intelligence.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5de708368b42601e140c58f4ab8f305fe2dc5c82"
+            ]
           }
         ],
         "components": [
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Capture consumer routes before composition",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'current'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Capture public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'current' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch) }}",
-            "name": "Verify current provenance and Quartz non-clobber boundary",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "matrix.mode == 'current'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "finalize-deployment",
-            "job_condition": "${{ always() && needs.build.result == 'success' && needs.deploy.result != 'cancelled' && needs.deploy.result != 'skipped' && (((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) || (github.event_name == 'workflow_run' && (github.event.workflow_run.event != 'pull_request' && contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event) && contains(fromJSON('[\"MegaLinter\",\"OpenSSF Scorecard\",\"\ud83d\udd0d OSV Vulnerability Scan\"]'), github.event.workflow_run.name) && github.event.workflow_run.repository.full_name == github.repository && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == github.event.repository.default_branch))) }}",
-            "name": "Record current deployment receipt",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/mindgarden-pages.yml",
-            "step_condition": "needs.build.outputs.deployment-mode == 'current'",
-            "workflow_path": ".github/workflows/mindgarden-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "generate",
-            "job_condition": null,
-            "name": "Capture public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/empathy/blob/18d22e113e87c306b76d24873841249d41358c77/.github/workflows/repository-intelligence.yml",
-            "step_condition": "github.event_name == 'workflow_dispatch'",
-            "workflow_path": ".github/workflows/repository-intelligence.yml"
-          }
+          ".github/workflows/mindgarden-pages.yml"
         ],
-        "publication": "unknown",
-        "state": "pages-composition-source-declared"
+        "publication": "unknown"
       },
-      "source_commit": "18d22e113e87c306b76d24873841249d41358c77",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/empathy/commit/18d22e113e87c306b76d24873841249d41358c77",
-        "repository": "https://github.com/egohygiene/empathy"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:31Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/filament",
-      "repository_id": 1340174644,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "c3eb64b8087face7504e7571dc8396c19525649f",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/filament/commit/c3eb64b8087face7504e7571dc8396c19525649f",
-        "repository": "https://github.com/egohygiene/filament"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/ci.yml",
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:31Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/flow",
-      "repository_id": 1333207724,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "5ac9c4bf9004275a74f774c13ef4ac74b6a53529",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/flow/commit/5ac9c4bf9004275a74f774c13ef4ac74b6a53529",
-        "repository": "https://github.com/egohygiene/flow"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/validate.yml",
-          "README.md",
-          "package.json"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:31Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/holon",
-      "repository_id": 1315637967,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "934e559400336cbf1acac325c89754056e27e3f2",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/holon/commit/934e559400336cbf1acac325c89754056e27e3f2",
-        "repository": "https://github.com/egohygiene/holon"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
-      "declared_pages": {
-        "base_path": null,
+        "origin": "https://egohygiene.github.io",
+        "base_path": "/empathy/",
+        "required_routes": [
+          "/intelligence/"
+        ],
         "cname_domains": [],
         "declarations": [
+          ".github/workflows/mindgarden-pages.yml"
+        ],
+        "explicit_base_paths": [
+          "/empathy/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
+      },
+      "gaps": []
+    },
+    {
+      "repo": "egohygiene/ethics",
+      "repository_id": 1459424887,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "cf47181b0d243ec9933844b36246e9cd32a8e6cd",
+      "observed_at": "2026-12-08T04:03:50Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/ethics",
+        "commit": "https://github.com/egohygiene/ethics/commit/cf47181b0d243ec9933844b36246e9cd32a8e6cd"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/links.yml",
+          ".github/workflows/pages.yml",
+          ".github/workflows/quality.yml",
+          ".github/workflows/refresh-research.yml",
+          "README.md",
+          "public/CNAME"
+        ],
+        "source_sha256": {
+          ".github/workflows/links.yml": "10443eeaa673d90244ed5c3808b9bef52cdacd6f292465cbc3b69c76107a79e4",
+          ".github/workflows/pages.yml": "ba6913cfe3d321cdbada21424175a78c30863354f93dd7febd62e49c4c2c4b03",
+          ".github/workflows/quality.yml": "b03815356d9ec734a0ad6448125beceb218b8cd82e63d1f73d4f89cf2a758d19",
+          ".github/workflows/refresh-research.yml": "5bf14d8a874894a35099f22eceec4b1689c549250189a592c19a4b0face7c27f",
+          "README.md": "ce3b5f87ee2ef1eb989fcfe6f4ce03ee5054be16ab2927a96141fb6fe227aa60",
+          "public/CNAME": "a39d54d9d482ca0b35dcdff0c3ecf9fa5e4cb8f7db32c3539893bf5a35329afa"
+        },
+        "provider_metadata_sha256": "794a45b52f9048e04f44d3ce09e4226ff0dcde789d1b15f02d34eb50242653c1",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [
+        {
+          "path": ".github/workflows/pages.yml",
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
+          ]
+        }
+      ],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": "https://ethics.egohygiene.io",
+        "base_path": "/",
+        "required_routes": [],
+        "cname_domains": [
+          "ethics.egohygiene.io"
+        ],
+        "declarations": [
+          "public/CNAME"
+        ],
+        "explicit_base_paths": [
+          "/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/filament",
+      "repository_id": 1340174644,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "c3eb64b8087face7504e7571dc8396c19525649f",
+      "observed_at": "2026-12-08T04:03:50Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/filament",
+        "commit": "https://github.com/egohygiene/filament/commit/c3eb64b8087face7504e7571dc8396c19525649f"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          "README.md"
+        ],
+        "source_sha256": {
+          "README.md": "694b214be9e05ee62c8c8eb6679cfc0d8f22b5e0120fbe03bff4bcf76596faab"
+        },
+        "provider_metadata_sha256": "020232866df497b10d144a650a5a806ef752d20ad010c7dee04a2fb1b756c12e",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/flow",
+      "repository_id": 1333207724,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "f1c9e71e9b3db9c1ecb94eef913a5d65096bd8b9",
+      "observed_at": "2026-12-08T04:03:51Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/flow",
+        "commit": "https://github.com/egohygiene/flow/commit/f1c9e71e9b3db9c1ecb94eef913a5d65096bd8b9"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/workflow-lint.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "67fc4c4130755c3693a561d1ff895dd8d06986ebb10573efc9987a07f045fee6",
+          ".github/workflows/workflow-lint.yml": "d0ef26d5d98107ae138b5388e84abe9fd52c0feb94aa4b1445918c04742fd653",
+          "README.md": "243286f1a9ee355c3e2d6067e92511894d6e97c1bbdf17738ff3fe8992802eb9"
+        },
+        "provider_metadata_sha256": "099ca71abfb6b2d4d6229fbbdde794ae7063f48e2c815da505ac2812cfcef615",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/holon",
+      "repository_id": 1315637967,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "7de109e2da6f917d648330da9638f53cef65892a",
+      "observed_at": "2026-12-08T04:03:52Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/holon",
+        "commit": "https://github.com/egohygiene/holon/commit/7de109e2da6f917d648330da9638f53cef65892a"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/release-candidate.yml",
+          ".github/workflows/validate.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/release-candidate.yml": "0a46ce98dd11d905b9c8a399a22bb5051f5f1a5f2940ac5f48a7483c07b17bb4",
+          ".github/workflows/validate.yml": "95bf17d70907bfa4b4c85db4b48f1bd46ddc5c1fadd459e77556020d0d8f9c06",
+          "README.md": "6e442567b190aa1142aab6c2fc93c27d7cae5b906fa834e59399f76ded3f6aa8"
+        },
+        "provider_metadata_sha256": "23d80dbcb4c8d9947a9f7ba2ea0aa66eb6e0d79e365aa227bdff983c7bd9d8e1",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/hygiene",
+      "repository_id": 1315637988,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+      "observed_at": "2026-12-08T04:07:19Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/hygiene",
+        "commit": "https://github.com/egohygiene/hygiene/commit/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/publish-pages.yml",
+          ".github/workflows/release-policy.yml",
+          "README.md",
+          "publication/site.json",
+          "tools/publication.py"
+        ],
+        "source_sha256": {
+          ".github/workflows/publish-pages.yml": "92f039b79e7a9ac493055f18b1e41af78cb58c2cdf302aa9891f1da622822225",
+          ".github/workflows/release-policy.yml": "2d7922059856856380c90e7ea60ad624a6dcccf6670c41019a733d24ca04e4cf",
+          "README.md": "695bf5c9b07b44778b11d9f6390bdff34b96a0037f7334f469940da7ac0e791b",
+          "publication/site.json": "e70f724356dd090c3fa44b6a53cc239158e44c0b1633a8f94e808fcc9b3a0ed9",
+          "tools/publication.py": "b736b95ad6fb078fb67b1c6594256284a6435274931183cc476bafc30dad91f2"
+        },
+        "provider_metadata_sha256": "a910b0c0434b7a262407f9d8cf34e738fe433ea60f247acf75254007d2635574",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [
+        {
+          "path": ".github/workflows/publish-pages.yml",
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
+          ]
+        }
+      ],
+      "repository_intelligence": {
+        "state": "pages-composition-source-declared",
+        "builders": [
           {
-            "base_path": null,
-            "field": "origin",
-            "host": "hygiene.egohygiene.io",
-            "kind": "local-primary-declaration",
-            "origin": "https://hygiene.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/publication/site.json",
-            "url": "https://hygiene.egohygiene.io"
+            "path": ".github/workflows/publish-pages.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@981ddf4367c67fcd625e54321d95bab027f6c0f2"
+            ]
           }
         ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
+        "components": [
+          ".github/workflows/publish-pages.yml"
+        ],
+        "publication": "unknown"
+      },
+      "declared_pages": {
         "origin": "https://hygiene.egohygiene.io",
-        "provider_configuration": "not-checked",
+        "base_path": "/",
         "required_routes": [
           "/",
           "/intelligence/",
@@ -1199,184 +1155,34 @@
           "/decisions/",
           "/adr/"
         ],
-        "state": "source-declared"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/publish-pages.yml",
-          ".github/workflows/release-policy.yml",
-          "README.md",
-          "publication/site.json"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:32Z",
-      "pages_workflows": [
-        {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
-          "path": ".github/workflows/publish-pages.yml",
-          "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
-          ]
-        }
-      ],
-      "repo": "egohygiene/hygiene",
-      "repository_id": 1315637988,
-      "repository_intelligence": {
-        "builders": [
-          {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-adrs": "true",
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": "dist/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ needs.admission.outputs.ready == 'true' }}",
-            "name": "Collect and build through the shared strict pipeline",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-pages.yml"
-          }
+        "cname_domains": [],
+        "declarations": [
+          "publication/site.json",
+          "tools/publication.py"
         ],
-        "components": [
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ needs.admission.outputs.ready == 'true' }}",
-            "name": "Capture public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-            "step_condition": "github.repository == 'egohygiene/hygiene' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')",
-            "workflow_path": ".github/workflows/publish-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ needs.admission.outputs.ready == 'true' }}",
-            "name": "Capture the consumer route baseline",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "${{ needs.admission.outputs.ready == 'true' }}",
-            "name": "Verify preserved routes, aliases, source and complete bundle",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-pages.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "deploy",
-            "job_condition": "github.repository == 'egohygiene/hygiene' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')",
-            "name": "Reverify the shared composition at the deployment boundary",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/hygiene/blob/95f6ddb948e6b874f02510d586b89e99cc20e38e/.github/workflows/publish-pages.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-pages.yml"
-          }
+        "explicit_base_paths": [
+          "/"
         ],
-        "publication": "unknown",
-        "state": "pages-composition-source-declared"
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
       },
-      "source_commit": "95f6ddb948e6b874f02510d586b89e99cc20e38e",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/hygiene/commit/95f6ddb948e6b874f02510d586b89e99cc20e38e",
-        "repository": "https://github.com/egohygiene/hygiene"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": []
     },
     {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [
-          {
-            "domain": "identity.egohygiene.io",
-            "path": "publication/CNAME",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/publication/CNAME"
-          }
-        ],
-        "declarations": [
-          {
-            "base_path": "/",
-            "field": "CANONICAL_URL",
-            "host": "identity.egohygiene.io",
-            "kind": "canonical-workflow-url",
-            "origin": "https://identity.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "url": "https://identity.egohygiene.io/"
-          },
-          {
-            "base_path": "/",
-            "field": "explicit-site-link",
-            "host": "identity.egohygiene.io",
-            "kind": "readme-pages-link",
-            "origin": "https://identity.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/README.md",
-            "url": "https://identity.egohygiene.io/"
-          },
-          {
-            "base_path": "/",
-            "field": "canonicalUrl",
-            "host": "identity.egohygiene.io",
-            "kind": "local-primary-declaration",
-            "origin": "https://identity.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/publication/identity-brand-kit.config.json",
-            "url": "https://identity.egohygiene.io/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://identity.egohygiene.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/identity",
+      "repository_id": 1315637826,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [],
+      "source_commit": "3f77b1b045b05e702686ba3375024d6f0f76d375",
+      "observed_at": "2026-12-08T04:03:52Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/identity",
+        "commit": "https://github.com/egohygiene/identity/commit/3f77b1b045b05e702686ba3375024d6f0f76d375"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/decision-validation.yml",
           ".github/workflows/development-image.yml",
@@ -1386,376 +1192,297 @@
           ".github/workflows/release.yml",
           ".github/workflows/validate.yml",
           "README.md",
-          "publication/CNAME",
-          "publication/channel-registry.v1.json",
-          "publication/identity-brand-kit.config.json",
-          "publication/identity-experience.architecture.json",
-          "publication/identity-experience.content.json"
-        ]
+          "publication/identity-brand-kit.config.json"
+        ],
+        "source_sha256": {
+          ".github/workflows/decision-validation.yml": "4b490e6ee629afce4df22eb3d1aa11de55d17d0bcd88a73e4a371850043422e4",
+          ".github/workflows/development-image.yml": "9f32b34e61201151c08e5da32ce258a9b0ed3e4968f76c2a1b2a97ea074c043c",
+          ".github/workflows/identity-experience.yml": "7a5968888eb338cf8c804c211171bee63e33d0444417c6aa338b378ef98ea2a1",
+          ".github/workflows/publish-brand-kit.yml": "464dc25cc55ca8554f64a32f746bb1e6c34e9869dd1055943c9f7c2a56ba7be3",
+          ".github/workflows/reference-renderer.yml": "56e6ee46a725096cbe3270295ec3156d7dd4555f664281d062b2ad2120beb8d9",
+          ".github/workflows/release.yml": "9464bfdbfbdf258c06ced22749b638731e1d8085e864cdcf16a80106707a4daa",
+          ".github/workflows/validate.yml": "9538c77339296381e302f1e49d55f219ab86fc6722aefb4320bbbb9cb948b2fd",
+          "README.md": "63db8dbce8dd37f1cbcdbe9bb9ea9c79c3cfdff2b61d1fa8e51c2e43b647f553",
+          "publication/identity-brand-kit.config.json": "2562b379cea999d1b88fc0491e033ada08c10eae18504b4f8b3b5f7ade5e6f5b"
+        },
+        "provider_metadata_sha256": "775365cfe32305f131daa059e63d28ce44ab40d0092277abb6fda07129820dc8",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:33Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/publish-brand-kit.yml",
-          "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-          "triggers": [
-            "push",
-            "release",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
           ]
         }
       ],
-      "repo": "egohygiene/identity",
-      "repository_id": 1315637826,
       "repository_intelligence": {
+        "state": "pages-composition-source-declared",
         "builders": [
           {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-adrs": "true",
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": "renderer/dist/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": "github.event_name != 'release' || (!github.event.release.draft && !github.event.release.prerelease)",
-            "name": "Build validated Repository Intelligence from canonical ADRs",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
+            "path": ".github/workflows/publish-brand-kit.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@5d27be5ce1599df883e31f14cd894eb18622c18c"
+            ]
           }
         ],
         "components": [
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "github.event_name != 'release' || (!github.event.release.draft && !github.event.release.prerelease)",
-            "name": "Capture the unchanged Brand Kit before composition",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "github.event_name != 'release' || (!github.event.release.draft && !github.event.release.prerelease)",
-            "name": "Capture bounded public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": "steps.compare_selection.outputs.capture_enabled == 'true'",
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-compare-artifact",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "github.event_name != 'release' || (!github.event.release.draft && !github.event.release.prerelease)",
-            "name": "Retain the selected native pair and compose Compare in place",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": "steps.compare_selection.outputs.enabled == 'true'",
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": "github.event_name != 'release' || (!github.event.release.draft && !github.event.release.prerelease)",
-            "name": "Verify composed routes and byte-preserved Brand Kit",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "deploy",
-            "job_condition": null,
-            "name": "Revalidate downloaded composition before deployment",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          },
-          {
-            "action_path": "actions/repository-intelligence-deployment-provenance",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "deploy",
-            "job_condition": null,
-            "name": "Record the actual deployment result independently of live verification",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/identity/blob/401b2f1de298a171fbb5bf4ee6b510e0cf12c301/.github/workflows/publish-brand-kit.yml",
-            "step_condition": "always() && steps.download.outcome == 'success' && contains(fromJSON('[\"success\",\"failure\",\"cancelled\"]'), steps.deployment.outcome)",
-            "workflow_path": ".github/workflows/publish-brand-kit.yml"
-          }
+          ".github/workflows/publish-brand-kit.yml"
         ],
-        "publication": "unknown",
-        "state": "pages-composition-source-declared"
+        "publication": "unknown"
       },
-      "source_commit": "401b2f1de298a171fbb5bf4ee6b510e0cf12c301",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/identity/commit/401b2f1de298a171fbb5bf4ee6b510e0cf12c301",
-        "repository": "https://github.com/egohygiene/identity"
+      "declared_pages": {
+        "origin": "https://identity.egohygiene.io",
+        "base_path": "/",
+        "required_routes": [
+          "/intelligence/"
+        ],
+        "cname_domains": [],
+        "declarations": [
+          ".github/workflows/publish-brand-kit.yml"
+        ],
+        "explicit_base_paths": [
+          "/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": []
     },
     {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
+      "repo": "egohygiene/mantle",
+      "repository_id": 1320127077,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "dc6a6985e0da23cd026fb0b651372fe0e5116dd5",
+      "observed_at": "2026-12-08T04:03:52Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/mantle",
+        "commit": "https://github.com/egohygiene/mantle/commit/dc6a6985e0da23cd026fb0b651372fe0e5116dd5"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/hls.yml",
           ".github/workflows/identity.yml",
           ".github/workflows/release.yml",
           ".github/workflows/test.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/hls.yml": "74fc3d766a06cc792aec99677ad6bfbcbea442ef1ce5e9a695d7fec0422f279f",
+          ".github/workflows/identity.yml": "c837d77edb133f43f3f45ac58897a687da6a08e70be66b2870f9ca1a3cd21e59",
+          ".github/workflows/release.yml": "fae171213048f1303a1a32a66690860071ff97c7b6456b7fc6b538f3e1180024",
+          ".github/workflows/test.yml": "1e2c77b93da8743dd26b8e5e99521edb2f7c65af1c00d6d2c73f753f0225540d",
+          "README.md": "7a3890e739b58ff67d1ecefa7912250db72849910ef8758761148f7c85d2993a"
+        },
+        "provider_metadata_sha256": "b0a014022d4a4c24cacfef0fe60ba9f0426244651ea02f6853dc2ed1d700ae94",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:32Z",
       "pages_workflows": [],
-      "repo": "egohygiene/mantle",
-      "repository_id": 1320127077,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "0f54fa6e100c5b86af64aa383e41eed8c64e363a",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/mantle/commit/0f54fa6e100c5b86af64aa383e41eed8c64e363a",
-        "repository": "https://github.com/egohygiene/mantle"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/mindcap",
+      "repository_id": 1315637844,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "4c1b3e7436723fb87ca185a04e6c97855ef04725",
+      "observed_at": "2026-12-08T04:03:54Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/mindcap",
+        "commit": "https://github.com/egohygiene/mindcap/commit/4c1b3e7436723fb87ca185a04e6c97855ef04725"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/ci.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "d9c1d9fab6183a6619b4f3e6c6b9e1717ec4f19a5e9d18b6f66b485f502ad6a8",
+          "README.md": "632caaeeda298af17ac77926cb2f8962da2a8f8e0129c9e6dd79f849b11e648f"
+        },
+        "provider_metadata_sha256": "e7b44b19dc5e874aa1bc81b1e6956828b72e2f0cb52a3c57cae64c6146fdccbe",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:32Z",
       "pages_workflows": [],
-      "repo": "egohygiene/mindcap",
-      "repository_id": 1315637844,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "02d30d6eb19037b3f770aad3a12c598778b5ae22",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/mindcap/commit/02d30d6eb19037b3f770aad3a12c598778b5ae22",
-        "repository": "https://github.com/egohygiene/mindcap"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "intelligence-pages-composition-not-declared-in-inspected-source",
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source"
-      ],
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/mindgarden",
+      "repository_id": 1315637864,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "410e038a693e94568c2e4e1b4c14d5d08abd5232",
+      "observed_at": "2026-12-08T04:03:55Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/mindgarden",
+        "commit": "https://github.com/egohygiene/mindgarden/commit/410e038a693e94568c2e4e1b4c14d5d08abd5232"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/decisions-preview.yml",
           ".github/workflows/release-checks.yml",
           ".github/workflows/release.yml",
           ".github/workflows/test.yml",
           "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:33Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/mindgarden",
-      "repository_id": 1315637864,
-      "repository_intelligence": {
-        "builders": [
-          {
-            "action_path": ".github/workflows/repository-intelligence.yml",
-            "collectors": {
-              "collect-adrs": true
-            },
-            "declared_output_directory": ".cache/decisions-preview/intelligence",
-            "immutable": true,
-            "job": "preview",
-            "job_condition": null,
-            "name": "preview",
-            "pages_workflow_composition_declared": false,
-            "ref": "b4a88db20bc26f9ddefbee174baa8162cbe94ff2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/mindgarden/blob/7594921fb89097d9dae04f14e3ebc967055aa470/.github/workflows/decisions-preview.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/decisions-preview.yml"
-          }
         ],
+        "source_sha256": {
+          ".github/workflows/decisions-preview.yml": "bad0481ba36d4afab65fc0053b621981762f569516ecfc24c2f6bf2986354024",
+          ".github/workflows/release-checks.yml": "01f969f91b2150c56dd9ec8b38633cd014ee03707d7204a691043e805c6c35ce",
+          ".github/workflows/release.yml": "9ca02ae3a0cf22a0a1568b3e77320650baf020e5958e08d50c58f15d5eb9b970",
+          ".github/workflows/test.yml": "ea24537c644656fd7284ca63d6554f79036a5d13097f8abffb3cae7eef0f3791",
+          "README.md": "561a392fc84d506e7966f9c5aa0a42ccaa04392acbd9c9286089874661374eb8"
+        },
+        "provider_metadata_sha256": "dcb479a96d290141715778326882bda829875cd3111da8bbe629b2177727cca7",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "artifact-or-preview-source-declared"
+        "publication": "unknown"
       },
-      "source_commit": "7594921fb89097d9dae04f14e3ebc967055aa470",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/mindgarden/commit/7594921fb89097d9dae04f14e3ebc967055aa470",
-        "repository": "https://github.com/egohygiene/mindgarden"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/observatory",
+      "repository_id": 1325309565,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "485c12bc8d0f829b9bdbe7ca2bab194476876faa",
+      "observed_at": "2026-12-08T04:03:53Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/observatory",
+        "commit": "https://github.com/egohygiene/observatory/commit/485c12bc8d0f829b9bdbe7ca2bab194476876faa"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/ci.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "dabb3bd01f43646092f612365feb5031459344de5ca5640448e90364d2b57963",
+          "README.md": "559c55e5ba75c37ce73fa9b87fcab7fd9bc467d4098608e10db330bd62fcf66f"
+        },
+        "provider_metadata_sha256": "bc9843e21fafc515686bcf8da069d1eede5bd133e2771cb55bf7738c39f7fc55",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:33Z",
       "pages_workflows": [],
-      "repo": "egohygiene/observatory",
-      "repository_id": 1325309565,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "7f399a0b32a1abdd1283ef8bf06b8c3cda703636",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/observatory/commit/7f399a0b32a1abdd1283ef8bf06b8c3cda703636",
-        "repository": "https://github.com/egohygiene/observatory"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
+        "pages-origin-not-explicit",
         "pages-base-path-not-explicit",
-        "pages-origin-not-explicit"
-      ],
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/optiflow",
+      "repository_id": 1324450169,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "23f0c16936890f0b8a26c61dae7180040a59570c",
+      "observed_at": "2026-12-08T04:07:19Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/optiflow",
+        "commit": "https://github.com/egohygiene/optiflow/commit/23f0c16936890f0b8a26c61dae7180040a59570c"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/adversarial.yml",
           ".github/workflows/ci.yml",
@@ -1764,242 +1491,195 @@
           ".github/workflows/pages.yml",
           ".github/workflows/release.yml",
           ".github/workflows/security.yml",
-          "README.md"
-        ]
+          ".github/workflows/workflow-lint.yml",
+          "README.md",
+          "scripts/site/build.sh",
+          "web/landing/index.html",
+          "zensical.toml"
+        ],
+        "source_sha256": {
+          ".github/workflows/adversarial.yml": "9f11d5554a7520e2d0038fb6b42a762777cc3bf0291a1d09b93ae3613bccfcf9",
+          ".github/workflows/ci.yml": "5733a2003beac01dc68de82352e4cc271dc30d8a622735d9a35a62f1f1009480",
+          ".github/workflows/docs.yml": "190b81412be1e05c40a46cc8d6bb7b0e2b5592b347b18a373b8b96afece11fd4",
+          ".github/workflows/identity.yml": "e0f5f2a5ad992aea371f4ab56ae87b13dca67e2e8856bb71e69de1526883e649",
+          ".github/workflows/pages.yml": "2c3d5cd0188d3404180f0c4791b5b14588f39bfa37e7df11457db1573bac0b17",
+          ".github/workflows/release.yml": "9722a621976cf796684470685b34ebd0359c1ee78b73e35861ee082c705a56b7",
+          ".github/workflows/security.yml": "71b404647425adead62cc7048f945bdc8178672d10cebd5a3880ad2c1e27e9cf",
+          ".github/workflows/workflow-lint.yml": "d0ef26d5d98107ae138b5388e84abe9fd52c0feb94aa4b1445918c04742fd653",
+          "README.md": "649a84aa00c92b57a163846b6a561da733337f7b964ac6425b4f7b1dc0a20452",
+          "web/landing/index.html": "63eb65fbffb78a06d1271312dba2352e4269f0a03bc99fb33ed5a980868cfa77",
+          "scripts/site/build.sh": "02a5dd1f1e141db5b3167f337e9ee40ed04737497987eb1fd3f57b79996d6e2f",
+          "zensical.toml": "8ac1f14d4d876d0cec1b9faa1647be7c2d6cf086d7fcf171046dbaf4865c21a9"
+        },
+        "provider_metadata_sha256": "c06e5baa2f9686ebbfa05a95844eb6a7819820b9fed47cd395b4b6c60e583e24",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:33Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/pages.yml",
-          "source_url": "https://github.com/egohygiene/optiflow/blob/18dc494bffbb76c2872b3f5d64903bf8e4e7e510/.github/workflows/pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
           ]
         }
       ],
-      "repo": "egohygiene/optiflow",
-      "repository_id": 1324450169,
       "repository_intelligence": {
+        "state": "pages-composition-source-declared",
         "builders": [
           {
-            "action_path": "actions/repository-intelligence",
-            "collectors": {
-              "collect-journey": "true",
-              "search-attribution": "true"
-            },
-            "declared_output_directory": ".site/producers/intelligence",
-            "immutable": true,
-            "job": "build",
-            "job_condition": null,
-            "name": "Generate public repository intelligence",
-            "pages_workflow_composition_declared": true,
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "selection_context": "source-declared",
-            "source_url": "https://github.com/egohygiene/optiflow/blob/18dc494bffbb76c2872b3f5d64903bf8e4e7e510/.github/workflows/pages.yml",
-            "step_condition": null,
-            "workflow_path": ".github/workflows/pages.yml"
+            "path": ".github/workflows/pages.yml",
+            "uses": [
+              "egohygiene/relay/actions/repository-intelligence@99a08a75bf914a80ce966c9bc9b47a77c7e97d63"
+            ]
           }
         ],
         "components": [
-          {
-            "action_path": "actions/repository-intelligence-github-sources",
-            "collectors": {},
-            "declared_output_directory": null,
-            "immutable": true,
-            "job": "build",
-            "job_condition": null,
-            "name": "Capture public Work, Health and Releases sources",
-            "ref": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
-            "source_url": "https://github.com/egohygiene/optiflow/blob/18dc494bffbb76c2872b3f5d64903bf8e4e7e510/.github/workflows/pages.yml",
-            "step_condition": "github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
-            "workflow_path": ".github/workflows/pages.yml"
-          }
+          ".github/workflows/pages.yml"
         ],
-        "publication": "unknown",
-        "state": "pages-composition-source-declared"
+        "publication": "unknown"
       },
-      "source_commit": "18dc494bffbb76c2872b3f5d64903bf8e4e7e510",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/optiflow/commit/18dc494bffbb76c2872b3f5d64903bf8e4e7e510",
-        "repository": "https://github.com/egohygiene/optiflow"
+      "declared_pages": {
+        "origin": "https://optiflow.egohygiene.io",
+        "base_path": "/",
+        "required_routes": [
+          "/intelligence/"
+        ],
+        "cname_domains": [],
+        "declarations": [
+          "web/landing/index.html",
+          "scripts/site/build.sh"
+        ],
+        "explicit_base_paths": [
+          "/"
+        ],
+        "provider_configuration": "not-checked",
+        "state": "source-declared",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": []
     },
     {
-      "declared_pages": {
-        "base_path": null,
-        "cname_domains": [],
-        "declarations": [],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
-        "provider_configuration": "not-checked",
-        "state": "unknown"
-      },
-      "default_branch": "main",
-      "gaps": [
-        "pages-base-path-not-explicit",
-        "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/validate.yml",
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:34Z",
-      "pages_workflows": [],
       "repo": "egohygiene/pace",
       "repository_id": 1315637735,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "3ce6b20ba9b4018ef1c0e41685dbbad65b8bd5d8",
+      "observed_at": "2026-12-08T04:03:54Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/pace",
+        "commit": "https://github.com/egohygiene/pace/commit/3ce6b20ba9b4018ef1c0e41685dbbad65b8bd5d8"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/validate.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/validate.yml": "d2ce455f2f3da97c1b89aa03e6e2f78c41a033c7bc723cf511eafe899852e91c",
+          "README.md": "26f2c619a0a37a919c15d83d9c0c211721f04f6273b6b5d7173c5332296268ad"
+        },
+        "provider_metadata_sha256": "347204e5d59fec13b69852c5bfcb79725bd007568f36bef19dbe10615242d21b",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "76a28ee10fdf73e556beacda1893383e3d31cc36",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/pace/commit/76a28ee10fdf73e556beacda1893383e3d31cc36",
-        "repository": "https://github.com/egohygiene/pace"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/release.yml",
-          ".github/workflows/validate.yml",
-          "README.md"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:34Z",
-      "pages_workflows": [],
-      "repo": "egohygiene/realm",
-      "repository_id": 1315637781,
-      "repository_intelligence": {
-        "builders": [],
-        "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
-      },
-      "source_commit": "0a3bbdc379b54db07dc5103887af0dfe05f97a0a",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/realm/commit/0a3bbdc379b54db07dc5103887af0dfe05f97a0a",
-        "repository": "https://github.com/egohygiene/realm"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/",
-        "cname_domains": [
-          {
-            "domain": "reflector.egohygiene.io",
-            "path": "docs/CNAME",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/docs/CNAME"
-          }
-        ],
-        "declarations": [
-          {
-            "base_path": "/",
-            "field": "CANONICAL_URL",
-            "host": "reflector.egohygiene.io",
-            "kind": "canonical-workflow-url",
-            "origin": "https://reflector.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/.github/workflows/pages.yml",
-            "url": "https://reflector.egohygiene.io/"
-          },
-          {
-            "base_path": "/reflector/",
-            "field": "FALLBACK_URL",
-            "host": "egohygiene.github.io",
-            "kind": "fallback-workflow-url",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/.github/workflows/pages.yml",
-            "url": "https://egohygiene.github.io/reflector/"
-          },
-          {
-            "base_path": "/",
-            "field": "pages_url",
-            "host": "reflector.egohygiene.io",
-            "kind": "local-declaration",
-            "origin": "https://reflector.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/publication.json",
-            "url": "https://reflector.egohygiene.io/"
-          },
-          {
-            "base_path": "/",
-            "field": "explicit-site-link",
-            "host": "reflector.egohygiene.io",
-            "kind": "readme-pages-link",
-            "origin": "https://reflector.egohygiene.io",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/README.md",
-            "url": "https://reflector.egohygiene.io/"
-          },
-          {
-            "base_path": "/reflector/",
-            "field": "explicit-site-link",
-            "host": "egohygiene.github.io",
-            "kind": "readme-pages-link",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/README.md",
-            "url": "https://egohygiene.github.io/reflector/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://reflector.egohygiene.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/realm",
+      "repository_id": 1315637781,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "920b185e2ffe98f42319baa131b7130891869991",
+      "observed_at": "2026-12-08T04:03:55Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/realm",
+        "commit": "https://github.com/egohygiene/realm/commit/920b185e2ffe98f42319baa131b7130891869991"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/release.yml",
+          ".github/workflows/reproducibility-probe.yml",
+          ".github/workflows/validate.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/release.yml": "9ba96293e570c2b91ba68cee225f7b619f410d165d0226a3656476438e47cc7f",
+          ".github/workflows/reproducibility-probe.yml": "21403212e7e87508f27c5a532ca727a7d0638c4bf1e72371380f1c31cc78cbce",
+          ".github/workflows/validate.yml": "0f790dcb209005f4a134c8e5469d2857deb4c9a76f30674fc8a67597284c4633",
+          "README.md": "27d6eef518bfa4403ba1ec74ee734bc443fe0870490a7724a4169cbc6f9b1562"
+        },
+        "provider_metadata_sha256": "332d263aca558f11402b0474a1907e5c35becd675e815032349136d1c5dc99af",
+        "ci": "not-checked",
         "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
+      "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
+        "builders": [],
+        "components": [],
+        "publication": "unknown"
+      },
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
+      },
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
+    },
+    {
+      "repo": "egohygiene/reflector",
+      "repository_id": 1247115338,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "869ea05a8544d0b265a7fd39027a13611ceeb43b",
+      "observed_at": "2026-12-08T04:03:58Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/reflector",
+        "commit": "https://github.com/egohygiene/reflector/commit/869ea05a8544d0b265a7fd39027a13611ceeb43b"
+      },
+      "inspection": {
+        "kind": "source-only",
         "source_paths": [
           ".github/workflows/beacon-compatibility.yml",
           ".github/workflows/build-magazine.yml",
@@ -2007,6 +1687,7 @@
           ".github/workflows/bump-version.yml",
           ".github/workflows/commitlint.yml",
           ".github/workflows/copilot-setup-steps.yml",
+          ".github/workflows/local-validation.yml",
           ".github/workflows/pages.yml",
           ".github/workflows/paper-quality.yml",
           ".github/workflows/publication.yml",
@@ -2015,70 +1696,77 @@
           ".github/workflows/release-tag.yml",
           ".github/workflows/reuse.yml",
           ".github/workflows/synchronization.yml",
-          "README.md",
-          "docs/CNAME",
-          "docs/_config.yml",
-          "publication.json"
-        ]
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/beacon-compatibility.yml": "ea2a4f83a17aa7520f18b883e77fa7fa68edfb933c7983a0b05e6a67ce703d91",
+          ".github/workflows/build-magazine.yml": "6d9ebb462b04ee2306306305ce310dd05eb16e5f75a193d26bef424d67e34eca",
+          ".github/workflows/build-paper.yml": "1beea7129280eec9838dedde34762a29dc3b894593c8e79a205cae43433c3611",
+          ".github/workflows/bump-version.yml": "03a9d4613397b98e314044ce3e032ec25101745e0faf3bbe06323f36fe3e84cb",
+          ".github/workflows/commitlint.yml": "72da750d98d1b7fe1664804a492265de2f96f119b1a55b63dc8440e8b2bbe871",
+          ".github/workflows/copilot-setup-steps.yml": "b4f94bd780a2b1e7736abf482a16ff40bf8c3e90f460f3725b76d8945ac915aa",
+          ".github/workflows/local-validation.yml": "524f1f670dbc2a79d1d844113fdc28e0e295b12e40c7fbc88d4ad4e5d993b670",
+          ".github/workflows/pages.yml": "ea48bafee5e4015492039a27c2802b345447b015f682c1d6a97509d4a2e45652",
+          ".github/workflows/paper-quality.yml": "4c156f5ad90551064b836968afe29a02d6fc442475436d71125d37eeba2566c2",
+          ".github/workflows/publication.yml": "d02035fe236cc607112b06a5b50d11f44b853360a804747fa7286eb8dced0cf4",
+          ".github/workflows/release-paper.yml": "40c4585c3d2b4cb5666d227c8f44824a9a9233830556ed23c6f1281c3fedf274",
+          ".github/workflows/release-please.yml": "130a76f3e79e2e4016f7dbdda06913c0366dbf349f0df61d2ec0461cd6732051",
+          ".github/workflows/release-tag.yml": "aedbdb0b04bc6ebe7fb3583da22edc0ee8f8668b5d343905490798bf814e6910",
+          ".github/workflows/reuse.yml": "8ced89ec13019f26526d605215174c080e1763da772dcd4c603385875e297f8d",
+          ".github/workflows/synchronization.yml": "1fdad6a7bd0b17c414f74662a434d74ae6a882c91780ffd56fc1e0a4af921388",
+          "README.md": "e134a1c5f85f6e6824e6cb38b7f186eb1dd9eaa140f89d168c85e81a9ba167eb"
+        },
+        "provider_metadata_sha256": "c1ae8aaf5d932aa8d17dacd1738225b76ec17f7c64827f502d1253f4173691bd",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:34Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/pages.yml",
-          "source_url": "https://github.com/egohygiene/reflector/blob/dfca10718f4cca20cc126d689d1fd70d29c27a02/.github/workflows/pages.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
           ]
         }
       ],
-      "repo": "egohygiene/reflector",
-      "repository_id": 1247115338,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "dfca10718f4cca20cc126d689d1fd70d29c27a02",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/reflector/commit/dfca10718f4cca20cc126d689d1fd70d29c27a02",
-        "repository": "https://github.com/egohygiene/reflector"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "only-reusable-pages-library-source",
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/relay",
+      "repository_id": 1321918958,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "5af71bda51fd5ae72996b591f7a460c966f462d2",
+      "observed_at": "2026-12-08T04:03:55Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/relay",
+        "commit": "https://github.com/egohygiene/relay/commit/5af71bda51fd5ae72996b591f7a460c966f462d2"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/artifact-budget.yml",
           ".github/workflows/automerge-dependabot.yml",
@@ -2101,93 +1789,83 @@
           ".github/workflows/repository-journal-copilot.yml",
           ".github/workflows/repository-journal-dogfood.yml",
           ".github/workflows/repository-journal.yml",
-          ".github/workflows/semantic-release.yml",
-          ".github/workflows/stale-pull-requests.yml",
-          ".github/workflows/validate.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/artifact-budget.yml": "0520a076e49fac1fa0b9b4acbd27c36360c892501033fcba398a2128e4af5128",
+          ".github/workflows/automerge-dependabot.yml": "be8106b13ce78fd17910b7bdba3900b72c594421fe38f06a17dd97de13041b72",
+          ".github/workflows/continuity-preflight-dogfood.yml": "d66682be0d4b1df3c3c42fef17148e120e30c9c061ef56243fd0b2111999d322",
+          ".github/workflows/continuity-preflight.yml": "d788c06681012cb3b5db7109dab63795f34f426a8c800ca542bafaba0f26225a",
+          ".github/workflows/dependency-review.yml": "25a9e445c8ed150015ace0d10fa6f3afe4fca4ce1d5a295c7ea508d94fca0e22",
+          ".github/workflows/label-sync-apply.yml": "d601e8050642faf147235fceeeb898494dd965ccce20aeb06ff77c4d9fb77316",
+          ".github/workflows/label-sync-plan.yml": "4ae48bb6e040f2dc798cc7b0d6bdf83582ff1ff300b2fe5a4fc02fcb1cbc9a65",
+          ".github/workflows/publication-pages.yml": "1fc8ee8bb562f173813b22f0b426b0ab64f2a754bcf761a0113ef70a72602737",
+          ".github/workflows/publication-review.yml": "f6bbb42d771e3688450e7145a55bd44972df4089b2ffc0d6be984e4f4a5b0458",
+          ".github/workflows/pull-request-label-apply.yml": "fbdcf3b06103d975b319ae4bf70a90125ca572b68da0a87900e80519ed77bfc3",
+          ".github/workflows/pull-request-label-plan.yml": "004985c9841d7bc699ddaf0418889a4435758ccc2e35f6fc5e990fb77aaa630e",
+          ".github/workflows/release-artifact.yml": "c260534dff4d953fc4dd8085f15ac11465ca824b144c0829d10014715b593829",
+          ".github/workflows/release-prepare.yml": "72cf42f9bbbc87b458f64916cc7bccb849e5ba741b86c7d5dd4c968bafecec64",
+          ".github/workflows/release.yml": "ee23d809f92fdaf1518690340912148f45b4e997ff255d37459aa1494b28b9b1",
+          ".github/workflows/repository-architecture-dogfood.yml": "188997f0d55774579626d3a9a508ee776cce0fe3463817ab8939db53479dd975",
+          ".github/workflows/repository-architecture-validation.yml": "53fd213eb42e9fef829f4547238ee54ed37a20c945792662466aa0b4a4602314",
+          ".github/workflows/repository-intelligence-captures.yml": "527ad186143d5b35e046b25da2f90779bcc917148e5a947c620389ca26bb7125",
+          ".github/workflows/repository-intelligence.yml": "4bb37c581694f7396232d3eba42a8b55bf73d463b2b49acc382542d47d2c7b35",
+          ".github/workflows/repository-journal-copilot.yml": "44e367d009e150b44f92f5f42f26ad44f2a69211d820d1fa434eddad114601e7",
+          ".github/workflows/repository-journal-dogfood.yml": "639b157701562bc8615eaa6369a279efcb2f39a08cf644635805c7334dcffb79",
+          ".github/workflows/repository-journal.yml": "fd514c0d6df569f6ce6e7433dde721c7977d73f2ed23a29d17a430ee5fd22346",
+          "README.md": "7798b77e1c16180fece8e35573aaf0a293c69202e7e580a5a95a72977c217b73"
+        },
+        "provider_metadata_sha256": "41d17caa440c7540e9ba6fd0e607b6c3effd0eed229da7cda0fb873987ad7ec6",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:34Z",
       "pages_workflows": [
         {
-          "caller_mode": "reusable-library",
-          "components": [
-            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
-            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128",
-            "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/publication-pages.yml",
-          "source_url": "https://github.com/egohygiene/relay/blob/73f750ef9dd1782b20d280b4c555aacd92ee5f4e/.github/workflows/publication-pages.yml",
-          "triggers": [
-            "workflow_call"
+          "uses": [
+            "actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d",
+            "actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128"
           ]
         }
       ],
-      "repo": "egohygiene/relay",
-      "repository_id": 1321918958,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "73f750ef9dd1782b20d280b4c555aacd92ee5f4e",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/relay/commit/73f750ef9dd1782b20d280b4c555aacd92ee5f4e",
-        "repository": "https://github.com/egohygiene/relay"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     },
     {
-      "declared_pages": {
-        "base_path": "/renderflow/",
-        "cname_domains": [],
-        "declarations": [
-          {
-            "base_path": "/renderflow/",
-            "field": "site_url",
-            "host": "egohygiene.github.io",
-            "kind": "site-configuration",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/renderflow/blob/f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33/mkdocs.yml",
-            "url": "https://egohygiene.github.io/renderflow/"
-          },
-          {
-            "base_path": "/renderflow/",
-            "field": "explicit-site-link",
-            "host": "egohygiene.github.io",
-            "kind": "readme-pages-link",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/renderflow/blob/f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33/README.md",
-            "url": "https://egohygiene.github.io/renderflow/"
-          },
-          {
-            "base_path": "/renderflow/",
-            "field": "explicit-site-link",
-            "host": "egohygiene.github.io",
-            "kind": "readme-pages-link",
-            "origin": "https://egohygiene.github.io",
-            "source_url": "https://github.com/egohygiene/renderflow/blob/f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33/README.md",
-            "url": "https://egohygiene.github.io/renderflow/"
-          }
-        ],
-        "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": "https://egohygiene.github.io",
-        "provider_configuration": "not-checked",
-        "state": "source-declared"
-      },
+      "repo": "egohygiene/renderflow",
+      "repository_id": 1187580231,
+      "visibility": "public",
       "default_branch": "main",
-      "gaps": [
-        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      "source_commit": "08a074c6a69a8895e52a3523f5493a1d610211bd",
+      "observed_at": "2026-12-08T04:03:58Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/renderflow",
+        "commit": "https://github.com/egohygiene/renderflow/commit/08a074c6a69a8895e52a3523f5493a1d610211bd"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/benchmarks.yml",
           ".github/workflows/canonical-planner-fix.yml",
@@ -2196,149 +1874,160 @@
           ".github/workflows/conformance.yml",
           ".github/workflows/docs.yml",
           ".github/workflows/release.yml",
+          ".github/workflows/workflow-lint.yml",
           "README.md",
-          "mkdocs.yml",
-          "package.json"
-        ]
+          "mkdocs.yml"
+        ],
+        "source_sha256": {
+          ".github/workflows/benchmarks.yml": "6af4e4bd02cb56da7c0ac598b985d631093abc9587b6d3fed39fa99b64786619",
+          ".github/workflows/canonical-planner-fix.yml": "df4c5e423d35fe5f1222520cd6f0db339fa8d18f4cb7534f9306bce363f2f9a6",
+          ".github/workflows/ci.yml": "45b1345ffbbef086654b3833d633e067a2b8b6d66d235aef82d2b64cd12b4397",
+          ".github/workflows/commitlint.yml": "e5a59b5cc8652a250ea440d9702306ec55c3d6f00ef154fae23612daafad7dcf",
+          ".github/workflows/conformance.yml": "56b900f651fa5753abe01d23fd06ae1239e5cadb19b9b73170ac4df4ed84ef32",
+          ".github/workflows/docs.yml": "982b138d49d3be50f80082bfaf9f41931aed927e1cccaf9ca88a165ebe06e153",
+          ".github/workflows/release.yml": "1eb5b4a42746845e7d98d35ddc5194bc38076f605e2233597ae7bab2212d709d",
+          ".github/workflows/workflow-lint.yml": "2185d6fe0a0d23c92e129bfb5985b4249bf2405337486ed624fd0f731dc29d3b",
+          "README.md": "66d7cd54477f2aed469924cbfa4713f19a6eeefc56ffbb117d08ef8b7577e839",
+          "mkdocs.yml": "106ce942401f979500ac160d953bbfe962ee53e9fcdd07af9310d60b34ac6aff"
+        },
+        "provider_metadata_sha256": "09ff1577c5a0f5329b80cf8a2b95c2e6af899d29905bb5132f09543d4a38501d",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:34Z",
       "pages_workflows": [
         {
-          "caller_mode": "repository-workflow",
-          "components": [
-            "actions/configure-pages@v5",
-            "actions/deploy-pages@v4",
-            "actions/upload-pages-artifact@v3"
-          ],
-          "deployment_declared": true,
           "path": ".github/workflows/docs.yml",
-          "source_url": "https://github.com/egohygiene/renderflow/blob/f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33/.github/workflows/docs.yml",
-          "triggers": [
-            "pull_request",
-            "push",
-            "workflow_dispatch"
+          "uses": [
+            "actions/configure-pages@v5",
+            "actions/deploy-pages@v4"
           ]
         }
       ],
-      "repo": "egohygiene/renderflow",
-      "repository_id": 1187580231,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/renderflow/commit/f68a4ad4ff6122e45e1aa0fe29fdc244838d8d33",
-        "repository": "https://github.com/egohygiene/renderflow"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
+      ]
+    },
+    {
+      "repo": "egohygiene/sanctuary",
+      "repository_id": 1341342928,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "93bf4e96ea31c50b67812e4f1ed61df5f496f8b5",
+      "observed_at": "2026-12-08T04:03:56Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/sanctuary",
+        "commit": "https://github.com/egohygiene/sanctuary/commit/93bf4e96ea31c50b67812e4f1ed61df5f496f8b5"
+      },
       "inspection": {
-        "ci": "not-checked",
         "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
         "source_paths": [
           ".github/workflows/validate.yml",
           "README.md"
-        ]
+        ],
+        "source_sha256": {
+          ".github/workflows/validate.yml": "2cccc60de3132f746284f6c1f876676b683c4ffdb1d8b54a633ab13a81b91c57",
+          "README.md": "e31f02f34a6df4512e0014cc2787ec00239a9bedee8eaef524bba2ffc0f82385"
+        },
+        "provider_metadata_sha256": "9d65eedd1d497436c264d3d7180714a3a585599cee009f886521cfa1197f1d9a",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
       },
-      "observed_at": "2026-11-10T23:49:34Z",
       "pages_workflows": [],
-      "repo": "egohygiene/sanctuary",
-      "repository_id": 1341342928,
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "0db2d923e110e49dec823c486ec4084d266f3627",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/sanctuary/commit/0db2d923e110e49dec823c486ec4084d266f3627",
-        "repository": "https://github.com/egohygiene/sanctuary"
-      },
-      "state": "source-inspected",
-      "visibility": "public"
-    },
-    {
       "declared_pages": {
+        "origin": null,
         "base_path": null,
+        "required_routes": [],
         "cname_domains": [],
         "declarations": [],
         "explicit_base_paths": [],
-        "live_publication": "unknown",
-        "origin": null,
         "provider_configuration": "not-checked",
-        "state": "unknown"
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "default_branch": "main",
       "gaps": [
-        "pages-base-path-not-explicit",
         "pages-origin-not-explicit",
-        "pages-workflow-not-declared-in-inspected-source",
+        "pages-base-path-not-explicit",
         "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
-      ],
-      "inspection": {
-        "ci": "not-checked",
-        "kind": "source-only",
-        "live_publication": "not-checked",
-        "pages_composition_claim": "same-workflow-source-reference-only",
-        "source_paths": [
-          ".github/workflows/ci.yml",
-          "README.md",
-          "package.json"
-        ]
-      },
-      "observed_at": "2026-11-10T23:49:35Z",
-      "pages_workflows": [],
+      ]
+    },
+    {
       "repo": "egohygiene/store",
       "repository_id": 1318861461,
+      "visibility": "public",
+      "default_branch": "main",
+      "source_commit": "f81f8ab09e7cd2ce509ca158ccb1507f6f439b54",
+      "observed_at": "2026-12-08T04:03:57Z",
+      "state": "source-inspected",
+      "source_urls": {
+        "repository": "https://github.com/egohygiene/store",
+        "commit": "https://github.com/egohygiene/store/commit/f81f8ab09e7cd2ce509ca158ccb1507f6f439b54"
+      },
+      "inspection": {
+        "kind": "source-only",
+        "source_paths": [
+          ".github/workflows/ci.yml",
+          "README.md"
+        ],
+        "source_sha256": {
+          ".github/workflows/ci.yml": "6d2ddfb132f8d73d187902b8b987ee697d832724e4c49b41d3776ea349940f41",
+          "README.md": "e6d6e1d60fba29461b5dce5bede1f11cc1667ccaf6e387b6fba35ea7a0cc99aa"
+        },
+        "provider_metadata_sha256": "ae51f302cd730be28249f69633f6d618218999413f77bf268e59874adafe2e0c",
+        "ci": "not-checked",
+        "live_publication": "not-checked",
+        "pages_composition_claim": "same-workflow-source-reference-only"
+      },
+      "pages_workflows": [],
       "repository_intelligence": {
+        "state": "not-declared-in-inspected-source",
         "builders": [],
         "components": [],
-        "publication": "unknown",
-        "state": "not-declared-in-inspected-source"
+        "publication": "unknown"
       },
-      "source_commit": "e97ee727e6c2300e804579cf2122d34d4c162158",
-      "source_urls": {
-        "commit": "https://github.com/egohygiene/store/commit/e97ee727e6c2300e804579cf2122d34d4c162158",
-        "repository": "https://github.com/egohygiene/store"
+      "declared_pages": {
+        "origin": null,
+        "base_path": null,
+        "required_routes": [],
+        "cname_domains": [],
+        "declarations": [],
+        "explicit_base_paths": [],
+        "provider_configuration": "not-checked",
+        "state": "unknown",
+        "live_publication": "unknown"
       },
-      "state": "source-inspected",
-      "visibility": "public"
+      "gaps": [
+        "pages-origin-not-explicit",
+        "pages-base-path-not-explicit",
+        "repository-intelligence-consumer-builder-not-declared-in-inspected-source"
+      ]
     }
-  ],
-  "schema": "egohygiene.organization-home-repository-source-inventory/v1",
-  "scope": {
-    "catalog_observed_at": "2026-11-09T14:06:57Z",
-    "kind": "fixed-reviewed-public-roster",
-    "organization_total_claim": false,
-    "source_path": "catalog/public-repositories.json",
-    "source_repository": "egohygiene/hygiene",
-    "source_revision": "49639c1845cdfd08fbd5a768261a8b3cf515f80f",
-    "source_sha256": "af9c7186ded0bb57b18741eaa5905314b96d6adb03736946c868e0fc4aa50b26"
-  },
-  "visibility": "public"
+  ]
 }

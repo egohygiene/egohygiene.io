@@ -1,16 +1,19 @@
 {
   "schema": "egohygiene.website.repository-directory-input-lock/v1",
   "owner": "egohygiene/.github",
-  "revision": "834d7fd51c48860b2cc4f1a6a262ce466f2004db",
+  "revision": "970cfa5f055edd640c37f5b7da9cb8f08bd0eb3b",
   "payload_path": "docs/intelligence/repository-directory.json",
   "schema_path": "docs/intelligence/repository-directory.schema.json",
   "validator_path": "scripts/project_repository_directory.py",
+  "catalog_path": "catalog/public-repositories.json",
   "files": {
-    "scripts/project_repository_directory.py": "7b3fde6a69726dd3a560aaae1d1b4dd0cf1c722c9d0de8d1036bbdbcdd794879",
-    "docs/intelligence/repository-directory.json": "d29435982560531d31e7698c31fb40e55cfc0849615f4d094be6cb4342ee04fd",
-    "docs/intelligence/repository-directory.schema.json": "19d79bbcea6e3556e3c1228af2eafe40c97f25eee79edb389d51beec2f87709c",
-    "docs/intelligence/repositories.source.json": "c4e41df201500c5a00aa7b0e5e30cc4d8054f33eb39c842718266c70530175a9",
-    "docs/reviews/2026-11-13-organization-live-publication.json": "0098b29cae9a1325ee61485878c903cda2aa18bee8142cd005f3eee2c23afc65",
-    "docs/reviews/2026-11-14-foundation-selected-ten.json": "3e13c92d2cf39eaa0593d9e96677835e8a442050ecd2b0d47f6915c88704ab5c"
+    "scripts/project_repository_directory.py": "bac13102d721cc408a7965e2a8fc25de16a25714c9a1c3da6c3357966d0e93e4",
+    "docs/intelligence/repository-directory.json": "f755177919e9b1fa272812fc6f239560271112e9b12bec5b0e616e359203a8c4",
+    "docs/intelligence/repository-directory.schema.json": "42570dda0b0ae058bcdfb197f65830af7a435416fdaf22c197a93bcceb2fd6ce",
+    "docs/intelligence/repositories.source.json": "7576065e2e946aeb2f35be0dceecd3536956fc20333377cd4f844c72aaef9e86",
+    "docs/reviews/2026-11-14-organization-navigation-live.json": "86d77f9c93f0819bfebc6d031c7832fca710fa89699b6e0dd332b37d22506064",
+    "docs/reviews/2026-12-08-consumer-publication-evidence.json": "58495c3231b596110534383454f274d766cdeebb951fc7a42f4ed12cf3aecb63",
+    "docs/reviews/2026-12-08-directory-observations.json": "7f820f3d7f197c6d26e088e82f0c2199ef1059b66628741edb481801af2490b6",
+    "catalog/public-repositories.json": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201"
   }
 }

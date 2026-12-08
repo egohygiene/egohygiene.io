@@ -14,16 +14,15 @@ function DirectoryEntry({ entry }: { readonly entry: RepositoryDirectoryEntry })
   const { t } = useI18n();
   const { dashboard, source_observation: observation } = entry;
   const publication = dashboard.publication;
+  const availability = dashboard.availability;
+  const dashboardLink =
+    dashboard.url &&
+    availability?.state !== "unavailable" &&
+    (dashboard.link_state === "publication-recorded" || availability?.state === "reachable");
   return (
     <li className="oi-directory-entry" data-link-state={dashboard.link_state}>
       <div className="oi-directory-entry-heading">
-        <a
-          href={
-            dashboard.link_state === "publication-recorded"
-              ? (dashboard.url ?? entry.repository_url)
-              : entry.repository_url
-          }
-        >
+        <a href={dashboardLink ? (dashboard.url ?? entry.repository_url) : entry.repository_url}>
           <bdi dir="auto">{entry.repository}</bdi>
         </a>
         <span className="oi-view-state">
@@ -41,6 +40,18 @@ function DirectoryEntry({ entry }: { readonly entry: RepositoryDirectoryEntry })
           <span>
             {t("intelligence.roster.declaredDestination")} <code>{dashboard.url}</code>
           </span>
+        </p>
+      ) : null}
+      {availability ? (
+        <p className="oi-directory-caption" data-endpoint-state={availability.state}>
+          {t(`intelligence.roster.availabilityStates.${availability.state}`)}
+          {availability.status_code !== null ? ` · HTTP ${availability.status_code}` : ""}
+          {availability.observed_at ? (
+            <>
+              {" "}
+              · <time dateTime={availability.observed_at}>{availability.observed_at}</time>
+            </>
+          ) : null}
         </p>
       ) : null}
       <details className="oi-directory-entry-details">
@@ -88,6 +99,11 @@ function DirectoryEntry({ entry }: { readonly entry: RepositoryDirectoryEntry })
           ) : null}
           {publication.evidence ? (
             <a href={sourceHref(publication.evidence)}>{t("intelligence.roster.evidence")}</a>
+          ) : null}
+          {availability?.evidence ? (
+            <a href={sourceHref(availability.evidence)}>
+              {t("intelligence.roster.endpointEvidence")}
+            </a>
           ) : null}
         </p>
       </details>

@@ -20,9 +20,11 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "egohygiene.repository-dashboard-directory/v1"
-BASE = "ed2fd5d200cbb1b0e35b0efec2dcb817bac40ec2"
+BASE = "a0152272f7fed5d04cc69ff39be39fb683b4f289"
 INVENTORY_PATH = "docs/intelligence/repositories.source.json"
-INVENTORY_SHA256 = "c4e41df201500c5a00aa7b0e5e30cc4d8054f33eb39c842718266c70530175a9"
+INVENTORY_SHA256 = "7576065e2e946aeb2f35be0dceecd3536956fc20333377cd4f844c72aaef9e86"
+CATALOG_PATH = "catalog/public-repositories.json"
+CATALOG_SHA256 = "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201"
 OUTPUT_PATH = "docs/intelligence/repository-directory.json"
 REVISION = re.compile(r"[a-f0-9]{40}")
 SHA256 = re.compile(r"[a-f0-9]{64}")
@@ -30,10 +32,12 @@ NAME = re.compile(r"egohygiene/(?:[a-z0-9][a-z0-9._-]*|\.github)")
 SCOPE = {"kind": "fixed-reviewed-public-roster", "organization_total_claim": False,
          "model_evidence": False, "current_availability_checked": False}
 EVIDENCE = {
-    "organization": ("docs/reviews/2026-11-13-organization-live-publication.json",
-                     "0098b29cae9a1325ee61485878c903cda2aa18bee8142cd005f3eee2c23afc65"),
-    "empathy": ("docs/reviews/2026-11-14-foundation-selected-ten.json",
-                "3e13c92d2cf39eaa0593d9e96677835e8a442050ecd2b0d47f6915c88704ab5c"),
+    "organization": ("docs/reviews/2026-11-14-organization-navigation-live.json",
+                     "86d77f9c93f0819bfebc6d031c7832fca710fa89699b6e0dd332b37d22506064"),
+    "consumers": ("docs/reviews/2026-12-08-consumer-publication-evidence.json",
+                  "58495c3231b596110534383454f274d766cdeebb951fc7a42f4ed12cf3aecb63"),
+    "observations": ("docs/reviews/2026-12-08-directory-observations.json",
+                     "7f820f3d7f197c6d26e088e82f0c2199ef1059b66628741edb481801af2490b6"),
 }
 
 
@@ -97,45 +101,75 @@ def source_reference(path, sha256, observed_at):
 
 
 def publication_records():
-    """Adapt only the two reviewed receipts, without probing or promoting models."""
+    """Adapt pinned native publication evidence; never turn a GET into publication."""
     path, sha = EVIDENCE["organization"]
     packet = read(path, sha)
-    require(packet["schema"] == "egohygiene.github.organization-live-evidence/v1alpha1")
-    published = packet["theme_refresh"]["actual_publication"]
-    receipt = published["hosted_receipt"]
-    require(published["conclusion"] == "success")
-    require(receipt["consumer_revision"] == published["source_revision"])
-    require(receipt["run_id"] == str(published["run_id"])
-            and receipt["run_attempt"] == str(published["run_attempt"]))
-    require(receipt["target"] == packet["target"] == {
+    require(packet["schema"] == "egohygiene.github.organization-navigation-live-review/v1alpha1")
+    receipt = packet["actual_native_live_receipt"]
+    require(packet["conclusion"] == "success" and packet["all44producer_bytes_unchanged"] is True)
+    require(receipt["consumer_revision"] == packet["publisher_source"])
+    require(receipt["run_id"] == str(packet["run_id"])
+            and receipt["run_attempt"] == str(packet["run_attempt"]))
+    require(receipt["publication_sha256"] == packet["publication_sha256"])
+    require(receipt["target"] == {
         "origin": "https://egohygiene.github.io", "base_path": "/.github/"})
     organization = {
-        "url": "https://egohygiene.github.io/.github/intelligence/",
-        "observed_at": receipt["verified_at"], "source_revision": published["source_revision"],
-        "run_id": published["run_id"], "run_attempt": published["run_attempt"],
+        "url": packet["canonical_url"],
+        "observed_at": receipt["verified_at"], "source_revision": packet["publisher_source"],
+        "run_id": packet["run_id"], "run_attempt": packet["run_attempt"],
         "evidence": source_reference(path, sha, receipt["verified_at"]),
     }
-    path, sha = EVIDENCE["empathy"]
+    records = {"egohygiene/.github": organization}
+    path, sha = EVIDENCE["consumers"]
     packet = read(path, sha)
-    current = packet["current"]
-    published = current["fresh_current"]
-    browser = current["canonical_browser"]
-    require(published["conclusion"] == published["all_four_jobs"] == "success")
-    require(browser["consumer_source"] == current["source_commit"]
-            and browser["current_run"] == {"id": published["run"], "attempt": published["attempt"]})
-    require(browser["failed_checks"] == [])
-    manifest = published["manifest_sha256"]
-    require(browser["expected_manifest_sha256"] == manifest and SHA256.fullmatch(manifest))
-    require(all(browser[key]["status"] == 200 and browser[key]["sha256"] == manifest
-                for key in ("identity_before", "identity_after")))
-    # This is the packet observation clock, not an invented live verification time.
-    empathy = {
-        "url": "https://egohygiene.github.io/empathy/intelligence/",
-        "observed_at": packet["observed_at"], "source_revision": current["source_commit"],
-        "run_id": published["run"], "run_attempt": published["attempt"],
-        "evidence": source_reference(path, sha, packet["observed_at"]),
-    }
-    return {"egohygiene/.github": organization, "egohygiene/empathy": empathy}
+    require(packet["record_type"] == "repository-intelligence-publication-acceptance-review")
+    require(packet["native_provenance_helper"]["both_retained_receipts_native_replay_exit"] == 0)
+    destinations = {"egohygiene/akashic": "https://akashic.egohygiene.io/intelligence/",
+                    "egohygiene/empathy": "https://egohygiene.github.io/empathy/intelligence/"}
+    require({row["repository"] for row in packet["consumers"]} == set(destinations))
+    for published in packet["consumers"]:
+        name = published["repository"]
+        require(published["all_required_publication_jobs"].startswith("success (")
+                and published["live"]["content_bytes_equal"] is True)
+        observed = published["live"]["observed_at_utc"].replace("+00:00", "Z")
+        records[name] = {"url": destinations[name], "observed_at": observed,
+            "source_revision": published["source"], "run_id": published["run"],
+            "run_attempt": published["attempt"], "evidence": source_reference(path, sha, observed)}
+    observations = read(*EVIDENCE["observations"])
+    require(observations["schema"] == "egohygiene.github.repository-directory-observations/v1")
+    require({row["repository"] for row in observations["publications"]} == set(records))
+    for row in observations["publications"]:
+        record = records[row["repository"]]
+        require(all(row[key] == record[key] for key in
+                    ("url", "observed_at", "source_revision", "run_id", "run_attempt")))
+        require(row["provider_readback"]["head_sha"] == record["source_revision"]
+                and row["provider_readback"]["conclusion"] == "success"
+                and row["provider_readback"]["status"] == "completed"
+                and row["current_transport_source_matches"] is True)
+    return records
+
+
+def availability_records(inventory):
+    path, sha = EVIDENCE["observations"]
+    packet = read(path, sha)
+    admitted = {row["repo"]: row for row in inventory["repositories"] if row["visibility"] == "public"}
+    records = {}
+    for row in packet["transport"]:
+        name = row["repository"]
+        require(name in admitted and name not in records)
+        require(row["url"] == declared_dashboard(admitted[name]))
+        instant(row["observed_at"])
+        state, status = row["state"], row["status_code"]
+        require(state in {"reachable", "unavailable", "unchecked"})
+        if state == "reachable":
+            require(type(status) is int and status == 200 and SHA256.fullmatch(row["sha256"]))
+        elif state == "unavailable":
+            require(type(status) is int and 300 <= status <= 599)
+        else:
+            require(status is None)
+        records[name] = {"state": state, "status_code": status,
+            "observed_at": row["observed_at"], "evidence": source_reference(path, sha, row["observed_at"])}
+    return records
 
 
 def declared_dashboard(row):
@@ -165,6 +199,7 @@ def build():
     require(inventory["schema"] == "egohygiene.organization-home-repository-source-inventory/v1"
             and inventory["organization"] == "egohygiene" and inventory["visibility"] == "public")
     records = publication_records()
+    availability = availability_records(inventory)
     entries = []
     for row in inventory["repositories"]:
         require(row["visibility"] == "public")
@@ -182,7 +217,9 @@ def build():
             "source_observation": {"revision": row["source_commit"],
                 "observed_at": row["observed_at"], "state": row["repository_intelligence"]["state"]},
             "dashboard": {"url": url, "link_state": "publication-recorded" if recorded else
-                "source-declared" if declared else "unknown", "publication": publication}})
+                "source-declared" if declared else "unknown", "publication": publication,
+                "availability": availability.get(name, {"state": "unchecked", "status_code": None,
+                    "observed_at": None, "evidence": None})}})
     scope = inventory["scope"]
     result = {"schema": SCHEMA, "scope": SCOPE.copy(),
         "catalog": {"repository": scope["source_repository"], "revision": scope["source_revision"],
@@ -208,6 +245,10 @@ def validate(value):
     require(type(value["entries"]) is list and 0 < len(value["entries"]) <= 1000)
     inventory = read(INVENTORY_PATH, INVENTORY_SHA256)
     scope = inventory["scope"]
+    catalog = read(CATALOG_PATH, CATALOG_SHA256)
+    require(catalog["organization"] == "egohygiene" and scope["source_sha256"] == CATALOG_SHA256)
+    public = {row["full_name"]: row for row in catalog["repositories"] if row["visibility"] == "public"}
+    require({row["repo"] for row in inventory["repositories"] if row["visibility"] == "public"} == set(public))
     require(value["catalog"] == {"repository": scope["source_repository"],
         "revision": scope["source_revision"], "path": scope["source_path"],
         "sha256": scope["source_sha256"], "observed_at": scope["catalog_observed_at"]})
@@ -215,6 +256,7 @@ def validate(value):
         INVENTORY_PATH, INVENTORY_SHA256, inventory["observed_at"]))
     admitted = {row["repo"]: row for row in inventory["repositories"] if row["visibility"] == "public"}
     records = publication_records()
+    availability = availability_records(inventory)
     names, ids = set(), set()
     for row in value["entries"]:
         closed(row, ("repository", "repository_id", "repository_url", "source_observation", "dashboard"))
@@ -224,6 +266,7 @@ def validate(value):
         source_row = admitted[name]
         require(type(row["repository_id"]) is int and row["repository_id"] > 0
                 and row["repository_id"] not in ids and row["repository_id"] == source_row["repository_id"])
+        require(row["repository_id"] == public[name]["repository_id"])
         names.add(name)
         ids.add(row["repository_id"])
         require(safe_url(row["repository_url"], github=True) == f"https://github.com/{name}")
@@ -236,7 +279,9 @@ def validate(value):
         require(source == {"revision": source_row["source_commit"], "observed_at": source_row["observed_at"],
                            "state": source_row["repository_intelligence"]["state"]})
         dashboard = row["dashboard"]
-        closed(dashboard, ("url", "link_state", "publication"))
+        closed(dashboard, ("url", "link_state", "publication", "availability"))
+        require(dashboard["availability"] == availability.get(name, {"state": "unchecked",
+                "status_code": None, "observed_at": None, "evidence": None}))
         require(dashboard["link_state"] in {"publication-recorded", "source-declared", "unknown"})
         record = records.get(name)
         declared = declared_dashboard(source_row)

@@ -230,14 +230,14 @@
   "roster": {
     "kicker": "Reviewed public navigation",
     "heading": "Repository dashboards",
-    "description": "Find a repository and follow its declared dashboard. Publication records are dated evidence; current availability has not been rechecked.",
+    "description": "Find a repository and follow its declared dashboard. Publication records and endpoint checks keep their own observation dates.",
     "filters": "Filter the reviewed repository navigation",
     "linkEvidence": "Dashboard evidence",
     "allStates": "All link states",
     "results": "Showing {{shown}} of {{total}} entries in the reviewed public roster.",
     "noScript": "All reviewed rows remain available in the native disclosures. Interactive filters require JavaScript.",
     "recordedHeading": "Dated publication records",
-    "recordedLimit": "These destinations have retained publication evidence. The dates below are the original observations, not a new live check.",
+    "recordedLimit": "These destinations have retained publication evidence. Publication dates describe the original observations; endpoint checks are shown separately.",
     "recordedAt": "Publication recorded at",
     "declaredLimit": "Destination declared in inspected source; publication unknown.",
     "entryDetails": "Source and publication evidence",
@@ -254,7 +254,7 @@
       "unknown": "Dashboard unknown"
     },
     "publicationStates": {
-      "recorded": "Dated record; current availability unchecked",
+      "recorded": "Dated publication record; endpoint availability is separate.",
       "unknown": "Unknown"
     },
     "declarations": {
@@ -275,7 +275,13 @@
     "inventory": "Inspected source inventory and original observation",
     "coreUnavailable": "Core model evidence remains unavailable. Repository navigation above is independently sourced.",
     "resultStatus": "Reviewed roster search results",
-    "declaredDestination": "Declared destination (text only):"
+    "declaredDestination": "Declared destination (text only):",
+    "availabilityStates": {
+      "reachable": "Endpoint responded at the recorded check",
+      "unavailable": "Endpoint unavailable at the recorded check",
+      "unchecked": "Endpoint not checked"
+    },
+    "endpointEvidence": "Endpoint observation evidence"
   },
   "visual": {
     "kicker": "The ecosystem at a glance",
