@@ -7,22 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T13:43:39.271205+00:00'
+  updated_at: '2026-12-08T14:11:39.535105+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Select a genuine canonical-main public fleet through the existing hosted organization exporter and separate
-    companion receipt.
+  purpose: Select fresh actual canonical-main Audit/Sanity evidence alongside the previously qualified Core fleet
+    through the unchanged hosted exporter.
   includes:
-  - One exact checked-in public model selection and bounded source/native provider binding proof.
-  - Original fleet/seed clocks, partial Core and unavailable review modules stay distinct from current navigation.
+  - One versioned enriched model selection preserving the original Core-only selection and exact good Core/pubs
+    bindings.
+  - Actual fresh typed review artifact, native/frontend admission and independent source/model/evaluation clocks.
   excludes:
-  - Hosted export/companion receipt and live organization publication remain unperformed at this source handoff.
-  - No new workflow, registry, normalizer, host, authority, private inventory, runtime or gate change.
-  - Full parent, release, accessibility/device/performance and unrelated website/store acceptance remain separately
-    owned.
+  - No workflow, helper, schema, runtime, registry, publisher or permission change.
+  - Hosted enriched export and live publication are later actual proofs; native replay cannot mint their receipts.
+  - Input availability does not establish full fleet coverage, a clean audit, human ratification or broad parent
+    closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -34,27 +35,29 @@ scope:
   - .github/workflows/intelligence-model-artifacts-export.yml
   - scripts/intelligence_model_artifacts.py
   - contracts/organization-intelligence/export/model-selection.v1.schema.json
+  - contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-08.json
   - contracts/organization-intelligence/export/selections/canonical-main-fleet-2026-12-08.json
+  - docs/development/reviews/intelligence-enriched-main-selection/verification.json
   - docs/development/intelligence-model-artifact-selection.md
-  - docs/development/reviews/intelligence-canonical-main-selection/verification.json
-  - docs/architecture/decisions/0017-portable-intelligence-export.md
 work:
-  objective: Admit the actual successful main fleet to the existing main-only exporter without weakening provider
-    or publication guards.
+  objective: Consume all three real model inputs without retiming evidence or weakening source, privacy, freshness
+    and publication guards.
   success_conditions:
-  - Selection binds exact successful canonical-main source/run/attempt/artifact and archive/manifest digests.
-  - Native replay retains one observed Relay row, partial handoff, nonnull manifest and original source clocks.
-  - Review slots remain null until fresh owner-qualified evidence exists; no TTL increase or hidden lookup.
-  - Source/native and actual hosted/publication results are attributed separately.
+  - The new selection preserves exact primary Core/pubs bindings and adds both review slots from actual successful
+    main canary48077296449.
+  - Native provider/receipt and frontend owners admit all3 inputs with nonnull presentation identities and original
+    clocks.
+  - Audit/Sanity remain explicitly partial/unreviewed in their evidence; no input availability is promoted to approval.
+  - The existing main-only exporter produces separately verified static and companion artifacts after source integration.
   active_issue:
     provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
   next:
     kind: action
-    id: run-canonical-main-model-export
-    description: Review and integrate the exact selection, then dispatch the existing main-only export and inspect
-      both static and companion artifacts before organization publication.
+    id: run-enriched-main-model-export
+    description: Integrate the new exact selection and dispatch416705004 on main; inspect all3 actual receipt/presentation
+      states before the existing organization publication path.
     readiness: ready
     references:
     - https://github.com/egohygiene/egohygiene.io/issues/27
@@ -62,22 +65,22 @@ work:
     depends_on: []
 state:
   base:
-    revision: a629b4fd7d3b482000671966caf7bcdf7950b88a
+    revision: 814b5028d675892be1cdee888e70f5efdbd1194c
     ref: refs/heads/main
-    verified_at: '2026-12-08T13:42:09.369139+00:00'
+    verified_at: '2026-12-08T14:11:39.535105+00:00'
   candidate:
-    branch: feat/27-canonical-main-export-20261208
+    branch: feat/27-enriched-main-export-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-08T13:42:09.369139+00:00'
-    default_branch_revision: a629b4fd7d3b482000671966caf7bcdf7950b88a
+    observed_at: '2026-12-08T14:11:39.535105+00:00'
+    default_branch_revision: 814b5028d675892be1cdee888e70f5efdbd1194c
     issue_state: open
     pull_request_state: not-applicable
-    notes: 'Fresh main and issue27 readback: maina629, issueopen; this candidate has no PR and no provider export/publication
-      at the observation boundary. Unrelated store drafts169/170 remain preserved.'
+    notes: Main814b is the integrated primary selection; the prior actual hosted export48073922302 and companion
+      admitted partial Core. This enriched candidate has no PR or hosted run at the observation boundary.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#153
@@ -96,32 +99,33 @@ state:
     url: https://github.com/egohygiene/egohygiene.io/pull/170
 review:
   status: partial
-  reviewed_at: '2026-12-08T13:43:39.271205+00:00'
+  reviewed_at: '2026-12-08T14:11:39.535105+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Exact actual main fleet metadata/ZIP/manifest and native captured-input selection
+  - command: Actual five-file main canary archive, typed review receipt and native model selection replay
     outcome: passed
-    observed_at: '2026-12-08T13:42:09.369139+00:00'
-    notes: Actual run48072047943/1 source7c artifact16172267538; ZIPdbfee82, manifest6707859, fleet84cc9aa; native
-      partial Core with1 actual row and nonnull manifest.
-  - command: Closed model-selection schema with format checker and real Gregorian negative
+    observed_at: '2026-12-08T14:11:39.535105+00:00'
+    notes: Canary48077296449/1 sourcec4f artifact16173944693, ZIP7e9165, receipt9990ef. Core stayspartial; both
+      review inputs available. Existing86400 bounds and source clocks unchanged.
+  - command: Existing frontend owner admission with all3 exact model bindings
     outcome: passed
-    observed_at: '2026-12-08T13:42:09.369139+00:00'
-    notes: Exact selection3d339df; invalid February30 rejected. No model clock or86400 age policy changed.
-  - command: Existing native branch and captured-input receipt authority controls
+    observed_at: '2026-12-08T14:11:39.535105+00:00'
+    notes: Core733f7e partial/1row; Auditcb1e439a available/1group4renderedrecords; Sanityd7424661 available/1group55renderedrecords.
+      All presentation identities nonnull; native human/partial states preserved.
+  - command: Closed selection schema/formats and original primary/pubs byte preservation
     outcome: passed
-    observed_at: '2026-12-08T13:43:39.271205+00:00'
-    notes: Controlled branch mismatch stops after repository/run metadata; captured-input finalize refuses before
-      export read/output.
-  - command: Hosted main export, companion artifact and organization publication
+    observed_at: '2026-12-08T14:11:39.535105+00:00'
+    notes: New0aaf7f6 selection; old3d339df file unchanged. Core/pubs copied exactly; no data/schema/runtime/helper/workflow
+      change.
+  - command: Hosted enriched export/companion and live organization publication
     outcome: not-run
-    observed_at: '2026-12-08T13:43:39.271205+00:00'
-    notes: Root dispatch follows source integration; no green or live claim is supplied by this checkpoint.
+    observed_at: '2026-12-08T14:11:39.535105+00:00'
+    notes: Root dispatch follows source integration; native captured-input replay does not establish provider receipt
+      or publication.
   environment_limitations:
-  - Native replay uses actual retained provider captures and remains labelled captured-inputs.
-  - Old Audit/Sanity input is unselected; new owner reports are separate parallel work.
-  - Full CI/store budgets and platform/release/private/multi-organization acceptance are not run by this data-only
-    change.
+  - New enriched admission is captured-input/source evidence until the actual main job produces both artifacts.
+  - Fresh review scope is bounded; availability is not whole-org conformance or architecture ratification.
+  - Unrelated whole-site CI/store/release/private/platform acceptance remains separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -140,48 +144,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions outrank this checkpoint. Hygiene owns public identities, Relay owns retained fleet transport, Observatory model meaning, website composition and the organization its publication. Existing ADR proposals remain proposed.
+User/runtime and scoped instructions outrank this handoff. Canonical report/model/identity and consumer-owned publication boundaries remain unchanged. Existing decision proposals stay proposed.
 
 ## Resume protocol
 
-Read the selected model JSON, model-artifact guide and source verification. Refresh main, issue27, overlapping PRs and provider leases before executing the next step.
+Read both selected model JSON files and the enriched verification. Refresh mutable main/PR/provider leases before the next action.
 
 ## Current objective and success conditions
 
-Use the existing main-only export to consume genuine main evidence and retain a separate companion selection receipt; no alternate acquisition or publisher is added.
+Select actual fresh Audit/Sanity with the already qualified Core fleet; preserve all original source and normalization clocks and every publication guard.
 
 ## State snapshot
 
-Basea629 is current main at the observation boundary. This local branch has no PR; its containing revision remains null. Actual provider source7c/run48072047943 is distinct from a later website producer.
+Main814b contains primary selection PR174. Its actual hosted run48073922302 admitted partial Core and produced companion270f70. This new enriched branch has no PR or hosted run; its containing revision remains null.
 
 ## Completed and material changes
 
-The exact selection binds successful Relay main artifact16172267538 and existing publications63031. Core has1 actual Relay model and an explicit missing Empathy slot in the upstream wrapper. Audit/Sanity are unselected; public30 navigation is a different scope.
+The new selection binds main canary48077296449/1 artifact16173944693 for both reviews. Primary Core16172267538 and publications63031 remain exact. The old3d339 selection remains unchanged.
 
 ## Validation and review evidence
 
-The source verification records schema/formats, exact real archive/manifest/file bindings, native capture replay, branch denial and local receipt refusal. Hosted execution and UI/live publication are not supplied here.
+Native provider/typed receipt replay and frontend owners admit all3 modules with nonnull presentation identities. The verification separates transport, source clocks, model content, captured-input replay and future hosted/publication evidence.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No specific source blocker observed. Cross-repository workflow artifact access must be established by actual execution; the existing optional read credential/fallback is unchanged. Full parent acceptance and fresh review modules stay open.
+No source admission blocker observed. Review availability cannot imply clean findings or human approval. Current public30 navigation,1Core row and the bounded organization review target remain distinct scopes.
 
 ## Next dependency-ready work
 
-Integrate this bounded selection, dispatch registered workflow416705004 on main and inspect both exact artifacts. Require actual admitted Core and nonnull presentation identity before handing off to the existing organization receiver.
+Integrate the exact enriched selection, dispatch existing416705004 main workflow and inspect both actual artifacts before handing off to the existing organization receiver.
 
 ## Parallel changes and reconciliation
 
-Relay153 supplies canonical-main fleet evidence; organization15 owns live portal acceptance and its current inventory receiver repair. Audit/Sanity agents own fresh reports. Preserve unrelated store169/170 source and semantically reconcile root continuity later.
+Audit/Sanity owners supply the fresh c4f report source; Core153 supplies7c fleet source. Preserve the primary exported bytes, unrelated store drafts and existing recovery selections.
 
 ## Privacy and redaction
 
-Only public-safe selected source/run/artifact IDs, digests and bounded results are recorded. Raw captures, credentials, signed URLs, private source and absolute local paths are excluded.
+Public-safe source/run/artifact IDs and bounded hashes only. Raw captures, signed URLs, tokens, private source and absolute local paths remain outside committed evidence.
 
 ## Handoff update protocol
 
-Refresh after a material validated source/provider step. Keep current main, candidate, native capture, hosted receipt and publication facts separate; verify strict schema/formats, twelve sections and budgets.
+Refresh after the next actual provider/publication result. Keep main/candidate/hosted/human facts distinct and verify strict formats, twelve sections and the fixed budgets.
 
 ## Compaction and supersession
 
-Git preserves earlier branch/provider/export evidence. This handoff supersedes the operational next step only; it does not retime those observations or close broad website27/organization15 acceptance.
+Earlier primary/branch proofs remain dated evidence. This changes the current source-selection action only and does not close broad website27/organization15 or ratify architecture.

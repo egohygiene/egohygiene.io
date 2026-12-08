@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "observed_at": "2026-12-08T14:11:39.535105+00:00",
+  "scope": "Enriched model selection and native/frontend captured-input admission; hosted enriched export not yet run",
+  "base_revision": "814b5028d675892be1cdee888e70f5efdbd1194c",
+  "selection_path": "contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-08.json",
+  "selection_sha256": "0aaf7f6c38b349be3f8d6fe9d0923dec4a21c30bb4a6f5da1fdf4db20a46da65",
+  "evaluation_as_of": "2026-12-08T14:08:34Z",
+  "unchanged_primary_selection_sha256": "3d339df78822cdcc90f7000319091f17516c5223306887c880004354bbaa0278",
+  "inputs": {
+    "audits": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    },
+    "core": {
+      "archive_sha256": "dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+      "artifact_id": 16172267538,
+      "artifact_name": "public-repository-intelligence-fleet-v1-48072047943-1",
+      "manifest_sha256": "67078590458f10cc88a65703d7a4abcf185876997fca793ceff8b2e0bcbf2423",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/relay",
+      "producer_revision": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+      "run_attempt": 1,
+      "run_id": 48072047943,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence.yml"
+    },
+    "sanity": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    }
+  },
+  "publications": {
+    "path": "contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-08.publications.json",
+    "sha256": "63031c1c5ce7ec9a0d73377c9ac81eda07447f32d37260103a3b92404809546e"
+  },
+  "clocks": {
+    "core_fleet": "2026-12-08T13:34:35Z",
+    "core_seed": "2026-12-08T13:30:36Z",
+    "review_normalization": "2026-12-08T14:05:24Z",
+    "authored_audit": "2026-12-08T13:39:50Z",
+    "authored_sanity": "2026-12-08T13:40:37Z"
+  },
+  "native_provider_capture_states": {
+    "core": "partial",
+    "audits": "available",
+    "sanity": "available"
+  },
+  "frontend": {
+    "core": {
+      "state": "partial",
+      "code": "PARTIAL",
+      "as_of": "2026-12-08T13:34:35Z",
+      "rows": 1,
+      "presentation_sha256": "733f7e433425f6c627e6a16f8975f7b751f92d2540bba90cc6aecd94ca172857"
+    },
+    "audits": {
+      "state": "available",
+      "presentation_sha256": "cb1e439a956192d668ce02564bdbd3654100027756cce637c8555468bcb6f178",
+      "groups": 1,
+      "rendered_records": 4
+    },
+    "sanity": {
+      "state": "available",
+      "presentation_sha256": "d7424661cf14a6c8012843adc5d85354d7818d50155e148cb7dde4c711ceda7b",
+      "groups": 1,
+      "rendered_records": 55
+    },
+    "directory_rows": 30
+  },
+  "limits": [
+    "Input/presentation availability is not a clean audit, architecture ratification or full fleet adoption.",
+    "Sanity human disposition and partial review scope remain unchanged; no new approval is inferred.",
+    "Native acquisition is captured-input replay of actual provider files; only actual hosted execution can mint the companion receipt.",
+    "The original Core-only selection and actual hosted export remain unchanged; no latest lookup or TTL increase."
+  ],
+  "hosted_enriched_export": "not-run",
+  "companion_enriched_receipt": "not-produced",
+  "organization_publication": "not-performed",
+  "workflow_or_helper_changes": false,
+  "decision_impact": "ADR not required: one new immutable data selection within the existing typed model/export/publication contracts."
+}

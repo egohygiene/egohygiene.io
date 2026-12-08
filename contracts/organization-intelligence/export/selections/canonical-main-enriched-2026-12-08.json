@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-08T14:08:34Z",
+  "contract_version": "1.0.0-alpha.1",
+  "modules": {
+    "audits": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    },
+    "core": {
+      "archive_sha256": "dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+      "artifact_id": 16172267538,
+      "artifact_name": "public-repository-intelligence-fleet-v1-48072047943-1",
+      "manifest_sha256": "67078590458f10cc88a65703d7a4abcf185876997fca793ceff8b2e0bcbf2423",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/relay",
+      "producer_revision": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+      "run_attempt": 1,
+      "run_id": 48072047943,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence.yml"
+    },
+    "sanity": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    }
+  },
+  "publications": {
+    "path": "contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-08.publications.json",
+    "sha256": "63031c1c5ce7ec9a0d73377c9ac81eda07447f32d37260103a3b92404809546e"
+  },
+  "schema": "egohygiene.website.organization-intelligence-model-selection/v1",
+  "target": {
+    "base_path": "/.github/",
+    "origin": "https://egohygiene.github.io"
+  },
+  "visibility": "public"
+}
