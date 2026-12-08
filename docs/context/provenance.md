@@ -1,5 +1,31 @@
 # Context provenance ledger
 
+## Visual overview and browser identity local qualification — 2026-12-07 America/New_York
+
+Functional source `04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead` is qualified above
+merged base `b84540e7d04702a33c18aa7ca8fc85ef801f6747`.
+[The guide](../development/intelligence-visual-identity.md) and
+[verification record](../development/reviews/intelligence-visual-identity/verification.json)
+bind source-file hashes, approved organization derivative hashes, the exact
+53-file/39-route export manifest
+`3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd`,40 initial
+HTML heads,20 feature units and 3 helper cases. Chromium 151 passes 11 groups/nine
+layouts including RTL/200% text/no-JavaScript and zero page/console/request
+errors. Four light/dark viewport cases and System pass; two bounded matrix-label
+contrast samples are 15.59 and14.45. Independent ordinary native CLI replay uses
+Relay functional `ae37eb55d30e26a6df590efc39a8edcfe579825a`; its receipt SHA256
+`8ef175ffab8773b370285d32018d7889b843a8c00ccb378798d62c888b3a0ed6` retains
+`deployment_authorized=false`.
+
+Earlier b4 browser attempts retain their original race-driver and actual RTL
+Core-bar overflow observations. Final fractional grid sizing/zero minimum widths
+and scoped matrix text selectors fix the observed layout/contrast application
+problems; no prior failed or earlier qualified source is relabeled final.
+No hosted artifact/combined model receipt, UI deployment, data refresh, host
+change, creative approval, full AT/performance acceptance or all-green CI is
+inferred. Original model clocks and November publisher/recovery evidence remain
+unchanged. Later documentation commits preserve functional04dad54 as proof.
+
 ## Actual public-fleet source qualification — 2026-12-07 America/New_York
 
 Draft [#171](https://github.com/egohygiene/egohygiene.io/pull/171) remains open. Exact-head 31e CI stops at formatting: one new receipt is corrected in this metadata-only follow-up, while 14 byte-identical baseline paths remain untouched. Dependency review remains unsupported by repository configuration; CodeQL/analyze passed. No rerun, settings or gate change occurred; new-head CI is not assessed.

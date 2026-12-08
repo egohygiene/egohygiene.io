@@ -80,3 +80,16 @@ The live `.github` selection is unchanged. New local source/export/browser
 qualification does not publish the new UI or refresh the original Audit/Sanity
 models. Genuine retained-model export/receipt, reviewed receiver adoption,
 selection, publication and recovery remain with their existing owners.
+
+## Bounded source qualification
+
+[The verification record](reviews/intelligence-visual-identity/verification.json)
+binds functional `04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead` and exact export
+manifest `3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd`:
+53 files,39 routes and40 initial HTML heads. Twenty focused feature units and
+three identity-helper cases pass. Chromium 151 passes 11 groups/nine layouts,
+including 390px RTL/200% text, keyboard and no-JavaScript, with zero page,
+console or request errors. Four light/dark viewport cases and System pass;
+bounded matrix-label contrast samples measure 15.59 light and14.45 dark.
+Independent native CLI replay accepts the sealed bytes with deployment denied.
+These scoped checks do not establish full accessibility or a live publication.

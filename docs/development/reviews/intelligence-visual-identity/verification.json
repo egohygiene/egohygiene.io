@@ -1,0 +1,93 @@
+{
+  "kind": "bounded-source-verification",
+  "observed_at_utc": "2026-12-08T03:00:43.607568Z",
+  "repository": "egohygiene/egohygiene.io",
+  "functional_revision": "04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead",
+  "scope": "Visual organization overview and approved Ego Hygiene browser identity; local sealed export and native receiver qualification",
+  "source_sha256": {
+    "apps/egohygiene.io/src/features/intelligence/IntelligenceOverviewCharts.tsx": "52310276735951be8e10862d30b20877184e6476cfe20d1eda3174c318bab09e",
+    "apps/egohygiene.io/src/features/intelligence/IntelligenceOverviewCharts.test.tsx": "1e8325f778aa53f9c2e7e7d9796090ec76ae8a96cd1658e148000adc640b1214",
+    "apps/egohygiene.io/src/features/intelligence/overview-charts.css": "9393709edf306deffd90495b6b96a154eed35b2275e116691df853266884b66d",
+    "apps/egohygiene.io/src/features/intelligence/IntelligencePage.tsx": "0524ce81d847c6a838c7a6d1add44d7fa33e1e89d459137cd4f9dc993bc73b4f",
+    "apps/egohygiene.io/src/features/intelligence/IntelligencePage.test.tsx": "fd54883d494f7b58126f54a3444c995ebe57612ed0f3706a18928cda054d70d5",
+    "apps/egohygiene.io/src/features/intelligence/graph/IntelligenceGraph.tsx": "4fc1c26aa0605fd0dc91f734f6c38d64a2ae86b16e2f0c54a76243066b00a9ef",
+    "apps/egohygiene.io/src/features/intelligence/graph/IntelligenceHub.tsx": "6ac6a702930e6c707f6aa8a50a07405ced7db0ea05a8656d8ab1ec9b64486e2f",
+    "apps/egohygiene.io/src/features/intelligence/graph/graph.css": "e830a2ba72abb7c74ecea3e49af9202885baa8034719828cb408e29eccd86628",
+    "apps/egohygiene.io/src/features/intelligence/graph/types.ts": "932a9aa88641f5d0acab011b00e7f607a7bba7374af27254780ae32a4c788b27",
+    "apps/egohygiene.io/src/i18n/locales/en/intelligence.json": "c23795bd799bdc9009f80d946d4760b12aa21ea5766d66745726a11d52dcd59c",
+    "scripts/intelligence-identity.mts": "36f332c216fdf7d3210e6ec8405d0006cf427a0b9b856072f1f698e9621e9a84",
+    "scripts/build-intelligence-export.mts": "0e0ae17c1d7007147a5dab8d05b9c4df152f93b2b674e5cfc6ea8ca1f92dc51c",
+    "apps/egohygiene.io/src/features/intelligence/export/index.html": "d5fc1187739c5f07c1d500679fb6eb0c380b989ef9f0a2cea71522f8a2b55e7c",
+    "tests/tooling/intelligence-identity.test.mjs": "e86ff86713c812d1b05f56b64bee50b5035d90bf812b2894f4024c6cff7b9ac5",
+    "tests/intelligence-overview/run.mts": "91772f9d0e813f1d923002bc3690dc03546c6803de094f5d4ce9b731d0560252"
+  },
+  "export": {
+    "manifest_sha256": "3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd",
+    "site_files": 53,
+    "routes": 39,
+    "initial_html_heads": 40,
+    "review_only": true,
+    "deployment_authorized": false
+  },
+  "checks": {
+    "feature_units": 20,
+    "identity_helper_cases": 3,
+    "browser_groups": 11,
+    "browser_layouts": 9,
+    "rtl_200_percent": true,
+    "page_errors": 0,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "theme_viewports": 4,
+    "system_theme": true,
+    "matrix_label_contrast_samples": [
+      {
+        "theme": "light",
+        "ratio": 15.59,
+        "passed": true
+      },
+      {
+        "theme": "dark",
+        "ratio": 14.45,
+        "passed": true
+      }
+    ],
+    "independent_native_cli": "passed",
+    "independent_native_receipt_sha256": "8ef175ffab8773b370285d32018d7889b843a8c00ccb378798d62c888b3a0ed6"
+  },
+  "models": {
+    "audits": {
+      "contract_version": "1.0.0-alpha.1",
+      "presentation_sha256": "480c4f0fee01dc68ff215b6a52f5d7e5b7c2a71954d732d0285518ef5a80e240",
+      "schema": "egohygiene.observatory.fleet-audits/v1",
+      "state": "available"
+    },
+    "core": {
+      "contract_version": "1.0.0-alpha.2",
+      "presentation_sha256": "177825d6fb6aff2d95b510d9e94becea85b4577800c9f699864d9165699aae0c",
+      "schema": "egohygiene.observatory.repository-intelligence-fleet/v1",
+      "state": "available"
+    },
+    "sanity": {
+      "contract_version": "1.0.0-alpha.1",
+      "presentation_sha256": "ce1d3241f9e3a0eb923cf970ed6a7bd487407d481672ed42dcd2e29279eac5f7",
+      "schema": "egohygiene.observatory.fleet-sanity/v1",
+      "state": "available"
+    }
+  },
+  "scope_distinctions": {
+    "reviewed_public_inventory": 30,
+    "historical_directory": 28,
+    "actual_local_core_rows": 2,
+    "audit_sanity_targets": 1,
+    "core_as_of": "2026-12-08T00:16:30Z",
+    "audit_sanity_as_of": "2026-11-13T03:23:31Z"
+  },
+  "limits": [
+    "No new ordinary hosted producer artifact, combined model-selection receipt or live publication",
+    "Existing custom-host/query publication sidecar remains unselected; unsupported links are not silently admitted",
+    "Current inventory, historical directory, actual Core and review scope remain distinct",
+    "Full AT/device/performance/privacy/release acceptance and unrelated website/CI/store findings remain open"
+  ],
+  "decision_impact": "Reference existing ADR0017; no identity approval, model, host, registry or publication-authority change; no duplicate ADR required"
+}
