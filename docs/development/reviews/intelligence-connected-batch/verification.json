@@ -1,0 +1,142 @@
+{
+  "observed_at_utc": "2026-12-08T05:05:35Z",
+  "scope": "Exact local connected visual export; no live/release/closure claim",
+  "functional_source": "3e533ad9f2a8221ff0ba9db9b67f86095899464d",
+  "source_capsules": {
+    "public_rows": 30,
+    "public_owner_revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+    "public_catalog_sha256": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+    "public_lock_sha256": "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c",
+    "directory_owner_revision": "970cfa5f055edd640c37f5b7da9cb8f08bd0eb3b",
+    "directory_lock_sha256": "b89baa235623e4dd5f6e05ad60936de7bd092617520e46a57311479f7175c159",
+    "directory_payload_sha256": "f755177919e9b1fa272812fc6f239560271112e9b12bec5b0e616e359203a8c4",
+    "availability": {
+      "reachable": 5,
+      "unchecked": 23,
+      "unavailable": 2
+    }
+  },
+  "export": {
+    "manifest_sha256": "6ff6f23ae683bfee02801b575e654c8763b26854eb5747a8a2655660b25cc6f7",
+    "producer_revision": "3e533ad9f2a8221ff0ba9db9b67f86095899464d",
+    "site_files": 53,
+    "logical_routes": 39,
+    "html_files": 40,
+    "size_bytes": 1185417,
+    "as_of": "2026-12-08T04:53:24Z",
+    "models": {
+      "audits": {
+        "contract_version": "1.0.0-alpha.1",
+        "presentation_sha256": null,
+        "schema": "egohygiene.observatory.fleet-audits/v1",
+        "state": "unavailable"
+      },
+      "core": {
+        "contract_version": "1.0.0-alpha.2",
+        "presentation_sha256": "ccb24618c4d7ae8bee003b4473f0e4aaeb4acfb598571121a6a2ecc16ce0acb1",
+        "schema": "egohygiene.observatory.repository-intelligence-fleet/v1",
+        "state": "available"
+      },
+      "sanity": {
+        "contract_version": "1.0.0-alpha.1",
+        "presentation_sha256": null,
+        "schema": "egohygiene.observatory.fleet-sanity/v1",
+        "state": "unavailable"
+      }
+    }
+  },
+  "core_rows": 1,
+  "fleet_sha256": "46bb78eefdfb501853192abe860d1a3de0681fc6c26d7a1910229b4b36b54ad8",
+  "fleet_delivery": "hosted-ordinary-artifact",
+  "review_models": "Audit/Sanity remain unselected because the retained Nov13 source exceeds the existing86400-second age policy; no retime or TTL increase.",
+  "checks": [
+    {
+      "name": "browser",
+      "receipt_sha256": "1a0979a8cfcc19f5c6a6619688d83cab557d6b790c829c122f943cc05b5a9082",
+      "outcome": "passed",
+      "command": "Actual sealed source-preview organization to Identity to Work return loop",
+      "notes": "Chromium151;16 groups, keyboard/context/focus/reload,320/390/768/1440, RTL200percent, no-JavaScript,40 branded heads, zero page/console/request failures; intercepted exact local artifacts are not live publication.",
+      "subject_bindings": {
+        "/exportManifestSha256": "export_manifest_sha256",
+        "/sourceCommit": "functional_revision"
+      }
+    },
+    {
+      "name": "directory",
+      "receipt_sha256": "76747117ecacc6a102e0d44ab30a150850d95a7b29602176171b4a3fb27e53d3",
+      "outcome": "passed",
+      "command": "Exact directory source/schema and consumer qualification",
+      "notes": "14 owner methods,12 Node boundary cases and current30 source observations; publication clocks stay distinct from transport.",
+      "subject_bindings": {}
+    },
+    {
+      "name": "fleet",
+      "receipt_sha256": "ce1668d81265cfde0e31f3ee4ebb0ebcf2a228091136f337d42686b9107c948b",
+      "outcome": "passed",
+      "command": "Actual ordinary fleet and exact native captured-input replay",
+      "notes": "Hosted run47989660833/artifact16134774896; exact fleet46bb78 reproduced byte-for-byte, six explicitly controlled recovery/expiry/privacy/missing-source groups;1 observed row and2 selected slots.",
+      "subject_bindings": {}
+    },
+    {
+      "name": "fleet_provider",
+      "receipt_sha256": "39b213ae8ecfec3f68af4472703540dd694c53264b4fb58be954eb17e5e3dac3",
+      "outcome": "passed",
+      "command": "Independent actual fleet provider/runtime/hash and main-branch boundary",
+      "notes": "Actual ZIP979f67, original manifest0340a9 and exact71d owner/runtime bindings verified; real branch producer denied before artifact lookup by unchanged website canonical-main selector.",
+      "subject_bindings": {}
+    },
+    {
+      "name": "independent_export",
+      "receipt_sha256": "25a0ef33140e2ab0db1265d4268ac62838e03ec5e8dbc3602198b9833d46217a",
+      "outcome": "passed",
+      "command": "Independent complete final producer reproduction",
+      "notes": "All53 site files and manifest reproduced byte-identically;40 icon/touch/manifest heads, current30 scope and exact nonnull hosted Core pair; old review models unselected.",
+      "subject_bindings": {
+        "/manifest_sha256": "export_manifest_sha256",
+        "/producer/revision": "functional_revision"
+      }
+    },
+    {
+      "name": "native",
+      "receipt_sha256": "53ffc4eab22325097b91172920b6bdc7c902588cbffc8af812d14f23257f36ea",
+      "outcome": "passed",
+      "command": "Both exact native CLI staging and retained publisher owner for final export",
+      "notes": "Exact Relay97c receipt schema and current30 source; independent directory/publications/assessment retained, both seams yield equal ca9105 receipt and deny deployment.",
+      "subject_bindings": {
+        "/cases/0/manifest_sha256": "export_manifest_sha256",
+        "/cases/0/producer_revision": "functional_revision"
+      }
+    },
+    {
+      "name": "navigation",
+      "receipt_sha256": "4ba2bde7fe70c0906fc01acd37c9ef00d97e963e3b5ed2005127c8c561134dba",
+      "outcome": "passed",
+      "command": "Independent shared context/native return compatibility",
+      "notes": "Six independent source/native cross-language cases; bounded encoded context and explicit native entity priority, unchanged caller-owned admission.",
+      "subject_bindings": {}
+    },
+    {
+      "name": "seed",
+      "receipt_sha256": "e7bbb5f540b9732f7214173313b951e23f118f0b7632b788dd15c8a77a00cb9c",
+      "outcome": "passed",
+      "command": "Actual normalized seed provider artifact and exact native normalization",
+      "notes": "Run47986805057/1 with snapshot16135970225 and independent receipt16135561811;9 entities/8 events, original04:28:27 clock, record unknown and incomplete coverage remain.",
+      "subject_bindings": {}
+    },
+    {
+      "name": "source",
+      "receipt_sha256": "165268f4b86dcfeccafce35a72e1d30e43f5b9a5bf79d2b7429c474b53e80301",
+      "outcome": "passed",
+      "command": "Focused source/acquisition/directory/context/UI checks",
+      "notes": "14 acquisition,12 directory,6 context and23 render/SSR cases passed. Final producer adds one test-only hidden-link locator correction after the feature check; application bytes unchanged.",
+      "subject_bindings": {}
+    }
+  ],
+  "deployment_authorized": false,
+  "source_blockers": [],
+  "limits": [
+    "Local final export is not canonical-main provider or live publication acceptance.",
+    "Directory/HTTP states, catalog scope and normalized Core rows remain independent.",
+    "Compare needs a second compatible capture; full parent/release/private/AT/performance/recovery acceptance remains separate."
+  ]
+}

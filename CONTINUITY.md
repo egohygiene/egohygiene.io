@@ -7,21 +7,25 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:52:13.630387Z'
+  updated_at: '2026-12-08T05:06:37.129694+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Adopt the exact reviewed public fleet collector source in the existing website manual refresh without
-    changing its canonical-main authority.
+  purpose: Connect reviewed public navigation and genuine retained fleet evidence to the existing visual compositor/export.
   includes:
-  - One immutable Relay action pin plus bounded source proof and fleet-refresh guide.
-  excludes:
-  - No job-graph, guard, permission, secret, concurrency, timeout, input/output, site UI or publisher change.
-  - No website dispatch, producer adoption, Pages upload, deployment or live replacement inferred from this source
-    pin.
-  - Old Core/Audit/Sanity model and rollback clocks, broader website gates and parent acceptance remain separate.
+  - Fresh public30 owner capsule, current30 directory, safe context/return focus, exact final export and native/browser
+    evidence.
+  - The genuine normalized provider seed feeds a genuine ordinary retained fleet artifact; website export remains
+    local review.
+  excludes: &id001
+  - The sealed website export is local review evidence; canonical-main producer/model receipt and live publication/recovery
+    remain separate.
+  - Public directory30 and normalized Core rows are independent. HTTP reachability does not establish collection
+    or fresh publication.
+  - Full Compare needs another compatible snapshot; native/AT/device/performance/private/multi-organization/release
+    and remaining parent acceptance stay open.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -30,86 +34,127 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - .github/workflows/intelligence-fleet-refresh.yml
-  - docs/development/intelligence-fleet-artifact-intake.md
-  - docs/development/reviews/intelligence-fleet-refresh-source/verification.json
-  - https://github.com/egohygiene/relay/issues/153
+  - docs/development/intelligence-connected-batch.md
+  - docs/development/reviews/intelligence-connected-batch/verification.json
+  - docs/context/current-state.md
+  - docs/context/provenance.md
+  - docs/architecture/decisions/0017-portable-intelligence-export.md
   - https://github.com/egohygiene/egohygiene.io/issues/27
 work:
-  objective: Adopt the exact reviewed public fleet collector source in the existing website manual refresh without
-    changing its canonical-main authority.
+  objective: Prepare a coherent current public navigation and real-data source export through the existing publication
+    boundary.
   success_conditions:
-  - The workflow selects immutable Relay71d with current public catalog and compatible exact-plan binding.
-  - Every byte of the workflow except the immutable action revision matches the evaluated base.
-  - Canonical-main provider selection, existing optional read credential and publication authority remain intact.
+  - Directory and Core scopes remain truthful and public-only before lookup/rendering.
+  - Exact provider seed/fleet and source clocks are retained; unavailable review models are not retimed.
+  - Final static bytes and context/return navigation pass exact native/browser qualification.
   active_issue:
     provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
   next:
     kind: action
-    id: review-compatible-fleet-source-adoption
-    description: Review this source pin with the retained seed/fleet producer evidence; use the unchanged canonical-main
-      workflow only after reviewed integration.
+    id: review-connected-intelligence-export
+    description: Review the dependency-ordered drafts, then obtain canonical-main producer/receipt and reviewed
+      publication proof without changing the existing publisher boundary.
     readiness: ready
     references:
     - https://github.com/egohygiene/egohygiene.io/issues/27
-    - https://github.com/egohygiene/relay/issues/153
+    - https://github.com/egohygiene/egohygiene.io/pull/172
     depends_on: []
 state:
   base:
     revision: 0a87f8862e267be3a350294a3ce15783edf1eb42
     ref: refs/heads/feat/intelligence-visual-identity-20261208
-    verified_at: '2026-12-08T04:52:13.630387Z'
+    verified_at: '2026-12-08T05:05:35Z'
   candidate:
-    branch: feat/27-fleet-refresh-20261208
-    revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    branch: feat/intelligence-retained-export-20261208
+    revision: 3e533ad9f2a8221ff0ba9db9b67f86095899464d
+    pull_request:
+      provider: github
+      id: egohygiene/egohygiene.io#173
+      url: https://github.com/egohygiene/egohygiene.io/pull/173
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:52:13.630387Z'
+    observed_at: '2026-12-08T05:05:35Z'
     default_branch_revision: b84540e7d04702a33c18aa7ca8fc85ef801f6747
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Fresh public main/issue and immutable Relay source readbacks pass. This new source branch has no PR
-      or dispatch; Relay root-owned fleet run47989660833 is separately in progress, not website execution.
+    pull_request_state: draft
+    notes: 'Fresh PR173, issue27 and main readback at05:05UTC: candidate draft at3e533, issue open, mainb845. Actual
+      local export/native/browser proofs are separate from canonical-main producer or live publication.'
   parallel_changes:
   - provider: github
     id: egohygiene/egohygiene.io#172
     url: https://github.com/egohygiene/egohygiene.io/pull/172
   - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/relay#200
+    url: https://github.com/egohygiene/relay/pull/200
   - provider: github
-    id: egohygiene/relay#152
-    url: https://github.com/egohygiene/relay/issues/152
+    id: egohygiene/relay#198
+    url: https://github.com/egohygiene/relay/pull/198
+  - provider: github
+    id: egohygiene/relay#199
+    url: https://github.com/egohygiene/relay/pull/199
+  - provider: github
+    id: egohygiene/.github#82
+    url: https://github.com/egohygiene/.github/pull/82
+  - provider: github
+    id: egohygiene/.github#83
+    url: https://github.com/egohygiene/.github/pull/83
+  - provider: github
+    id: egohygiene/identity#187
+    url: https://github.com/egohygiene/identity/pull/187
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:52:13.630387Z'
+  reviewed_at: '2026-12-08T05:06:37.129694+00:00'
   reviewed_by: Codex
   evidence:
-  - command: "Exact workflow byte comparison against0a87f886 base with only981ddf4\u219271d3e4b source replacement"
+  - command: Actual sealed source-preview organization to Identity to Work return loop
     outcome: passed
-    observed_at: '2026-12-08T04:52:13.630387Z'
-    notes: Public/main guard, permissions, concurrency, timeout, inputs, outputs and steps all unchanged.
-  - command: YAML parse and embedded bash/Python syntax checks
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Chromium151;16 groups, keyboard/context/focus/reload,320/390/768/1440, RTL200percent, no-JavaScript,40
+      branded heads, zero page/console/request failures; intercepted exact local artifacts are not live publication.
+  - command: Exact directory source/schema and consumer qualification
     outcome: passed
-    observed_at: '2026-12-08T04:52:13.630387Z'
-    notes: Existing source preflight parses without running consumer code or provider operations.
-  - command: Fresh public main/issue and immutable action commit resolution
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: 14 owner methods,12 Node boundary cases and current30 source observations; publication clocks stay distinct
+      from transport.
+  - command: Actual ordinary fleet and exact native captured-input replay
     outcome: passed
-    observed_at: '2026-12-08T04:52:13.630387Z'
-    notes: Mainb845 andissue27 open; exact Relay71d resolves remotely.
-  - command: Website workflow provider execution and live publication
-    outcome: not-run
-    observed_at: '2026-12-08T04:52:13.630387Z'
-    notes: This source-only update preserves the main-only gate; a genuine branch fleet cannot qualify a canonical-main
-      producer.
-  environment_limitations:
-  - No broad app tests/CI, website dispatch, canonical provider receipt or live publication is claimed by this
-    pin-only source change.
-  - Existing unrelated website and full parent acceptance gates remain unchanged.
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Hosted run47989660833/artifact16134774896; exact fleet46bb78 reproduced byte-for-byte, six explicitly
+      controlled recovery/expiry/privacy/missing-source groups;1 observed row and2 selected slots.
+  - command: Independent actual fleet provider/runtime/hash and main-branch boundary
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Actual ZIP979f67, original manifest0340a9 and exact71d owner/runtime bindings verified; real branch producer
+      denied before artifact lookup by unchanged website canonical-main selector.
+  - command: Independent complete final producer reproduction
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: All53 site files and manifest reproduced byte-identically;40 icon/touch/manifest heads, current30 scope
+      and exact nonnull hosted Core pair; old review models unselected.
+  - command: Both exact native CLI staging and retained publisher owner for final export
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Exact Relay97c receipt schema and current30 source; independent directory/publications/assessment retained,
+      both seams yield equal ca9105 receipt and deny deployment.
+  - command: Independent shared context/native return compatibility
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Six independent source/native cross-language cases; bounded encoded context and explicit native entity
+      priority, unchanged caller-owned admission.
+  - command: Actual normalized seed provider artifact and exact native normalization
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: Run47986805057/1 with snapshot16135970225 and independent receipt16135561811;9 entities/8 events, original04:28:27
+      clock, record unknown and incomplete coverage remain.
+  - command: Focused source/acquisition/directory/context/UI checks
+    outcome: passed
+    observed_at: '2026-12-08T05:05:35Z'
+    notes: 14 acquisition,12 directory,6 context and23 render/SSR cases passed. Final producer adds one test-only
+      hidden-link locator correction after the feature check; application bytes unchanged.
+  environment_limitations: *id001
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -124,54 +169,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# egohygiene.io continuity
+# Website continuity
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live facts and canonical owners outrank this source handoff. Relay owns transport, Hygiene public scope, Observatory models, website UI/export and .github organization publication.
+User/runtime, scoped instructions, actual source and live tracker outrank this checkpoint. Hygiene owns catalog/public scope, Observatory models, Relay transport and website composition.
 
 ## Resume protocol
 
-Read the fleet-intake guide and exact source receipt; verify current main/PRs and distinguish this website pin from root-owned Relay seed/fleet artifact runs. Preserve every canonical-main provider guard.
+Read the connected guide/verification and current-state/provenance. Recheck mutable heads, actual provider attempts and remaining parent criteria.
 
 ## Current objective and success conditions
 
-Adopt immutable Relay71d for the existing artifact-only manual refresh while leaving its public/main-only job and all operational boundaries byte-identical.
+Keep reviewed current directory/navigation and genuine retained data connected to the existing visual overview with exact source/evaluation clocks.
 
 ## State snapshot
 
-Base draft172 source0a87f8862e267be3a350294a3ce15783edf1eb42; selected action71d3e4b2ec637751e71255618fbf9026b44e6cd8 resolves remotely. Mainb845 remains separately observed. Candidate own revision/PR stay null until created.
+Functional source `3e533ad9f2a8221ff0ba9db9b67f86095899464d` and manifest `6ff6f23ae683bfee02801b575e654c8763b26854eb5747a8a2655660b25cc6f7` qualify this local export. The containing handoff is a later metadata change.
 
 ## Completed and material changes
 
-[The guide](docs/development/intelligence-fleet-artifact-intake.md) and [source receipt](docs/development/reviews/intelligence-fleet-refresh-source/verification.json) describe the single immutable collector revision replacement. The existing preflight continues to provide an exact checked file plan. New native binding keeps original bytes privately; canonical membership and native fleet semantics stay with their owners.
+Public owner EAEE/3d45 is exact; directory has 30 reviewed rows with 5 reachable, 2 unavailable and 23 unchecked destinations. The genuine normalized provider seed feeds a genuine ordinary retained fleet artifact; website export remains local review. Safe query/return-focus behavior remains source-bound.
 
 ## Validation and review evidence
 
-The evaluated workflow equals the base bytes after exactly one old981ddf4→new71d source substitution. YAML and embedded bash/Python syntax pass. Public/main guard, readonly permissions,30-minute bound, non-cancelling concurrency, optional existing read credential and all inputs/outputs/steps remain exact. Fresh main/issue/source API readbacks pass; no site/provider execution is inferred.
+Final sealed inventory has 53 files/39 routes. Hash-bound source/directory/navigation/seed/fleet/native/browser checks pass for their exact subjects; see the bounded verification.
 
 ## Blockers, risks, unknowns, and deferred work
 
-This new source is not yet integrated into canonical main. Root-owned Relay run47989660833 was in progress when observed; no result is invented. Candidate-branch artifacts can be genuine but remain inadmissible to website canonical-main provider selection. Actual main-only acquisition, current ordinary artifacts, retained-model export/receipt and organization publication/recovery require their own evidence. No cross-repository credential access is assumed.
-
-Original historical directory/model/Audit/Sanity/rollback clocks and all unrelated website/store/budget/CI/AT/device/performance gates remain in their canonical records. This source pin changes no identity, UI, model, host or deployment authority.
+Canonical-main website producer/model-selection/provider acceptance and live publication/recovery are not supplied by a candidate export. Remaining AT/device/performance/Compare/release/private/multi-org scope stays open.
 
 ## Next dependency-ready work
 
-Review the pin with the genuine retained seed/fleet evidence and integrate through the selected source path. Only then use the unchanged canonical-main workflow and existing organization publisher boundary.
+Review the stacked source and exact artifacts; then use the existing canonical-main export/review/selection/publication path. Do not waive its guards to promote branch evidence.
 
 ## Parallel changes and reconciliation
 
-Website172 supplies the visual/icon baseline; Relay152 retains normalized snapshots and153 ordinary fleet transport. Root coordinates source integration and actual provider reads/writes; source metadata grants no new operation authority.
+Known dependency drafts are listed above. Reconcile source scope and root continuity semantically, preserving old review clocks and actual failed attempts.
 
 ## Privacy and redaction
 
-Public-safe source/run identifiers and bounded source checks only; no credentials, signed URLs, protected inventory, local machine topology or unrelated private context. Linked evidence remains context-only.
+Public-safe source/run/artifact IDs, hashes and bounded results only. No credentials, signed URLs, private inventory, local absolute paths or raw unrestricted logs.
 
 ## Handoff update protocol
 
-After the next authorized source/provider result, update exact observed facts, preserve stage boundaries, then verify strict schema/formats, sections, budgets and local links before PR handoff.
+Refresh after the next authorized validated change. Preserve base/candidate/live and local/provider/publication distinctions; verify strict schema/formats, twelve headings and budgets.
 
 ## Compaction and supersession
 
-Git and linked owner evidence retain chronology. Replace this current source objective semantically during integration instead of concatenating unrelated handoffs or reassigning old proof clocks.
+Git and dated source evidence preserve older state. ADR not required: apply existing ADR0017 compositor/export/publication boundaries; no new host, registry, policy or human disposition.
