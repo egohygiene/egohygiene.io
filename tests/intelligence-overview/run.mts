@@ -292,7 +292,8 @@ try {
     const projected = JSON.parse(
       await readFile(join(sourceRoot, "owner", inputLock.payload_path), "utf8"),
     ) as {
-      entries: { repository: string; dashboard: { url: string | null; link_state: string } }[];
+      entries: { repository: string; dashboard: { url: string | null; link_state: string;
+        availability?: { state: string; status_code: number | null } } }[];
     };
     await expect(roster.locator(".oi-directory-entry")).toHaveCount(projected.entries.length);
     await expect(roster.locator(".oi-directory-group[open]")).toHaveCount(0);
@@ -302,27 +303,27 @@ try {
     await expect(roster.locator("#intelligence-directory-source")).toContainText(
       inputLock.files[inputLock.payload_path],
     );
-    for (const row of projected.entries.filter(
-      (entry) => entry.dashboard.link_state === "publication-recorded",
-    ))
-      await expect(
-        roster
-          .locator(".oi-directory-entry-heading")
-          .getByRole("link", { name: row.repository, exact: true }),
-      ).toHaveAttribute("href", row.dashboard.url ?? "");
-    for (const row of projected.entries.filter(
-      (entry) => entry.dashboard.link_state === "source-declared",
-    )) {
-      const declared = roster
-        .locator('[data-link-state="source-declared"]')
-        .filter({ hasText: row.repository });
-      await expect(declared.locator(".oi-directory-entry-heading > a")).toHaveAttribute(
-        "href",
-        `https://github.com/${row.repository}`,
+    for (const row of projected.entries) {
+      const entry = roster.locator(".oi-directory-entry").filter({
+        has: page.locator(".oi-directory-entry-heading").getByRole("link", {
+          name: row.repository, exact: true,
+        }),
+      });
+      const availability = row.dashboard.availability;
+      const navigable = availability?.state !== "unavailable" &&
+        (row.dashboard.link_state === "publication-recorded" || availability?.state === "reachable");
+      await expect(entry.locator(".oi-directory-entry-heading > a")).toHaveAttribute(
+        "href", navigable ? row.dashboard.url! : `https://github.com/${row.repository}`,
       );
-      await expect(declared.locator(".oi-directory-caption code")).toContainText(
-        row.dashboard.url ?? "",
-      );
+      if (availability?.state === "unavailable") {
+        await expect(entry.locator('[data-endpoint-state="unavailable"]')).toContainText(
+          `HTTP ${availability.status_code}`,
+        );
+        assert.equal(await entry.locator(`a[href="${row.dashboard.url}"]`).count(), 0,
+          "A dated failed endpoint must not be offered as a dashboard link");
+      }
+      if (!navigable && row.dashboard.link_state === "source-declared")
+        await expect(entry.locator(".oi-directory-caption code")).toContainText(row.dashboard.url!);
     }
     await roster.getByRole("searchbox", { name: "Search repositories" }).fill("empathy");
     await expect(roster.locator(".oi-directory-entry")).toHaveCount(1);
