@@ -65,7 +65,7 @@
       "evidence_url": "https://github.com/egohygiene/identity/actions/runs/48288249182",
       "generator_commit": "f186bc170b6858a26f8542a0afd246d18aad9414",
       "intelligence_base_url": "https://identity.egohygiene.io/intelligence/",
-      "observed_at": "2026-12-09T11:13:14.177870Z",
+      "observed_at": "2026-12-09T11:11:34Z",
       "repository": "egohygiene/identity",
       "source_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
       "surfaces": [

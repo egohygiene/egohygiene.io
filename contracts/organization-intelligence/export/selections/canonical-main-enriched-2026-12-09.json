@@ -44,7 +44,7 @@
   },
   "publications": {
     "path": "contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-09.publications.json",
-    "sha256": "d4a716445eb092fe6519fbeed37938d31de089df9677362cf3e5d4044253ecc9"
+    "sha256": "b04658667d7dd75031a5e1239be136861b3a93967d75045378067f46cf52c4ce"
   },
   "schema": "egohygiene.website.organization-intelligence-model-selection/v1",
   "target": {
