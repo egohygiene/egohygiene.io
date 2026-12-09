@@ -1,0 +1,19 @@
+# Three-consumer organization selection
+
+Draft [PR #176](https://github.com/egohygiene/egohygiene.io/pull/176), at public functional `e5a79b3`, adds the [new dated selection](../../contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json), which connects the actual successful Relay fleet [48292764330/1](https://github.com/egohygiene/relay/actions/runs/48292764330/attempts/1) to the existing website exporter. It observes Akashic, Empathy and Identity; six explicit null-artifact contexts and the independent 30-repository directory remain separate. Core stays partial. The December 8 selections and publication map remain unchanged.
+
+The exact producer source is `304217eefa69031accde6fbdc5640ed0c3a52db6`, ordinary artifact `16278772242`. The selection binds the raw ZIP and `fleet-artifact.json` hashes; the original model clock is `2026-12-09T11:16:04Z`. The [publication map](../../contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-09.publications.json) selects three actual publications and all 54 supported destinations. Empathy's publication source `1a0d942…` differs from its retained seed `8688538…`; `sourceMatchesSnapshot:false` is preserved.
+
+## Identity's selected observation
+
+Identity's map clock `2026-12-09T11:11:34Z` is the recorded completion of the original successful [publisher48288249182/1](https://github.com/egohygiene/identity/actions/runs/48288249182/attempts/1) live-verification step, at source `f153c2ad…` and Relay `f186bc1…`. That event establishes all 18 selected canonical route pages and 84 required records. The map selects no CNAME URL and does not infer that optional control's success from the job step.
+
+The later independent all 85 HTTP observation at `11:13:14.177870+00:00` is separate corroboration. Selecting the earlier provider event does not round, truncate or rewrite that observation. Both original observations, all snapshot/capture clocks and the fleet clock remain intact. The later manual Compare publication is another separate event, not relabeled as this frozen fleet's publication.
+
+## Review evidence and limits
+
+Audit and Sanity retain the actual [canary48077296449/1](https://github.com/egohygiene/.github/actions/runs/48077296449/attempts/1), source `c4f843ad…`, artifact `16173944693`. Their model clock remains December 8 at 14:05:24Z; authored report clocks 13:39:50Z and 13:40:37Z remain separate. The new evaluation is 11:38:30Z on December 9, within the unchanged 86400-second policy. A new evaluation at or after December 9 at 14:05:24Z requires an actual new canary. Partial evidence and unavailable human dispositions remain explicit; input availability establishes neither a clean audit nor ratification.
+
+[Bounded qualification](reviews/intelligence-three-consumer-selection/verification.json) records actual-provider captured-input replay, all three admitted model identities, direct frontend proof of three available publications and54 emitted URLs, a clean functional export of 53 files/39 routes, and independent exact native97 intake. Native Core presentation remains partial; Audit/Sanity presentation hashes match the existing retained inputs. Captured-input finalization refuses to mint a provider selection receipt.
+
+After source review/integration, root dispatches the existing main-only exporter 416705004 with this selection path and exact hash. Its actual static and companion artifacts must be independently qualified before the existing organization review/prepare/publisher/live path. This source checkpoint changes no helper, workflow, contract, runtime, guard, route or publisher. Broad parent, CI, browser/device/AT and human acceptance remain separate. ADR not required: this applies the existing selection boundary without changing proposed decision states.
