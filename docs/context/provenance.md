@@ -1,5 +1,9 @@
 # Context provenance ledger
 
+## Three-consumer selection source — 2026-12-09
+
+[The dated selection](../../contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json) binds actual successful fleet48292764330/1 (three consumers, six null contexts) and its exact three-publication map. [Qualification](../development/reviews/intelligence-three-consumer-selection/verification.json) at functional `e5a79b36996886c5166e20935e913b3b2696e56d` records three available dashboard publications/54 emitted URLs, partial Core, unchanged Audit/Sanity clocks and human states, clean local53-file/39-route export and independent native97 intake. Identity11:11:34Z is a distinct original hosted route-verification event, not a rounded later probe. Public draft [PR #176](https://github.com/egohygiene/egohygiene.io/pull/176) contains qualified F2. Main remains `25be364f96b8f175cabc1817598fd857ef246f3d` at source inspection; actual hosted export/companion and organization replacement follow reviewed integration. December8 evidence stays immutable; broad parent acceptance remains open.
+
 ## Fresh enriched model selection — 2026-12-08
 
 [The enriched selection](../../contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-08.json) adds actual fresh Audit/Sanity canary48077296449 to unchanged good Core and publication inputs. [Native/frontend admission](../development/reviews/intelligence-enriched-main-selection/verification.json) passes all3 models with original clocks and nonnull presentation identities. The prior Core-only selection and hosted proof remain dated and unchanged; enriched hosted export/companion and live publication are next. Review availability does not ratify architecture or establish a clean audit.
