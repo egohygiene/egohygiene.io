@@ -1,6 +1,6 @@
 {
   "repository": "egohygiene/observatory",
-  "revision": "e496bc6a4c6948866d96d3f341f6ee9d743cd908",
+  "revision": "5d8e8a2f47daa29e63c154f78931254f3b07692b",
   "schema": "egohygiene.observatory.organization-roadmap/v1",
   "contract_version": "1.0.0-alpha.1",
   "files": {
@@ -23,7 +23,7 @@
   },
   "schema_files": {
     "schemas/organization-roadmap.v1.schema.json": "3dcac04ce2aacf13611fa5c434e3b5d6d163864fc6e5dc30cf70506fe9986856",
-    "schemas/organization-roadmap-view.v1.schema.json": "4c6904f373a557d8621852a9a7915fb093fbc1490197b11fd4385198893abacc",
+    "schemas/organization-roadmap-view.v1.schema.json": "9da5d83bc651ac0a8cda708baa21fc2e72989f25113cb21c7bed80bb53f825e4",
     "schemas/organization-roadmap-compare.v1.schema.json": "71f1d3882e51e9919f9af8f21e0eeabec74eae2442f82519b72af4a702a9b7d3",
     "schemas/repository-intelligence-read-model.v1.schema.json": "79e030179a6c84253787a3a7ee902bfce48271e5a27c27a9d731912d5b5d5af3"
   },

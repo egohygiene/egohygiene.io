@@ -48,7 +48,7 @@ test("genuine standalone native model preserves semantic boundaries and denies c
   assert.equal(value.nodes.filter((node) => node.resolution === "missing_snapshot").length, 18);
   assert.equal(value.executionEligibility, "not_assessed");
   assert.equal(value.asOf, raw.as_of);
-  assert.equal(value.ownerRevision, "e496bc6a4c6948866d96d3f341f6ee9d743cd908");
+  assert.equal(value.ownerRevision, "5d8e8a2f47daa29e63c154f78931254f3b07692b");
   const wrongHash = await loadOrganizationRoadmap({
     ...options,
     organizationRoadmapExpectedSha256: "0".repeat(64),
