@@ -291,7 +291,7 @@
   color: var(--color-muted);
   opacity: 0.85;
 }
-.oi-workspace-search kbd {
+.oi-workspace-search .oi-search-shortcut {
   border: 1px solid var(--color-border);
   border-radius: 4px;
   color: var(--color-muted);
@@ -1222,11 +1222,4 @@
 }
 .oi-evidence-dot[data-evidence="error"]::before {
   background: #ef8181;
-}
-
-.oi-workspace-search > form {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  inline-size: 100%;
 }

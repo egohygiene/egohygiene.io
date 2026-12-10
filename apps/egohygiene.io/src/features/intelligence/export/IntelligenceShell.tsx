@@ -252,7 +252,7 @@ export function IntelligenceShell({ children }: PropsWithChildren) {
             <WorkspaceIcon name="spark" />
             <p>{t("intelligence.workspace.mission")}</p>
           </div>
-          <a href="https://github.com/egohygiene" className="oi-sidebar-link">
+          <a href="https://github.com/egohygiene/.github" className="oi-sidebar-link">
             <WorkspaceIcon name="source" />
             <span>GitHub</span>
             <span aria-hidden="true">↗</span>
@@ -277,9 +277,15 @@ export function IntelligenceShell({ children }: PropsWithChildren) {
               className="oi-workspace-search"
               aria-label={t("intelligence.workspace.searchLabel")}
             >
-              <form
+              <WorkspaceIcon name="search" />
+              <input
+                ref={searchRef}
+                disabled={!ready}
                 aria-label={t("intelligence.workspace.searchLabel")}
-                onSubmit={(event) => {
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter") return;
                   event.preventDefault();
                   const next = new URLSearchParams(params);
                   next.delete("repository");
@@ -288,19 +294,10 @@ export function IntelligenceShell({ children }: PropsWithChildren) {
                   next.set("roster_q", query.trim().slice(0, 160));
                   void navigate({ pathname: "/intelligence/", search: next.toString() });
                 }}
-              >
-                <WorkspaceIcon name="search" />
-                <input
-                  ref={searchRef}
-                  disabled={!ready}
-                  aria-label={t("intelligence.workspace.searchLabel")}
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={t("intelligence.workspace.searchPlaceholder")}
-                  maxLength={160}
-                />
-                <kbd>/</kbd>
-              </form>
+                placeholder={t("intelligence.workspace.searchPlaceholder")}
+                maxLength={160}
+              />
+              <span className="oi-search-shortcut">/</span>
             </search>
             <AppearanceControl />
           </div>
