@@ -498,7 +498,7 @@ export function OrganizationRoadmapTimeline({
                   total: model.initiatives.length,
                 })}
               </p>
-              <span>{t("intelligence.timeline.scrollHint")}</span>
+              <span>{t("intelligence.organizationRoadmap.scrollHint")}</span>
             </footer>
           </>
         ) : (
