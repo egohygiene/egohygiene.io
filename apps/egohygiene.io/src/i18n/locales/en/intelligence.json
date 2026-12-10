@@ -419,7 +419,7 @@
       "cancelled": "Cancelled",
       "unknown": "Unknown"
     },
-    "statusScope": "Declared states across {count} curated phases. Source plans retain their own dates and context.",
+    "statusScope": "Declared states across {{count}} curated phases. Source plans retain their own dates and context.",
     "milestonesTitle": "Key Milestones",
     "milestonesScope": "Selected goals from the source plans. No dates assigned.",
     "viewAll": "View all roadmaps"
@@ -431,14 +431,14 @@
     "filter": "Roadmap state",
     "all": "All phases",
     "repository": "Repository",
-    "phase": "Phase {number}",
+    "phase": "Phase {{number}}",
     "openSource": "Open source roadmap",
     "sourceDetails": "Source details",
     "sourceDate": "Plan snapshot:",
-    "excerpt": "Showing {shown} of {total} source phases.",
+    "excerpt": "Showing {{shown}} of {{total}} source phases.",
     "readDetails": "Read roadmap details",
     "empty": "No source phases match this view.",
-    "summary": "{count} phases · {repositories} repositories",
+    "summary": "{{count}} phases · {{repositories}} repositories",
     "scrollHint": "Scroll horizontally to explore the phases.",
     "scope": "Declared phases from source plans, including historical snapshots. Open a phase for its source context.",
     "states": {
@@ -451,6 +451,6 @@
       "cancelled": "Cancelled",
       "unknown": "Not assessed"
     },
-    "planSnapshot": "Plan snapshot {date}"
+    "planSnapshot": "Plan snapshot {{date}}"
   }
 }

@@ -9,13 +9,16 @@
   --oi-roadmap-unknown: #8995a8;
 }
 .oi-planning-aside .oi-workspace-card {
-  padding: 20px;
+  padding: 18px;
+  gap: 0;
 }
 .oi-planning-aside .oi-workspace-card-heading {
   margin-block-end: 14px;
+  justify-content: flex-start;
 }
 .oi-planning-aside .oi-workspace-card-heading h2 {
   font-size: 15px;
+  margin: 0;
 }
 .oi-planning-caption {
   color: var(--color-muted);
@@ -43,7 +46,7 @@
 .oi-planning-aside .oi-focus-description {
   font-size: 11px;
   line-height: 1.5;
-  margin-block-start: 3px;
+  margin: 3px 0 0;
 }
 .oi-roadmap-state-strip {
   display: flex;
@@ -146,6 +149,8 @@
 }
 .oi-planning-quote {
   display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 14px;
 }
 .oi-planning-quote-mark {
