@@ -1,5 +1,26 @@
 # Current handoff
 
+## Organization workspace UI published — 2026-12-10T03:19:26Z
+
+[The dashboard](https://egohygiene.github.io/.github/intelligence/) now has the
+sidebar, mountain overview and five focused tabs. [UI PR #178](https://github.com/egohygiene/egohygiene.io/pull/178)
+merged at `3841e82ddc967c1357694d652ad7b442847e0b92` and issue #177 closed;
+[organization PR #92](https://github.com/egohygiene/.github/pull/92) merged at
+`81825ebb640e16f8c5f9539fc318c78ea8c88fe0`. Actual export48461416011,
+review48461935284, prepare48462474680 and publish48462916233/1 succeeded.
+Publication `753bcbd99aec2ffe88086d402d9ff6a77e41353dafebeaaa25212e0b5996197e`
+retains 53 producer files/39 routes and original evidence clocks. Actual TLS
+browser checks pass seven groups across desktop/mobile, tabs/search/sidebar/graph,
+themes, nine native repository returns and no-JavaScript access; the native
+53-file live receipt at03:16:01Z passes. Official tar payload equals the validated
+site, with the empty control marker separate; independent current content matches
+at03:19:15Z. Independent90-day prior recovery qualification passes: artifact16363115641
+authenticates all54 predecessor site bytes and was retained before packaging/deploy,
+with expiry2027-03-10T03:15:17Z. No restore or fresh full prior-site HTTP proof is
+claimed. This successor changes documentation only; no
+rebuild, fresh collection, stable release, human ratification or broad parent
+closure is inferred. Earlier pending-source/publication entries remain dated history.
+
 ## Organization Intelligence workspace UI — 2026-12-10T02:58:47Z
 
 [Issue #177](https://github.com/egohygiene/egohygiene.io/issues/177) and the
