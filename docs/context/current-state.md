@@ -1,5 +1,28 @@
 # Current handoff
 
+## Authored roadmap Timeline published — 2026-12-10T04:14:22Z
+
+[The live dashboard](https://egohygiene.github.io/.github/intelligence/) now leads
+with Timeline, eight pinned public ROADMAP excerpts and40 curated phases, plus
+Roadmap Focus, Status Overview, linked source-goal milestones and a boxed quote.
+[UI PR #181](https://github.com/egohygiene/egohygiene.io/pull/181) merged at
+`7045901c9ef3836448c03ce179eff1007be27958` and issue #180 closed;
+[organization PR #94](https://github.com/egohygiene/.github/pull/94) merged at
+`21a5c3aed294ca93b6320d78969ca1872528e7f1`. Actual export48468030218,
+review48468412128, prepare48468909715 and fresh manual publish48469920422/1
+succeeded; publication `841bdc6d0c0ab576a33923e9aa65bc3d8d2eae279b924009ad504eb259c9de9c`
+is live. Native53-file TLS receipt at04:11:33Z and five public browser groups pass:
+1536/390 layouts, labels/cards, filter/history/context/search/graph, light/noJS and
+three native Work returns, with stable assets and no browser/request errors.
+Independent58-file handoff/54-site joins,53 official tar payloads, complete
+90-day prior753 recovery (retained before deployment) and current52 producer
+HTTP contents plus841 manifest pass; empty .nojekyll remains local control only. First publish48469191700 remains failed during metadata lookup before
+Pages creation; all originals/partial recovery proof are preserved, causeunknown,
+and later success is not a diagnosis. Curated states (11 complete/5 active/5 ready/
+15 planned/4 blocked) describe historical authored intent, not current Core/health,
+provider milestones or schedule. Original model/navigation clocks remain unchanged.
+No restore, fresh collection, human ratification or broad acceptance is inferred.
+
 ## Authored roadmap timeline source — 2026-12-10T03:52:15Z
 
 [Issue #180](https://github.com/egohygiene/egohygiene.io/issues/180) and the
