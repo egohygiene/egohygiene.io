@@ -1,5 +1,13 @@
 # Agent entry point
 
+## Organization roadmap consumer checkpoint — 2026-12-10
+
+Read [CONTINUITY.md](CONTINUITY.md), [current state](docs/context/current-state.md)
+and the [standalone roadmap guide](docs/development/intelligence-organization-roadmap-readmodel.md).
+This review-ready v2 input/presentation slice has local genuine-model proof; the
+existing hosted selector/intake remains v1. No new publication or strategy approval
+is implied. Older published curated Timeline records below remain historical.
+
 ## Current organization UI/directory delivery — 2026-11-14
 
 The compact overview and independent repository directory are actually published

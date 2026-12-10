@@ -4,7 +4,6 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { PageMetadata } from "../../components/PageMetadata/PageMetadata";
 import { useBrowserSnapshot } from "../../hooks/useBrowserSnapshot";
 import { LocaleLink as Link } from "../../i18n/LocaleLink";
-import { authoredRoadmaps } from "./authored-roadmaps";
 import {
   currentDashboardTab,
   dashboardTabs,
@@ -22,7 +21,7 @@ import { IntelligenceViews } from "./IntelligenceViews";
 import { repositoryIntelligenceHref } from "./publication";
 import { RepositoryDirectory } from "./RepositoryDirectory";
 import { RepositoryPublicationLinks } from "./RepositoryPublicationLinks";
-import { RoadmapTimeline } from "./RoadmapTimeline";
+import { OrganizationRoadmapTimeline } from "./OrganizationRoadmap";
 import type { EvidenceState, IntelligenceItem, IntelligenceRepository } from "./types";
 
 import "./intelligence.css";
@@ -387,7 +386,7 @@ export function IntelligencePage() {
             <p className="oi-state-note">{t("intelligence.workspace.noScriptTabs")}</p>
           </noscript>
           <DashboardPanel id="overview" active={activeTab} ready={browserReady}>
-            <RoadmapTimeline groups={authoredRoadmaps} search={params.toString()} />
+            <OrganizationRoadmapTimeline search={params.toString()} />
           </DashboardPanel>
           <DashboardPanel id="repositories" active={activeTab} ready={browserReady}>
             <section
