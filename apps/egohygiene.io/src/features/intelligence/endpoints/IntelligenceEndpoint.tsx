@@ -4,7 +4,7 @@ import {
   type IntelligenceEndpointId,
 } from "../../../content/intelligence-routes";
 import { EndpointFrame } from "./EndpointFrame";
-import { RoadmapEndpoint, DecisionsEndpoint } from "./IntentEndpoints";
+import { DecisionsEndpoint } from "./IntentEndpoints";
 import { HealthEndpoint, ReleasesEndpoint, DistributionEndpoint } from "./OperationEndpoints";
 import {
   DependenciesEndpoint,
@@ -20,6 +20,7 @@ import {
   IdentityEndpoint,
   DiagnosticsEndpoint,
 } from "./GovernanceEndpoints";
+import { OrganizationRoadmapPage } from "../OrganizationRoadmapPage";
 import { IntelligenceHub } from "../graph/IntelligenceHub";
 
 export function IntelligenceEndpoint({ id }: { readonly id: IntelligenceEndpointId }) {
@@ -34,7 +35,7 @@ export function IntelligenceEndpoint({ id }: { readonly id: IntelligenceEndpoint
     );
   switch (id) {
     case "roadmap":
-      return <RoadmapEndpoint />;
+      return <OrganizationRoadmapPage />;
     case "decisions":
       return <DecisionsEndpoint />;
     case "health":

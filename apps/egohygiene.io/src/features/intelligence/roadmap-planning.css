@@ -222,3 +222,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+[data-roadmap-state="proposed"] {
+  --oi-phase-color: var(--oi-violet, #a78bfa);
+}
+[data-roadmap-state="optional"] {
+  --oi-phase-color: var(--oi-muted, #94a3b8);
+}

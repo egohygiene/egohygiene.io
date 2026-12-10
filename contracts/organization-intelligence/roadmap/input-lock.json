@@ -1,0 +1,31 @@
+{
+  "repository": "egohygiene/observatory",
+  "revision": "e496bc6a4c6948866d96d3f341f6ee9d743cd908",
+  "schema": "egohygiene.observatory.organization-roadmap/v1",
+  "contract_version": "1.0.0-alpha.1",
+  "files": {
+    "src/observatory/conformance_contract.py": "cff878b9d112ee2f9aa948a9f38b382f44a081acf1a5da18616bf21977085f13",
+    "src/observatory/data/hygiene.organization-roadmap.v1.lock.json": "5abaf7d81d5922a0637803d9a489f972db5d160721b3cf977de57308fdbcbc91",
+    "src/observatory/data/relay.organization-roadmap-admission.v1.lock.json": "50a365cf39d81640bf586f635732ce733cecd1d1d7ca5cdbf43a9b8d47f6ace9",
+    "src/observatory/data/roadmap-owner/intelligence.py": "a46e0899fc50c8b03a51f1b1cf80c8ca8b8a7f4e6a4dfcae3fdb067f14c7a4c5",
+    "src/observatory/data/roadmap-owner/organization-roadmap.v1.schema.json": "a6193709c77cfeef264e0da99a244659a8d6a22081cd390b39c0df8601437ed9",
+    "src/observatory/data/roadmap-owner/organization_roadmap.py": "78681bad406edce3be14245a5dcda9ecadee6aa584a16b2c01aaa7843ef455b7",
+    "src/observatory/data/roadmap-owner/public-fleet-catalog-admission.v1.lock.json": "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c",
+    "src/observatory/data/roadmap-owner/public-repositories.hygiene-eaee94c.json": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+    "src/observatory/data/roadmap-owner/public_catalog_admission.py": "3e0c1be5be2f7239a20bbcfeacbbed335140f8f3ba1cf1d7d5220db698fed692",
+    "src/observatory/data/roadmap-owner/repository-intelligence-vocabulary.json": "e61ac19d7907b80d3e1d3e9158d34039a5da43208c309b81919105a9450f8cd7",
+    "src/observatory/data/roadmap-owner/repository-intelligence.alpha2.schema.json": "7fd7b19c22b2df8c4c6b6f6e8b7c36ae9082a1c415786dc23e33090790c45cf1",
+    "src/observatory/data/roadmap-owner/repository-intelligence.v1.schema.json": "7200047785c32cea8963eb78ee74a01befa85d9aab0eabcb4039507ac3c50374",
+    "src/observatory/intelligence.py": "616b9a1319274d915ff3fa2c0d1cbbb1267c255f626e7925c4297773d535c591",
+    "src/observatory/organization_roadmap.py": "db47325d11e064c636c069105c67cdb41705a777586ac413dc96d4e2ff2a01d0",
+    "src/observatory/public_reviews.py": "66243f8ef1fbdabc4d0dfad4cf71f525ecfc0c6f1ad3ed750f8b70407f1115ff",
+    "src/observatory/search_fields.py": "19f370893ef7dd9fa0814922f3c47ef65db0414193e61d1e9154515a521f23ca"
+  },
+  "schema_files": {
+    "schemas/organization-roadmap.v1.schema.json": "3dcac04ce2aacf13611fa5c434e3b5d6d163864fc6e5dc30cf70506fe9986856",
+    "schemas/organization-roadmap-view.v1.schema.json": "4c6904f373a557d8621852a9a7915fb093fbc1490197b11fd4385198893abacc",
+    "schemas/organization-roadmap-compare.v1.schema.json": "71f1d3882e51e9919f9af8f21e0eeabec74eae2442f82519b72af4a702a9b7d3",
+    "schemas/repository-intelligence-read-model.v1.schema.json": "79e030179a6c84253787a3a7ee902bfce48271e5a27c27a9d731912d5b5d5af3"
+  },
+  "loading": "Bootstrap a package ModuleType named observatory with __path__ set to its src/observatory directory; import observatory.organization_roadmap. Do not execute unrelated package __init__.py in a bounded owner capsule. No provider/network or runtime package dependency."
+}

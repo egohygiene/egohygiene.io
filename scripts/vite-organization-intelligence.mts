@@ -1,3 +1,7 @@
+import {
+  loadOrganizationRoadmap,
+  type OrganizationRoadmapOptions,
+} from "./intelligence-organization-roadmap.mts";
 import { loadRepositoryDirectory } from "./intelligence-directory.mts";
 import { hasAsciiControl } from "../apps/egohygiene.io/src/features/intelligence/text.ts";
 import { attachRepositoryPublications } from "./intelligence-publications.mts";
@@ -422,7 +426,8 @@ function projectFleet(
       typeof reference === "object" &&
       !Array.isArray(reference) &&
       (reference as RecordValue)["visibility"] === "public" &&
-      (allowedRepositories === undefined || allowedRepositories.has(String((reference as RecordValue)["repository"])))
+      (allowedRepositories === undefined ||
+        allowedRepositories.has(String((reference as RecordValue)["repository"])))
     );
   });
   requireInput(rawRows.length <= 1024);
@@ -529,7 +534,7 @@ function projectFleet(
   };
 }
 
-export interface OrganizationIntelligenceOptions {
+export interface OrganizationIntelligenceOptions extends OrganizationRoadmapOptions {
   /** Optional narrower consumer scope, authenticated by its existing owner catalog. */
   readonly allowedRepositories?: ReadonlySet<string>;
   /** Test-only local capsule seam; normal builds use the checked-in reviewed pin. */
@@ -666,7 +671,12 @@ export async function loadOrganizationIntelligence(
       const content = await boundedFile(filename);
       requireInput(hash(content) === expected, "INPUT_INCOMPATIBLE");
       const handoff = await fleetArtifactBinding(options, content, asOf);
-      const projected = projectFleet(JSON.parse(content.toString("utf8")), asOf, maximumAge, options.allowedRepositories);
+      const projected = projectFleet(
+        JSON.parse(content.toString("utf8")),
+        asOf,
+        maximumAge,
+        options.allowedRepositories,
+      );
       const admitted =
         handoff === "partial" && (projected.state === "available" || projected.state === "stale")
           ? {
@@ -713,17 +723,24 @@ export async function loadOrganizationIntelligence(
     data = { ...data, state: "partial", code: "PARTIAL", asOf: independent.source.asOf };
   const directory = await loadRepositoryDirectory({
     ...(options.directoryRoot !== undefined ? { root: options.directoryRoot } : {}),
-    ...(options.allowedRepositories !== undefined ? { allowedRepositories: options.allowedRepositories } : {}),
+    ...(options.allowedRepositories !== undefined
+      ? { allowedRepositories: options.allowedRepositories }
+      : {}),
   });
   data = { ...data, directory, graph: buildIntelligenceNavigation(data, navigationViews) };
   // JSON text is data inside a trusted generated JS module, never literal HTML.
+  data = { ...data, organizationRoadmap: await loadOrganizationRoadmap(options) };
   const serialized = JSON.stringify(data)
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
   const moduleCode = `export const intelligenceData = ${serialized};\n`;
-  return Object.freeze({ [snapshotBrand]: true as const, moduleCode, digest: hash(moduleCode),
-    presentation: Object.freeze(JSON.parse(serialized) as IntelligenceData) });
+  return Object.freeze({
+    [snapshotBrand]: true as const,
+    moduleCode,
+    digest: hash(moduleCode),
+    presentation: Object.freeze(JSON.parse(serialized) as IntelligenceData),
+  });
 }
 
 export function organizationIntelligence(options: OrganizationIntelligenceOptions = {}): Plugin {
