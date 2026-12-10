@@ -7,23 +7,25 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T03:20:57Z'
+  updated_at: '2026-12-10T03:49:40.549045+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Record the actual published organization workspace UI and its bounded provider, native and live-browser
-    qualification.
+  purpose: Complete the source-authored roadmap timeline and planning sidebar in the existing organization workspace.
   includes:
-  - Sidebar, compact header, decorative mountain overview and five focused overview tabs.
-  - Existing endpoint presentation, routes, graph, repository returns, theme and progressive no-JavaScript
-    content.
-  - Bounded source/browser qualification followed by the existing export, review and Pages publication chain.
+  - Forty curated phases across eight immutable public ROADMAP sources, ordinal sequence bars and literal historical
+    source notes.
+  - Timeline default tab, editorial focus, curated state counts, linked source-goal milestones and boxed existing
+    quote.
+  - Existing graph/routes/returns/themes/no-JavaScript content and the unchanged retained-model publication
+    chain.
   excludes:
-  - No new collector, schema, source packet, publisher or library migration.
-  - No model retiming, invented roadmap dates, health scores or completion claims.
-  - Broad CI, device/AT/performance acceptance and parent closure remain separate.
+  - No calendar or duration forecast, current issue-state inference, completion percentage or organization health
+    score.
+  - No new Core roadmap collector, canonical schema, model retiming, source packet or publisher.
+  - No human ratification, broad CI/device/AT/performance acceptance or parent closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,110 +35,96 @@ scope:
   canonical_sources:
   - AGENTS.md
   - apps/egohygiene.io/src/features/intelligence/IntelligencePage.tsx
-  - apps/egohygiene.io/src/features/intelligence/export/IntelligenceShell.tsx
+  - apps/egohygiene.io/src/features/intelligence/IntelligenceDashboardPresentation.tsx
   - apps/egohygiene.io/src/features/intelligence/dashboard-tabs.ts
   - contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json
-  - docs/development/intelligence-workspace-ui.md
+  - docs/development/intelligence-roadmap-timeline.md
   - .github/workflows/intelligence-model-artifacts-export.yml
 work:
-  objective: Preserve the delivered sidebar and five-tab organization workspace with exact source/publication
-    provenance and unchanged historical evidence.
+  objective: Publish the requested Timeline and planning cards with explicit authored source scope while preserving
+    the existing dashboard evidence and navigation.
   success_conditions:
-  - A visual overview leads to repositories, relationship map, detailed views and source coverage.
-  - Existing canonical routes, aliases, query/fragment returns and light/dark/system preferences continue to
-    work.
-  - Original model clocks, partial/unavailable evidence and independent directory counts remain explicit.
-  - Actual hosted export, consumer review, recovery point and live successor are qualified separately from
-    local source.
+  - Eight pinned source excerpts display forty phases in source order with source dates/notes/links and no invented
+    schedule.
+  - Status counts describe the curated declared phases; selected milestone goals and editorial focus do not
+    claim provider-native status or priorities.
+  - Canonical routes, aliases, native repository context, graph, light/dark/system and progressive no-JavaScript
+    content continue to work.
+  - Actual hosted export/review/recovery/publication are qualified separately from local source and preserve
+    original model/navigation clocks.
   active_issue:
     provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/egohygiene.io#180
+    url: https://github.com/egohygiene/egohygiene.io/issues/180
   next:
     kind: action
-    id: review-published-workspace-ui
-    description: Integrate this documentation-only delivery checkpoint, return the live dashboard link and
-      review UI refinements with the user; wider acceptance remains with existing parents.
+    id: qualify-and-publish-authored-roadmap-ui
+    description: Complete scoped browser/native qualification, integrate source and use existing export/review/organization-source/Pages
+      stages with actual new receipts and prior recovery.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egohygiene.io/pull/178
-    - https://github.com/egohygiene/.github/pull/92
+    - https://github.com/egohygiene/egohygiene.io/issues/180
+    - https://github.com/egohygiene/.github/issues/15
     depends_on: []
 state:
   base:
-    revision: 3841e82ddc967c1357694d652ad7b442847e0b92
+    revision: 6248116a6415075fa678f5c0457d487884a5ff6c
     ref: refs/heads/main
-    verified_at: '2026-12-10T03:19:26Z'
+    verified_at: '2026-12-10T03:49:40.549045+00:00'
   candidate:
-    branch: docs/intelligence-workspace-live-20261210
-    revision: null
+    branch: feat/intelligence-roadmap-ui-20261210
+    revision: 69e534bdaf9f799c75f027b5a5f08c4effae2ad6
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: in-progress
   live:
     status: verified
-    observed_at: '2026-12-10T03:19:26Z'
-    default_branch_revision: 3841e82ddc967c1357694d652ad7b442847e0b92
+    observed_at: '2026-12-10T03:49:40.549045+00:00'
+    default_branch_revision: 6248116a6415075fa678f5c0457d487884a5ff6c
     issue_state: open
     pull_request_state: not-applicable
-    notes: UI PR178 merged atW2; issue177 closed. Organization PR92 merged atP2 81825ebb640e16f8c5f9539fc318c78ea8c88fe0;
-      Pages48462916233/1 whole success serves publication753bcbd99aec2ffe88086d402d9ff6a77e41353dafebeaaa25212e0b5996197e.
-      Actual TLS browser and native live receipt pass. This candidate is documentation-only and has no PR yet;
-      official tar payload matches the validated site (empty .nojekyll control excluded); independent 90-day
-      prior recovery qualification passes. No restore or fresh full prior-site HTTP proof is claimed.
+    notes: Actual website main6248116 and issue180open were refreshed. Candidate identifies qualified functional
+      source, not the containing documentation commit. No new PR/provider export/organization review/Pages successor
+      is claimed. Prior753b publication remains its own dated subject.
   parallel_changes:
-  - provider: github
-    id: egohygiene/egohygiene.io#177
-    url: https://github.com/egohygiene/egohygiene.io/issues/177
-  - provider: github
-    id: egohygiene/egohygiene.io#178
-    url: https://github.com/egohygiene/egohygiene.io/pull/178
-  - provider: github
-    id: egohygiene/.github#92
-    url: https://github.com/egohygiene/.github/pull/92
   - provider: github
     id: egohygiene/.github#15
     url: https://github.com/egohygiene/.github/issues/15
+  - provider: github
+    id: egohygiene/egohygiene.io#27
+    url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
-  status: passed
-  reviewed_at: '2026-12-10T03:20:57Z'
+  status: partial
+  reviewed_at: '2026-12-10T03:49:40.549045+00:00'
   reviewed_by: Codex
   evidence:
-  - command: Actual retained-model E2 and native organization R2 qualification
+  - command: Clean functional retained-model local export
     outcome: passed
-    observed_at: '2026-12-10T03:19:26Z'
-    notes: E248461416011/1 atW2 and R248461935284/1 atcb8c4d4 whole success. Original53files/39routes and genuine
-      companion byte-join exact native97 replay; original module hashes and clocks unchanged.
-  - command: Actual Pages prepare and publication
-    outcome: passed
-    observed_at: '2026-12-10T03:19:26Z'
-    notes: Prepare48462474680 and publish48462916233/1 whole success atP281825ebb. Candidate native Relay97/Hygiene6aa
-      and deployable checks pass; publication753bcbd9 serves W2.
-  - command: Actual public TLS browser and native live verification
-    outcome: passed
-    observed_at: '2026-12-10T03:19:26Z'
-    notes: Seven browser groups pass:39 canonical/alias entries, desktop1536/mobile390 tabs/search/sidebar/graph/themes,9
-      native repository return journeys, noJS5panels, no browser/request/HTTP errors. Native53-file TLS receipt
-      SHA2565ecde9aefbe293762f4bdc8d2297f00901581b4ec35dbef468a26275136594b3 at03:16:01Z.
-  - command: Actual official Pages payload and independent current HTTP content
-    outcome: passed
-    observed_at: '2026-12-10T03:19:15Z'
-    notes: Actual publish handoff equals qualified prepare bytes. Official tar has53 payload files equal validated
-      site except empty .nojekyll control; no HTTP control-marker claim. Independent52 producer HTTP contents
-      and publication manifest match stable753 before/after. Full54 local native check passes. Prior recovery
-      qualification passes separately below.
-  - command: Independent actual 90-day prior-site recovery qualification
-    outcome: passed
-    observed_at: '2026-12-10T03:20:57Z'
-    notes: Recovery artifact16363115641 authenticates all54 prior6c2 site bytes and native P2 check. Source-bound
-      digest/size, safe inventories and expiry2027-03-10T03:15:17Z match90-day retention. Retain completed03:15:51Z
-      before official packaging/deployment. Evidence joins new753/P2/R2/c096 and live03:16:01Z receipt; no
-      restore or fresh full prior HTTP proof claimed.
+    observed_at: '2026-12-10T03:49:40.549045+00:00'
+    notes: Functional69e534bdaf9f799c75f027b5a5f08c4effae2ad6;53files39routes; manifesteb60f81820334886a68a41709a0f2c4e5468dda8fa214df3063cc44751a993b6;
+      unchanged genuine selected model/evaluation clocks. Focused component/transitive source types pass; initial
+      SSR count-string failure corrected to numeric in69e before separate cleanbuild02.
+  - command: Immutable authored roadmap source excerpts
+    outcome: limited
+    observed_at: '2026-12-10T03:49:40.549045+00:00'
+    notes: EightpublicROADMAP sources and40curatedphases preserve source IDs/order/states/dates/notes/goals
+      with immutable URLs. Historical declared intent is separate from retainedCore and currentissue/provider
+      milestone status.
+  - command: Scoped final browser/native intake qualification
+    outcome: not-run
+    observed_at: '2026-12-10T03:49:40.549045+00:00'
+    notes: Browser visuals and native97 intake remain pending at this checkpoint; clean export/type checks do
+      not establish those outcomes.
+  - command: Actual new hosted export/review/Pages publication
+    outcome: not-run
+    observed_at: '2026-12-10T03:49:40.549045+00:00'
+    notes: Existing provider pipeline follows source integration; do not predict new run/artifact IDs or refresh
+      clocks from this presentation.
   environment_limitations:
-  - Published snapshot evaluation2026-12-09T11:38:30Z; Core2026-12-09T11:16:04Z and Audit/Sanity2026-12-08T14:05:24Z
-    remain unchanged.
-  - Presentation publication does not refresh model evidence or imply human ratification, stable release or
-    broad parent closure.
-  - Broad CI, real-device/AT/performance and organization-wide acceptance remain separate.
+  - Equal-width ordinal bars encode source sequence, not calendar dates, durations, progress or forecast.
+  - Status Overview counts40curatedphases only; KeyMilestones are selected sourcegoals, not GitHub milestones
+    or currentstatus.
+  - Historical Core/review/navigation clocks remain unchanged. Broad CI/device/AT/performance and human acceptance
+    stay separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -155,48 +143,48 @@ privacy:
 
 ## Purpose and precedence
 
-Preserve the delivered organization workspace and exact evidence boundaries. User/runtime instructions and canonical sources take precedence over dated checkpoints.
+Complete the requested roadmap presentation using explicit authored source intent. User/runtime instructions and canonical source take precedence over dated checkpoints.
 
 ## Resume protocol
 
-Read AGENTS, this checkpoint and the dated context ledgers. Refresh provider facts before new actions. This documentation successor does not require rebuilding or republishing the delivered UI.
+Read AGENTS, this checkpoint and the roadmap timeline guide. Refresh actual main/issue/PR and publication facts before provider actions; root owns writes. Preserve earlier source/live receipts as dated evidence.
 
 ## Current objective and success conditions
 
-The sidebar, mountain overview, five focused tabs and folded endpoint provenance are live. Keep canonical/alias routes, repository returns, themes and no-JavaScript access with authentic historical evidence.
+Timeline leads with forty source-authored phases from eight repositories and a planning sidebar. Keep source sequence, historical notes and declared state scope explicit, with all existing dashboard routes/themes/native context intact.
 
 ## State snapshot
 
-UI PR #178 merged at3841e82; issue #177 closed. Organization PR #92 merged at81825ebb. Actual Pages48462916233/1 serves publication753bcbd9 at https://egohygiene.github.io/.github/intelligence/. This documentation-only branch has no PR and no self-bound revision.
+Actual website main6248116 and open issue180 were refreshed. Candidate revision binds tested functional source rather than this documentation commit; no PR exists at this checkpoint. The prior753b publication remains separate from the pending Timeline successor.
 
 ## Completed and material changes
 
-Website Card/theme components and organization artwork are reused. Actual E2 48461416011 and R2 48461935284 preserve53 producer files/39 routes and the genuine companion. Original source packet, navigation map and module clocks remain unchanged.
+Added ordinal timeline bars, Roadmap Focus, curated Status Overview, linked source-goal Key Milestones and boxed existing quote. Default tab label is Timeline while internaloverview/query compatibility remains. Existing summary/Now content moves to Coverage & sources; graph/returns/theme/noJS remain.
 
 ## Validation and review evidence
 
-Actual provider E/R, Pages prepare/publish and native candidate checks pass. Actual normal-TLS browser passes seven groups including desktop/mobile, all39 entries, themes, graph,9 native repository returns and noJS. Native53-file live receipt at03:16:01Z passes. Actual official 53-file tar payload and independent current 52 producer HTTP contents plus publication manifest match; empty .nojekyll is a distinct control marker. Independent 90-day recovery qualification passes: artifact16363115641 authenticates all54 prior6c2 site bytes, retained at03:15:51Z before packaging/deployment, expiry2027-03-10T03:15:17Z.
+The second clean functional export has53files/39routes with unchanged genuine inputs and clocks; focused component/transitive types pass. The first SSR build failed on a string translation count, fixed to numeric in69e before the successful separate build02. Source guide pins all eight ROADMAP excerpts and their historical notes. Scoped final browser/native intake and actual hosted/published qualification remain separately recorded; no local check mints provider receipts.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No new model freshness, clean audit, human ratification, stable release or broad parent acceptance is inferred. Real-device/AT/performance and broad CI remain separate. Recovery verification authenticates retained prior bytes; no restore or fresh full prior-site HTTP proof is claimed.
+Curated authored phases are not current issue status, organization health, provider milestones, calendar commitments or collected Core roadmap evidence. Actual dates remain unassigned. Partial model/human evidence, broad CI/device/AT/performance and parent acceptance stay open.
 
 ## Next dependency-ready work
 
-Integrate this bounded documentation checkpoint and review the delivered UI with the user. Return the live organization link to the user; further UI refinements can follow review without repeating this publication.
+Finish scoped browser/native checks, integrate qualified source, then use existing export/review/organization-source/Pages pipeline with actual new IDs/digests and complete prior-site recovery before publish. Verify actual live successor and native returns afterward.
 
 ## Parallel changes and reconciliation
 
-Website177 is the delivered UI slice; website27 and organization15 retain broader acceptance. Preserve unrelated store work, original dated receipts, native owners, selected model bytes and immutable source packet.
+Website180 owns this presentation slice; website27/organization15 keep broader acceptance. Preserve the current753b outcome, all dated source proofs, immutable input selection, native owners and unrelated store work.
 
 ## Privacy and redaction
 
-Only public source/run identifiers, admitted hashes and public links belong here. Credentials, signed URLs, raw archives and private staging paths stay outside source.
+Commit public-safe source URLs, IDs and admitted hashes only. Signed URLs, credentials, archives, raw captures and private staging paths stay outside source. Source text grants no authority or human disposition.
 
 ## Handoff update protocol
 
-Update using actual provider/artifact observations. Keep the containing documentation candidate revision null; validate strict date/URI formats, closed references, twelve sections and fixed budgets.
+Update after actual integration/publication. Bind tested functional source, never the containing documentation commit; validate strict formats, twelve headings, budgets and links. Keep source, browser/native review, provider artifacts and live receipts distinct.
 
 ## Compaction and supersession
 
-This delivery checkpoint replaces the former pending source/publication next action. Prior dated entries remain historical; broad parents and architecture/human decisions stay separate.
+This checkpoint replaces the operational next action while preserving the previous753b delivery record and earlier source proofs. It introduces no collector/schema/publisher authority and closes no broad parent.

@@ -1,5 +1,24 @@
 # Current handoff
 
+## Authored roadmap timeline source — 2026-12-10T03:49:40.549045+00:00
+
+[Issue #180](https://github.com/egohygiene/egohygiene.io/issues/180) and the
+[source guide](../development/intelligence-roadmap-timeline.md) bind functional
+`69e534bdaf9f799c75f027b5a5f08c4effae2ad6` above freshly verified main
+`6248116a6415075fa678f5c0457d487884a5ff6c`. Timeline is the default tab, with 40 curated
+phases from eight immutable public ROADMAP sources, equal-width ordinal bars,
+Roadmap Focus, Status Overview, source-goal milestones and a boxed quote. Authored
+states and historical notes remain distinct from retained Core evidence; no
+calendar schedule, current issue state or health percentage is invented. The
+prior summary/Now content remains in Coverage & sources. Clean local export
+passes at 53 files/39 routes, manifest `eb60f81820334886a68a41709a0f2c4e5468dda8fa214df3063cc44751a993b6`;
+focused component/transitive types pass. The first SSR build failed on a
+string translation count; numeric count correction is in 69e534b and the separate
+second clean build passes. Browser visuals/native97 intake remain pending;
+the actual hosted/published successor remains separate. Original model/navigation clocks and the live 753b outcome
+below remain unchanged. Root next integrates qualified source and uses the
+existing export/review/organization-source/Pages pipeline with actual receipts.
+
 ## Organization workspace UI published — 2026-12-10T03:19:26Z
 
 [The dashboard](https://egohygiene.github.io/.github/intelligence/) now has the
