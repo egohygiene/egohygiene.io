@@ -97,14 +97,14 @@ const mainLinks: readonly { key: string; path: string; icon: WorkspaceIconName; 
   { key: "repositories", path: "/intelligence/", icon: "repositories", tab: "repositories" },
   { key: "graph", path: "/intelligence/", icon: "graph", tab: "graph" },
   { key: "roadmap", path: "/roadmap/", icon: "roadmap" },
-  { key: "work", path: "/work/", icon: "work" },
+  { key: "work", path: "/intelligence/work/", icon: "work" },
   { key: "decisions", path: "/decisions/", icon: "decisions" },
   { key: "health", path: "/health/", icon: "health" },
 ];
 const reviewLinks: readonly { key: string; path: string; icon: WorkspaceIconName }[] = [
   { key: "audits", path: "/audits/", icon: "audit" },
   { key: "sanity", path: "/sanity/", icon: "spark" },
-  { key: "compare", path: "/compare/", icon: "compare" },
+  { key: "compare", path: "/intelligence/compare/", icon: "compare" },
 ];
 
 export function IntelligenceShell({ children }: PropsWithChildren) {

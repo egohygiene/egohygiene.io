@@ -11,13 +11,11 @@ export function IntelligenceExportRoutes() {
     <IntelligenceShell>
       <Routes>
         <Route path="/intelligence/" element={<IntelligencePage />} />
-        {intelligenceEndpointRoutes.map((route) => (
-          <Route
-            key={route.id}
-            path={route.path}
-            element={<IntelligenceEndpoint id={route.id} />}
-          />
-        ))}
+        {intelligenceEndpointRoutes.flatMap((route) =>
+          [route.path, ...route.aliases].map((path) => (
+            <Route key={path} path={path} element={<IntelligenceEndpoint id={route.id} />} />
+          )),
+        )}
         <Route
           path="*"
           element={

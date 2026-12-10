@@ -235,7 +235,9 @@ export function IntelligenceDashboardAside({ search }: { readonly search: string
             <li key={key}>
               <span>{index + 1}</span>
               <div>
-                <Link to={{ pathname: `/${key}/`, search }}>
+                <Link
+                  to={{ pathname: key === "work" ? "/intelligence/work/" : `/${key}/`, search }}
+                >
                   {t(`intelligence.workspace.next.${key}.title`)}
                 </Link>
                 <p>{t(`intelligence.workspace.next.${key}.description`)}</p>
