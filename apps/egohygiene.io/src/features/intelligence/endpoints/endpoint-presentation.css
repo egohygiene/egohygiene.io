@@ -1,0 +1,192 @@
+.oi-endpoint-page {
+  gap: 1.5rem;
+  padding-block-start: 0;
+}
+
+.oi-endpoint-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+.oi-endpoint-header > div {
+  min-inline-size: 0;
+}
+.oi-endpoint-header h1 {
+  margin-block: 0.5rem 0.6rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.oi-endpoint-header .oi-lede {
+  max-inline-size: 62ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.oi-endpoint-snapshot {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  flex: 0 1 18rem;
+  text-align: end;
+}
+.oi-endpoint-snapshot p {
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+.oi-endpoint-snapshot time {
+  white-space: normal;
+}
+
+/* The main website retains its fallback view links; the export has a sidebar. */
+.oi-shell .oi-endpoint-nav {
+  display: none;
+}
+
+.oi-endpoint-boundary {
+  display: block;
+  padding: 0;
+  border-radius: 1rem;
+}
+.oi-endpoint-boundary > summary {
+  min-block-size: 2.75rem;
+  padding: 0.85rem 1.1rem;
+  box-sizing: border-box;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oi-endpoint-boundary > summary::marker {
+  color: var(--color-accent);
+}
+.oi-endpoint-boundary[open] > summary {
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-foreground);
+}
+.oi-endpoint-boundary-body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem;
+  font-size: 0.875rem;
+}
+.oi-endpoint-boundary-body .oi-provenance-list {
+  padding-block: 0.5rem;
+}
+
+.oi-endpoint-page .oi-directory-filters {
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+.oi-endpoint-page .oi-directory-filters label {
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.oi-endpoint-page .oi-directory-filters :is(input, select) {
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.oi-endpoint-group {
+  gap: 1rem;
+}
+.oi-endpoint-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-block-start: 0.75rem;
+}
+.oi-endpoint-group-heading h2 {
+  min-inline-size: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.oi-endpoint-group-meta,
+.oi-endpoint-record-meta {
+  font-size: 0.8rem;
+}
+.oi-endpoint-page .oi-endpoint-record {
+  gap: 0.8rem;
+  border-radius: 1rem;
+  padding: 1.2rem 1.3rem;
+}
+.oi-endpoint-record-heading h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.oi-endpoint-record-heading > div > p {
+  margin-block-end: 0.35rem;
+  font-size: 0.7rem;
+}
+.oi-endpoint-page .oi-badge {
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.oi-endpoint-page .oi-badge[data-state="partial"],
+.oi-endpoint-page .oi-badge[data-state="stale"] {
+  border-color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 9%, var(--color-surface));
+}
+.oi-endpoint-record-details,
+.oi-endpoint-record > details {
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--color-border);
+}
+.oi-endpoint-record-details > summary,
+.oi-endpoint-record > details > summary {
+  display: list-item;
+  min-block-size: 2.75rem;
+  padding-block: 0.55rem;
+  box-sizing: border-box;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.oi-endpoint-record-details .oi-provenance-list {
+  padding-block: 0.65rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 48rem) {
+  .oi-endpoint-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .oi-endpoint-snapshot {
+    display: flex;
+    flex: auto;
+    justify-items: start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    text-align: start;
+  }
+  .oi-endpoint-page .oi-directory-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oi-endpoint-page .oi-endpoint-record {
+    padding: 1rem;
+  }
+}

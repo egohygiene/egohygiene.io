@@ -1,5 +1,21 @@
 # Context provenance ledger
 
+## Organization Intelligence workspace UI source — 2026-12-10T02:58:47Z
+
+[The source handoff](../development/intelligence-workspace-ui.md) records
+final functional `f774f0e4f9ed4c611b042a5e35c5342db6d5e83e` above actual main
+`69f22441b585c554dd6482f619fb3f67e540d974`. Initial189a local export manifest
+`3ff01ca8183696368c6184a7908874a1af655f3cf86165ef12d5347d439ab21f`
+contains 53 files/39 routes, with unchanged selection, evaluation and module
+clocks. Targeted Biome/build checks pass; initial 1536px/390px captures have no
+body overflow, page errors or failed requests. Initial browser review identified Work/Compare alias destinations, corrected in
+final source with canonical links and retained alias routing. Final export,
+browser and native intake compatibility checks remain pending. Existing
+organization artwork and Card/theme components are reused;
+the authored mountain is decorative. This checkpoint asserts no hosted artifact,
+new live publication, fresh collection, all-green CI or broad parent acceptance.
+Issue #177 is actually open; no UI PR is recorded yet.
+
 ## Three-consumer selection source — 2026-12-09
 
 [The dated selection](../../contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json) binds actual successful fleet48292764330/1 (three consumers, six null contexts) and its exact three-publication map. [Qualification](../development/reviews/intelligence-three-consumer-selection/verification.json) at functional `e5a79b36996886c5166e20935e913b3b2696e56d` records three available dashboard publications/54 emitted URLs, partial Core, unchanged Audit/Sanity clocks and human states, clean local53-file/39-route export and independent native97 intake. Identity11:11:34Z is a distinct original hosted route-verification event, not a rounded later probe. Public draft [PR #176](https://github.com/egohygiene/egohygiene.io/pull/176) contains qualified F2. Main remains `25be364f96b8f175cabc1817598fd857ef246f3d` at source inspection; actual hosted export/companion and organization replacement follow reviewed integration. December8 evidence stays immutable; broad parent acceptance remains open.
