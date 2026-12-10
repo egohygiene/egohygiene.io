@@ -273,7 +273,7 @@ export function RoadmapTimeline({
         <footer className="oi-roadmap-footer">
           <p role="status" aria-live="polite">
             {t("intelligence.timeline.summary", {
-              count: formatNumber(visibleCount),
+              count: visibleCount,
               repositories: formatNumber(visibleGroups.length),
             })}
           </p>
