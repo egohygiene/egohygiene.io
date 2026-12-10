@@ -123,7 +123,11 @@ export function IntelligenceShell({ children }: PropsWithChildren) {
     (module) => module.path.replace(/\/$/, "") === location.pathname.replace(/\/$/, ""),
   );
   const title = overview
-    ? t("intelligence.workspace.overviewTitle")
+    ? t(
+        currentTab === "overview"
+          ? "intelligence.roadmapBoard.pageTitle"
+          : "intelligence.workspace.overviewTitle",
+      )
     : (currentModule?.title ?? t("intelligence.title"));
   const mainIds = new Set([
     "intelligence",

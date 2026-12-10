@@ -1,0 +1,366 @@
+[
+  {
+    "repository": "egohygiene/.github",
+    "title": "Ego Hygiene .github Roadmap",
+    "description": "Shared contribution defaults, intake and repository ownership boundaries.",
+    "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md",
+    "sourceDate": "2026-09-25",
+    "sourceNote": "Declared phases from the provisional 2026-09-25 repository snapshot. Newer handoffs in this file coordinate Intelligence delivery; they do not update these states or replace Hygiene's organization strategy. Issue closure alone is not treated as acceptance.",
+    "stages": [
+      {
+        "id": "ORG-Q01",
+        "title": "Land the trust and intake baseline",
+        "state": "complete",
+        "description": "Organization profile and intake mechanisms provide a usable shared starting point.",
+        "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md#L84"
+      },
+      {
+        "id": "ORG-Q02",
+        "title": "Complete label and routing policy",
+        "state": "active",
+        "description": "New work is labeled and routed consistently across the organization.",
+        "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md#L107"
+      },
+      {
+        "id": "ORG-Q03",
+        "title": "Validate inherited community files",
+        "state": "planned",
+        "description": "Repositories can tell which community files they inherit and which they must own.",
+        "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md#L136"
+      },
+      {
+        "id": "ORG-Q04",
+        "title": "Define the boundary with Hygiene",
+        "state": "planned",
+        "description": "Human-facing defaults stay here while machine-readable portfolio policy is owned by Hygiene.",
+        "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md#L167"
+      },
+      {
+        "id": "ORG-Q05",
+        "title": "Publish a verified organization-default release",
+        "state": "planned",
+        "description": "A dated, evidence-backed checkpoint makes changes to shared defaults auditable.",
+        "sourceUrl": "https://github.com/egohygiene/.github/blob/de251d4256058788eb3704e77b3d00e380e09112/ROADMAP.md#L195"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/identity",
+    "title": "Identity",
+    "description": "Representative authored sequence; no dates or durations are assigned to its stages.",
+    "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md",
+    "sourceDate": "2026-10-21",
+    "sourceNote": "Curated 5 of 40 authored steps in exact source order. The roadmap manifest is dated 2026-10-21; the same pinned file contains a later 2026-12-06 document handoff. These are declared source/snapshot states, not current issue status, a dated schedule, a completion percentage, or new release/human approval evidence.",
+    "originalTotalStageCount": 40,
+    "stages": [
+      {
+        "id": "IDN-Q01",
+        "title": "Establish deterministic brand compilation",
+        "state": "complete",
+        "description": "A compiler and nine profiles generate validated brand artifacts.",
+        "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md#L219"
+      },
+      {
+        "id": "IDN-Q03",
+        "title": "Build the renderer and studio",
+        "state": "complete",
+        "description": "Issues #14 and #15 provide a usable way to inspect and generate the Brand Kit.",
+        "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md#L266"
+      },
+      {
+        "id": "IDN-Q06",
+        "title": "Publish the roadmap visual token profile",
+        "state": "planned",
+        "description": "The quest-line renderer consumes a versioned Identity profile for color, typography, motion, icons, focus, and reduced-motion behavior.",
+        "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md#L338"
+      },
+      {
+        "id": "IDN-Q28",
+        "title": "Close the stabilization audit",
+        "state": "blocked",
+        "description": "All eighteen stabilization issues have acceptance and validation evidence.",
+        "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md#L737"
+      },
+      {
+        "id": "IDN-Q40",
+        "title": "Close complete-kit delivery and dogfood",
+        "state": "blocked",
+        "description": "The selected kit scope is proven for Identity itself and ready for repeatable consumer adoption.",
+        "sourceUrl": "https://github.com/egohygiene/identity/blob/538fe98bc0136812db25a04bcb8b8296dd2bf75b/ROADMAP.md#L938"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/hygiene",
+    "title": "Hygiene",
+    "description": "Representative authored sequence; no dates or durations are assigned to its stages.",
+    "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md",
+    "sourceDate": "2026-08-25",
+    "sourceNote": "Curated 5 of 6 authored steps in exact source order. The roadmap manifest is dated 2026-08-25; the same pinned file contains a later 2026-11-13 document handoff. These are declared source/snapshot states, not current issue status, a dated schedule, a completion percentage, or new release/human approval evidence.",
+    "originalTotalStageCount": 6,
+    "stages": [
+      {
+        "id": "HYG-Q01",
+        "title": "Establish schemas and governance tools",
+        "state": "complete",
+        "description": "Initial schemas, tools, tests, and incubation boundaries exist.",
+        "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md#L173"
+      },
+      {
+        "id": "HYG-Q02",
+        "title": "Ratify the organization ADR standard",
+        "state": "complete",
+        "description": "ADR-0002, tracked by issue #15, defines what Hygiene owns and how repositories inherit its versioned ADR contract without copying policy.",
+        "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md#L196"
+      },
+      {
+        "id": "HYG-Q03",
+        "title": "Activate contract validation",
+        "state": "ready",
+        "description": "Every catalog and schema change is validated before merge.",
+        "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md#L222"
+      },
+      {
+        "id": "HYG-Q04",
+        "title": "Refresh the 28-repository catalog",
+        "state": "ready",
+        "description": "The catalog accurately represents the live organization and publication names.",
+        "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md#L244"
+      },
+      {
+        "id": "HYG-Q06",
+        "title": "Publish the roadmap contract",
+        "state": "planned",
+        "description": "Hygiene publishes hygiene.roadmap/v1alpha1 as the canonical contract for stable quest IDs, states, dependencies, evidence, visibility, and supersession.",
+        "sourceUrl": "https://github.com/egohygiene/hygiene/blob/ff4abbb19da40e73aeb0a83a9b0b904ef6faabed/ROADMAP.md#L314"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/empathy",
+    "title": "Empathy Roadmap",
+    "description": "Strict integration, component ownership and a repeatable golden foundation.",
+    "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md",
+    "sourceDate": "2026-08-24",
+    "sourceNote": "Historical execution snapshot dated 2026-08-24, retained verbatim by the current draft. The source directs current sequencing and acceptance to issue #118. These declared states describe that historical snapshot and do not assert the current security or integration posture.",
+    "stages": [
+      {
+        "id": "EMP-Q01",
+        "title": "Establish the strict integration baseline",
+        "state": "complete",
+        "description": "The monorepo has a strict integration structure and a live composite Pages surface.",
+        "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md#L84"
+      },
+      {
+        "id": "EMP-Q02",
+        "title": "Recover the security and quality baseline",
+        "state": "blocked",
+        "description": "Default-branch integration is green without unowned critical supply-chain risk.",
+        "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md#L107"
+      },
+      {
+        "id": "EMP-Q03",
+        "title": "Drain staging and incubation ownership",
+        "state": "ready",
+        "description": "Incubated components move to their durable repositories or have explicit retained ownership.",
+        "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md#L130"
+      },
+      {
+        "id": "EMP-Q04",
+        "title": "Complete the foundation profiles",
+        "state": "planned",
+        "description": "The planned golden-foundation profiles are complete and acceptance-tested.",
+        "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md#L156"
+      },
+      {
+        "id": "EMP-Q05",
+        "title": "Prove and release the golden foundation",
+        "state": "planned",
+        "description": "A clean-room Holon materialization reproduces a tagged Empathy baseline.",
+        "sourceUrl": "https://github.com/egohygiene/empathy/blob/55a91cbfe6d7ad17a63e1b15ff627927ca2852e9/ROADMAP.md#L178"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/holon",
+    "title": "Holon",
+    "description": "Representative authored sequence; no dates or durations are assigned to its stages.",
+    "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md",
+    "sourceDate": "2026-09-09",
+    "sourceNote": "Curated 5 of 9 authored steps in exact source order. The roadmap manifest is dated 2026-09-09; the same pinned file contains a later 2026-12-06 document handoff. These are declared source/snapshot states, not current issue status, a dated schedule, a completion percentage, or new release/human approval evidence.",
+    "originalTotalStageCount": 9,
+    "stages": [
+      {
+        "id": "HOL-Q01",
+        "title": "Implement deterministic materialization",
+        "state": "complete",
+        "description": "Holon can materialize its initial blueprint representation deterministically.",
+        "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md#L135"
+      },
+      {
+        "id": "HOL-Q03",
+        "title": "Ship React/Vite and its first derived profile",
+        "state": "complete",
+        "description": "Issues #14 and #15 produce an independently useful React/Vite foundation and one tested derived LaunchKit profile.",
+        "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md#L181"
+      },
+      {
+        "id": "HOL-Q05",
+        "title": "Release and prove a clean-room consumer",
+        "state": "planned",
+        "description": "A tagged Holon release creates and validates a real consumer from pinned inputs.",
+        "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md#L236"
+      },
+      {
+        "id": "HOL-Q08",
+        "title": "Materialize repository continuity safely",
+        "state": "blocked",
+        "description": "Holon can scaffold, reconcile, verify, and recover repository-owned continuity surfaces through a reviewed local workflow without acquiring Git, GitHub, publication, or fleet authority.",
+        "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md#L291"
+      },
+      {
+        "id": "HOL-Q10",
+        "title": "Materialize the accepted layered gitignore contract",
+        "state": "active",
+        "description": "Repositories can review, adopt, update, verify, and recover the Empathy-owned ignore composition while retaining repository-owned local rules.",
+        "sourceUrl": "https://github.com/egohygiene/holon/blob/7de109e2da6f917d648330da9638f53cef65892a/ROADMAP.md#L349"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/relay",
+    "title": "Relay Roadmap",
+    "description": "Reusable workflows and native roadmap automation.",
+    "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md",
+    "sourceDate": "2026-10-10",
+    "sourceNote": "Curated first five of sixteen declared steps, in source order, from the provisional 2026-10-10 snapshot. Newer source handoffs do not refresh these authored states; remaining implementation-specific steps are omitted.",
+    "stages": [
+      {
+        "id": "REL-Q01",
+        "title": "Ship the reusable workflow foundation",
+        "state": "complete",
+        "description": "Relay provides released and green reusable CI behavior.",
+        "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md#L62"
+      },
+      {
+        "id": "REL-Q02",
+        "title": "Reconcile roadmap and release history",
+        "state": "active",
+        "description": "The roadmap describes current capabilities, remaining gaps, and supported upgrade paths.",
+        "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md#L87"
+      },
+      {
+        "id": "REL-Q03",
+        "title": "Define the roadmap build contract",
+        "state": "ready",
+        "description": "A reusable workflow validates canonical roadmap data and emits a static quest-site artifact.",
+        "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md#L113"
+      },
+      {
+        "id": "REL-Q04",
+        "title": "Pilot the roadmap workflow",
+        "state": "planned",
+        "description": "Representative docs-only, application, and private repositories consume one pinned Relay workflow.",
+        "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md#L138"
+      },
+      {
+        "id": "REL-Q05",
+        "title": "Release the roadmap automation",
+        "state": "planned",
+        "description": "A tagged Relay release makes roadmap validation and publication safely reusable.",
+        "sourceUrl": "https://github.com/egohygiene/relay/blob/05bf31cc932213143fbaa8ba000c78832e8c479d/ROADMAP.md#L163"
+      }
+    ],
+    "originalTotalStageCount": 16
+  },
+  {
+    "repository": "egohygiene/akashic",
+    "title": "Akashic Roadmap",
+    "description": "A public knowledge portal with durable discovery and curation.",
+    "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md",
+    "sourceDate": "2026-09-22",
+    "sourceNote": "Declared phases from the draft 2026-09-22 execution snapshot. Outcomes are source goals; these states are not recomputed from later issues, releases or deployed Intelligence changes.",
+    "stages": [
+      {
+        "id": "AKA-Q01",
+        "title": "Launch the public knowledge portal",
+        "state": "complete",
+        "description": "A large, curated resource collection is published through a healthy public site.",
+        "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md#L56"
+      },
+      {
+        "id": "AKA-Q02",
+        "title": "Promote the executable roadmap",
+        "state": "active",
+        "description": "Issue #34 becomes the accepted roadmap source and reflects completed and open child work.",
+        "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md#L79"
+      },
+      {
+        "id": "AKA-Q03",
+        "title": "Deliver stable identifiers and search",
+        "state": "ready",
+        "description": "Resources keep durable identities and are discoverable through the issue #42 search experience.",
+        "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md#L102"
+      },
+      {
+        "id": "AKA-Q04",
+        "title": "Add Atlas and legal legibility",
+        "state": "planned",
+        "description": "Issues #37 and #38 make the collection navigable spatially and clear about licensing and attribution.",
+        "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md#L124"
+      },
+      {
+        "id": "AKA-Q05",
+        "title": "Scale curation and visual storytelling",
+        "state": "planned",
+        "description": "Issues #40 and #41 and infographic issue #19 expand content without weakening provenance or maintainability.",
+        "sourceUrl": "https://github.com/egohygiene/akashic/blob/2edfe9a051f916e383235af3129185e3850a36ee/ROADMAP.md#L146"
+      }
+    ]
+  },
+  {
+    "repository": "egohygiene/observatory",
+    "title": "Observatory Roadmap",
+    "description": "Evidence-linked portfolio, maturity and dependency views.",
+    "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md",
+    "sourceDate": "2026-08-25",
+    "sourceNote": "Declared phases from the provisional 2026-08-25 execution snapshot. The file describes capability sequence rather than promised dates; goals and historical observations are not current implementation or publication claims.",
+    "stages": [
+      {
+        "id": "OBS-Q01",
+        "title": "Define the observability architecture",
+        "state": "complete",
+        "description": "The repository documents its intended portfolio-observability role.",
+        "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md#L56"
+      },
+      {
+        "id": "OBS-Q02",
+        "title": "Build the executable foundation",
+        "state": "active",
+        "description": "Issues #1 and #7 produce runnable ingestion and a minimal evidence/read model without live provider coupling.",
+        "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md#L78"
+      },
+      {
+        "id": "OBS-Q03",
+        "title": "Ingest live GitHub evidence safely",
+        "state": "planned",
+        "description": "Issues, PRs, commits, releases, workflows, and publication state become normalized evidence records.",
+        "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md#L102"
+      },
+      {
+        "id": "OBS-Q04",
+        "title": "Compute gates without commit-count progress",
+        "state": "planned",
+        "description": "Lifecycle and quest state derive from acceptance evidence and declared rules.",
+        "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md#L124"
+      },
+      {
+        "id": "OBS-Q05",
+        "title": "Publish portfolio and quest views",
+        "state": "planned",
+        "description": "A tested static or web surface provides portfolio, dependency, maturity, and quest-line views.",
+        "sourceUrl": "https://github.com/egohygiene/observatory/blob/485c12bc8d0f829b9bdbe7ca2bab194476876faa/ROADMAP.md#L146"
+      }
+    ]
+  }
+]

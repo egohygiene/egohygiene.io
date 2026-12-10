@@ -1,10 +1,12 @@
 import { useI18n } from "@egohygiene/i18n";
 import { Card } from "@egohygiene/ui";
 import { Link } from "react-router-dom";
+import { authoredRoadmaps } from "./authored-roadmaps";
 import { intelligenceData } from "./data";
-import { snapshotLabel, WorkspaceIcon } from "./export/IntelligenceShell";
+import { WorkspaceIcon } from "./export/IntelligenceShell";
 import { overviewChartModel } from "./IntelligenceOverviewCharts";
 import { repositoryIntelligenceHref } from "./publication";
+import { RoadmapPlanningAside } from "./RoadmapPlanningAside";
 
 /** Decorative landscape; it encodes no repository evidence or forecast. */
 function MountainLandscape() {
@@ -220,78 +222,5 @@ export function IntelligenceDashboardSummary({ search }: { readonly search: stri
 }
 
 export function IntelligenceDashboardAside({ search }: { readonly search: string }) {
-  const { t, formatNumber } = useI18n();
-  const states = overviewChartModel(intelligenceData).evidence.filter((row) => row.count > 0);
-  return (
-    <aside className="oi-dashboard-aside" aria-label={t("intelligence.workspace.snapshotSummary")}>
-      <Card className="oi-workspace-card oi-next-card">
-        <header className="oi-workspace-card-heading">
-          <WorkspaceIcon name="spark" />
-          <h2>{t("intelligence.workspace.nextTitle")}</h2>
-        </header>
-        <p>{t("intelligence.workspace.nextDescription")}</p>
-        <ol className="oi-next-steps">
-          {(["work", "roadmap", "decisions"] as const).map((key, index) => (
-            <li key={key}>
-              <span>{index + 1}</span>
-              <div>
-                <Link
-                  to={{ pathname: key === "work" ? "/intelligence/work/" : `/${key}/`, search }}
-                >
-                  {t(`intelligence.workspace.next.${key}.title`)}
-                </Link>
-                <p>{t(`intelligence.workspace.next.${key}.description`)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Card>
-      <Card className="oi-workspace-card">
-        <header className="oi-workspace-card-heading">
-          <WorkspaceIcon name="health" />
-          <h2>{t("intelligence.workspace.evidenceTitle")}</h2>
-        </header>
-        <ul className="oi-workspace-legend">
-          {states.map((row) => (
-            <li key={row.state} data-evidence={row.state}>
-              <i aria-hidden="true" />
-              <span>{t(`intelligence.evidence.${row.state}`)}</span>
-              <strong>{formatNumber(row.count)}</strong>
-            </li>
-          ))}
-        </ul>
-        <p className="oi-workspace-card-note">{t("intelligence.workspace.evidenceScope")}</p>
-      </Card>
-      <Card className="oi-workspace-card oi-snapshot-card">
-        <header className="oi-workspace-card-heading">
-          <WorkspaceIcon name="source" />
-          <h2>{t("intelligence.workspace.snapshotTitle")}</h2>
-        </header>
-        {intelligenceData.asOf ? (
-          <time dateTime={intelligenceData.asOf}>{snapshotLabel(intelligenceData.asOf)}</time>
-        ) : (
-          <p>{t("intelligence.workspace.noSnapshot")}</p>
-        )}
-        <p className="oi-workspace-card-note">{t("intelligence.workspace.snapshotDescription")}</p>
-        <Link
-          className="oi-card-link"
-          to={{
-            pathname: "/intelligence/",
-            search: new URLSearchParams({
-              ...Object.fromEntries(new URLSearchParams(search)),
-              tab: "sources",
-            }).toString(),
-          }}
-        >
-          {t("intelligence.workspace.inspectSources")}
-          <WorkspaceIcon name="arrow" />
-        </Link>
-      </Card>
-      <div className="oi-workspace-quote">
-        <span aria-hidden="true">“</span>
-        <p>{t("intelligence.workspace.quote")}</p>
-        <small>— Ego Hygiene</small>
-      </div>
-    </aside>
-  );
+  return <RoadmapPlanningAside groups={authoredRoadmaps} search={search} />;
 }
