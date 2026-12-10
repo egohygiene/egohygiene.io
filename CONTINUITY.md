@@ -7,23 +7,22 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T11:53:57.508373+00:00'
+  updated_at: '2026-12-10T02:58:47Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Select the actual three-consumer Core fleet and genuine publication destinations with retained Audit/Sanity
-    through the unchanged hosted exporter.
+  purpose: Upgrade the organization dashboard presentation while retaining the existing evidence and publication
+    contracts.
   includes:
-  - New dated exact provider fleet selection and three-publication map; December8 evidence stays immutable.
-  - Native provider/captured-input and frontend/receiver qualification with distinct original clocks and honest
-    partial/human states.
+  - Sidebar, compact header, decorative mountain overview and five focused overview tabs.
+  - Existing endpoint presentation, routes, graph, repository returns, theme and progressive no-JavaScript content.
+  - Bounded source/browser qualification followed by the existing export, review and Pages publication chain.
   excludes:
-  - No workflow, helper, schema, runtime, registry, publisher or permission change.
-  - Hosted enriched export and live publication are later actual proofs; native replay cannot mint their receipts.
-  - Input availability does not establish full fleet coverage, a clean audit, human ratification or broad parent
-    closure.
+  - No new collector, schema, source packet, publisher or library migration.
+  - No model retiming, invented roadmap dates, health scores or completion claims.
+  - Broad CI, device/AT/performance acceptance and parent closure remain separate.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -32,98 +31,86 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - .github/workflows/intelligence-model-artifacts-export.yml
-  - scripts/intelligence_model_artifacts.py
-  - contracts/organization-intelligence/export/model-selection.v1.schema.json
+  - apps/egohygiene.io/src/features/intelligence/IntelligencePage.tsx
+  - apps/egohygiene.io/src/features/intelligence/export/IntelligenceShell.tsx
+  - apps/egohygiene.io/src/features/intelligence/dashboard-tabs.ts
   - contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json
-  - contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-09.publications.json
-  - docs/development/reviews/intelligence-three-consumer-selection/verification.json
-  - docs/development/intelligence-three-consumer-selection.md
+  - docs/development/intelligence-workspace-ui.md
+  - .github/workflows/intelligence-model-artifacts-export.yml
 work:
-  objective: Publish the three actual consumer dashboards through existing organization rendering and reviewed
-    publication boundaries without weakening evidence or freshness.
+  objective: Publish a clearer organization workspace with sidebar navigation and focused tabs using authentic
+    retained evidence.
   success_conditions:
-  - Three observed Core consumers and54 declared destinations stay distinct from six null contexts and30 directory
-    entries.
-  - Actual retained inputs pass native/frontend admission with original clocks and nonnull presentation identities.
-  - Audit/Sanity partial/human states and the86400-second policy remain unchanged.
-  - Actual hosted export/companion and organization publication are qualified separately after source integration.
+  - A visual overview leads to repositories, relationship map, detailed views and source coverage.
+  - Existing canonical routes, aliases, query/fragment returns and light/dark/system preferences continue to
+    work.
+  - Original model clocks, partial/unavailable evidence and independent directory counts remain explicit.
+  - Actual hosted export, consumer review, recovery point and live successor are qualified separately from local
+    source.
   active_issue:
     provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/egohygiene.io#177
+    url: https://github.com/egohygiene/egohygiene.io/issues/177
   next:
     kind: action
-    id: review-integrate-three-consumer-selection
-    description: Root reviews/integrates exact source, dispatches416705004 on main and qualifies actual static/companion
-      artifacts before organization publication.
+    id: qualify-and-publish-workspace-ui
+    description: Build and qualify final functional source, integrate reviewed website source, then qualify
+      actual export/review/Pages artifacts and the live successor.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egohygiene.io/issues/27
+    - https://github.com/egohygiene/egohygiene.io/issues/177
     - https://github.com/egohygiene/.github/issues/15
     depends_on: []
 state:
   base:
-    revision: 25be364f96b8f175cabc1817598fd857ef246f3d
+    revision: 69f22441b585c554dd6482f619fb3f67e540d974
     ref: refs/heads/main
-    verified_at: '2026-12-09T11:53:57.508373+00:00'
+    verified_at: '2026-12-10T02:58:47Z'
   candidate:
-    branch: feat/intelligence-fleet-adoption-20261209
-    revision: e5a79b36996886c5166e20935e913b3b2696e56d
-    pull_request:
-      provider: github
-      id: egohygiene/egohygiene.io#176
-      url: https://github.com/egohygiene/egohygiene.io/pull/176
-    handoff_state: ready-for-review
+    branch: feat/intelligence-dashboard-ui-20261210
+    revision: f774f0e4f9ed4c611b042a5e35c5342db6d5e83e
+    pull_request: null
+    handoff_state: in-progress
   live:
     status: verified
-    observed_at: '2026-12-09T11:53:57.508373+00:00'
-    default_branch_revision: 25be364f96b8f175cabc1817598fd857ef246f3d
+    observed_at: '2026-12-10T02:58:47Z'
+    default_branch_revision: 69f22441b585c554dd6482f619fb3f67e540d974
     issue_state: open
-    pull_request_state: open
-    notes: Actual public F2 e5a79b3 and draft PR176 are root-verified; canonical main remains25be. Candidate
-      revision identifies qualified functional input, not the containing documentation commit. Hosted W export/companion
-      and organization replacement remain pending.
+    pull_request_state: not-applicable
+    notes: Actual website main and issue177 were refreshed. Candidatef774 identifies final functional source,
+      not this documentation commit. Initial189a export/browser evidence stays separate; final export, browser
+      and native intake compatibility checks are pending. No UI PR or hosted successor is claimed.
   parallel_changes:
-  - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
   - provider: github
     id: egohygiene/.github#15
     url: https://github.com/egohygiene/.github/issues/15
   - provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
+    id: egohygiene/egohygiene.io#27
+    url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-09T11:53:57.508373+00:00'
+  reviewed_at: '2026-12-10T02:58:47Z'
   reviewed_by: Codex
   evidence:
-  - command: Closed selection/publication schemas, exact provider captured-input prepare and protected-source
-      hashes
+  - command: Targeted Biome checks and clean retained-model local export
     outcome: passed
-    observed_at: '2026-12-09T11:53:57.508373+00:00'
-    notes: Actual48292764330/1 artifact16278772242; original Core11:16:04 and review Dec8 14:05:24 clocks;
-      December8/helper/workflow bytes unchanged.
-  - command: Direct frontend three-publication admission and clean functional export
-    outcome: passed
-    observed_at: '2026-12-09T11:53:57.508373+00:00'
-    notes: F=e5a79b3;3 publications available/54 emittedURLs; Corepartial, reviewsavailable;53 files/39 routes;
-      nonnull presentation identities.
-  - command: Independent exact97 local static/navigation intake
-    outcome: passed
-    observed_at: '2026-12-09T11:53:57.508373+00:00'
-    notes: 54 declared/context destinations;53 exact files/39 routes,5 denials; review-only deployment_authorized:false.
-  - command: Actual hosted website export/companion and organization replacement
+    observed_at: '2026-12-10T02:58:47Z'
+    notes: Initial functional189a;53 files/39 routes; manifest3ff01ca8183696368c6184a7908874a1af655f3cf86165ef12d5347d439ab21f.
+      Evaluation and module clocks unchanged.
+  - command: Initial scoped Chromium UI review
+    outcome: limited
+    observed_at: '2026-12-10T02:58:47Z'
+    notes: Initial189a passes tabs/keyboard/history/search/deep evidence and five-tab layouts at1536/1280/390/320.
+      Work/Compare alias destinations corrected in f774; final export/browser/native compatibility checks pending.
+  - command: Actual hosted UI export, consumer review and live publication
     outcome: not-run
-    observed_at: '2026-12-09T11:53:57.508373+00:00'
-    notes: Root actions follow reviewed integration; captured inputs cannot mint a provider receipt.
+    observed_at: '2026-12-10T02:58:47Z'
+    notes: Existing provider workflows follow source integration; local artifacts cannot mint provider or deployment
+      receipts.
   environment_limitations:
-  - Review model reuse for a new evaluation requires completion before2026-12-09T14:05:24Z; otherwise obtain
-    actual new canary.
-  - Available review models retain partial evidence and unavailable human dispositions; no clean audit or ratification
-    inferred.
-  - Broad CI, release, device/AT/performance and parent acceptance remain separate.
+  - Published historical snapshot keeps evaluation2026-12-09T11:38:30Z, Core11:16:04Z and Audit/Sanity2026-12-08T14:05:24Z.
+  - A presentation successor is not fresh model evidence; a new evaluation requires policy-valid sources.
+  - Broad CI, real-device/AT/performance and parent acceptance remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -142,48 +129,48 @@ privacy:
 
 ## Purpose and precedence
 
-Select actual public evidence under unchanged owner contracts. User/runtime instructions and canonical source take precedence.
+Make the existing organization dashboard easier to navigate. User/runtime instructions and canonical source take precedence over dated checkpoints.
 
 ## Resume protocol
 
-Read AGENTS, this checkpoint, the new source guide and exact verification. Refresh provider main/PR facts before actions; root owns every provider write.
+Read AGENTS, this checkpoint and the workspace UI handoff. Refresh actual main, issue/PR and publication facts before provider actions; root owns provider writes.
 
 ## Current objective and success conditions
 
-Three actual Core consumers and54 dashboard destinations feed the existing organization export. Preserve six null contexts,30 directory entries and honest partial/human states.
+Publish the sidebar, visual overview and five tabs while preserving authentic evidence, canonical routes, aliases, repository returns, theme and no-JavaScript access.
 
 ## State snapshot
 
-Actual main25be remains the source base; public draft PR176 binds tested F2 e5a79b3. Tested functional e5a79b3 selects genuine48292764330/1 plus b046 publication map; this documentation commit is not self-bound. No new hosted export receipt or organization replacement exists yet.
+Website main69f2244 and open issue177 were refreshed at02:58:47Z. Branch feat/intelligence-dashboard-ui-20261210 has final functional f774f0e. No UI PR exists at this checkpoint; final export/browser/native intake compatibility review is pending. The prior organization publication6c2fef9c remains separate.
 
 ## Completed and material changes
 
-Added two dated selection/map files. Identity11:11:34Z selects the original successful route-verification completion for18mandatory pages/84required records, with no CNAME URL. The later fractional all85 probe remains distinct, unmodified corroboration.
+Added shared shell/header, decorative mountain summary and focused overview tabs; folded endpoint provenance into native disclosures. Existing website Card/theme packages and organization artwork are reused. Holon migration is separate.
 
 ## Validation and review evidence
 
-Closed schemas/formats and native captured-input admission pass. Direct frontend admits3 publications/54 URLs; clean functional export has53 files/39 routes and nonnull model identities. Independent exact97 local intake passes. Captured-input finalization remains refused.
+Initial clean189a export passes:53 files/39 routes, manifest3ff01ca8. Targeted Biome passes. Initial desktop/mobile captures have no body overflow or page/request failures. Initial review passes tabs/keyboard/history/search/deep evidence and four widths. Work/Compare aliases are corrected in final f774 source; final export/browser/native intake compatibility checks remain pending.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Source is ready for root review/integration. New review evaluations must remain before14:05:24Z on December9 or use an actual new canary. Partial Core/review evidence and human-null dispositions remain; unrelated CI/budgets/device/AT acceptance is not asserted.
+No new data freshness is claimed. Historical partial/unavailable coverage, human dispositions and original clocks remain. Source/browser review is distinct from actual hosted export, consumer intake, recovery and live qualification. Broad CI/device/AT/performance acceptance is separate.
 
 ## Next dependency-ready work
 
-Root integrates reviewed W, then runs existing416705004 with exact dated selection/hash. Qualify actual static and companion artifacts before organization navigation/review/prepare/publish and live recovery proof.
+Build and qualify final source, integrate reviewed website source, dispatch existing416705004 with unchanged dated selection/hash, then qualify actual export/companion, organization review, source selection and Pages prepare/publish with prior-site recovery.
 
 ## Parallel changes and reconciliation
 
-Relay153 supplies actual three-row fleet; Identity98 supplies first real producer and separate later Compare. Organization receiver owns navigation map/publication source. Preserve all dated prior selections and unrelated store work.
+Website177 owns this UI slice; website27/organization15 retain wider acceptance. Preserve existing native owner refs, selected models, publication map, immutable source packet and unrelated store work.
 
 ## Privacy and redaction
 
-Commit public-safe source/run/artifact IDs and admitted hashes only. Raw captures, archives, signed URLs, credentials and private staging paths stay outside source.
+Commit public-safe source identifiers and admitted hashes only. Signed URLs, credentials, archives, raw captures and private staging paths remain outside source.
 
 ## Handoff update protocol
 
-Update after actual integration/export/publication. Distinguish source/native replay, provider receipts and human acceptance; validate strict formats, twelve sections and fixed budgets.
+Update after actual source integration and publication. Bind tested functional revisions rather than the containing documentation commit; validate strict formats, twelve sections and fixed budgets.
 
 ## Compaction and supersession
 
-December8 source and historical publication evidence remain dated and unchanged. This source checkpoint does not close broad website27/organization15 or ratify proposed decisions.
+This checkpoint replaces the stale operational next action, preserving prior dated source/publication receipts in the context ledger. It does not close broad parents or ratify architecture.
