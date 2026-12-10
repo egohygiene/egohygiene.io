@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { PageMetadata } from "../../../components/PageMetadata/PageMetadata";
-import { Link, useSearchParams } from "react-router-dom";
 import { useSyncExternalStore } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { PageMetadata } from "../../../components/PageMetadata/PageMetadata";
 import { intelligenceData } from "../data";
 import { endpointData } from "./data";
 import { endpointFragment } from "./fragment";
 import type { EndpointRecord } from "./types";
+import "./endpoint-presentation.css";
 
 const subscribe = () => () => undefined;
 const browser = () => true;
@@ -17,28 +18,33 @@ export function EndpointRecordCard({ record }: { readonly record: EndpointRecord
       className="oi-panel oi-endpoint-record"
       id={record.anchorId ?? endpointFragment(record.id)}
     >
-      <header className="oi-section-heading">
+      <header className="oi-section-heading oi-endpoint-record-heading">
         <div>
           <p className="oi-muted">
             {record.repository} · {record.kind}
           </p>
           <h3>{record.url ? <a href={record.url}>{record.title}</a> : record.title}</h3>
         </div>
-        <span className="oi-badge">{record.state}</span>
+        <span className="oi-badge" data-state={record.state}>
+          {record.state}
+        </span>
       </header>
       {record.summary ? <p>{record.summary}</p> : null}
-      <p className="oi-muted">
+      <p className="oi-muted oi-endpoint-record-meta">
         Assertion: {record.assertion} · Freshness: {record.freshness}
       </p>
       {record.details.length ? (
-        <dl className="oi-provenance-list">
-          {record.details.map((detail) => (
-            <div key={`${detail.label}:${detail.value}`}>
-              <dt>{detail.label}</dt>
-              <dd>{detail.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <details className="oi-endpoint-record-details">
+          <summary>Record details ({record.details.length})</summary>
+          <dl className="oi-provenance-list">
+            {record.details.map((detail) => (
+              <div key={`${detail.label}:${detail.value}`}>
+                <dt>{detail.label}</dt>
+                <dd>{detail.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       ) : null}
       {record.relations.length ? (
         <details>
@@ -97,12 +103,30 @@ export function EndpointFrame({
     setParams(next, { replace: true, preventScrollReset: true });
   };
   return (
-    <article className="oi-page">
+    <article className="oi-page oi-endpoint-page">
       <PageMetadata title={module?.title ?? id} description={question} />
-      <p className="site-eyebrow">Organization Intelligence</p>
-      <h1>{module?.title ?? id.replaceAll("_", " ")}</h1>
-      <p className="oi-lede">{question}</p>
-      <nav className="oi-section-nav" aria-label="Intelligence views">
+      <header className="oi-endpoint-header">
+        <div>
+          <p className="site-eyebrow">Organization Intelligence</p>
+          <h1>{module?.title ?? id.replaceAll("_", " ")}</h1>
+          <p className="oi-lede">{question}</p>
+        </div>
+        <div className="oi-endpoint-snapshot">
+          <span className="oi-badge" data-state={data.state}>
+            {data.state}
+          </span>
+          <p className="oi-muted">
+            {evaluatedAt ? (
+              <>
+                Evaluated <time dateTime={evaluatedAt}>{evaluatedAt}</time>
+              </>
+            ) : (
+              "No reviewed snapshot is connected."
+            )}
+          </p>
+        </div>
+      </header>
+      <nav className="oi-section-nav oi-endpoint-nav" aria-label="Intelligence views">
         <Link to={{ pathname: "/intelligence/", search: params.toString() }}>Overview</Link>
         {intelligenceData.modules
           .filter((item) => item.implemented && item.id !== "intelligence")
@@ -116,63 +140,60 @@ export function EndpointFrame({
             </Link>
           ))}
       </nav>
-      <section className="oi-state-panel">
-        <h2>Evidence boundary</h2>
-        <p>
-          <b>{data.state}</b> ·{" "}
-          {evaluatedAt ? `Evaluated ${evaluatedAt}` : "No reviewed snapshot is connected."}
-        </p>
-        <p>
-          Canonical sources retain authority. Activity does not establish human approval, acceptance
-          or conformance.
-        </p>
-        {module ? <a href={module.issueUrl}>Canonical owner and remaining acceptance</a> : null}
-      </section>
-      {data.source ? (
-        <details className="oi-panel">
-          <summary>Inspect this independent source contract</summary>
-          <dl className="oi-provenance-list">
-            <div>
-              <dt>Schema</dt>
-              <dd>
-                <code>{data.source.schema}</code> · {data.source.contractVersion}
-              </dd>
-            </div>
-            <div>
-              <dt>Normalized model source</dt>
-              <dd>
-                <a
-                  href={`https://github.com/${data.source.repository}/tree/${data.source.revision}`}
-                >
-                  <code>{data.source.revision}</code>
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>Schema SHA-256</dt>
-              <dd>
-                <code>{data.source.schemaSha256}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>Admitted presentation SHA-256</dt>
-              <dd>
-                <code>{data.source.presentationSha256}</code>
-              </dd>
-            </div>
-            <div>
-              <dt>Semantic owners</dt>
-              <dd>
-                <code>{data.source.owner}</code>
-              </dd>
-            </div>
-          </dl>
+      <details className="oi-panel oi-endpoint-boundary">
+        <summary>Evidence boundary and sources</summary>
+        <div className="oi-endpoint-boundary-body">
           <p>
-            The host presents admitted normalized metadata. Source truth and human authority require
-            their original evidence; a checksum establishes neither.
+            Canonical sources retain authority. Activity does not establish human approval,
+            acceptance or conformance.
           </p>
-        </details>
-      ) : null}
+          {module ? <a href={module.issueUrl}>Canonical owner and remaining acceptance</a> : null}
+          {data.source ? (
+            <>
+              <dl className="oi-provenance-list">
+                <div>
+                  <dt>Schema</dt>
+                  <dd>
+                    <code>{data.source.schema}</code> · {data.source.contractVersion}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Normalized model source</dt>
+                  <dd>
+                    <a
+                      href={`https://github.com/${data.source.repository}/tree/${data.source.revision}`}
+                    >
+                      <code>{data.source.revision}</code>
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Schema SHA-256</dt>
+                  <dd>
+                    <code>{data.source.schemaSha256}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Admitted presentation SHA-256</dt>
+                  <dd>
+                    <code>{data.source.presentationSha256}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Semantic owners</dt>
+                  <dd>
+                    <code>{data.source.owner}</code>
+                  </dd>
+                </div>
+              </dl>
+              <p className="oi-muted">
+                The host presents admitted normalized metadata. Source truth and human authority
+                require their original evidence; a checksum establishes neither.
+              </p>
+            </>
+          ) : null}
+        </div>
+      </details>
       {children}
       {data.groups.length ? (
         <search className="oi-directory-filters" aria-label="Filter evidence">
@@ -234,9 +255,14 @@ export function EndpointFrame({
                     .includes(normalized))),
         );
         return (
-          <section className="oi-section" key={group.repository}>
-            <h2>{group.repository}</h2>
-            <p className="oi-muted">
+          <section className="oi-section oi-endpoint-group" key={group.repository}>
+            <header className="oi-endpoint-group-heading">
+              <h2>{group.repository}</h2>
+              <span className="oi-badge" data-state={group.state}>
+                {group.state}
+              </span>
+            </header>
+            <p className="oi-muted oi-endpoint-group-meta">
               {group.state} ·{" "}
               {group.sourceFreshness ? `Source freshness: ${group.sourceFreshness} · ` : ""}
               {group.reason}

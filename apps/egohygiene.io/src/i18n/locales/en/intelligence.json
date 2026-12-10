@@ -54,7 +54,7 @@
   },
   "directory": {
     "kicker": "Public evidence directory",
-    "heading": "Repositories",
+    "heading": "Observed repositories",
     "description": "Only repositories in the admitted public snapshot appear here. Detailed Intelligence lives on each repository’s reviewed Pages destination; GitHub source remains a separate evidence link.",
     "filterLabel": "Filter represented public repositories",
     "search": "Search repositories",
@@ -304,5 +304,85 @@
     "coreScope": "{{count}} represented public repositories; independent of the navigation roster.",
     "inspectCore": "Inspect repository evidence",
     "noCore": "Core repository evidence is unavailable. The navigation roster and per-view inputs above remain independent; missing input is not zero work or a health score."
+  },
+  "workspace": {
+    "overviewTitle": "Organization overview",
+    "caption": "A clearer view of your organization.",
+    "brandCaption": "Build a calmer, kinder internet.",
+    "explore": "Workspace",
+    "review": "Insights",
+    "primaryNavigation": "Workspace views",
+    "reviewNavigation": "Evidence and assessments",
+    "moreViews": "More views",
+    "skip": "Skip to main content",
+    "mission": "A healthier internet is a more human internet.",
+    "publishedSnapshot": "Published snapshot",
+    "searchLabel": "Search repositories",
+    "searchPlaceholder": "Find a repository…",
+    "browseViews": "Browse views",
+    "footer": "Built in the open.",
+    "nav": {
+      "overview": "Overview",
+      "repositories": "Repositories",
+      "graph": "Relationship map",
+      "roadmap": "Roadmap",
+      "work": "Work",
+      "decisions": "Decisions",
+      "health": "Health",
+      "audits": "Audits",
+      "sanity": "Sanity",
+      "compare": "Compare"
+    },
+    "heroEyebrow": "Your organization, connected",
+    "heroTitle": "From intention to impact.",
+    "heroDescription": "Explore the work, understand the connections, and find your next step.",
+    "stats": {
+      "directory": "In the directory",
+      "observed": "Observed repositories",
+      "views": "Intelligence views",
+      "connections": "Graph nodes"
+    },
+    "tabNavigation": "Organization overview sections",
+    "tabs": {
+      "overview": "At a glance",
+      "repositories": "Repositories",
+      "graph": "Relationship map",
+      "views": "Explore views",
+      "sources": "Coverage & sources"
+    },
+    "noScriptTabs": "All sections are available below. Enable JavaScript to switch between tabs.",
+    "landscapeEyebrow": "The bigger picture",
+    "landscapeTitle": "Your repository landscape",
+    "repositories": "repositories",
+    "directoryScope": "Directory entries describe navigation coverage. They are separate from observed repository evidence.",
+    "browseRepositories": "Browse repositories",
+    "connectedEyebrow": "Connected intelligence",
+    "connectedTitle": "Pick up the thread",
+    "connectedScope": "Open a repository’s own dashboard to explore its current published evidence.",
+    "exploreGraph": "Explore the relationship map",
+    "snapshotSummary": "Snapshot summary",
+    "nextTitle": "Where to next?",
+    "nextDescription": "Pick a view and follow the work to its source.",
+    "next": {
+      "work": {
+        "title": "Find the work",
+        "description": "Explore source-linked work and activity."
+      },
+      "roadmap": {
+        "title": "Explore the direction",
+        "description": "See the roadmap evidence that is available."
+      },
+      "decisions": {
+        "title": "Understand the decisions",
+        "description": "Follow the choices behind the work."
+      }
+    },
+    "evidenceTitle": "Observed evidence",
+    "evidenceScope": "These are evidence states, not a health or completion score.",
+    "snapshotTitle": "About this snapshot",
+    "noSnapshot": "No snapshot connected.",
+    "snapshotDescription": "This is a published snapshot. Each view retains its original source and observation time.",
+    "inspectSources": "Inspect coverage & sources",
+    "quote": "Small, consistent steps create extraordinary change."
   }
 }
