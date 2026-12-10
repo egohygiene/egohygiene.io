@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T06:07:48Z'
+  updated_at: '2026-12-10T06:11:00Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -87,7 +87,8 @@ state:
     pull_request_state: not-applicable
     notes: Provider main and organization issue29 were freshly read. This isolated candidate has local commits
       only; root owns provider writes. The previously published curated UI is not changed or requalified by
-      this checkpoint.
+      this checkpoint. Root pre-PR recheck observed independent store drafts169/170 and roadmap owner draftObservatory38;
+      retain their separate scopes and reconcile checkpoint overlap before integration.
   parallel_changes:
   - provider: github
     id: egohygiene/observatory#22
@@ -98,6 +99,15 @@ state:
   - provider: github
     id: egohygiene/akashic#197
     url: https://github.com/egohygiene/akashic/issues/197
+  - provider: github
+    id: egohygiene/egohygiene.io#169
+    url: https://github.com/egohygiene/egohygiene.io/pull/169
+  - provider: github
+    id: egohygiene/egohygiene.io#170
+    url: https://github.com/egohygiene/egohygiene.io/pull/170
+  - provider: github
+    id: egohygiene/observatory#38
+    url: https://github.com/egohygiene/observatory/pull/38
 review:
   status: partial
   reviewed_at: '2026-12-10T06:07:48Z'
@@ -194,6 +204,8 @@ Current hosted selector, receipt and consumer intake accept v1 only. Extend that
 Review the source and real local presentation, qualify selected missing repository observations, then wire v2 through existing producer/consumer artifact and publication gates. Human source review must be explicit; no checklist, issue closure or inferred parallel layer can supply it.
 
 ## Parallel changes and reconciliation
+
+Store drafts169/170 remain independent; owner draftObservatory38 supplies the immutable roadmap capsule. Preserve their source scopes and reconcile any checkpoint overlap on integration.
 
 Observatory22 owns the standalone normalized contract and immutable capsule; Hygiene60 owns canonical intentions. Akashic197 separately qualifies a native repository roadmap source. Preserve their exact subjects and avoid treating local source proof as hosted acceptance.
 
