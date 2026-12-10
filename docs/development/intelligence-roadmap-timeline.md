@@ -2,7 +2,7 @@
 
 [Issue #180](https://github.com/egohygiene/egohygiene.io/issues/180) completes the
 roadmap presentation requested for the existing organization dashboard.
-Functional source `69e534bdaf9f799c75f027b5a5f08c4effae2ad6` is based on website main
+Functional source `4f3a8e89776dddac12b27bfb211668d57c59263b` is based on website main
 `6248116a6415075fa678f5c0457d487884a5ff6c`.
 
 ## Interface and scope
@@ -60,16 +60,29 @@ normalized. The curated analysis dataset SHA256 is
 `b59145d114c913a13a41bdb0374f7a4816831857f7338d01887b646bf5b74467`.
 No issue-closure or current acceptance inference is used.
 
-Clean functional source `69e534bdaf9f799c75f027b5a5f08c4effae2ad6` produced a local sealed export
+Clean functional source `4f3a8e89776dddac12b27bfb211668d57c59263b` produced a local sealed export
 with 53 files and 39 routes, manifest SHA256
-`eb60f81820334886a68a41709a0f2c4e5468dda8fa214df3063cc44751a993b6`. The export uses the genuine retained models and preserves
+`9cdde38265a4c31dc764783fcf417772223bd0266610135f646baf1ccac2436e`. The export uses the genuine retained models and preserves
 the original evaluation and module clocks. Focused component and transitive
 source types passed. The first local SSR export failed because a translated
 count was supplied as a string; functional 69e534b corrects it to a numeric
-count and the separate clean second build passed. The failed first build is
-not relabeled successful. Scoped browser visuals and native97 intake remain
-pending at this checkpoint. A local source/export does not mint a provider
-artifact, deployment or live receipt.
+count and the separate clean second build passed. Its browser review then found
+literal placeholder text from single-brace translation tokens. Final functional
+4f3a8e8 uses the existing double-brace interpolation form and refines the compact
+right cards and horizontal quote; the separate clean third export passed. The
+earlier failed SSR build and the second build's visible defect remain separate
+historical observations. Nine bounded interaction scenarios passed on build02,
+with the interpolation defect explicit. Focused final build03 browser review at `2026-12-10T03:52:42.049Z` passes
+corrected labels, source details and no-JavaScript strings at desktop 1536px
+Dark/Light and mobile 390px Dark, with one selected panel, all four planning
+cards, no body overflow and no page/request errors. The earlier nine-scenario
+build02 interaction matrix retains its separate subject and known visual defect;
+it was not broadly repeated. Exact Relay97 closed-CLI local intake also passed
+at `2026-12-10T03:52:33.853403Z`, preserving 53 files/39 routes, all 11 verified
+owner resources and original models/evaluation. Native receipt SHA256 is
+`6e737d83868115705ad8191c6bae57c238322dff869f8cf4e746618b4e3a076c`;
+`deployment_authorized` remains false. A local source/export and these bounded
+checks do not mint a provider artifact, deployment or live receipt.
 
 
 The exact retained-model selection remains
