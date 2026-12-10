@@ -4,6 +4,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { PageMetadata } from "../../components/PageMetadata/PageMetadata";
 import { useBrowserSnapshot } from "../../hooks/useBrowserSnapshot";
 import { LocaleLink as Link } from "../../i18n/LocaleLink";
+import { authoredRoadmaps } from "./authored-roadmaps";
 import {
   currentDashboardTab,
   dashboardTabs,
@@ -21,6 +22,7 @@ import { IntelligenceViews } from "./IntelligenceViews";
 import { repositoryIntelligenceHref } from "./publication";
 import { RepositoryDirectory } from "./RepositoryDirectory";
 import { RepositoryPublicationLinks } from "./RepositoryPublicationLinks";
+import { RoadmapTimeline } from "./RoadmapTimeline";
 import type { EvidenceState, IntelligenceItem, IntelligenceRepository } from "./types";
 
 import "./intelligence.css";
@@ -350,35 +352,200 @@ export function IntelligencePage() {
   return (
     <article className="oi-page oi-overview">
       <PageMetadata title={t("intelligence.title")} description={t("intelligence.description")} />
-      <IntelligenceDashboardHero />
       <div
-        className="oi-dashboard-tabs"
-        role="tablist"
-        aria-label={t("intelligence.workspace.tabNavigation")}
+        className={
+          !browserReady || activeTab === "overview"
+            ? "oi-dashboard-layout oi-dashboard-layout-planning"
+            : "oi-dashboard-layout"
+        }
       >
-        {dashboardTabs.map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            id={`oi-tab-${tab}`}
-            aria-controls={`oi-panel-${tab}`}
-            aria-selected={activeTab === tab}
-            tabIndex={activeTab === tab ? 0 : -1}
-            disabled={!browserReady}
-            onClick={() => selectTab(tab)}
-            onKeyDown={handleTabKey}
+        <div className="oi-dashboard-main">
+          <IntelligenceDashboardHero />
+          <div
+            className="oi-dashboard-tabs"
+            role="tablist"
+            aria-label={t("intelligence.workspace.tabNavigation")}
           >
-            {t(`intelligence.workspace.tabs.${tab}`)}
-          </button>
-        ))}
-      </div>
-      <noscript>
-        <p className="oi-state-note">{t("intelligence.workspace.noScriptTabs")}</p>
-      </noscript>
-      <DashboardPanel id="overview" active={activeTab} ready={browserReady}>
-        <div className="oi-dashboard-overview-grid">
-          <div className="oi-dashboard-primary">
+            {dashboardTabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                id={`oi-tab-${tab}`}
+                aria-controls={`oi-panel-${tab}`}
+                aria-selected={activeTab === tab}
+                tabIndex={activeTab === tab ? 0 : -1}
+                disabled={!browserReady}
+                onClick={() => selectTab(tab)}
+                onKeyDown={handleTabKey}
+              >
+                {t(`intelligence.workspace.tabs.${tab}`)}
+              </button>
+            ))}
+          </div>
+          <noscript>
+            <p className="oi-state-note">{t("intelligence.workspace.noScriptTabs")}</p>
+          </noscript>
+          <DashboardPanel id="overview" active={activeTab} ready={browserReady}>
+            <RoadmapTimeline groups={authoredRoadmaps} search={params.toString()} />
+          </DashboardPanel>
+          <DashboardPanel id="repositories" active={activeTab} ready={browserReady}>
+            <section
+              className={`oi-section${hasSnapshot ? "" : " oi-section-empty"}`}
+              id="intelligence-repositories"
+              aria-labelledby="intelligence-repositories-heading"
+            >
+              <OverviewSectionHeader
+                group="directory"
+                headingId="intelligence-repositories-heading"
+                available={hasSnapshot}
+              />
+              {hasSnapshot ? (
+                <>
+                  <search
+                    className="oi-directory-filters"
+                    aria-label={t("intelligence.directory.filterLabel")}
+                  >
+                    <label htmlFor="intelligence-query">
+                      <span>{t("intelligence.directory.search")}</span>
+                      <input
+                        disabled={!browserReady}
+                        id="intelligence-query"
+                        maxLength={160}
+                        onChange={(event) => updateFilter("q", event.target.value)}
+                        type="search"
+                        value={query}
+                      />
+                    </label>
+                    <label htmlFor="intelligence-evidence">
+                      <span>{t("intelligence.directory.evidence")}</span>
+                      <select
+                        disabled={!browserReady}
+                        id="intelligence-evidence"
+                        onChange={(event) => updateFilter("evidence", event.target.value)}
+                        value={evidence}
+                      >
+                        <option value="all">{t("intelligence.evidence.all")}</option>
+                        {evidenceStates.map((state) => (
+                          <option key={state} value={state}>
+                            {t(`intelligence.evidence.${state}`)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      disabled={!browserReady || (!query && evidence === "all")}
+                      onClick={resetFilters}
+                      type="button"
+                    >
+                      {t("intelligence.directory.clear")}
+                    </button>
+                  </search>
+                  <noscript>
+                    <p className="oi-state-note">{t("intelligence.directory.noScript")}</p>
+                  </noscript>
+                  <p className="oi-results" role="status" aria-live="polite">
+                    {t("intelligence.directory.results", {
+                      shown: repositories.length,
+                      total: intelligenceData.repositories.length,
+                    })}
+                  </p>
+                  <div className="oi-repositories">
+                    {repositories.map((repository) => (
+                      <article
+                        className="oi-repository"
+                        data-selected={selected === repository.name}
+                        key={repository.name}
+                      >
+                        <header className="oi-section-heading">
+                          <div>
+                            <h3>
+                              {repositoryIntelligenceHref(
+                                repository,
+                                "intelligence",
+                                undefined,
+                                params,
+                              ) ? (
+                                <a
+                                  href={
+                                    repositoryIntelligenceHref(
+                                      repository,
+                                      "intelligence",
+                                      undefined,
+                                      params,
+                                    )!
+                                  }
+                                >
+                                  <bdi dir="auto">{repository.title}</bdi>
+                                </a>
+                              ) : (
+                                <bdi dir="auto">{repository.title}</bdi>
+                              )}
+                            </h3>
+                            {repository.title !== repository.name ? (
+                              <p className="oi-muted">
+                                <code>{repository.name}</code>
+                              </p>
+                            ) : null}
+                          </div>
+                          <span className="oi-badge" data-evidence={repository.evidenceState}>
+                            {t(`intelligence.evidence.${repository.evidenceState}`)}
+                          </span>
+                        </header>
+                        <RepositoryPublicationLinks repository={repository} context={params} />
+                        <p className="oi-repository-source">
+                          <span>
+                            {t("intelligence.repository.revision")}:{" "}
+                            <a href={repository.commitUrl}>
+                              <code>{repository.representedCommit.slice(0, 12)}</code>
+                            </a>
+                          </span>
+                          <span>
+                            {t("intelligence.repository.observed")}:{" "}
+                            <time dateTime={repository.observedAt}>{repository.observedAt}</time>
+                          </span>
+                        </p>
+                        <Link className="oi-inspect-link" to={evidenceDestination(repository)}>
+                          {t("intelligence.repository.inspect")}
+                        </Link>
+                        <details
+                          className="oi-evidence"
+                          id={repositoryAnchor(repository.name)}
+                          open={selected === repository.name}
+                        >
+                          <summary>{t("intelligence.repository.details")}</summary>
+                          <RepositoryEvidence repository={repository} />
+                        </details>
+                      </article>
+                    ))}
+                  </div>
+                  {!repositories.length ? (
+                    <p className="oi-state-note">{t("intelligence.directory.noResults")}</p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="oi-state-note">
+                  {t(
+                    intelligenceData.directory?.state === "admitted"
+                      ? "intelligence.roster.coreUnavailable"
+                      : "intelligence.directory.unavailable",
+                  )}{" "}
+                  <a href="https://github.com/egohygiene/.github/issues/42">
+                    {t("intelligence.directory.coverageOwner")}
+                  </a>
+                </p>
+              )}
+            </section>
+
+            <RepositoryDirectory />
+          </DashboardPanel>
+          <DashboardPanel id="graph" active={activeTab} ready={browserReady}>
+            <IntelligenceHub />
+          </DashboardPanel>
+          <DashboardPanel id="views" active={activeTab} ready={browserReady}>
+            <IntelligenceViews search={params.toString()} />
+          </DashboardPanel>
+          <DashboardPanel id="sources" active={activeTab} ready={browserReady}>
             <IntelligenceDashboardSummary search={params.toString()} />
             <section
               className={`oi-section${nowRepositories.length ? "" : " oi-section-empty"}`}
@@ -489,290 +656,138 @@ export function IntelligencePage() {
                 <p className="oi-state-note">{t("intelligence.now.unavailable")}</p>
               )}
             </section>
-          </div>
+            <IntelligenceOverviewCharts search={params.toString()} />
+            <section
+              id="module-intelligence"
+              className="oi-state-panel oi-snapshot-compact"
+              aria-labelledby="intelligence-snapshot-state"
+              data-state={intelligenceData.state}
+            >
+              <div className="oi-section-heading">
+                <h2 id="intelligence-snapshot-state">{t("intelligence.snapshot.heading")}</h2>
+                <span className="oi-badge">
+                  {t(`intelligence.states.${intelligenceData.state}`)}
+                </span>
+              </div>
+              <ReviewShortcuts search={params.toString()} />
+              {hasSnapshot ? (
+                <dl className="oi-summary">
+                  <div>
+                    <dt>{t("intelligence.snapshot.repositories")}</dt>
+                    <dd>{formatNumber(intelligenceData.repositories.length)}</dd>
+                  </div>
+                  {intelligenceData.asOf ? (
+                    <div>
+                      <dt>{t("intelligence.snapshot.asOf")}</dt>
+                      <dd>
+                        <time dateTime={intelligenceData.asOf}>{intelligenceData.asOf}</time>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+              <details className="oi-view-scope">
+                <summary>{t("intelligence.snapshot.coverageDetails")}</summary>
+                <p className="oi-muted">{t(`intelligence.messages.${intelligenceData.code}`)}</p>
+                {!hasSnapshot ? (
+                  <p className="oi-muted">{t("intelligence.snapshot.noCount")}</p>
+                ) : null}
+              </details>
+            </section>
+
+            <section
+              className="oi-section"
+              id="intelligence-provenance"
+              aria-labelledby="intelligence-provenance-heading"
+            >
+              <h2 id="intelligence-provenance-heading">{t("intelligence.provenance.heading")}</h2>
+              <p className="oi-muted">{t("intelligence.provenance.description")}</p>
+              <details className="oi-evidence">
+                <summary>{t("intelligence.provenance.details")}</summary>
+                <p className="oi-muted">{t("intelligence.authority")}</p>
+                <dl className="oi-provenance-list">
+                  {intelligenceData.observationWindow ? (
+                    <div>
+                      <dt>{t("intelligence.snapshot.window")}</dt>
+                      <dd>
+                        <time dateTime={intelligenceData.observationWindow.earliest}>
+                          {intelligenceData.observationWindow.earliest}
+                        </time>
+                        {" — "}
+                        <time dateTime={intelligenceData.observationWindow.latest}>
+                          {intelligenceData.observationWindow.latest}
+                        </time>
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div>
+                    <dt>{t("intelligence.provenance.contract")}</dt>
+                    <dd>
+                      <code>{intelligenceData.provenance.schema}</code>
+                      <br />
+                      {intelligenceData.provenance.contractVersion}
+                    </dd>
+                  </div>
+                  {intelligenceData.snapshotId ? (
+                    <div>
+                      <dt>{t("intelligence.provenance.presentationIdentity")}</dt>
+                      <dd>
+                        <code>{intelligenceData.snapshotId}</code>
+                      </dd>
+                    </div>
+                  ) : null}
+                  {intelligenceData.artifactSha256 ? (
+                    <div>
+                      <dt>{t("intelligence.provenance.artifact")}</dt>
+                      <dd>
+                        <code>{intelligenceData.artifactSha256}</code>
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div>
+                    <dt>{t("intelligence.provenance.normalizer")}</dt>
+                    <dd>
+                      <a
+                        href={`https://github.com/egohygiene/observatory/tree/${intelligenceData.provenance.observatoryRevision}`}
+                      >
+                        <code>{intelligenceData.provenance.observatoryRevision}</code>
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("intelligence.provenance.schemaDigest")}</dt>
+                    <dd>
+                      <code>{intelligenceData.provenance.schemaSha256}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("intelligence.provenance.registry")}</dt>
+                    <dd>
+                      <a href={intelligenceData.provenance.registryUrl}>
+                        <code>{intelligenceData.provenance.registryRevision}</code>
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t("intelligence.provenance.registryDigest")}</dt>
+                    <dd>
+                      <code>{intelligenceData.provenance.registrySha256}</code>
+                    </dd>
+                  </div>
+                </dl>
+              </details>
+              <p>
+                <a href="https://github.com/egohygiene/egohygiene.io/issues/27">
+                  {t("intelligence.provenance.hostOwner")}
+                </a>
+              </p>
+            </section>
+          </DashboardPanel>
+        </div>
+        <div className="oi-dashboard-planning" hidden={browserReady && activeTab !== "overview"}>
           <IntelligenceDashboardAside search={params.toString()} />
         </div>
-      </DashboardPanel>
-      <DashboardPanel id="repositories" active={activeTab} ready={browserReady}>
-        <section
-          className={`oi-section${hasSnapshot ? "" : " oi-section-empty"}`}
-          id="intelligence-repositories"
-          aria-labelledby="intelligence-repositories-heading"
-        >
-          <OverviewSectionHeader
-            group="directory"
-            headingId="intelligence-repositories-heading"
-            available={hasSnapshot}
-          />
-          {hasSnapshot ? (
-            <>
-              <search
-                className="oi-directory-filters"
-                aria-label={t("intelligence.directory.filterLabel")}
-              >
-                <label htmlFor="intelligence-query">
-                  <span>{t("intelligence.directory.search")}</span>
-                  <input
-                    disabled={!browserReady}
-                    id="intelligence-query"
-                    maxLength={160}
-                    onChange={(event) => updateFilter("q", event.target.value)}
-                    type="search"
-                    value={query}
-                  />
-                </label>
-                <label htmlFor="intelligence-evidence">
-                  <span>{t("intelligence.directory.evidence")}</span>
-                  <select
-                    disabled={!browserReady}
-                    id="intelligence-evidence"
-                    onChange={(event) => updateFilter("evidence", event.target.value)}
-                    value={evidence}
-                  >
-                    <option value="all">{t("intelligence.evidence.all")}</option>
-                    {evidenceStates.map((state) => (
-                      <option key={state} value={state}>
-                        {t(`intelligence.evidence.${state}`)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <button
-                  disabled={!browserReady || (!query && evidence === "all")}
-                  onClick={resetFilters}
-                  type="button"
-                >
-                  {t("intelligence.directory.clear")}
-                </button>
-              </search>
-              <noscript>
-                <p className="oi-state-note">{t("intelligence.directory.noScript")}</p>
-              </noscript>
-              <p className="oi-results" role="status" aria-live="polite">
-                {t("intelligence.directory.results", {
-                  shown: repositories.length,
-                  total: intelligenceData.repositories.length,
-                })}
-              </p>
-              <div className="oi-repositories">
-                {repositories.map((repository) => (
-                  <article
-                    className="oi-repository"
-                    data-selected={selected === repository.name}
-                    key={repository.name}
-                  >
-                    <header className="oi-section-heading">
-                      <div>
-                        <h3>
-                          {repositoryIntelligenceHref(
-                            repository,
-                            "intelligence",
-                            undefined,
-                            params,
-                          ) ? (
-                            <a
-                              href={
-                                repositoryIntelligenceHref(
-                                  repository,
-                                  "intelligence",
-                                  undefined,
-                                  params,
-                                )!
-                              }
-                            >
-                              <bdi dir="auto">{repository.title}</bdi>
-                            </a>
-                          ) : (
-                            <bdi dir="auto">{repository.title}</bdi>
-                          )}
-                        </h3>
-                        {repository.title !== repository.name ? (
-                          <p className="oi-muted">
-                            <code>{repository.name}</code>
-                          </p>
-                        ) : null}
-                      </div>
-                      <span className="oi-badge" data-evidence={repository.evidenceState}>
-                        {t(`intelligence.evidence.${repository.evidenceState}`)}
-                      </span>
-                    </header>
-                    <RepositoryPublicationLinks repository={repository} context={params} />
-                    <p className="oi-repository-source">
-                      <span>
-                        {t("intelligence.repository.revision")}:{" "}
-                        <a href={repository.commitUrl}>
-                          <code>{repository.representedCommit.slice(0, 12)}</code>
-                        </a>
-                      </span>
-                      <span>
-                        {t("intelligence.repository.observed")}:{" "}
-                        <time dateTime={repository.observedAt}>{repository.observedAt}</time>
-                      </span>
-                    </p>
-                    <Link className="oi-inspect-link" to={evidenceDestination(repository)}>
-                      {t("intelligence.repository.inspect")}
-                    </Link>
-                    <details
-                      className="oi-evidence"
-                      id={repositoryAnchor(repository.name)}
-                      open={selected === repository.name}
-                    >
-                      <summary>{t("intelligence.repository.details")}</summary>
-                      <RepositoryEvidence repository={repository} />
-                    </details>
-                  </article>
-                ))}
-              </div>
-              {!repositories.length ? (
-                <p className="oi-state-note">{t("intelligence.directory.noResults")}</p>
-              ) : null}
-            </>
-          ) : (
-            <p className="oi-state-note">
-              {t(
-                intelligenceData.directory?.state === "admitted"
-                  ? "intelligence.roster.coreUnavailable"
-                  : "intelligence.directory.unavailable",
-              )}{" "}
-              <a href="https://github.com/egohygiene/.github/issues/42">
-                {t("intelligence.directory.coverageOwner")}
-              </a>
-            </p>
-          )}
-        </section>
-
-        <RepositoryDirectory />
-      </DashboardPanel>
-      <DashboardPanel id="graph" active={activeTab} ready={browserReady}>
-        <IntelligenceHub />
-      </DashboardPanel>
-      <DashboardPanel id="views" active={activeTab} ready={browserReady}>
-        <IntelligenceViews search={params.toString()} />
-      </DashboardPanel>
-      <DashboardPanel id="sources" active={activeTab} ready={browserReady}>
-        <IntelligenceOverviewCharts search={params.toString()} />
-        <section
-          id="module-intelligence"
-          className="oi-state-panel oi-snapshot-compact"
-          aria-labelledby="intelligence-snapshot-state"
-          data-state={intelligenceData.state}
-        >
-          <div className="oi-section-heading">
-            <h2 id="intelligence-snapshot-state">{t("intelligence.snapshot.heading")}</h2>
-            <span className="oi-badge">{t(`intelligence.states.${intelligenceData.state}`)}</span>
-          </div>
-          <ReviewShortcuts search={params.toString()} />
-          {hasSnapshot ? (
-            <dl className="oi-summary">
-              <div>
-                <dt>{t("intelligence.snapshot.repositories")}</dt>
-                <dd>{formatNumber(intelligenceData.repositories.length)}</dd>
-              </div>
-              {intelligenceData.asOf ? (
-                <div>
-                  <dt>{t("intelligence.snapshot.asOf")}</dt>
-                  <dd>
-                    <time dateTime={intelligenceData.asOf}>{intelligenceData.asOf}</time>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          ) : null}
-          <details className="oi-view-scope">
-            <summary>{t("intelligence.snapshot.coverageDetails")}</summary>
-            <p className="oi-muted">{t(`intelligence.messages.${intelligenceData.code}`)}</p>
-            {!hasSnapshot ? <p className="oi-muted">{t("intelligence.snapshot.noCount")}</p> : null}
-          </details>
-        </section>
-
-        <section
-          className="oi-section"
-          id="intelligence-provenance"
-          aria-labelledby="intelligence-provenance-heading"
-        >
-          <h2 id="intelligence-provenance-heading">{t("intelligence.provenance.heading")}</h2>
-          <p className="oi-muted">{t("intelligence.provenance.description")}</p>
-          <details className="oi-evidence">
-            <summary>{t("intelligence.provenance.details")}</summary>
-            <p className="oi-muted">{t("intelligence.authority")}</p>
-            <dl className="oi-provenance-list">
-              {intelligenceData.observationWindow ? (
-                <div>
-                  <dt>{t("intelligence.snapshot.window")}</dt>
-                  <dd>
-                    <time dateTime={intelligenceData.observationWindow.earliest}>
-                      {intelligenceData.observationWindow.earliest}
-                    </time>
-                    {" — "}
-                    <time dateTime={intelligenceData.observationWindow.latest}>
-                      {intelligenceData.observationWindow.latest}
-                    </time>
-                  </dd>
-                </div>
-              ) : null}
-              <div>
-                <dt>{t("intelligence.provenance.contract")}</dt>
-                <dd>
-                  <code>{intelligenceData.provenance.schema}</code>
-                  <br />
-                  {intelligenceData.provenance.contractVersion}
-                </dd>
-              </div>
-              {intelligenceData.snapshotId ? (
-                <div>
-                  <dt>{t("intelligence.provenance.presentationIdentity")}</dt>
-                  <dd>
-                    <code>{intelligenceData.snapshotId}</code>
-                  </dd>
-                </div>
-              ) : null}
-              {intelligenceData.artifactSha256 ? (
-                <div>
-                  <dt>{t("intelligence.provenance.artifact")}</dt>
-                  <dd>
-                    <code>{intelligenceData.artifactSha256}</code>
-                  </dd>
-                </div>
-              ) : null}
-              <div>
-                <dt>{t("intelligence.provenance.normalizer")}</dt>
-                <dd>
-                  <a
-                    href={`https://github.com/egohygiene/observatory/tree/${intelligenceData.provenance.observatoryRevision}`}
-                  >
-                    <code>{intelligenceData.provenance.observatoryRevision}</code>
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t("intelligence.provenance.schemaDigest")}</dt>
-                <dd>
-                  <code>{intelligenceData.provenance.schemaSha256}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>{t("intelligence.provenance.registry")}</dt>
-                <dd>
-                  <a href={intelligenceData.provenance.registryUrl}>
-                    <code>{intelligenceData.provenance.registryRevision}</code>
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t("intelligence.provenance.registryDigest")}</dt>
-                <dd>
-                  <code>{intelligenceData.provenance.registrySha256}</code>
-                </dd>
-              </div>
-            </dl>
-          </details>
-          <p>
-            <a href="https://github.com/egohygiene/egohygiene.io/issues/27">
-              {t("intelligence.provenance.hostOwner")}
-            </a>
-          </p>
-        </section>
-      </DashboardPanel>
+      </div>
     </article>
   );
 }

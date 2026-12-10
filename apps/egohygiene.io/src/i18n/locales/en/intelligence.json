@@ -344,7 +344,7 @@
     },
     "tabNavigation": "Organization overview sections",
     "tabs": {
-      "overview": "At a glance",
+      "overview": "Timeline",
       "repositories": "Repositories",
       "graph": "Relationship map",
       "views": "Explore views",
@@ -384,5 +384,73 @@
     "snapshotDescription": "This is a published snapshot. Each view retains its original source and observation time.",
     "inspectSources": "Inspect coverage & sources",
     "quote": "Small, consistent steps create extraordinary change."
+  },
+  "roadmapBoard": {
+    "pageTitle": "Organization roadmap",
+    "planningSummary": "Roadmap focus, status and milestones",
+    "focusTitle": "Roadmap Focus",
+    "focusDescription": "Turn today’s effort into a healthier, more human internet.",
+    "focus": {
+      "foundations": {
+        "title": "Strengthen the foundations",
+        "description": "Identity, contracts and shared building blocks."
+      },
+      "ecosystem": {
+        "title": "Connect the ecosystem",
+        "description": "Shared tools and repository intelligence."
+      },
+      "experiences": {
+        "title": "Ship usable experiences",
+        "description": "Small, reviewable milestones people can use."
+      },
+      "improve": {
+        "title": "Keep improving",
+        "description": "Follow dependencies, audit and refine."
+      }
+    },
+    "statusTitle": "Status Overview",
+    "states": {
+      "complete": "Complete",
+      "active": "Active",
+      "ready": "Ready",
+      "planned": "Planned",
+      "blocked": "Blocked",
+      "deferred": "Deferred",
+      "cancelled": "Cancelled",
+      "unknown": "Unknown"
+    },
+    "statusScope": "Declared states across {count} curated phases. Source plans retain their own dates and context.",
+    "milestonesTitle": "Key Milestones",
+    "milestonesScope": "Selected goals from the source plans. No dates assigned.",
+    "viewAll": "View all roadmaps"
+  },
+  "timeline": {
+    "eyebrow": "Repository intent",
+    "title": "Roadmap timeline",
+    "caption": "Source phase order · dates not assigned",
+    "filter": "Roadmap state",
+    "all": "All phases",
+    "repository": "Repository",
+    "phase": "Phase {number}",
+    "openSource": "Open source roadmap",
+    "sourceDetails": "Source details",
+    "sourceDate": "Plan snapshot:",
+    "excerpt": "Showing {shown} of {total} source phases.",
+    "readDetails": "Read roadmap details",
+    "empty": "No source phases match this view.",
+    "summary": "{count} phases · {repositories} repositories",
+    "scrollHint": "Scroll horizontally to explore the phases.",
+    "scope": "Declared phases from source plans, including historical snapshots. Open a phase for its source context.",
+    "states": {
+      "planned": "Planned",
+      "ready": "Ready",
+      "active": "In progress",
+      "blocked": "Blocked",
+      "complete": "Completed",
+      "deferred": "Deferred",
+      "cancelled": "Cancelled",
+      "unknown": "Not assessed"
+    },
+    "planSnapshot": "Plan snapshot {date}"
   }
 }

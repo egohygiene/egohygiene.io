@@ -1,0 +1,219 @@
+.oi-planning-aside {
+  --oi-roadmap-complete: #41bd84;
+  --oi-roadmap-active: #489bff;
+  --oi-roadmap-ready: #59c9bf;
+  --oi-roadmap-planned: #d9a737;
+  --oi-roadmap-blocked: #e686a6;
+  --oi-roadmap-deferred: #a58ce4;
+  --oi-roadmap-cancelled: #8995a8;
+  --oi-roadmap-unknown: #8995a8;
+}
+.oi-planning-aside .oi-workspace-card {
+  padding: 20px;
+}
+.oi-planning-aside .oi-workspace-card-heading {
+  margin-block-end: 14px;
+}
+.oi-planning-aside .oi-workspace-card-heading h2 {
+  font-size: 15px;
+}
+.oi-planning-caption {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+.oi-planning-aside .oi-focus-list {
+  gap: 12px;
+  margin-block: 16px 0;
+}
+.oi-planning-aside .oi-focus-row {
+  gap: 10px;
+}
+.oi-planning-aside .oi-focus-number {
+  inline-size: 24px;
+  block-size: 24px;
+}
+.oi-focus-row:nth-child(4) .oi-focus-number {
+  background: linear-gradient(135deg, #d866a3, #873d71);
+}
+.oi-planning-aside .oi-focus-link {
+  font-size: 12px;
+}
+.oi-planning-aside .oi-focus-description {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-block-start: 3px;
+}
+.oi-roadmap-state-strip {
+  display: flex;
+  gap: 3px;
+  block-size: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-block-end: 15px;
+}
+.oi-roadmap-state-strip > span {
+  background: var(--oi-phase-color);
+  min-inline-size: 3px;
+}
+[data-roadmap-state="complete"] {
+  --oi-phase-color: var(--oi-roadmap-complete, #41bd84);
+}
+[data-roadmap-state="active"] {
+  --oi-phase-color: var(--oi-roadmap-active, #489bff);
+}
+[data-roadmap-state="ready"] {
+  --oi-phase-color: var(--oi-roadmap-ready, #59c9bf);
+}
+[data-roadmap-state="planned"] {
+  --oi-phase-color: var(--oi-roadmap-planned, #d9a737);
+}
+[data-roadmap-state="blocked"] {
+  --oi-phase-color: var(--oi-roadmap-blocked, #e686a6);
+}
+[data-roadmap-state="deferred"] {
+  --oi-phase-color: var(--oi-roadmap-deferred, #a58ce4);
+}
+[data-roadmap-state="cancelled"],
+[data-roadmap-state="unknown"] {
+  --oi-phase-color: #8995a8;
+}
+.oi-roadmap-status-list,
+.oi-roadmap-milestone-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.oi-roadmap-status-list {
+  display: grid;
+  gap: 10px;
+}
+.oi-roadmap-status-list li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.oi-roadmap-status-list li > i {
+  inline-size: 10px;
+  block-size: 10px;
+  background: var(--oi-phase-color);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.oi-roadmap-status-list strong {
+  color: var(--color-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.oi-planning-footnote {
+  color: var(--color-muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+.oi-roadmap-milestone-list {
+  display: grid;
+  gap: 13px;
+}
+.oi-roadmap-milestone-list li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+}
+.oi-milestone-mark {
+  font-size: 19px;
+  line-height: 1;
+  color: var(--oi-phase-color);
+}
+.oi-roadmap-milestone-list a {
+  color: var(--color-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.oi-roadmap-milestone-list a:hover {
+  color: var(--oi-accent, var(--color-primary));
+  text-decoration: underline;
+}
+.oi-roadmap-milestone-list p {
+  font-size: 10px;
+  color: var(--color-muted);
+  margin: 4px 0 0;
+}
+.oi-planning-quote {
+  display: flex;
+  gap: 14px;
+}
+.oi-planning-quote-mark {
+  color: var(--oi-accent, var(--color-primary));
+  font-family: Georgia, serif;
+  font-size: 48px;
+  line-height: 1;
+}
+.oi-planning-quote blockquote {
+  margin: 0;
+  min-inline-size: 0;
+}
+.oi-planning-quote blockquote p {
+  font:
+    italic 14px / 1.7 Georgia,
+    serif;
+  margin: 0;
+}
+.oi-planning-quote footer {
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: end;
+  margin-block-start: 12px;
+}
+@media (prefers-contrast: more) {
+  .oi-roadmap-state-strip > span,
+  .oi-roadmap-status-list li > i {
+    outline: 1px solid var(--color-foreground);
+  }
+}
+
+.oi-dashboard-layout {
+  min-inline-size: 0;
+}
+.oi-dashboard-layout-planning {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 20px;
+  align-items: start;
+}
+.oi-dashboard-main,
+.oi-dashboard-planning {
+  min-inline-size: 0;
+}
+.oi-dashboard-main {
+  display: grid;
+  gap: 22px;
+}
+.oi-dashboard-main .oi-dashboard-tabs {
+  margin: 0;
+}
+.oi-dashboard-planning[hidden] {
+  display: none;
+}
+@media (min-width: 1600px) {
+  .oi-dashboard-layout-planning {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+  }
+}
+@media (max-width: 1250px) {
+  .oi-dashboard-layout-planning {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 16px;
+  }
+}
+@media (max-width: 1050px) {
+  .oi-dashboard-layout-planning {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
