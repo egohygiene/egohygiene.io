@@ -1,5 +1,21 @@
 # Current handoff
 
+## Standalone organization roadmap consumer — review checkpoint
+
+The [bounded consumer guide](../development/intelligence-organization-roadmap-readmodel.md)
+and [receipt](../development/reviews/organization-roadmap-29-2026-12-10.json)
+record the new overview and `/roadmap/` presentation for organization issue #29.
+Functional UI79e9619 and pin-only431717b admit the public native F3 model through
+optional, closed export v2. The actual local model has five proposed/blocked/optional
+initiatives, three stale matched contributions,18 missing references and null human
+reviews. Three older module bytes/clocks stay unchanged; aggregate05:37:36Z is the
+separate new roadmap clock. Three focused tests, app types, locale validation,
+real v2/v1/absent exports, strict schema controls and nine bounded browser groups
+pass. F3 is byte-equivalent to the browser-tested UI except the owner revision and
+asset filename. No new hosted selection, downstream intake or public delivery is
+claimed; those existing v1 consumers are the next explicit integration gate.
+The containing documentation revision/PR remains null at checkpoint time.
+
 ## Authored roadmap Timeline published — 2026-12-10T04:14:22Z
 
 [The live dashboard](https://egohygiene.github.io/.github/intelligence/) now leads

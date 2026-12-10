@@ -14,6 +14,7 @@ The related owner implementation issue is Hygiene #25, observed closed during
 this delivery. Preserve upstream schema IDs/status and review version/pin
 changes with the producer before replacing these snapshots.
 
-No source code, private catalog, fixture fleet, or live deployment claim is
-included. Original owner artifacts and revisions are linked in the lock and
-the host's visible provenance disclosure.
+The optional [roadmap capsule](roadmap/README.md) additionally retains verified native
+owner code for standalone saved-model admission. It contains no generated model,
+private catalog or live deployment claim. Original owner artifacts and revisions
+remain linked in each lock and the host's visible provenance disclosure.

@@ -1,0 +1,173 @@
+{
+  "scope": "Review-ready standalone organization roadmap input/presentation checkpoint; not hosted delivery or parent acceptance",
+  "issue": "https://github.com/egohygiene/.github/issues/29",
+  "base_revision": "2f2b8df51c5ad72b37a4e29e5d7582c4e7825532",
+  "functional_ui_revision": "79e9619e06218d15e3f74ea6e6c876d9a38b1126",
+  "pin_only_revision": "431717bd699b8b7649669db34be055f35115086e",
+  "containing_documentation_revision": null,
+  "pull_request": null,
+  "owner": {
+    "repository": "egohygiene/observatory",
+    "revision": "5d8e8a2f47daa29e63c154f78931254f3b07692b",
+    "capsule_sha256": "569b38b8efe4ec17484f630e7bdda68bdd03504f071fe324f0e0b402a6993b59",
+    "verified_resources": 20
+  },
+  "actual_local_model": {
+    "sha256": "75d89c6cef90b074f4c235d2f0886573e57b8ccaf704d76cebfac96d52921833",
+    "as_of": "2026-12-10T05:37:36Z",
+    "initiatives": 5,
+    "selected_repository_nodes": 23,
+    "typed_relationships": 25,
+    "matched_contribution_references": 3,
+    "matched_freshness": "stale",
+    "missing_snapshot_references": 18,
+    "additional_repository_only_nodes": 2,
+    "initiative_human_reviews": "all-null",
+    "account_authentication": "not_performed",
+    "provider_issues": "uncollected",
+    "strategy_contract_status": "proposed",
+    "approval": null
+  },
+  "original_module_as_of": {
+    "core": "2026-12-09T11:16:04Z",
+    "audits": "2026-12-08T14:05:24Z",
+    "sanity": "2026-12-08T14:05:24Z"
+  },
+  "checks": {
+    "focused_tests": {
+      "methods": 3,
+      "passed": 3,
+      "skipped": 0,
+      "denials": [
+        "partial binding",
+        "wrong input hash",
+        "wrong original clock",
+        "narrower public scope",
+        "symlink",
+        "private input",
+        "tampered capsule"
+      ]
+    },
+    "application_typecheck": "passed",
+    "english_locale_validation": {
+      "status": "passed",
+      "messages": 989,
+      "namespaces": 12
+    },
+    "tooling_typecheck": {
+      "status": "inherited-errors",
+      "scope": "Existing product Vite configuration and intelligence-identity adapter; no new module diagnostics"
+    },
+    "exports": {
+      "populated_v2": "passed",
+      "absent_v2": "passed",
+      "v1": "passed",
+      "files": 53,
+      "routes": 39,
+      "selected_clock_mismatch": "denied-before-output"
+    },
+    "contracts": {
+      "status": "pass",
+      "schemas_self_validated": 4,
+      "requests": 2,
+      "manifests": 5,
+      "v1_rejects_v2": true,
+      "request_negative_controls": 4,
+      "old_three_model_descriptors_equal": true,
+      "old_three_module_clocks_unchanged": true,
+      "aggregate_as_of": "2026-12-10T05:37:36Z",
+      "f3_browser_equivalence": {
+        "html_files": 40,
+        "all_html_equal_after_asset_name_substitution": true,
+        "javascript_equal_after_only_owner_revision_substitution": true
+      },
+      "final_manifest_sha256": "dedc96024a92a5d0ecfe2bcb7ab489c63506e697c57ea93f61f28aa158684789",
+      "final_producer_revision": "431717bd699b8b7649669db34be055f35115086e",
+      "final_organization_roadmap": {
+        "as_of": "2026-12-10T05:37:36Z",
+        "contract_version": "1.0.0-alpha.1",
+        "input_sha256": "75d89c6cef90b074f4c235d2f0886573e57b8ccaf704d76cebfac96d52921833",
+        "owner": {
+          "repository": "egohygiene/observatory",
+          "revision": "5d8e8a2f47daa29e63c154f78931254f3b07692b"
+        },
+        "presentation_sha256": "ebb7ff95a67c499dc5e97b7af2bb9dbe5a8fa3e825062bcc773baff8faf63abb",
+        "schema": "egohygiene.observatory.organization-roadmap/v1",
+        "state": "partial"
+      }
+    },
+    "browser": {
+      "status": "pass",
+      "groups": [
+        "Default overview hierarchy and genuine initiative counts",
+        "Contribution URL, reload, exact stale source revision and retained repository/view context",
+        "State/horizon filters, URL history and collapsed later intentions",
+        "Dedicated roadmap route, repository and text filters with empty state",
+        "Typed relationship contribution navigation and separate strategy/observation/review provenance",
+        "Existing five tabs, keyboard navigation and admitted Identity/Akashic/Empathy native hrefs retained",
+        "Appearance persistence and system preference changes",
+        "Desktop 1536/1280 and mobile 390/320 expanded far-right contribution layouts",
+        "No-JavaScript native disclosure, exact source href and mobile overflow"
+      ],
+      "viewports": [
+        {
+          "width": 1536,
+          "scheme": "dark",
+          "detailWidth": 944,
+          "overflow": {
+            "width": 1536,
+            "scroll": 1536
+          }
+        },
+        {
+          "width": 1280,
+          "scheme": "light",
+          "detailWidth": 688,
+          "overflow": {
+            "width": 1280,
+            "scroll": 1280
+          }
+        },
+        {
+          "width": 390,
+          "scheme": "dark",
+          "detailWidth": 334,
+          "overflow": {
+            "width": 390,
+            "scroll": 390
+          }
+        },
+        {
+          "width": 320,
+          "scheme": "light",
+          "detailWidth": 264,
+          "overflow": {
+            "width": 320,
+            "scroll": 320
+          }
+        }
+      ],
+      "page_errors": 0,
+      "failed_requests": 0,
+      "native_href_origins": [
+        "https://identity.egohygiene.io/intelligence/",
+        "https://akashic.egohygiene.io/intelligence/",
+        "https://egohygiene.github.io/empathy/intelligence/"
+      ],
+      "public_roundtrips_performed": false,
+      "separate_absent_mobile_check": "passed",
+      "earlier_retained_harness_failures": [
+        "immediate asynchronous assertion",
+        "over-exact native label locator",
+        "SVG href property serialization",
+        "guessed native origins"
+      ],
+      "product_changes_for_harness_failures": false
+    }
+  },
+  "remaining_gates": [
+    "Existing hosted artifact selector/companion receipt and downstream consumer intake require explicit coherent v2 adoption.",
+    "No review-only generated model is committed as website source.",
+    "No hosted export, recovery, Pages publication, authenticated human strategy review, broad CI/AT/performance or full issue29 acceptance is claimed."
+  ]
+}
