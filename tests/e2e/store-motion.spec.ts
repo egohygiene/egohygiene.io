@@ -117,3 +117,57 @@ test.describe("phone touch navigation", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-store-transition-calls", /.+/);
   });
 });
+
+for (const width of [390, 1280]) {
+  test(`Incompris record stays decorative and respects motion at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/store/incompris");
+    const title = page.getByRole("heading", { level: 1, name: "Incompris", exact: true });
+    const details = () =>
+      title.evaluate((el) => {
+        const style = getComputedStyle(el, "::after");
+        return {
+          motion: style.animationName,
+          events: style.pointerEvents,
+          background: style.backgroundImage,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+    await expect(title).toBeVisible();
+    expect(await details()).toMatchObject({
+      motion: "incompris-record-settle",
+      events: "none",
+      overflow: false,
+    });
+    const artist = page.locator(".store-artist-link").first();
+    const before = await artist.boundingBox();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(async () => (await details()).motion).toBe("none");
+    expect((await details()).background).toContain("gradient");
+    expect(await artist.boundingBox()).toEqual(before);
+    await artist.click();
+    await expect(page.getByRole("link", { name: "Shop by song", exact: true })).toBeVisible();
+  });
+}
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`gallery reveal and Escape keep the mock product usable with ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(productPath);
+    const open = page.getByRole("button", { name: "View artwork: Static Bloom Mug", exact: true });
+    await open.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Static Bloom Mug" });
+    await expect(dialog.getByRole("button", { name: "Close artwork viewer" })).toBeFocused();
+    await expect(dialog.locator(".store-artwork-viewer__art")).toHaveCSS(
+      "animation-name",
+      reducedMotion === "reduce" ? "none" : "store-gallery-artwork-reveal",
+    );
+    await page.keyboard.press("Escape");
+    await expect(open).toBeFocused();
+    await expect(page.getByText("Preview — not for sale yet", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /checkout|buy now/i })).toHaveCount(0);
+  });
+}

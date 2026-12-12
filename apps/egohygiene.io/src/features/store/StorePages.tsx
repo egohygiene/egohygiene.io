@@ -470,7 +470,7 @@ export function StoreProductPage() {
   const focusFromCollection =
     (state as { focusStoreProduct?: boolean } | null)?.focusStoreProduct === true;
   useEffect(() => {
-    if (navigationType === "PUSH" && focusFromCollection) {
+    if (slug && navigationType === "PUSH" && focusFromCollection) {
       title.current?.focus({ preventScroll: true });
     }
   }, [navigationType, focusFromCollection, slug]);

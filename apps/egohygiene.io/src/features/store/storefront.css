@@ -283,3 +283,59 @@
     gap: 1rem;
   }
 }
+
+/* A printed record beside the Incompris title. Keep the copy in normal flow. */
+.storefront-incompris .storefront-collection-intro {
+  position: relative;
+}
+
+@media (min-width: 22rem) and (forced-colors: none) {
+  .storefront-incompris .storefront-collection-intro h1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35em;
+  }
+
+  .storefront-incompris .storefront-collection-intro h1::after {
+    content: "";
+    flex: none;
+    inline-size: 1em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle,
+        var(--color-background) 3%,
+        transparent 4% 8%,
+        #bc4374 9% 10%,
+        #fea3be 11% 21%,
+        transparent 22%
+      ),
+      repeating-radial-gradient(circle, transparent 0 3%, #ffffff29 3.3% 3.7%),
+      conic-gradient(from 25deg, #251b36, #5e9d9a 14%, #281f38 26% 48%, #a75e86 64%, #251b36 78%);
+    box-shadow: 0.06em 0.08em 0 var(--store-line);
+  }
+}
+
+@media (min-width: 65rem) {
+  .storefront-incompris .storefront-collection-intro h1::after {
+    position: absolute;
+    inset-inline-end: 4%;
+    inset-block-start: 1rem;
+    inline-size: min(27%, 19rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .storefront-incompris .storefront-collection-intro h1::after {
+    animation: incompris-record-settle 650ms ease-out;
+  }
+}
+
+@keyframes incompris-record-settle {
+  from {
+    transform: translateY(0.09em) rotate(-24deg);
+  }
+}
