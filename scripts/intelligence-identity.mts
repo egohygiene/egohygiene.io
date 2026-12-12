@@ -22,7 +22,7 @@ const bytes = (value: unknown): Uint8Array => Buffer.from(`${JSON.stringify(valu
 const requirePack: (condition: unknown) => asserts condition = (condition) => {
   if (!condition) throw new Error("Organization browser identity pack is incompatible");
 };
-const escape = (value: string): string =>
+const escapeHtml = (value: string): string =>
   value.replace(
     /[&<>"']/g,
     (character) =>
@@ -39,9 +39,9 @@ export async function loadOrganizationIdentity(
   const provenance = json(await read("assets/identity/source/provenance.json"));
   const source = await read("assets/identity/source/egohygiene.png");
   requirePack(
-    exports.sourceSha256 === digest(source) &&
-      (provenance.source as Record<string, unknown>)?.sha256 === digest(source) &&
-      Array.isArray(exports.files),
+    exports["sourceSha256"] === digest(source) &&
+      (provenance["source"] as Record<string, unknown>)?.["sha256"] === digest(source) &&
+      Array.isArray(exports["files"]),
   );
   const expected = [
     ["favicon.ico", "favicon", "image/x-icon", "16x16 32x32 48x48"],
@@ -50,22 +50,24 @@ export async function loadOrganizationIdentity(
     ["icons/icon-192x192.png", "icon-192x192", "image/png", "192x192"],
     ["icons/icon-512x512.png", "icon-512x512", "image/png", "512x512"],
   ] as const;
-  requirePack(exports.files.length === expected.length);
+  requirePack(exports["files"].length === expected.length);
   const files: IdentityAsset[] = [];
   const selected = new Map<string, string>();
   for (const [path, stem, type, sizes] of expected) {
-    const rows = (exports.files as Record<string, unknown>[]).filter((row) => row.path === path);
+    const rows = (exports["files"] as Record<string, unknown>[]).filter(
+      (row) => row["path"] === path,
+    );
     requirePack(rows.length === 1);
     const row = rows[0]!;
     requirePack(
-      row.type === type &&
-        row.sizes === sizes &&
-        typeof row.sha256 === "string" &&
-        /^[a-f0-9]{64}$/.test(row.sha256),
+      row["type"] === type &&
+        row["sizes"] === sizes &&
+        typeof row["sha256"] === "string" &&
+        /^[a-f0-9]{64}$/.test(row["sha256"]),
     );
     const content = await read(`apps/egohygiene.io/public/${path}`);
-    requirePack(digest(content) === row.sha256);
-    const output = `assets/identity/${stem}-${row.sha256}.${path.endsWith(".ico") ? "ico" : "png"}`;
+    requirePack(digest(content) === row["sha256"]);
+    const output = `assets/identity/${stem}-${row["sha256"]}.${path.endsWith(".ico") ? "ico" : "png"}`;
     files.push({ path: output, content });
     selected.set(path, output);
   }
@@ -102,9 +104,9 @@ export async function loadOrganizationIdentity(
 
 export function organizationIdentityHead(identity: OrganizationIdentity): string {
   return (
-    `<link rel="icon" href="${escape(identity.favicon)}" sizes="16x16 32x32 48x48">` +
-    `<link rel="icon" href="${escape(identity.png)}" type="image/png" sizes="32x32">` +
-    `<link rel="apple-touch-icon" href="${escape(identity.touch)}" sizes="180x180">` +
-    `<link rel="manifest" href="${escape(identity.manifest)}">`
+    `<link rel="icon" href="${escapeHtml(identity.favicon)}" sizes="16x16 32x32 48x48">` +
+    `<link rel="icon" href="${escapeHtml(identity.png)}" type="image/png" sizes="32x32">` +
+    `<link rel="apple-touch-icon" href="${escapeHtml(identity.touch)}" sizes="180x180">` +
+    `<link rel="manifest" href="${escapeHtml(identity.manifest)}">`
   );
 }

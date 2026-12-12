@@ -229,21 +229,21 @@ test("normal and isolated static website builds exclude the dev-only merch studi
   const previewFlag = "VITE_STORE_PREVIEW";
   const originalStudio = process.env[studioFlag];
   const originalPreview = process.env[previewFlag];
-  const originalNodeEnv = process.env.NODE_ENV;
+  const originalNodeEnv = process.env["NODE_ENV"];
   t.after(() => {
     if (originalStudio === undefined) delete process.env[studioFlag];
     else process.env[studioFlag] = originalStudio;
     if (originalPreview === undefined) delete process.env[previewFlag];
     else process.env[previewFlag] = originalPreview;
-    if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = originalNodeEnv;
+    if (originalNodeEnv === undefined) delete process.env["NODE_ENV"];
+    else process.env["NODE_ENV"] = originalNodeEnv;
   });
 
   // A mistaken studio flag is still harmless in either static build.
   process.env[studioFlag] = "true";
   for (const profile of ["normal", "preview"] as const) {
     process.env[previewFlag] = String(profile === "preview");
-    process.env.NODE_ENV = profile === "preview" ? "development" : "production";
+    process.env["NODE_ENV"] = profile === "preview" ? "development" : "production";
     const profileRoot = join(root, profile);
     await build(
       mergeConfig(createWebsiteConfig(), {

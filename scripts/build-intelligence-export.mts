@@ -6,16 +6,19 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, parse, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { build } from "vite";
 
 import {
   intelligenceEndpointRoutes,
   intelligencePathFile,
 } from "../apps/egohygiene.io/src/content/intelligence-routes.ts";
+import { hasAsciiControl } from "../apps/egohygiene.io/src/features/intelligence/text.ts";
 import { decodeReviewJson } from "./intelligence-review-json.mts";
 import { loadOrganizationIntelligence } from "./vite-organization-intelligence.mts";
 import type { OrganizationIntelligenceOptions } from "./vite-organization-intelligence.mts";
-import { createIntelligenceExportConfig } from "../apps/egohygiene.io/vite.intelligence-export.config.ts";
+import {
+  build,
+  createIntelligenceExportConfig,
+} from "../apps/egohygiene.io/vite.intelligence-export.config.ts";
 import { themeInitializationScript } from "../packages/themes/src/initialization-script.ts";
 import { loadOrganizationIdentity, organizationIdentityHead } from "./intelligence-identity.mts";
 
@@ -53,9 +56,7 @@ const closed = (value: unknown, keys: readonly string[]): RecordValue => {
   return result;
 };
 const text = (value: unknown): string => {
-  requireInput(
-    typeof value === "string" && value.length <= 4096 && !/[\u0000-\u001f\u007f]/.test(value),
-  );
+  requireInput(typeof value === "string" && value.length <= 4096 && !hasAsciiControl(value));
   return value;
 };
 const hash = (content: string | Uint8Array): string =>
@@ -71,7 +72,7 @@ const sorted = (value: unknown): unknown =>
         )
       : value;
 const bytes = (value: unknown): string => `${JSON.stringify(sorted(value), null, 2)}\n`;
-const escape = (value: string): string =>
+const escapeHtml = (value: string): string =>
   value.replace(
     /[&<>"']/g,
     (character) =>
@@ -138,7 +139,7 @@ function targetInput(value: unknown): Target {
 const mounted = (target: Target, path: string): string =>
   `${target.base_path.replace(/\/$/, "")}${path}`;
 const themeStartup = (target: Target): string =>
-  `<script type="text/javascript" src="${escape(mounted(target, "/assets/theme-preference.js"))}"></script>`;
+  `<script type="text/javascript" src="${escapeHtml(mounted(target, "/assets/theme-preference.js"))}"></script>`;
 function routes(): ExportRoute[] {
   return [
     { id: "home", path: "/", file: "index.html", canonical_path: "/intelligence/" },
@@ -240,11 +241,11 @@ async function inputs(
 }
 
 function head(title: string, description: string, canonical: string, identity: string): string {
-  return `<title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escape(canonical)}">${identity}`;
+  return `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeHtml(canonical)}">${identity}`;
 }
 function redirect(target: Target, canonicalPath: string, identity: string): string {
   const destination = `${target.origin}${mounted(target, canonicalPath)}`;
-  return `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${head("Organization Intelligence", "Open the canonical organization Intelligence view.", destination, identity)}<meta http-equiv="refresh" content="0; url=${escape(destination)}"></head><body><p>This route moved to <a href="${escape(destination)}">Organization Intelligence</a>.</p></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${head("Organization Intelligence", "Open the canonical organization Intelligence view.", destination, identity)}<meta http-equiv="refresh" content="0; url=${escapeHtml(destination)}"></head><body><p>This route moved to <a href="${escapeHtml(destination)}">Organization Intelligence</a>.</p></body></html>\n`;
 }
 async function inventory(
   site: string,
@@ -504,7 +505,7 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
           )
           .replace(
             '<div id="root"></div>',
-            `<div id="root" data-intelligence-export-path="${escape(mounted(target, route.path))}">${markup}</div>`,
+            `<div id="root" data-intelligence-export-path="${escapeHtml(mounted(target, route.path))}">${markup}</div>`,
           );
         requireInput(Buffer.byteLength(html) <= maximumFile);
         await writeFile(destination, html);
@@ -512,7 +513,7 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     }
     await writeFile(
       join(site, "404.html"),
-      `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${identityHead}<title>Intelligence route unavailable</title><meta name="robots" content="noindex,follow"></head><body><h1>Intelligence route unavailable</h1><p><a href="${escape(`${target.origin}${mounted(target, "/intelligence/")}`)}">Open Organization Intelligence</a>.</p></body></html>\n`,
+      `<!doctype html><html lang="en"><head><meta charset="UTF-8">${policy}${themeStartup(target)}${identityHead}<title>Intelligence route unavailable</title><meta name="robots" content="noindex,follow"></head><body><h1>Intelligence route unavailable</h1><p><a href="${escapeHtml(`${target.origin}${mounted(target, "/intelligence/")}`)}">Open Organization Intelligence</a>.</p></body></html>\n`,
     );
     await writeFile(join(site, ".nojekyll"), "");
     const manifest = {

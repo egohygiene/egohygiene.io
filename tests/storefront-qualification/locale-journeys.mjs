@@ -319,7 +319,22 @@ export async function runLocaleJourneys(browser, { origin, entry, output }) {
     for (const id of ["qps-Ploc", "ar"]) {
       await visit(page, `/qualification/gallery?lang=${id}`);
       await expectLocale(page, id);
-      await page.locator(".store-artwork-gallery__thumbnail").nth(1).click();
+      const second = page.locator(".store-artwork-gallery__thumbnail").nth(1);
+      await second.click();
+      assert.equal(await second.getAttribute("aria-pressed"), "true");
+      await page.locator(".store-artwork-gallery__thumbnail").first().click();
+      assert.equal(await second.getAttribute("aria-pressed"), "false");
+      await second.focus();
+      await page.keyboard.press("Enter");
+      assert.ok(await second.evaluate((element) => document.activeElement === element));
+      assert.equal(await second.locator(".store-artwork-gallery__selection-mark").count(), 1);
+      assert.equal(await page.locator(".store-artwork-gallery__selection-mark").count(), 1);
+      assert.equal(
+        await page
+          .locator(".store-artwork-gallery__open > .store-artwork")
+          .evaluate((art) => getComputedStyle(art).animationName),
+        "none",
+      );
       assert.equal(
         await page.locator(".store-artwork-gallery__thumbnail").nth(1).getAttribute("aria-pressed"),
         "true",

@@ -182,6 +182,15 @@ async function browserChecks() {
     "run",
     "test:store:preview",
   ]);
+  await run("local merch studio draft journeys", [
+    environmentRunner,
+    "run",
+    "exec",
+    "playwright",
+    "test",
+    "--config",
+    "playwright.store-studio.config.ts",
+  ]);
   await run("Storybook and standalone component styles", [
     environmentRunner,
     "run",

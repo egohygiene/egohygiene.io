@@ -30,10 +30,7 @@
     "closed_model_selection_schema_formats": "passed",
     "invalid_gregorian_date_rejected": true,
     "actual_main_provider_and_manifest_bindings": "passed",
-    "controlled_nondefault_branch_denied_before_artifact_lookup": [
-      "repository.json",
-      "run.json"
-    ],
+    "controlled_nondefault_branch_denied_before_artifact_lookup": ["repository.json", "run.json"],
     "unchanged_workflow_sha256": "5cad1b27531fe17392b9c240873d222030c8a58f328c2a634e9575c5ed5df904",
     "unchanged_helper_sha256": "fff7b040641cf91c6e6c4c657181dd86e24b397ed4951fb92cf570722361fe07",
     "captured_inputs_cannot_mint_provider_receipt": "passed; refused before export read or output"

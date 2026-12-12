@@ -85,7 +85,14 @@ export function StorefrontPage({
           </a>
         </div>
         <div className="storefront-identity">
-          <img src="/icons/icon-512x512.png" alt="" width="512" height="512" />
+          <img
+            src="/icons/icon-512x512.png"
+            srcSet="/icons/icon-192x192.png 192w, /icons/icon-512x512.png 512w"
+            sizes="(max-width: 40rem) 6rem, 14rem"
+            alt=""
+            width="512"
+            height="512"
+          />
           <p>{t("storefront.home.identityCaption")}</p>
         </div>
       </section>

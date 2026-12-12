@@ -6,17 +6,17 @@ environment helper; equivalent `pnpm` commands assume the correct runtime is act
 
 | Command | Scope and prerequisites |
 | --- | --- |
-| `task typecheck:all` / `pnpm typecheck:all` | Sequential fast site/catalog/domain, all 14 workspaces, tooling, unit/semantic/smoke, all browser, three Storybook and locale compiler profiles. All are strict and noEmit. `pnpm typecheck` retains the fast site scope. |
+| `task typecheck:all` / `pnpm typecheck:all` | Sequential fast site/catalog/domain, all 15 workspaces, tooling, unit/semantic/smoke, all browser, three Storybook and locale compiler profiles. All are strict and noEmit. `pnpm typecheck` retains the fast site scope. |
 | `task test:unit` / `pnpm test:unit` | Implemented app and workspace unit tests. |
 | `task test:store:tooling` / `pnpm test:tooling` | Native Node tooling and failure-path contracts. |
 | `task test:semantic` / `pnpm test:semantic` | DOM semantic component assertions, without computed browser accessibility or assistive-technology proof. |
 | `task test:smoke` / `pnpm test:smoke` | Clear owned app outputs, sequentially build website/docs/playground, then verify fresh HTML and assets. No skip-build mode. |
 | `task test:components` / `pnpm test:components` | Rebuild and verify the independent stylesheet consumer; no browser. |
-| `task test:browser:discover` / `pnpm test:browser:discover` | Discover all four Playwright configurations and reject omitted maintained specs. Starts no servers or browsers. |
+| `task test:browser:discover` / `pnpm test:browser:discover` | Discover all five Playwright configurations and reject omitted maintained specs. Starts no servers or browsers. |
 | `task test:e2e` / `pnpm test:e2e` | Site, docs and playground journeys against new local production-preview servers. Run `pnpm test:smoke` first for fresh builds, or use `ci:browser`, which owns those prerequisites. Requires Chromium. |
 | `task test:components:browser` / `pnpm test:components:browser` | Fresh native Storybook and independent consumer builds, followed by the component browser profile. Requires Chromium. |
 | `task ci:check` / `pnpm ci:check` | Formatting/lint, all compiler/contract scopes, fresh all-app smoke, raw rendering, unchanged artifact budgets and native Storybook build. No browser execution. |
-| `task ci:browser` / `pnpm ci:browser` | Independent fresh app/preview/Storybook/consumer prerequisites, all four Playwright profiles and custom intercepted/layout/catalog journeys. Requires Chromium. |
+| `task ci:browser` / `pnpm ci:browser` | Independent fresh app/preview/Storybook/consumer prerequisites, all five Playwright profiles and custom intercepted/layout/catalog journeys. Requires Chromium. |
 | `task qualify:static` / `pnpm qualify:static` | Explicit local Docker context/image/Caddy profile; requires Docker Desktop/Engine with BuildKit. Fresh normal image, real context probes, image-extracted artifact checks and loopback HTTP. Containers are cleaned up; strict budget failures remain. See [#57](../docs/development/static-serving-57.md). |
 | `task qualify:local` / `pnpm qualify:local` | Complete sequential non-browser and browser qualification. Requires Chromium; stops at the first failed gate. Each profile owns fresh prerequisites. |
 
@@ -42,7 +42,7 @@ retains raw public-HTML/artifact checks, and never reuses an existing browser se
 Reports remain in `test-results/store-qualification/profile/`. The independent
 low-level `pnpm test:store` and `pnpm test:store:preview` commands consume prepared
 normal and preview builds respectively; use the complete qualifier when the fresh
-prerequisites and unified report are required. Component browser output is separate. The four browser configurations are all
+prerequisites and unified report are required. Component browser output is separate. The five browser configurations are all
 selected by `ci:browser` and `full`; the independently callable components command
 also remains available. Reports for CI profiles use sibling `ci-check/` and
 `ci-browser/` directories under `test-results/store-qualification/`.
@@ -52,20 +52,16 @@ an existing `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` override remains supported by 
 store qualification runners. Discovery and TypeScript checks do not execute those
 journeys. Browser suites own separate output directories; discovery rejects output paths
 that would erase the qualifier receipt namespace. Default app, production-store,
-preview and component counts may overlap;
+preview, local studio and component counts may overlap;
 they are not additive unique-user-journey counts.
 
-The [#52 receipt](../docs/development/local-profiles-52.md) records the current
-implementation and exact evidence. Native Storybook currently encounters this
-execution environment's OS interface-enumeration restriction; the normal command
-keeps failing rather than accepting a previously generated artifact. No compatibility
-shim is part of the supported profile. The three existing artifact-budget findings
-also remain strict failures until their policy/disposition is reviewed. A failing
-artifact gate stops `ci:check` before its native Storybook step and stops `full`
-before browsers. `ci:browser` remains separately runnable without claiming those
-non-browser gates passed. The [#29 receipt](../docs/development/ci-baseline-29.md)
-records current local and hosted outcomes. #52 also retains its intermittent
-replaced-homepage output finding; unchanged-source retries were not a fix.
+The [December 12 batch](../docs/store/test-plan.md#storefront-readiness-batch--2026-12-12)
+records the current local results. Eight aggregate size findings stop
+`ci:check` before native Storybook and `full` before browsers. Independent
+browser runs do not clear those limits. The [#52 receipt](../docs/development/local-profiles-52.md)
+and [#29 receipt](../docs/development/ci-baseline-29.md) preserve earlier
+environment and hosted findings. Two matching builds do not identify the
+historical replaced-homepage writer.
 
 The [store test plan](../docs/store/test-plan.md) records detailed scope and historical
 evidence. Existing real-shell keyboard, theme, contrast and motion scenarios are

@@ -15,10 +15,7 @@
       "properties": {
         "kind": {
           "type": "string",
-          "enum": [
-            "authored",
-            "synthetic"
-          ]
+          "enum": ["authored", "synthetic"]
         },
         "sources": {
           "maxItems": 100,
@@ -30,10 +27,7 @@
           }
         }
       },
-      "required": [
-        "kind",
-        "sources"
-      ],
+      "required": ["kind", "sources"],
       "additionalProperties": false
     },
     "nodes": {
@@ -48,13 +42,7 @@
           },
           "kind": {
             "type": "string",
-            "enum": [
-              "pillar",
-              "term",
-              "synapse",
-              "system",
-              "tag"
-            ]
+            "enum": ["pillar", "term", "synapse", "system", "tag"]
           },
           "slug": {
             "type": "string",
@@ -71,27 +59,14 @@
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "public",
-              "private"
-            ]
+            "enum": ["public", "private"]
           },
           "review": {
             "type": "string",
-            "enum": [
-              "draft",
-              "reviewed"
-            ]
+            "enum": ["draft", "reviewed"]
           }
         },
-        "required": [
-          "id",
-          "kind",
-          "slug",
-          "title",
-          "visibility",
-          "review"
-        ],
+        "required": ["id", "kind", "slug", "title", "visibility", "review"],
         "additionalProperties": false
       }
     },
@@ -115,47 +90,22 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "related",
-              "supports",
-              "extends",
-              "contradicts",
-              "member-of"
-            ]
+            "enum": ["related", "supports", "extends", "contradicts", "member-of"]
           },
           "visibility": {
             "type": "string",
-            "enum": [
-              "public",
-              "private"
-            ]
+            "enum": ["public", "private"]
           },
           "review": {
             "type": "string",
-            "enum": [
-              "draft",
-              "reviewed"
-            ]
+            "enum": ["draft", "reviewed"]
           }
         },
-        "required": [
-          "id",
-          "source",
-          "target",
-          "type",
-          "visibility",
-          "review"
-        ],
+        "required": ["id", "source", "target", "type", "visibility", "review"],
         "additionalProperties": false
       }
     }
   },
-  "required": [
-    "schemaVersion",
-    "datasetVersion",
-    "origin",
-    "nodes",
-    "relationships"
-  ],
+  "required": ["schemaVersion", "datasetVersion", "origin", "nodes", "relationships"],
   "additionalProperties": false
 }

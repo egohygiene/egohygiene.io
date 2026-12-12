@@ -228,6 +228,7 @@ test("independent browser profile prepares fresh prerequisites and selects every
     "scripts/store-environment.mjs run test:e2e",
     "scripts/store-environment.mjs run test:store",
     "scripts/store-environment.mjs run test:store:preview",
+    "scripts/store-environment.mjs run exec playwright test --config playwright.store-studio.config.ts",
     "scripts/store-environment.mjs run exec playwright test --config playwright.component-styles.config.ts",
   ])
     assert.ok(identities.includes(command), `Missing suite ${command}`);
