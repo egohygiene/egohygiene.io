@@ -422,7 +422,8 @@ function projectFleet(
       typeof reference === "object" &&
       !Array.isArray(reference) &&
       (reference as RecordValue)["visibility"] === "public" &&
-      (allowedRepositories === undefined || allowedRepositories.has(String((reference as RecordValue)["repository"])))
+      (allowedRepositories === undefined ||
+        allowedRepositories.has(String((reference as RecordValue)["repository"])))
     );
   });
   requireInput(rawRows.length <= 1024);
@@ -666,7 +667,12 @@ export async function loadOrganizationIntelligence(
       const content = await boundedFile(filename);
       requireInput(hash(content) === expected, "INPUT_INCOMPATIBLE");
       const handoff = await fleetArtifactBinding(options, content, asOf);
-      const projected = projectFleet(JSON.parse(content.toString("utf8")), asOf, maximumAge, options.allowedRepositories);
+      const projected = projectFleet(
+        JSON.parse(content.toString("utf8")),
+        asOf,
+        maximumAge,
+        options.allowedRepositories,
+      );
       const admitted =
         handoff === "partial" && (projected.state === "available" || projected.state === "stale")
           ? {
@@ -713,7 +719,9 @@ export async function loadOrganizationIntelligence(
     data = { ...data, state: "partial", code: "PARTIAL", asOf: independent.source.asOf };
   const directory = await loadRepositoryDirectory({
     ...(options.directoryRoot !== undefined ? { root: options.directoryRoot } : {}),
-    ...(options.allowedRepositories !== undefined ? { allowedRepositories: options.allowedRepositories } : {}),
+    ...(options.allowedRepositories !== undefined
+      ? { allowedRepositories: options.allowedRepositories }
+      : {}),
   });
   data = { ...data, directory, graph: buildIntelligenceNavigation(data, navigationViews) };
   // JSON text is data inside a trusted generated JS module, never literal HTML.
@@ -722,8 +730,12 @@ export async function loadOrganizationIntelligence(
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
   const moduleCode = `export const intelligenceData = ${serialized};\n`;
-  return Object.freeze({ [snapshotBrand]: true as const, moduleCode, digest: hash(moduleCode),
-    presentation: Object.freeze(JSON.parse(serialized) as IntelligenceData) });
+  return Object.freeze({
+    [snapshotBrand]: true as const,
+    moduleCode,
+    digest: hash(moduleCode),
+    presentation: Object.freeze(JSON.parse(serialized) as IntelligenceData),
+  });
 }
 
 export function organizationIntelligence(options: OrganizationIntelligenceOptions = {}): Plugin {

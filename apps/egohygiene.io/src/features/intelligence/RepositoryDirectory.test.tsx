@@ -8,10 +8,12 @@ import { RepositoryDirectory } from "./RepositoryDirectory";
 // Actual pinned public projection as a rendering fixture; native admission is
 // exercised separately by the Node consumer controls, outside jsdom/Vite URLs.
 vi.mock("./data", async () => {
-  const { default: payload } =
-    await import("../../../../../contracts/organization-intelligence/directory/owner/docs/intelligence/repository-directory.json");
-  const { default: lock } =
-    await import("../../../../../contracts/organization-intelligence/directory/input-lock.json");
+  const { default: payload } = await import(
+    "../../../../../contracts/organization-intelligence/directory/owner/docs/intelligence/repository-directory.json"
+  );
+  const { default: lock } = await import(
+    "../../../../../contracts/organization-intelligence/directory/input-lock.json"
+  );
   return {
     intelligenceData: {
       directory: {

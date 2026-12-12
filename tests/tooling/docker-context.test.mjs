@@ -75,7 +75,7 @@ test("real-context inspector requires all workspace manifests and checkout byte 
   const { exported } = await fixture(t, true);
   const result = await inspectDockerContext(repository, exported);
   assert.equal(result.result, "pass");
-  assert.equal(result.workspaceManifests, 14);
+  assert.equal(result.workspaceManifests, 15);
   assert.match(result.hashes["pnpm-lock.yaml"], /^[a-f0-9]{64}$/);
   await rm(path.join(exported, "apps/docs/package.json"));
   await assert.rejects(

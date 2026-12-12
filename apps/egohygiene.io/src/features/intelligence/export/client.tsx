@@ -11,6 +11,14 @@ import "./export.css";
 const root = document.getElementById("root");
 if (!root || root.getAttribute("data-intelligence-export-path") !== window.location.pathname)
   throw new Error("This artifact does not represent the requested Intelligence route");
-hydrateRoot(root, <StrictMode><BrowserRouter basename={target.base_path.replace(/\/$/, "") || "/"}>
-  <IntelligenceExportProviders><IntelligenceExportRoutes /></IntelligenceExportProviders>
-</BrowserRouter></StrictMode>, { identifierPrefix: "eh-intelligence-export-" });
+hydrateRoot(
+  root,
+  <StrictMode>
+    <BrowserRouter basename={target.base_path.replace(/\/$/, "") || "/"}>
+      <IntelligenceExportProviders>
+        <IntelligenceExportRoutes />
+      </IntelligenceExportProviders>
+    </BrowserRouter>
+  </StrictMode>,
+  { identifierPrefix: "eh-intelligence-export-" },
+);

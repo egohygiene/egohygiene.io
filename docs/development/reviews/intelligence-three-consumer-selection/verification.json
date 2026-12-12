@@ -14,11 +14,7 @@
     "manifest_sha256": "3e9aed868bdf36919d1fea9f8922cf4d554b50decbcc8bf5393cefc741da2426",
     "model_expires_at": "2027-01-08T11:16:04Z",
     "observed_at": "2026-12-09T11:16:04Z",
-    "observed_models": [
-      "egohygiene/akashic",
-      "egohygiene/empathy",
-      "egohygiene/identity"
-    ],
+    "observed_models": ["egohygiene/akashic", "egohygiene/empathy", "egohygiene/identity"],
     "producer_whole_success": true,
     "provider_expires_at": "2027-01-08T11:35:25Z"
   },
@@ -61,11 +57,7 @@
     "directory_rows": 30,
     "emitted_publication_urls": 54,
     "empathy_source_matches_snapshot": false,
-    "observed_repositories": [
-      "egohygiene/akashic",
-      "egohygiene/empathy",
-      "egohygiene/identity"
-    ],
+    "observed_repositories": ["egohygiene/akashic", "egohygiene/empathy", "egohygiene/identity"],
     "publication_states": {
       "egohygiene/akashic": "available",
       "egohygiene/empathy": "available",
@@ -215,10 +207,7 @@
       "unknown_reference_key": "rejected"
     },
     "protected_source_and_Dec8_bytes": "unchanged",
-    "registered_formats": [
-      "date-time",
-      "uri"
-    ],
+    "registered_formats": ["date-time", "uri"],
     "status": "passed",
     "strict_schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916"
   },

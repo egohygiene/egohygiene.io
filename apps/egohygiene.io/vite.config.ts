@@ -23,17 +23,18 @@ export function createWebsiteConfig(
       react(),
       {
         name: "merch-studio-loopback",
+        apply: (_config, env) => !env.isPreview,
         config(_config, { command }) {
           // A static build must exclude this route even when started with a development NODE_ENV.
           if (command === "build") {
             return { define: { "import.meta.env.VITE_STORE_STUDIO": JSON.stringify("false") } };
           }
+          return undefined;
         },
         configResolved(config) {
           if (
             config.command === "serve" &&
-            !config.isPreview &&
-            config.env.VITE_STORE_STUDIO === "true" &&
+            config.env["VITE_STORE_STUDIO"] === "true" &&
             config.server.host !== "127.0.0.1"
           ) {
             throw new Error("Merch studio requires the loopback host 127.0.0.1.");

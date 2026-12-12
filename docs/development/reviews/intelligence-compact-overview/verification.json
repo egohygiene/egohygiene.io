@@ -23,9 +23,7 @@
       "origin": "https://egohygiene.github.io"
     },
     "evaluation_as_of": "2026-11-13T03:36:14Z",
-    "scope_repositories": [
-      "egohygiene/.github"
-    ],
+    "scope_repositories": ["egohygiene/.github"],
     "models": {
       "audits": {
         "contract_version": "1.0.0-alpha.1",
