@@ -193,3 +193,64 @@ test.describe("tablet touch journey", () => {
     );
   });
 });
+
+// #52: separate observed direct-entry costs from the entire static export.
+// A fresh context per route avoids mixing client-side navigation with document loads.
+for (const path of [
+  "/store",
+  "/store/incompris/artists/play?view=songs&source=soundcloud",
+  "/store/products/signal-heart-hoodie",
+]) {
+  test(`direct storefront entry and browser resource costs: ${path}`, async ({
+    page,
+  }, testInfo) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(path);
+    await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+    if (path.includes("source=soundcloud")) {
+      await expect(page.getByRole("link", { name: "Shop by song", exact: true })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      await expect(
+        page.getByRole("heading", { name: "The first song collection is on its way." }),
+      ).toBeVisible();
+    }
+    if (path.includes("/products/")) {
+      await expect(page.locator(".store-purchase-status")).toHaveText("Preview — not for sale yet");
+    }
+    const resources = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const timings = [
+        ...performance.getEntriesByType("navigation"),
+        ...performance.getEntriesByType("resource"),
+      ] as PerformanceResourceTiming[];
+      return timings
+        .filter((entry) => new URL(entry.name).origin === location.origin)
+        .map((entry) => ({
+          path: new URL(entry.name).pathname,
+          type: entry.initiatorType,
+          durationMs: entry.duration,
+          encodedBytes: entry.encodedBodySize,
+          decodedBytes: entry.decodedBodySize,
+          transferBytes: entry.transferSize,
+        }));
+    });
+    expect(resources.some((entry) => entry.type === "navigation")).toBe(true);
+    expect(resources.some((entry) => entry.path.endsWith(".js"))).toBe(true);
+    expect(resources.some((entry) => entry.path.endsWith(".css"))).toBe(true);
+    expect(errors).toEqual([]);
+    await testInfo.attach("storefront-resource-timing", {
+      body: JSON.stringify({
+        path,
+        scope:
+          "Local preview through document load and font readiness. Browser timing fields can be zero or unavailable. No deployed compression, cache or aggregate budget claim.",
+        resources,
+      }),
+      contentType: "application/json",
+    });
+  });
+}
