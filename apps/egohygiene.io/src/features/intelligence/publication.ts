@@ -1,5 +1,5 @@
 import { hasAsciiControl } from "./text.ts";
-import type { IntelligencePublication, IntelligenceRepository } from "./types";
+import type { IntelligencePublication, IntelligenceRepository } from "./types.ts";
 
 /** Publication admission remains with the caller; this only validates a destination and its context. */
 export function intelligenceHrefWithContext(

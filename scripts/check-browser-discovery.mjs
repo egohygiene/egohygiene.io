@@ -10,6 +10,7 @@ const profiles = [
   { config: "playwright.config.ts", requiredProjects: ["site", "docs", "playground"] },
   { config: "playwright.store.config.ts", requiredProjects: [] },
   { config: "playwright.store-preview.config.ts", requiredProjects: [] },
+  { config: "playwright.store-studio.config.ts", requiredProjects: [] },
   { config: "playwright.component-styles.config.ts", requiredProjects: [] },
 ];
 const browserRoots = ["tests/e2e", "tests/component-styles"];

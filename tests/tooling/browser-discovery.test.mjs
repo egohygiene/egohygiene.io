@@ -8,7 +8,7 @@ import {
 
 function discovery() {
   const root = path.resolve("browser-discovery-fixture");
-  const inventory = ["site", "docs", "playground", "store", "preview", "components"].map(
+  const inventory = ["site", "docs", "playground", "store", "preview", "studio", "components"].map(
     (name) => `tests/${name}.spec.ts`,
   );
   const profile = (names, files) => ({
@@ -42,6 +42,7 @@ function discovery() {
       ],
     ),
     "playwright.store-preview.config.ts": profile([""], [["preview", ""]]),
+    "playwright.store-studio.config.ts": profile([""], [["studio", ""]]),
     "playwright.component-styles.config.ts": profile([""], [["components", ""]]),
   };
   return { root, inventory, reports };
@@ -50,10 +51,10 @@ function discovery() {
 test("browser discovery accepts nested suites and cross-profile file overlap", () => {
   const { root, inventory, reports } = discovery();
   const result = checkBrowserDiscovery(reports, inventory, root);
-  assert.equal(result.uniqueFiles, 6);
+  assert.equal(result.uniqueFiles, 7);
   assert.equal(
     result.profiles.reduce((total, profile) => total + profile.cases, 0),
-    7,
+    8,
   );
 });
 

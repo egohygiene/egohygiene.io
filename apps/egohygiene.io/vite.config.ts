@@ -51,6 +51,8 @@ export function createWebsiteConfig(
       },
       dedupe: ["react", "react-dom"],
     },
+    // The separate Intelligence exporter owns its own HTML and virtual modules.
+    optimizeDeps: { entries: ["index.html"] },
     server: {
       port: 5173,
       strictPort: true,

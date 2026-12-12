@@ -11,6 +11,7 @@ import {
   intelligenceEndpointRoutes,
   intelligencePathFile,
 } from "../apps/egohygiene.io/src/content/intelligence-routes.ts";
+import { hasAsciiControl } from "../apps/egohygiene.io/src/features/intelligence/text.ts";
 import { decodeReviewJson } from "./intelligence-review-json.mts";
 import { loadOrganizationIntelligence } from "./vite-organization-intelligence.mts";
 import type { OrganizationIntelligenceOptions } from "./vite-organization-intelligence.mts";
@@ -55,11 +56,7 @@ const closed = (value: unknown, keys: readonly string[]): RecordValue => {
   return result;
 };
 const text = (value: unknown): string => {
-  requireInput(
-    typeof value === "string" &&
-      value.length <= 4096 &&
-      !Array.from(value).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127),
-  );
+  requireInput(typeof value === "string" && value.length <= 4096 && !hasAsciiControl(value));
   return value;
 };
 const hash = (content: string | Uint8Array): string =>
