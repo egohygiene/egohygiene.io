@@ -21,7 +21,7 @@ import {
 import { productArtworkStyle, useProductViewTransition } from "./product-view-transition";
 import { StoreArtwork } from "./StoreArtwork";
 import { StoreArtworkGallery } from "./StoreArtworkGallery";
-import { StoreArrow as Arrow, StoreCard, StoreEntryBadge as EntryBadge } from "./StoreCard";
+import { StoreArrow as Arrow, StoreEntryBadge as EntryBadge, StoreCard } from "./StoreCard";
 import { StoreMetadata } from "./StoreMetadata";
 import { useStoreContent } from "./useStoreContent";
 
@@ -530,6 +530,17 @@ export function StoreProductPage() {
                     }).format(purchase.displayPrice.amountMinor / 100)}{" "}
                     <small>{t("storeCards.detail.priceNote")}</small>
                   </p>
+                )}
+                {presented.variantLabels.length > 0 && (
+                  <fieldset key={entry.id} className="store-reviewed-options">
+                    <legend>{t("storeCards.detail.compareOptions")}</legend>
+                    {presented.variantLabels.map(({ variantId, value, locale: language }) => (
+                      <label key={variantId}>
+                        <input type="radio" name="reviewed-option" value={variantId} />
+                        <span lang={language}>{value}</span>
+                      </label>
+                    ))}
+                  </fieldset>
                 )}
                 <a className="store-button" href={action.href} rel="external">
                   {t("storeCards.detail.shopFourthwall")} <Arrow diagonal />

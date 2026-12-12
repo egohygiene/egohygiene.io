@@ -13,6 +13,7 @@ export const CHECKOUT_HANDOFF_FIXTURE = {
   artworkPath: "/store/test-handoff-37a/swatch.png",
   designId: "test-handoff-37a-design",
   draftId: "test-handoff-37a-draft-sentinel",
+  collection: "test-handoff-37a-collection",
   live: {
     id: "test-handoff-37a-live",
     slug: "test-handoff-37a-fictional-live",
@@ -55,6 +56,16 @@ export function createCheckoutHandoffInputs(): {
   const entries: StoreEntry[] = [
     {
       ...base,
+      kind: "collection",
+      id: fixture.collection,
+      slug: fixture.collection,
+      title: "Fictional handoff collection",
+      contextIds: [],
+      designIds: [fixture.designId],
+      productIds: [fixture.live.id, fixture.preview.id, fixture.unavailable.id],
+    },
+    {
+      ...base,
       contextIds: [],
       id: fixture.designId,
       slug: fixture.designId,
@@ -82,6 +93,11 @@ export function createCheckoutHandoffInputs(): {
             id: "test-handoff-37a-variant",
             label: "Fictional test size",
             providerVariantId: "test-handoff-37a-provider-variant",
+          },
+          {
+            id: "test-handoff-37a-large",
+            label: "Fictional large size",
+            providerVariantId: "test-handoff-37a-provider-large",
           },
         ],
       },
@@ -123,7 +139,10 @@ export function createCheckoutHandoffInputs(): {
           provider: "fourthwall",
           productId: fixture.live.id,
           checkoutUrl: fixture.checkoutUrl,
-          providerVariantIds: ["test-handoff-37a-provider-variant"],
+          providerVariantIds: [
+            "test-handoff-37a-provider-variant",
+            "test-handoff-37a-provider-large",
+          ],
           artworkRevisions: [{ designId: fixture.designId, revision: 1 }],
         },
         entries.find((entry) => entry.id === fixture.live.id),

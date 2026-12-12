@@ -158,6 +158,8 @@ describe("shared bilingual catalog journeys (simulated DOM, not browser acceptan
       expect(fireEvent.click(link)).toBe(false);
     }
     // DOM event capture only: no request, browser interception, payment or order.
+    expect(result.getByRole("radio", { name: localized.variantLabel })).toBeVisible();
+    expect(result.getByRole("radio", { name: "Fictional large size" })).toBeVisible();
     captureClick();
     await act(async () =>
       fireEvent.change(result.getByRole("combobox", { name: "Language" }), {
@@ -178,6 +180,7 @@ describe("shared bilingual catalog journeys (simulated DOM, not browser acceptan
       routeId: "test-handoff-37a-route",
       variants: [
         { id: "test-handoff-37a-variant", providerVariantId: "test-handoff-37a-provider-variant" },
+        { id: "test-handoff-37a-large", providerVariantId: "test-handoff-37a-provider-large" },
       ],
       displayPrice: localized.price,
     });

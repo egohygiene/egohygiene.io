@@ -31,7 +31,7 @@ test("handoff fixtures project one fictional live product and two disabled purch
   const before = structuredClone(inputs);
   const catalog = toPublicStoreCatalog(parseStoreCatalog(inputs.sources, inputs.routes));
   assert.deepEqual(catalog, createCheckoutHandoffCatalog());
-  assert.equal(catalog.entries.length, 4);
+  assert.equal(catalog.entries.length, 5);
   assert.equal(catalog.checkoutRoutes.length, 1);
   assert.ok(catalog.entries.every((entry) => entry.id.startsWith(fixture.prefix)));
   assert.ok(catalog.entries.every((entry) => entry.title.startsWith("Fictional")));
@@ -94,7 +94,7 @@ test("temporary fixture validates its PNG and never modifies the shipped catalog
     assert.ok(!isAbsolute(child) && child !== ".." && !child.startsWith("../"));
   }
   assert.equal(fixture.curationFile, null);
-  assert.equal((await readdir(fixture.directory)).length, 5);
+  assert.equal((await readdir(fixture.directory)).length, 6);
   const catalog = toPublicStoreCatalog(
     await loadCatalog(
       fixture.directory,

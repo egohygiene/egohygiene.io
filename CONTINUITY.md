@@ -7,25 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-12T22:55:59Z'
+  updated_at: '2026-12-12T23:28:08Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Admit an explicitly selected standalone organization-roadmap readmodel and render source-bound initiative,
-    repository and evidence views.
+  purpose: Integrate the reviewed storefront comparison/private-draft checkpoint with the merged native
+    Intelligence source work.
   includes:
-  - Overview Timeline and dedicated roadmap presenter with actual rich initiative states, source review and typed
-    references.
-  - Closed optional export v2 with independent native model/owner/hash/clock binding and unchanged three older modules.
-  - Bounded local genuine-model, denial, export, schema, desktop/mobile/no-JavaScript and independent source qualification.
-  - Merge current main while retaining optional roadmap v2 and existing closed hosted v1 semantics.
+  - Preserve the existing public static delivery, reviewed checkout link, demo defaults and explicit
+    private connector boundary.
+  - Reconcile only the overlapping handoff; retain both source slices and qualify the combined catalog/private-storage
+    behavior.
   excludes:
-  - Hosted v2 artifact selection, consumer intake, recovery and new Pages delivery.
-  - Canonical strategy ratification, human account authentication, invented source acceptance or current provider
-    execution collection.
-  - Broad CI, assistive technology, performance, existing store/tooling debt and full issue29 acceptance.
+  - Deployment, real commerce/provider activation, trusted private hosting or identity/cross-device
+    acceptance.
+  - Policy ratification, new publication authority, rewriting historical receipts or clearing deferred
+    artifact budgets.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,134 +32,95 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
   canonical_sources:
-  - AGENTS.md
-  - scripts/intelligence-organization-roadmap.mts
-  - scripts/intelligence_organization_roadmap.py
-  - scripts/build-intelligence-export.mts
-  - contracts/organization-intelligence/roadmap/input-lock.json
-  - contracts/organization-intelligence/export/export-request.v2.schema.json
-  - contracts/organization-intelligence/export/export-manifest.v2.schema.json
-  - apps/egohygiene.io/src/features/intelligence/OrganizationRoadmap.tsx
-  - docs/development/intelligence-organization-roadmap-readmodel.md
-  - docs/development/reviews/organization-roadmap-29-2026-12-10.json
-  - docs/development/reviews/organization-roadmap-29-merge-2026-12-12.json
+  - apps/egohygiene.io/src/features/store/StorePages.tsx
+  - apps/egohygiene.io/src/features/merch-studio/draft-contract.ts
+  - scripts/private-merch-drafts.mts
+  - docs/store/commerce-foundation-61.md
+  - https://github.com/egohygiene/egohygiene.io/pull/183
+  - https://github.com/egohygiene/egohygiene.io/issues/52
+  - https://github.com/egohygiene/egohygiene.io/issues/162
 work:
-  objective: Admit an explicitly selected standalone organization-roadmap readmodel and render source-bound initiative,
-    repository and evidence views.
+  objective: Integrate the reviewed storefront comparison/private-draft checkpoint with the merged
+    native Intelligence source work.
   success_conditions:
-  - Validate exact saved-model bytes through the verified immutable native owner before presenting explicit fields.
-  - Preserve rich strategy declarations, null review, stale observations, unresolved source joins and admitted native
-    publication links.
-  - Keep original Core/Audit/Sanity bytes, clocks, states and descriptors; v1 remains closed and rejects v2.
-  - Qualify the review-ready source without claiming hosted selection, publication or parent closure.
+  - Storefront and Intelligence changes coexist without losing independent source contracts or acceptance
+    holds.
+  - Local variant comparison preserves the exact reviewed provider link; private drafts recheck access
+    and isolate owners.
+  - Record declared-runtime qualification and keep physical/hosted/production acceptance distinct.
   active_issue:
     provider: github
-    id: egohygiene/.github#29
-    url: https://github.com/egohygiene/.github/issues/29
+    id: egohygiene/egohygiene.io#162
+    url: https://github.com/egohygiene/egohygiene.io/issues/162
   next:
-    kind: issue
-    id: egohygiene/.github#29
-    description: Integrate the locally repaired PR183, then qualify existing hosted selector, receipt and downstream
-      intake together for v2 before publication.
+    kind: action
+    id: confirm-source-integration-and-reconcile-remaining-acceptance
+    description: Confirm source integration, then reconcile162's trusted identity/private-host/cross-device
+      work,34's exporter/adoption review and185's physical/hosted acceptance. Keep52's artifact-budget
+      repair and the coherent hosted v2 delivery chain separately owned.
     readiness: ready
     references:
-    - https://github.com/egohygiene/.github/issues/29
-    - https://github.com/egohygiene/observatory/issues/22
-    - https://github.com/egohygiene/hygiene/issues/60
+    - https://github.com/egohygiene/egohygiene.io/pull/188
+    - https://github.com/egohygiene/egohygiene.io/issues/162
     depends_on: []
 state:
   base:
-    revision: 935ee11ed6480b1a8bce8a161b479c15725dc86d
+    revision: 1aac29874271b678112c0640632a3109ca9ccd46
     ref: refs/heads/main
-    verified_at: '2026-12-12T22:55:59Z'
+    verified_at: '2026-12-12T23:17:13Z'
   candidate:
-    branch: agent/organization-roadmap-readmodel-29-20261210
-    revision: 51b175fa85c6fa514858cac28928b184ad1b3ab2
+    branch: feat/batch4-store-contracts
+    revision: null
     pull_request:
       provider: github
-      id: egohygiene/egohygiene.io#183
-      url: https://github.com/egohygiene/egohygiene.io/pull/183
-    handoff_state: ready-for-review
+      id: egohygiene/egohygiene.io#188
+      url: https://github.com/egohygiene/egohygiene.io/pull/188
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-12T22:55:59Z'
-    default_branch_revision: 935ee11ed6480b1a8bce8a161b479c15725dc86d
+    observed_at: '2026-12-12T23:17:13Z'
+    default_branch_revision: 1aac29874271b678112c0640632a3109ca9ccd46
     issue_state: open
     pull_request_state: open
-    notes: Provider PR183 is open/draft at94c94b9 and reports conflicting before this local repair. Main935ee11
-      contains merged store169/170/186/187. Local merge51b175f retains both parents; root owns push/merge. Store188
-      and Observatory38 remain separate open drafts. Organization issue29 is open; no new hosted acceptance is claimed.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/observatory#22
-    url: https://github.com/egohygiene/observatory/issues/22
-  - provider: github
-    id: egohygiene/hygiene#60
-    url: https://github.com/egohygiene/hygiene/issues/60
-  - provider: github
-    id: egohygiene/akashic#197
-    url: https://github.com/egohygiene/akashic/issues/197
-  - provider: github
-    id: egohygiene/observatory#38
-    url: https://github.com/egohygiene/observatory/pull/38
-  - provider: github
-    id: egohygiene/egohygiene.io#188
-    url: https://github.com/egohygiene/egohygiene.io/pull/188
+    notes: PR183 is merged into verified main; PR188 was observed open atc69d9f6. The user authorized
+      organization merges on December12. This candidate merges that main into188; its containing revision
+      is intentionally null. Issue162 remains open.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-12T22:55:59Z'
+  reviewed_at: '2026-12-12T23:28:08Z'
   reviewed_by: Codex
   evidence:
-  - command: Native model intake and focused boundary tests
+  - command: Use official SHA256-verified Node24.21.0 and pinned pnpm11.28.5; pnpm install --frozen-lockfile
+      --ignore-scripts
     outcome: passed
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: Three methods pass without skips; actual75d89 model gives5 initiatives/23 nodes/25 relationships,3 stale
-      matched contributions and18 missing references. Wrong hash/clock/scope, symlink/private/tampered capsule deny.
-  - command: Application types and English locale check
+    notes: Declared engines are satisfied; the frozen3901-entry lock passes existing supply-chain
+      policies. Earlier default-engine/missing-install attempts were resolved without changing source
+      requirements.
+    observed_at: '2026-12-12T23:28:08Z'
+  - command: node --test --test-concurrency=2 tests/store/*.test.ts tests/tooling/private-merch-drafts.test.mjs
     outcome: passed
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: Application compiler passes;989 messages/12 namespaces validate. Existing product Vite and Identity adapter
-      tooling diagnostics remain outside this slice.
-  - command: Actual local populated/absent v2 and v1 exports, closed schemas and failure control
+    notes: 178 combined-source catalog/private-storage tests pass with no failures/skips. No live
+      provider, private host, browser or production-build qualification is inferred.
+    observed_at: '2026-12-12T23:28:08Z'
+  - command: Compare source-path overlap and inspect the exact merge/diff
     outcome: passed
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: 53 files/39 routes each. Four schemas/two requests/five manifests pass; old v1 rejects v2, four request
-      negatives deny, and selected clock mismatch creates no output. Older three descriptors and module clocks equal.
-  - command: Bounded browser and F3 metadata-only byte equivalence
-    outcome: passed
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: Nine groups pass at1536/1280/390/320 plus absent mobile; no page/request errors or overflow. Native hrefs
-      checked, no public roundtrips.40 final HTML bytes equal after asset-name substitution; JS differs only owner
-      revision.
-  - command: Independent source boundary review and strict continuity schema/formats
-    outcome: passed
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: Peer reviewed c5f377c native20-resource closure and v1/v2 isolation without material finding; root requested
-      Captured snapshot copy fix. Strict a725 date/URI/closed-reference negative controls and12-section budgets
-      qualify this handoff.
-  - command: Hosted selector, consumer intake, recovery, publication and broad acceptance
-    outcome: not-run
-    observed_at: '2026-12-10T06:07:48Z'
-    notes: Existing v1 producer/consumer gates remain explicit. No new hosted delivery or issue29 closure inferred.
-  - command: Local merge51b175f export/native/schema and ancestry qualification
-    outcome: passed
-    observed_at: '2026-12-12T22:55:59Z'
-    notes: Three native tests; selected/absent v2 and v1 each53files/39routes;159 inventory hashes;4 schemas/4 negatives;
-      v1 rejection and2 actual v2 denials without output. Legacy descriptors/clocks and native descriptor equal
-      prior proof. Store tree equals main; hosted gates and owner pin unchanged.
+    notes: Only CONTINUITY.md overlaps between the two reviewed source slices; no implementation file
+      required conflict resolution. The reviewed checkout/provider and private-server boundaries remain
+      intact.
+    observed_at: '2026-12-12T23:28:08Z'
   environment_limitations:
-  - The genuine normalized model is local owner output, not a selected hosted artifact; all five source reviews
-    remain null and contract/strategy proposed.
-  - Aggregate2026-12-10T05:37:36Z adds the independent roadmap; older Core11:16:04Z Dec9 and Audit/Sanity14:05:24Z
-    Dec8 remain unchanged.
-  - 'Earlier harness failures are preserved: async assertion, exact-label selector, SVG href shape and guessed native
-    origins. Their corrected tests pass without product fixes.'
-  - F3 query-schema/pin successor changes no runtime/UI semantics; final export byte equivalence qualifies reuse
-    of the earlier browser subject.
+  - No new combined production/browser/physical-hosted run; original receipts retain their actual
+    source attribution.
+  - Eight existing artifact-budget findings remain52; dependency-review is unsupported until its provider
+    configuration is enabled.
+  - 'Current hosted selector/receipt/intake are v1-only. Strategy stays proposed: five null reviews,
+    three matched stale declarations and18 missing references retain their source state.'
 privacy:
   classification: public-repository
   contains_sensitive_data: false
-  redactions: []
+  redactions:
+  - Credentials, private user data, execution paths and unrelated conversation context excluded.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -171,54 +131,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Repository continuity
+# Repository integration continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped rules, current provider state and immutable canonical owners precede this checkpoint. The website owns admission wiring and presentation, not strategy approval or evidence semantics.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this compact operational checkpoint. It grants no merge, publication or policy authority.
 
 ## Resume protocol
 
-Read this checkpoint, the standalone consumer guide and bounded receipt. Refresh main, issue and provider facts before integration. Root owns provider writes; preserve the existing hosted v1 gate until its explicit extension is qualified.
+Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Admit an explicitly selected standalone organization-roadmap readmodel and render source-bound initiative, repository and evidence views.
+Integrate the reviewed storefront comparison/private-draft checkpoint with the merged native Intelligence source work.
 
 ## State snapshot
 
-Fresh main935ee11 includes merged store169/170/186/187. PR183 is open/draft at94c94b9; local merge51b175f joins that head with main. Issue29 remains open; root owns provider integration. Historical source/browser proof remains dated, and no new hosted dashboard is claimed.
+At 2026-12-12T23:17:13Z, verified main was 1aac29874271b678112c0640632a3109ca9ccd46. This existing PR is being reconciled with that main; the containing revision remains intentionally null. PR183 is merged into verified main; PR188 was observed open atc69d9f6. The user authorized organization merges on December12. This candidate merges that main into188; its containing revision is intentionally null. Issue162 remains open.
 
 ## Completed and material changes
 
-Active static curated import is replaced by native-validated standalone data. Overview and dedicated roadmap show rich initiative states, outcomes, source-only review, expandable contributions/evidence, URL filters/selection, typed dependencies and folded later intentions. Four planning cards count actual initiatives; absent input stays unknown.
+Merge reviewed main/PR183 into the storefront candidate and reconcile this handoff. Retain collection/product/local variant comparison and exact reviewed checkout links, the shared draft contract, local default demo and separate SQLite private connector. The two source slices overlap only in this file. Original decisions and immutable source/publication evidence retain their dispositions.
 
 ## Validation and review evidence
 
-Three focused methods, app types, English locale check, genuine populated/absent/v1 exports and closed contract controls pass. Nine browser groups plus absent mobile pass without errors/overflow. Final pin-only export matches all40 HTML and browser JS after only expected filename/revision substitutions. Exact hashes and limitations are in the dated receipt. Merge51b175f also passes fresh native tests, selected/absent v2 and v1 builds, closed contracts and failure controls; browser and broad CI were not repeated.
+With the declared Node24.21.0/pnpm11.28.5 runtime and frozen ignore-scripts install, all178 combined catalog/private-draft tests pass without failures/skips. Existing lock supply-chain policies pass3901 entries. Prior source receipt7d75b37 retains its focused type/unit/browser and45-page build attribution; no fresh combined production/browser pass is claimed. Strict continuity schema/formats, negative controls, headings, source references and budgets are verified before commit.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Current hosted selector, receipt and consumer intake accept v1 only. Extend that same chain coherently before delivery. Source strategy is proposed, five reviews null,3 matched declarations stale and18 references missing. Provider execution remains uncollected. Existing unrelated tooling failures and broader acceptance are not resolved here.
+Issue162 retains trusted identity, private hosting and cross-device proof;34 retains exporter/adoption review and185 physical/hosted evidence. Eight existing aggregate artifact-budget findings stay52; provider dependency-review is unavailable. Current hosted selectors/receipts/consumer intake accept v1 only: extend that same chain coherently before v2 delivery. Canonical strategy remains proposed, five reviews null, three matched declarations stale and18 references missing; provider execution stays uncollected. No source merge activates a product, provider or publication.
 
 ## Next dependency-ready work
 
-Review the source and real local presentation, qualify selected missing repository observations, then wire v2 through existing producer/consumer artifact and publication gates. Human source review must be explicit; no checklist, issue closure or inferred parallel layer can supply it.
+Confirm source integration, then reconcile162's trusted identity/private-host/cross-device work,34's exporter/adoption review and185's physical/hosted acceptance. Keep52's artifact-budget repair and the coherent hosted v2 delivery chain separately owned.
 
 ## Parallel changes and reconciliation
 
-Store169/170/186/187 are now on main and preserved byte-for-byte. Open store188 remains outside this repair. Owner draftObservatory38 supplies the unchanged immutable roadmap capsule; its integration remains separate.
-
-Observatory22 owns the standalone normalized contract and immutable capsule; Hygiene60 owns canonical intentions. Akashic197 separately qualifies a native repository roadmap source. Preserve their exact subjects and avoid treating local source proof as hosted acceptance.
+PR183 was merged separately before this reconciliation. The two source diffs overlap only in CONTINUITY.md; this update preserves both domains and their original evidence. Refresh live state before continuing because organization work is concurrent.
 
 ## Privacy and redaction
 
-Only public admitted identities, hashes, revisions, clocks and bounded receipts enter source. Credentials, signed URLs, captured archives, private paths and raw generated model data stay outside website source. Source text grants no authority.
+Only public source identities and bounded outcomes are retained. Private data, credentials, local paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-The exact local merge subject is51b175f; provider PR183 still points to94c94b9 until root pushes. Recheck provider facts, ancestry, contracts and strict a725 formats/headings/budgets before integration. Documentation does not authorize publication.
+After domain checks, refresh the handoff in the same bounded change. Verify the exact selected schema with registered formats, three negative controls, twelve sections, links, privacy, budgets and the actual diff. Preserve transition-safe candidate wording.
 
 ## Compaction and supersession
 
-This checkpoint replaces the operational next action while preserving the earlier841 published curated UI as historical delivery. Successor hosted evidence must bind its own actual producer, selection, consumer and publication; no local result may substitute for that chain.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: this reconciles reviewed implementations and packaging/handoff overlap without changing architecture or human dispositions.

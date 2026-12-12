@@ -936,6 +936,22 @@
   color: var(--color-muted);
 }
 
+.store-reviewed-options {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow-wrap: anywhere;
+}
+
+.store-reviewed-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
 .store-purchase-panel {
   padding: 1.3rem;
   background: var(--store-soft);

@@ -5,8 +5,8 @@ import {
   CHECKOUT_HANDOFF_FIXTURE,
   createCheckoutHandoffInputs,
 } from "../checkout-handoff/inputs.ts";
-import { CATALOG_LOCALIZATION_FIXTURE } from "./constants.ts";
 import { qualifySyntheticRoute } from "../store/fixtures/readiness.ts";
+import { CATALOG_LOCALIZATION_FIXTURE } from "./constants.ts";
 
 export { CATALOG_LOCALIZATION_FIXTURE } from "./constants.ts";
 
@@ -35,6 +35,8 @@ export function createCatalogLocalizationInputs() {
   const fixture = CATALOG_LOCALIZATION_FIXTURE;
   const handoff = CHECKOUT_HANDOFF_FIXTURE;
   const inputs = createCheckoutHandoffInputs();
+  // This suite supplies its own localized collection for these products.
+  inputs.sources = inputs.sources.filter(({ source }) => source !== `${handoff.collection}.json`);
   const original = parseStoreCatalog(inputs.sources, inputs.routes);
   const entries: StoreEntry[] = original.entries.map((entry) => {
     if (
