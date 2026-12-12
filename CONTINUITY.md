@@ -194,6 +194,8 @@ Ordinal bars encode source sequence, not dates, duration or progress. Curated st
 
 ## Validation and review evidence
 
+Storefront checkpoint 2026-12-12 at 7d75b37 on 935ee11. [Batch 4 receipt](docs/store/commerce-foundation-61.md) covers #61/#69/#92, the #162 storage adapter and #34 synthetic boundary. All focused suites passed. Eight size failures remain in #52. Keep remote owner access and live activation off. Review before merge.
+
 Actual E/R and prepare qualification preserve53 producer files/39 routes, genuine companion and original model/navigation clocks. First failed publish retains all originals and complete prior753 recovery; qualified partial package/recovery cannot mint deployment success. Actual retry whole success, original four artifacts, native53-file TLS receipt and five public browser groups pass. Independent58-file handoff/54-site joins,53 official tar payloads,90-day prior753 recovery and current52 producer HTTP contents plus841 manifest all pass. Empty .nojekyll stays a local control, not an HTTP claim.
 
 ## Blockers, risks, unknowns, and deferred work
