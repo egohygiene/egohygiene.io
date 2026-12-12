@@ -254,3 +254,34 @@ for (const path of [
     });
   });
 }
+
+for (const [width, deviceScaleFactor, pixels] of [
+  [390, 1, 192],
+  [390, 2, 192],
+  [390, 3, 512],
+  [1280, 1, 512],
+] as const) {
+  test.describe(`shop identity at ${width}px and ${deviceScaleFactor}x`, () => {
+    test.use({ viewport: { width, height: 844 }, deviceScaleFactor });
+    test("loads a suitable image without an extra oversized mobile request", async ({
+      page,
+    }, testInfo) => {
+      const requests: string[] = [];
+      page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+      await page.goto("/store");
+      const logo = page.locator(".storefront-identity img");
+      await expect(logo).toBeVisible();
+      await logo.evaluate((img: HTMLImageElement) => img.decode());
+      const selected = await logo.evaluate(
+        (img: HTMLImageElement) => new URL(img.currentSrc).pathname,
+      );
+      expect(selected).toBe(`/icons/icon-${pixels}x${pixels}.png`);
+      if (pixels === 192) expect(requests).not.toContain("/icons/icon-512x512.png");
+      await expectNoHorizontalOverflow(page);
+      await testInfo.attach("shop-identity", {
+        body: JSON.stringify({ selected, requests }),
+        contentType: "application/json",
+      });
+    });
+  });
+}
