@@ -74,17 +74,20 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
 }) => {
   await page.goto("/intelligence/");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Organization Intelligence" }),
+    page.getByRole("heading", { level: 1, name: "From intention to impact." }),
   ).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://egohygiene.io/intelligence/",
   );
+  const mapTab = page.getByRole("tab", { name: "Relationship map", exact: true });
+  await mapTab.click();
   const selection = page.getByRole("combobox", { name: "Inspect a node", exact: true });
   await expect(selection).toBeEnabled();
   await selection.selectOption("module:roadmap");
   await expect(page).toHaveURL(/graph=module%3Aroadmap/);
   await page.reload();
+  await expect(mapTab).toHaveAttribute("aria-selected", "true");
   await expect(selection).toHaveValue("module:roadmap");
   await expect(page.locator(".site-header")).toHaveCount(1);
   const graph = page.getByLabel("Intelligence navigation graph", { exact: true });
@@ -92,8 +95,9 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
   await graph.focus();
   await page.keyboard.press("ArrowRight");
   await expect.poll(() => graph.getAttribute("viewBox")).not.toBe(before);
+  await page.getByRole("tab", { name: "Explore views", exact: true }).click();
   await page
-    .getByRole("navigation", { name: "Fleet exploration drafts", exact: true })
+    .getByRole("tabpanel", { name: "Explore views", exact: true })
     .getByRole("link", { name: "Roadmap", exact: true })
     .click();
   await expect(page).toHaveURL(/\/roadmap\//);
