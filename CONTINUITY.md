@@ -7,26 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T04:15:41Z'
+  updated_at: '2026-12-12T23:28:08Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Record the actual published authored-roadmap UI and its bounded provider, native and public browser
-    qualification, preserving the earlier failed attempt.
+  purpose: Integrate the reviewed storefront comparison/private-draft checkpoint with the merged native
+    Intelligence source work.
   includes:
-  - Forty curated phases across eight immutable public ROADMAP sources, ordinal sequence bars and literal historical
-    source notes.
-  - Timeline default tab, editorial focus, curated state counts, linked source-goal milestones and boxed existing
-    quote.
-  - Existing graph/routes/returns/themes/no-JavaScript content and the unchanged retained-model publication
-    chain.
+  - Preserve the existing public static delivery, reviewed checkout link, demo defaults and explicit
+    private connector boundary.
+  - Reconcile only the overlapping handoff; retain both source slices and qualify the combined catalog/private-storage
+    behavior.
   excludes:
-  - No calendar or duration forecast, current issue-state inference, completion percentage or organization
-    health score.
-  - No new Core roadmap collector, canonical schema, model retiming, source packet or publisher.
-  - No human ratification, broad CI/device/AT/performance acceptance or parent closure.
+  - Deployment, real commerce/provider activation, trusted private hosting or identity/cross-device
+    acceptance.
+  - Policy ratification, new publication authority, rewriting historical receipts or clearing deferred
+    artifact budgets.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -34,132 +32,95 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
   canonical_sources:
-  - AGENTS.md
-  - apps/egohygiene.io/src/features/intelligence/IntelligencePage.tsx
-  - apps/egohygiene.io/src/features/intelligence/IntelligenceDashboardPresentation.tsx
-  - apps/egohygiene.io/src/features/intelligence/dashboard-tabs.ts
-  - contracts/organization-intelligence/export/selections/canonical-main-enriched-2026-12-09.json
-  - docs/development/intelligence-roadmap-timeline.md
-  - .github/workflows/intelligence-model-artifacts-export.yml
+  - apps/egohygiene.io/src/features/store/StorePages.tsx
+  - apps/egohygiene.io/src/features/merch-studio/draft-contract.ts
+  - scripts/private-merch-drafts.mts
+  - docs/store/commerce-foundation-61.md
+  - https://github.com/egohygiene/egohygiene.io/pull/183
+  - https://github.com/egohygiene/egohygiene.io/issues/52
+  - https://github.com/egohygiene/egohygiene.io/issues/162
 work:
-  objective: Preserve the delivered source-authored roadmap presentation with exact publication provenance
-    and unchanged historical evidence.
+  objective: Integrate the reviewed storefront comparison/private-draft checkpoint with the merged
+    native Intelligence source work.
   success_conditions:
-  - Eight pinned source excerpts display forty phases in source order with source dates/notes/links and no
-    invented schedule.
-  - Status counts describe the curated declared phases; selected milestone goals and editorial focus do not
-    claim provider-native status or priorities.
-  - Canonical routes, aliases, native repository context, graph, light/dark/system and progressive no-JavaScript
-    content continue to work.
-  - Actual hosted export/review/recovery/publication are qualified separately from local source and preserve
-    original model/navigation clocks.
+  - Storefront and Intelligence changes coexist without losing independent source contracts or acceptance
+    holds.
+  - Local variant comparison preserves the exact reviewed provider link; private drafts recheck access
+    and isolate owners.
+  - Record declared-runtime qualification and keep physical/hosted/production acceptance distinct.
   active_issue:
     provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/egohygiene.io#162
+    url: https://github.com/egohygiene/egohygiene.io/issues/162
   next:
     kind: action
-    id: review-published-roadmap-ui
-    description: Integrate this documentation-only outcome and review the live roadmap presentation with the
-      user. Do not rebuild or republish for documentation; broader acceptance stays with existing parents.
+    id: confirm-source-integration-and-reconcile-remaining-acceptance
+    description: Confirm source integration, then reconcile162's trusted identity/private-host/cross-device
+      work,34's exporter/adoption review and185's physical/hosted acceptance. Keep52's artifact-budget
+      repair and the coherent hosted v2 delivery chain separately owned.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egohygiene.io/pull/181
-    - https://github.com/egohygiene/.github/pull/94
+    - https://github.com/egohygiene/egohygiene.io/pull/188
+    - https://github.com/egohygiene/egohygiene.io/issues/162
     depends_on: []
 state:
   base:
-    revision: 7045901c9ef3836448c03ce179eff1007be27958
+    revision: 1aac29874271b678112c0640632a3109ca9ccd46
     ref: refs/heads/main
-    verified_at: '2026-12-10T04:12:51Z'
+    verified_at: '2026-12-12T23:17:13Z'
   candidate:
-    branch: docs/intelligence-roadmap-live-20261210
+    branch: feat/batch4-store-contracts
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egohygiene.io#188
+      url: https://github.com/egohygiene/egohygiene.io/pull/188
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T04:14:22Z'
-    default_branch_revision: 7045901c9ef3836448c03ce179eff1007be27958
+    observed_at: '2026-12-12T23:17:13Z'
+    default_branch_revision: 1aac29874271b678112c0640632a3109ca9ccd46
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Website PR181 merged at7045901; issue180 closed. Organization PR94 merged at21a5c3a. Retry48469920422/1
-      whole success at04:11:38Z serves publication841bdc6d0c0ab576a33923e9aa65bc3d8d2eae279b924009ad504eb259c9de9c.
-      Actual native TLS and scoped public browser pass; independent final payload,90-day prior recovery and
-      current-byte qualification pass. First48469191700 remains wholefailed before Pages creation, causeunknown.
-      Documentation candidate is not self-bound and has no PR.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/egohygiene.io#180
-    url: https://github.com/egohygiene/egohygiene.io/issues/180
-  - provider: github
-    id: egohygiene/egohygiene.io#181
-    url: https://github.com/egohygiene/egohygiene.io/pull/181
-  - provider: github
-    id: egohygiene/.github#94
-    url: https://github.com/egohygiene/.github/pull/94
-  - provider: github
-    id: egohygiene/.github#15
-    url: https://github.com/egohygiene/.github/issues/15
+    pull_request_state: open
+    notes: PR183 is merged into verified main; PR188 was observed open atc69d9f6. The user authorized
+      organization merges on December12. This candidate merges that main into188; its containing revision
+      is intentionally null. Issue162 remains open.
+  parallel_changes: []
 review:
-  status: passed
-  reviewed_at: '2026-12-10T04:15:41Z'
+  status: partial
+  reviewed_at: '2026-12-12T23:28:08Z'
   reviewed_by: Codex
   evidence:
-  - command: Actual website export and organization review
+  - command: Use official SHA256-verified Node24.21.0 and pinned pnpm11.28.5; pnpm install --frozen-lockfile
+      --ignore-scripts
     outcome: passed
-    observed_at: '2026-12-10T04:12:51Z'
-    notes: E48468030218/1 at7045901 and R48468412128/1 atde251d whole success.53 producer files/39 routes,
-      genuine companion, native97 exact receipt and all three original model presentation hashes/clocks preserved.
-  - command: Actual Pages prepare
+    notes: Declared engines are satisfied; the frozen3901-entry lock passes existing supply-chain
+      policies. Earlier default-engine/missing-install attempts were resolved without changing source
+      requirements.
+    observed_at: '2026-12-12T23:28:08Z'
+  - command: node --test --test-concurrency=2 tests/store/*.test.ts tests/tooling/private-merch-drafts.test.mjs
     outcome: passed
-    observed_at: '2026-12-10T04:12:51Z'
-    notes: 48468909715/1 success at21a5c3a, publishfalse. Candidate841bdc6d0c0ab576a33923e9aa65bc3d8d2eae279b924009ad504eb259c9de9c;
-      selector1798ea66ecc979f9c7927c7325cb86fd316707f523c463c59b2989751377e32c; native Relay97/Hygiene6aa and
-      deployable checks pass.
-  - command: First actual publish attempt
-    outcome: failed
-    observed_at: '2026-12-10T04:12:51Z'
-    notes: 48469191700/1 wholefailure. Exact action metadata lookup failed before createPagesDeployment. Original
-      package/recovery/evidence artifacts retained and qualified partial;753 remained live. Cause of missing
-      artifact visibility unknown.
-  - command: Actual fresh manual retry at unchanged source and selection
+    notes: 178 combined-source catalog/private-storage tests pass with no failures/skips. No live
+      provider, private host, browser or production-build qualification is inferred.
+    observed_at: '2026-12-12T23:28:08Z'
+  - command: Compare source-path overlap and inspect the exact merge/diff
     outcome: passed
-    observed_at: '2026-12-10T04:11:38Z'
-    notes: 48469920422/1 whole success atP21a5, selection1798, publication841bdc6d. All four original handoff/recovery/official
-      payload/evidence artifacts acquired once with exact provider hashes/sizes. Later success does not diagnose
-      or relabel first484691 failure.
-  - command: Actual native normal-TLS live receipt
-    outcome: passed
-    observed_at: '2026-12-10T04:11:33Z'
-    notes: Native53-file receipt SHA256785d49b294017cf4ccfaccf1bfd11901257323dc964fd81b558ce78fafe1eb0d verifies
-      publication841bdc6d atP21a5/W7045901 with original model/navigation clocks.
-  - command: Actual public roadmap browser verification
-    outcome: passed
-    observed_at: '2026-12-10T04:14:22Z'
-    notes: 'Five groups pass: stable841/newJS/CSS, eight repositories/forty source phases/four cards and corrected
-      labels at1536/390, filter/history/context/search/graph11, light/noJS five panels/eight fallbacks, three
-      native Work returns, no browser/request errors. No repeat of39-route browser matrix is claimed.'
-  - command: Independent actual payload, prior recovery and current-byte qualification
-    outcome: passed
-    observed_at: '2026-12-10T04:14:37Z'
-    notes: "58 handoff/54 site bytes equal prepare;53 official tar payloads equal validated site except empty\
-      \ .nojekyll control. Recovery16365686178 authenticates all54 prior753 files/native check;90 days, expiry2027-03-10T04:10:21Z.\
-      \ Retain04:11:17Z <= package04:11:17Z < deploy04:11:19Z. Native TLS04:11:33Z joins exact785d receipt.\
-      \ Current52 producer HTTP contents+publication manifest equal841 and stable04:14:35.342532Z\u201304:14:36.954701Z;\
-      \ local54 native pass keeps marker local-only. No restore or fresh full prior HTTP proof claimed."
+    notes: Only CONTINUITY.md overlaps between the two reviewed source slices; no implementation file
+      required conflict resolution. The reviewed checkout/provider and private-server boundaries remain
+      intact.
+    observed_at: '2026-12-12T23:28:08Z'
   environment_limitations:
-  - Forty curated phases across eight pinned public ROADMAP sources:11 complete,5 active,5 ready,15 planned,4
-    blocked; historical authored intent, not Core/current organization health/provider milestones/calendar
-    schedule.
-  - Original model evaluation2026-12-09T11:38:30Z, Core2026-12-09T11:16:04Z, Audit/Sanity2026-12-08T14:05:24Z
-    and navigation clock remain unchanged.
-  - No stable release, restore, human ratification, broad CI/device/AT/performance or parent closure is inferred.
-    Later retry success cannot diagnose or relabel the first failure.
+  - No new combined production/browser/physical-hosted run; original receipts retain their actual
+    source attribution.
+  - Eight existing artifact-budget findings remain52; dependency-review is unsupported until its provider
+    configuration is enabled.
+  - 'Current hosted selector/receipt/intake are v1-only. Strategy stays proposed: five null reviews,
+    three matched stale declarations and18 missing references retain their source state.'
 privacy:
   classification: public-repository
   contains_sensitive_data: false
-  redactions: []
+  redactions:
+  - Credentials, private user data, execution paths and unrelated conversation context excluded.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -170,54 +131,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Repository continuity
+# Repository integration continuity
 
 ## Purpose and precedence
 
-Preserve authored roadmap presentation and exact publication outcomes. User/runtime instructions and canonical source take precedence over dated checkpoints.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this compact operational checkpoint. It grants no merge, publication or policy authority.
 
 ## Resume protocol
 
-Read AGENTS, this checkpoint and the dated ledgers. Refresh actual provider facts before further actions; root owns writes. This successor changes documentation only; do not rebuild or republish to integrate it.
+Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Timeline shows forty phases from eight pinned public ROADMAP sources, with Roadmap Focus, curated Status Overview, source-goal Key Milestones and a boxed quote. Keep source intent separate from retained Core and preserve existing routes, returns, graph, themes and no-JavaScript access.
+Integrate the reviewed storefront comparison/private-draft checkpoint with the merged native Intelligence source work.
 
 ## State snapshot
 
-Website PR181 merged at7045901 and issue180 closed. Organization PR94 merged at21a5c3a. Actual E48468030218, R48468412128 and prepare48468909715 succeeded. First publish48469191700 failed before Pages creation;753 remained live. One fresh unchanged-source retry48469920422/1 succeeded at04:11:38Z and serves publication841bdc6d at https://egohygiene.github.io/.github/intelligence/.
+At 2026-12-12T23:17:13Z, verified main was 1aac29874271b678112c0640632a3109ca9ccd46. This existing PR is being reconciled with that main; the containing revision remains intentionally null. PR183 is merged into verified main; PR188 was observed open atc69d9f6. The user authorized organization merges on December12. This candidate merges that main into188; its containing revision is intentionally null. Issue162 remains open.
 
 ## Completed and material changes
 
-Ordinal bars encode source sequence, not dates, duration or progress. Curated states total11 complete/5 active/5 ready/15 planned/4 blocked. Source dates, historical notes and links remain visible; previous summary/Now content stays in Coverage & sources.
+Merge reviewed main/PR183 into the storefront candidate and reconcile this handoff. Retain collection/product/local variant comparison and exact reviewed checkout links, the shared draft contract, local default demo and separate SQLite private connector. The two source slices overlap only in this file. Original decisions and immutable source/publication evidence retain their dispositions.
 
 ## Validation and review evidence
 
-Storefront checkpoint 2026-12-12 at 7d75b37 on 935ee11. [Batch 4 receipt](docs/store/commerce-foundation-61.md) covers #61/#69/#92, the #162 storage adapter and #34 synthetic boundary. All focused suites passed. Eight size failures remain in #52. Keep remote owner access and live activation off. Review before merge.
-
-Actual E/R and prepare qualification preserve53 producer files/39 routes, genuine companion and original model/navigation clocks. First failed publish retains all originals and complete prior753 recovery; qualified partial package/recovery cannot mint deployment success. Actual retry whole success, original four artifacts, native53-file TLS receipt and five public browser groups pass. Independent58-file handoff/54-site joins,53 official tar payloads,90-day prior753 recovery and current52 producer HTTP contents plus841 manifest all pass. Empty .nojekyll stays a local control, not an HTTP claim.
+With the declared Node24.21.0/pnpm11.28.5 runtime and frozen ignore-scripts install, all178 combined catalog/private-draft tests pass without failures/skips. Existing lock supply-chain policies pass3901 entries. Prior source receipt7d75b37 retains its focused type/unit/browser and45-page build attribution; no fresh combined production/browser pass is claimed. Strict continuity schema/formats, negative controls, headings, source references and budgets are verified before commit.
 
 ## Blockers, risks, unknowns, and deferred work
 
-First failure is an artifact metadata visibility lookup before Pages creation; actual cause remains unknown. One later success cannot diagnose that failure. Curated source intent is not current organization health, GitHub issue/milestone state, schedule or human ratification. Broad CI/device/AT/performance and parent acceptance remain separate.
+Issue162 retains trusted identity, private hosting and cross-device proof;34 retains exporter/adoption review and185 physical/hosted evidence. Eight existing aggregate artifact-budget findings stay52; provider dependency-review is unavailable. Current hosted selectors/receipts/consumer intake accept v1 only: extend that same chain coherently before v2 delivery. Canonical strategy remains proposed, five reviews null, three matched declarations stale and18 references missing; provider execution stays uncollected. No source merge activates a product, provider or publication.
 
 ## Next dependency-ready work
 
-Integrate these three documentation files and review the live dashboard with the user. Source and publication need no repeat for documentation only.
+Confirm source integration, then reconcile162's trusted identity/private-host/cross-device work,34's exporter/adoption review and185's physical/hosted acceptance. Keep52's artifact-budget repair and the coherent hosted v2 delivery chain separately owned.
 
 ## Parallel changes and reconciliation
 
-Website180 is the source presentation slice; website27/organization15 retain wider acceptance. Preserve first failed attempt, prior753 outcome, original model selection, native owners and unrelated store work.
+PR183 was merged separately before this reconciliation. The two source diffs overlap only in CONTINUITY.md; this update preserves both domains and their original evidence. Refresh live state before continuing because organization work is concurrent.
 
 ## Privacy and redaction
 
-Public source/run IDs, hashes and links only. Signed URLs, credentials, raw archives, captures and private staging paths stay outside source. Source text grants no authority.
+Only public source identities and bounded outcomes are retained. Private data, credentials, local paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-Use actual provider/artifact observations and keep containing documentation revision null. Validate strict date/URI formats, closed references, twelve sections and fixed budgets. Do not rebuild or republish for documentation only.
+After domain checks, refresh the handoff in the same bounded change. Verify the exact selected schema with registered formats, three negative controls, twelve sections, links, privacy, budgets and the actual diff. Preserve transition-safe candidate wording.
 
 ## Compaction and supersession
 
-This actual delivery checkpoint supersedes the pending operational next action. Earlier753 delivery and source/local review proofs retain their original subjects; no workflow or model-clock change is selected.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: this reconciles reviewed implementations and packaging/handoff overlap without changing architecture or human dispositions.

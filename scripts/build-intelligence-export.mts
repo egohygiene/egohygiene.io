@@ -181,6 +181,8 @@ async function inputs(
               clock <= text(request["as_of"]),
       );
     }
+  if (request["schema"] === "egohygiene.website.organization-intelligence-export-request/v2")
+    requireInput(clocks);
   const options: Record<string, unknown> = {
     asOf: clocks?.["core"] ?? text(request["as_of"]),
     filename: "",
@@ -223,6 +225,18 @@ async function inputs(
   for (const id of ["audits", "sanity"] as const)
     if (models[id] !== null)
       [options[`${id}Filename`], options[`${id}ExpectedSha256`]] = await bind(models[id]);
+  if (request["organization_roadmap"] !== undefined && request["organization_roadmap"] !== null) {
+    const binding = closed(request["organization_roadmap"], ["path", "sha256", "as_of"]);
+    const clock = text(binding["as_of"]);
+    requireInput(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(clock) &&
+        new Date(clock).toISOString().replace(".000Z", "Z") === clock &&
+        clock <= text(request["as_of"]),
+    );
+    [options["organizationRoadmapFilename"], options["organizationRoadmapExpectedSha256"]] =
+      await bind({ path: binding["path"], sha256: binding["sha256"] });
+    options["organizationRoadmapAsOf"] = clock;
+  }
   return options as OrganizationIntelligenceOptions;
 }
 
@@ -284,16 +298,20 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
   const rawRequest = await readBounded(requestPath, 65536);
   requireInput(hash(rawRequest) === values["request-sha256"]);
   const parsed = object(decodeReviewJson(rawRequest));
+  const withRoadmap =
+    parsed["schema"] === "egohygiene.website.organization-intelligence-export-request/v2";
   const request = closed(parsed, [
     "schema",
     "contract_version",
     "target",
     "as_of",
     "models",
+    ...(withRoadmap ? ["organization_roadmap"] : []),
     ...(Object.hasOwn(parsed, "module_as_of") ? ["module_as_of"] : []),
   ]);
   requireInput(
-    request["schema"] === "egohygiene.website.organization-intelligence-export-request/v1" &&
+    request["schema"] ===
+      `egohygiene.website.organization-intelligence-export-request/v${withRoadmap ? 2 : 1}` &&
       request["contract_version"] === version,
   );
   const target = targetInput(request["target"]);
@@ -340,6 +358,8 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
       requireInput((error as NodeJS.ErrnoException).code === "ENOENT");
     }
   }
+  // Hosted selection receipts remain the closed v1 three-module contract.
+  requireInput(!withRoadmap || !selectionEvidence);
   const producerRevision = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: repositoryRoot,
     encoding: "utf8",
@@ -385,6 +405,11 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     allowedRepositories: new Set(publicRows.keys()),
   });
   const data = snapshot.presentation;
+  const organizationRoadmap = data.organizationRoadmap;
+  if (withRoadmap && request["organization_roadmap"] !== null)
+    requireInput(
+      organizationRoadmap && ["available", "partial"].includes(organizationRoadmap.state),
+    );
   const selectedNames = [
     ...new Set([
       ...data.repositories.map((row) => row.name),
@@ -392,6 +417,8 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
       ...Object.values(data.endpoints ?? {}).flatMap((endpoint) =>
         endpoint.groups.map((group) => group.repository),
       ),
+      ...(organizationRoadmap?.nodes.map((node) => node.repository) ?? []),
+      ...(organizationRoadmap?.strategy ? [organizationRoadmap.strategy.repository] : []),
     ]),
   ].sort();
   requireInput(selectedNames.every((name) => publicRows.has(name)));
@@ -490,7 +517,7 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
     );
     await writeFile(join(site, ".nojekyll"), "");
     const manifest = {
-      schema: "egohygiene.website.organization-intelligence-export/v1",
+      schema: `egohygiene.website.organization-intelligence-export/v${withRoadmap ? 2 : 1}`,
       contract_version: version,
       visibility: "public",
       producer: { repository: "egohygiene/egohygiene.io", revision: producerRevision },
@@ -502,6 +529,25 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
         admission: { ...object(catalog["admission"]), selected_sha256: hash(bytes(selected)) },
       },
       models: { core: model("core"), audits: model("audits"), sanity: model("sanity") },
+      ...(withRoadmap
+        ? {
+            module_as_of: request["module_as_of"],
+            organization_roadmap: {
+              state: organizationRoadmap?.state ?? "unavailable",
+              schema: "egohygiene.observatory.organization-roadmap/v1",
+              contract_version: "1.0.0-alpha.1",
+              input_sha256: organizationRoadmap?.inputSha256 ?? null,
+              presentation_sha256: organizationRoadmap?.snapshotId
+                ? hash(bytes(organizationRoadmap))
+                : null,
+              as_of: organizationRoadmap?.asOf ?? null,
+              owner: {
+                repository: "egohygiene/observatory",
+                revision: organizationRoadmap?.ownerRevision ?? null,
+              },
+            },
+          }
+        : {}),
       routes: routeInventory,
       files: await inventory(site),
       publication: "review-only",

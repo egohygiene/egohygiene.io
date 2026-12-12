@@ -1,7 +1,6 @@
 import { useI18n } from "@egohygiene/i18n";
 import { Card } from "@egohygiene/ui";
 import { Link } from "react-router-dom";
-import { authoredRoadmaps } from "./authored-roadmaps";
 import { intelligenceData } from "./data";
 import { WorkspaceIcon } from "./export/IntelligenceShell";
 import { overviewChartModel } from "./IntelligenceOverviewCharts";
@@ -222,5 +221,5 @@ export function IntelligenceDashboardSummary({ search }: { readonly search: stri
 }
 
 export function IntelligenceDashboardAside({ search }: { readonly search: string }) {
-  return <RoadmapPlanningAside groups={authoredRoadmaps} search={search} />;
+  return <RoadmapPlanningAside search={search} />;
 }
