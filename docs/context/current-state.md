@@ -1,5 +1,21 @@
 # Current handoff
 
+## Organization roadmap merge repair — 2026-12-12
+
+[PR #183](https://github.com/egohygiene/egohygiene.io/pull/183) remains open/draft
+at `94c94b9dc1dbfd693d85e01218f21cf376ad5e1c`. Local merge
+`51b175fa85c6fa514858cac28928b184ad1b3ab2` joins that head with actual main
+`935ee11ed6480b1a8bce8a161b479c15725dc86d`, preserving merged store #169/#170/
+#186/#187. The single export-script conflict retains optional roadmap v2 and main's
+shared validation, HTML escaping and app-owned Vite instance; hosted v1 gates and
+owner pins are unchanged. [The bounded merge receipt](../development/reviews/organization-roadmap-29-merge-2026-12-12.json)
+records three passing genuine native tests, fresh selected/absent v2 and v1
+exports (53 files/39 routes each), all159 inventory hashes, four closed schemas,
+legacy descriptor/clock equality and actual denial controls without output.
+Browser and broad CI were not repeated. Root owns push/merge; separate open store
+#188 and Observatory #38 remain outside this repair. Existing hosted v2 adoption,
+publication and human source review remain open.
+
 ## Standalone organization roadmap consumer — review checkpoint
 
 The [bounded consumer guide](../development/intelligence-organization-roadmap-readmodel.md)

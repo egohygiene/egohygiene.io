@@ -1,0 +1,100 @@
+{
+  "scope": "Local merge repair of PR183 against current main; no provider write or hosted qualification",
+  "observed_at": "2026-12-12T22:55:59Z",
+  "pull_request": "https://github.com/egohygiene/egohygiene.io/pull/183",
+  "observed_provider_head": "94c94b9dc1dbfd693d85e01218f21cf376ad5e1c",
+  "merge_subject": "51b175fa85c6fa514858cac28928b184ad1b3ab2",
+  "main_parent": "935ee11ed6480b1a8bce8a161b479c15725dc86d",
+  "merge_base": "2f2b8df51c5ad72b37a4e29e5d7582c4e7825532",
+  "resolution": {
+    "conflicted_path": "scripts/build-intelligence-export.mts",
+    "preserved": [
+      "optional native organization roadmap export v2",
+      "required legacy module clocks and closed v1/v2 requests",
+      "old hosted selection-evidence refusal for v2",
+      "main shared control-character helper and escapeHtml names",
+      "main app-owned Vite build instance",
+      "unrelated store and schema work from main"
+    ],
+    "deployment_gates_changed": false,
+    "owner_pins_changed": false
+  },
+  "validation": {
+    "node_version": "24.21.0",
+    "syntax_check": "passed",
+    "genuine_native_tests": {
+      "passed": 3,
+      "skipped": 0
+    },
+    "exports_and_contracts": {
+      "status": "passed",
+      "producer_revision": "51b175fa85c6fa514858cac28928b184ad1b3ab2",
+      "schemas": 4,
+      "request_versions": [
+        1,
+        2
+      ],
+      "exports": [
+        "selected-v2",
+        "absent-v2",
+        "v1"
+      ],
+      "files_each": 53,
+      "routes_each": 39,
+      "inventoried_files_verified": 159,
+      "legacy_three_model_descriptors_equal": true,
+      "legacy_module_clocks_equal": true,
+      "native_roadmap_descriptor_equal": true,
+      "v1_rejects_v2": true,
+      "request_negative_controls": 4,
+      "actual_cli_denials_without_output": [
+        "v2-selection",
+        "v2-clock"
+      ],
+      "manifest_sha256": {
+        "v1": "52505dde33db192d130c77f2e71f354d70b7243e5f7f8060495fc7bda4b2a156",
+        "v2": "bf3fcc3f4513ed405481444216275e2cd920a33a7a787f6e7f16b9962c271b2f",
+        "absent": "df1ef234d3119721da454ba100f45f0ef1e2ae92c22e639b31f5f9c0b40747e8"
+      }
+    },
+    "independent_source_review": "passed; v2 and current-main export semantics preserved",
+    "store_tree_matches_main": true,
+    "hosted_v1_contracts_and_workflows_match_main": true,
+    "strict_continuity": {
+      "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+      "formats": [
+        "date-time",
+        "uri"
+      ],
+      "headings": 12,
+      "negative_controls": 3,
+      "bytes": 12627,
+      "lines": 224,
+      "status": "passed"
+    },
+    "repair_diff_whitespace": "passed against original PR head; committed merge/docs changes have no whitespace findings",
+    "inherited_findings": [
+      {
+        "check": "git diff origin/main --check",
+        "path": "contracts/organization-intelligence/roadmap/owner/src/observatory/search_fields.py",
+        "lines": [
+          13,
+          15,
+          17,
+          23,
+          34,
+          39,
+          46
+        ],
+        "finding": "Seven pre-existing comment-line trailing spaces in immutable native owner bytes; unchanged from PR183 and retained to preserve capsule integrity."
+      }
+    ]
+  },
+  "not_run": [
+    "repeat browser matrix",
+    "broad CI",
+    "provider workflows",
+    "publication"
+  ],
+  "remaining": "Root pushes and integrates PR183. Existing hosted v2 selection, receipt, consumer intake, recovery and publication remain separate gates; source strategy/human review and issue29 acceptance remain unchanged."
+}
