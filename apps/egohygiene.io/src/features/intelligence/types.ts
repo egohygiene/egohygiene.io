@@ -76,6 +76,8 @@ export interface IntelligenceModule {
 }
 
 export interface IntelligenceData {
+  /** Standalone organization strategy; never a Core/Fleet collection domain. */
+  readonly organizationRoadmap?: import("./organization-roadmap-types").OrganizationRoadmapPresentation;
   readonly directory?: IntelligenceDirectory;
   readonly graph?: {
     readonly nodes: readonly import("./graph/types").GraphNode[];

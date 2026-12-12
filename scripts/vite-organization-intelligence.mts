@@ -1,3 +1,7 @@
+import {
+  loadOrganizationRoadmap,
+  type OrganizationRoadmapOptions,
+} from "./intelligence-organization-roadmap.mts";
 import { loadRepositoryDirectory } from "./intelligence-directory.mts";
 import { hasAsciiControl } from "../apps/egohygiene.io/src/features/intelligence/text.ts";
 import { attachRepositoryPublications } from "./intelligence-publications.mts";
@@ -530,7 +534,7 @@ function projectFleet(
   };
 }
 
-export interface OrganizationIntelligenceOptions {
+export interface OrganizationIntelligenceOptions extends OrganizationRoadmapOptions {
   /** Optional narrower consumer scope, authenticated by its existing owner catalog. */
   readonly allowedRepositories?: ReadonlySet<string>;
   /** Test-only local capsule seam; normal builds use the checked-in reviewed pin. */
@@ -725,6 +729,7 @@ export async function loadOrganizationIntelligence(
   });
   data = { ...data, directory, graph: buildIntelligenceNavigation(data, navigationViews) };
   // JSON text is data inside a trusted generated JS module, never literal HTML.
+  data = { ...data, organizationRoadmap: await loadOrganizationRoadmap(options) };
   const serialized = JSON.stringify(data)
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")

@@ -1,5 +1,37 @@
 # Current handoff
 
+## Organization roadmap merge repair — 2026-12-12
+
+[PR #183](https://github.com/egohygiene/egohygiene.io/pull/183) remains open/draft
+at `94c94b9dc1dbfd693d85e01218f21cf376ad5e1c`. Local merge
+`51b175fa85c6fa514858cac28928b184ad1b3ab2` joins that head with actual main
+`935ee11ed6480b1a8bce8a161b479c15725dc86d`, preserving merged store #169/#170/
+#186/#187. The single export-script conflict retains optional roadmap v2 and main's
+shared validation, HTML escaping and app-owned Vite instance; hosted v1 gates and
+owner pins are unchanged. [The bounded merge receipt](../development/reviews/organization-roadmap-29-merge-2026-12-12.json)
+records three passing genuine native tests, fresh selected/absent v2 and v1
+exports (53 files/39 routes each), all159 inventory hashes, four closed schemas,
+legacy descriptor/clock equality and actual denial controls without output.
+Browser and broad CI were not repeated. Root owns push/merge; separate open store
+#188 and Observatory #38 remain outside this repair. Existing hosted v2 adoption,
+publication and human source review remain open.
+
+## Standalone organization roadmap consumer — review checkpoint
+
+The [bounded consumer guide](../development/intelligence-organization-roadmap-readmodel.md)
+and [receipt](../development/reviews/organization-roadmap-29-2026-12-10.json)
+record the new overview and `/roadmap/` presentation for organization issue #29.
+Functional UI79e9619 and pin-only431717b admit the public native F3 model through
+optional, closed export v2. The actual local model has five proposed/blocked/optional
+initiatives, three stale matched contributions,18 missing references and null human
+reviews. Three older module bytes/clocks stay unchanged; aggregate05:37:36Z is the
+separate new roadmap clock. Three focused tests, app types, locale validation,
+real v2/v1/absent exports, strict schema controls and nine bounded browser groups
+pass. F3 is byte-equivalent to the browser-tested UI except the owner revision and
+asset filename. No new hosted selection, downstream intake or public delivery is
+claimed; those existing v1 consumers are the next explicit integration gate.
+The containing documentation revision/PR remains null at checkpoint time.
+
 ## Authored roadmap Timeline published — 2026-12-10T04:14:22Z
 
 [The live dashboard](https://egohygiene.github.io/.github/intelligence/) now leads
