@@ -208,3 +208,20 @@ test("invalid manifest JSON and a changed approved public image fail explicitly"
   assert.ok(report.findings.some((finding) => finding.rule === "invalid-manifest"));
   assert.ok(report.findings.some((finding) => finding.rule === "public-image-mismatch"));
 });
+
+test("responsive candidates are checked independently of fallback and viewport", async (t) => {
+  const root = await fixture(t);
+  await writeFile(
+    path.join(root, "other.html"),
+    `<img src="/assets/icon.svg" srcSet="/assets/icon.svg 192w, /missing-large.png 512w">
+ <source srcset="data:image/png;base64,AAAA 1x, /missing-density.png 2x">`,
+  );
+  const report = await qualifyArtifact(root, options);
+  assert.deepEqual(
+    report.findings
+      .filter((f) => f.rule === "missing-asset")
+      .map((f) => f.detail)
+      .sort(),
+    ["missing-density.png", "missing-large.png"],
+  );
+});

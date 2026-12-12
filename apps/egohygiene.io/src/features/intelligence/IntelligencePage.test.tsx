@@ -102,15 +102,17 @@ function Page({ route = "/intelligence/" }: { readonly route?: string }) {
 
 it("keeps future registered views, their source states and URL context reachable", () => {
   render(<Page route="/intelligence/?q=alpha&evidence=partial&entity=kept" />);
+  fireEvent.click(screen.getByRole("tab", { name: "Explore views" }));
   const views = document.getElementById("intelligence-modules");
   expect(views).not.toBeNull();
   const group = within(views as HTMLElement);
   expect(group.getByRole("link", { name: "Future registered view" })).toHaveAttribute(
     "href",
-    "/future_view/?q=alpha&evidence=partial&entity=kept",
+    "/future_view/?q=alpha&evidence=partial&entity=kept&tab=views",
   );
   expect(group.getByText("Partial evidence")).toBeVisible();
   expect(group.getAllByText("Unavailable")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("tab", { name: "Coverage & sources" }));
   expect(
     screen.getByRole("navigation", { name: "Review evidence with independent source coverage" }),
   ).toHaveTextContent("2026-11-13T03:23:31Z");
@@ -139,14 +141,19 @@ it("retains repository filtering and forwards bounded common context without org
   expect(
     document.querySelector('.oi-publication-links a[href="https://github.com/egohygiene/alpha"]'),
   ).not.toBeNull();
+  // jsdom has no layout engine. Check which disclosure the fragment scroll targets.
+  const details = document.querySelector<HTMLElement>("#repository-egohygiene--alpha")!;
+  details.scrollIntoView = vi.fn();
   fireEvent.click(screen.getByRole("link", { name: "Inspect fleet snapshot context" }));
+  expect(details.scrollIntoView).toHaveBeenCalledWith({ block: "start" });
   expect(document.querySelector("#repository-egohygiene--alpha")).toHaveAttribute("open");
   fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
   expect(document.querySelector(".oi-results")).toHaveTextContent("Showing 2 of 2");
   expect(document.querySelector("#repository-egohygiene--alpha")).toHaveAttribute("open");
+  fireEvent.click(screen.getByRole("tab", { name: "Explore views" }));
   expect(screen.getAllByRole("link", { name: "Future registered view" })[0]).toHaveAttribute(
     "href",
-    "/future_view/?state=open&entity=kept&graph=module-audits&repository=egohygiene%2Falpha&dir_q=private",
+    "/future_view/?state=open&entity=kept&graph=module-audits&repository=egohygiene%2Falpha&dir_q=private&tab=views",
   );
 });
 
@@ -165,6 +172,7 @@ it("Now links preserve common context and prefer the native item entity", () => 
     render(
       <Page route="/intelligence/?q=alpha&state=open&evidence=partial&entity=organization-selection&graph=module-audits" />,
     );
+    fireEvent.click(screen.getByRole("tab", { name: "Coverage & sources" }));
     expect(screen.getByRole("link", { name: "Selected native work" })).toHaveAttribute(
       "href",
       "https://egohygiene.github.io/alpha/intelligence/now/?entity=issue%3Aalpha%2F42&q=alpha&state=open&evidence=partial",

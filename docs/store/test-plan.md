@@ -2,6 +2,80 @@
 
 The mock-store journey suite uses the built website and the versioned preview catalog: heartburst artwork alongside explicitly fictional product examples. It never sends a request to a checkout provider or payment service. Adding a real product is a separate release step: update the fixture assumptions and qualify the selected provider before enabling its purchase link.
 
+## Storefront readiness batch — 2026-12-12
+
+Local Linux evidence for #29, #37, #49, #52 and #70. Base
+`2f2b8df`, validation and discovery changes through `b62d54e`. Node 24.21.0,
+pnpm 11.28.5. Install the locked dependencies and Playwright browsers first.
+
+- **#29 and #37** — The production suite passed 129/129 in Chromium
+  (`pnpm test:store`, after updating the graph journey for the current tabs).
+  Separate demo studio tests passed 2/2 on the development server with
+  `node scripts/store-environment.mjs run exec playwright test --config playwright.store-studio.config.ts`.
+  The studio profile now participates in discovery and browser qualification.
+  Its test drafts never represent a provider account or durable owner storage.
+- **#49** — At 320 × 568, both artist tabs and the results text registered
+  a minimum 5.93 to 1 contrast. The keyboard outline was solid, at least
+  3 CSS pixels wide and at least 7.17 to 1 against the surrounding surface.
+  Light, dark and high contrast all passed with reduced motion requested.
+  The attachments record computed samples in both views.
+- **#52 and #70** — At 390 CSS pixels and device scale factors 1 and 2,
+  all three engines selected the existing 192-pixel image without a request
+  for the 161,290-byte 512-pixel file. At 3× and desktop 1280 / 1×, all
+  retained the larger image. The smaller asset is 36,806 bytes. This change
+  affects requests, not the requirement to ship both assets. The scanner now
+  checks responsive candidates, including those outside the current viewport.
+- **#37 and #70** — The production checks include a direct song deep link
+  with a synthetic SoundCloud source parameter. The collection remains empty.
+  Resource Timing attachments cover local page entry through font readiness,
+  not actual SoundCloud referrals or deployed performance.
+
+After a normal build, run the focused matrix with no Chromium path override.
+
+```sh
+pnpm exec playwright test -c playwright.store.config.ts --browser=all \
+  -g 'shop identity|direct storefront entry|artist song navigation|store surfaces reflow at (320|768|1280|2560)|artist view and search survive'
+```
+
+45/45 passed on Chromium 151.0.7922.34, Firefox 153.0 and WebKit 26.5.
+The Linux runner used local supplemental WebKit libraries with Playwright's
+host dependency precheck skipped. All three browser engines actually ran.
+This selection overlaps the production suite. It covers 320, 768, 1280
+and 2560 CSS pixel reflow samples alongside the focused artist and image cases.
+The visual review covered 390 × 844, with no horizontal document overflow in
+the nine captures. Browser tests used the cost-instrumented public build
+from the responsive image changes. Dev-server discovery changes were
+checked separately.
+
+### Reproduction and open gates
+
+`pnpm report:costs` produced the tested public build and exited nonzero on
+size. `pnpm ci:check` on b62d54e independently produced identical SHA-256
+digests for all 65 paths. It passed 15 stages including 177 catalog checks,
+159 tooling tests, 408 units, four semantic checks, one component test,
+three smoke tests and inspection of 45 HTML pages. Lint reported 208 warnings.
+Discovery included all 15 browser specs. The separate
+`node scripts/store-environment.mjs build` and `pnpm test:store:preview`
+passed six Chromium journeys with synthetic artist and Fourthwall data.
+
+Stage 16 failed on eight unchanged aggregate limits. Each cell gives measured
+bytes / limit. These totals cover the complete output across routes.
+
+| Group | Raw | Gzip |
+| --- | ---: | ---: |
+| JavaScript | 666,043 / 500,000 | 181,837 / 150,000 |
+| CSS | 113,005 / 60,000 | 21,035 / 12,000 |
+| Documents | 702,162 / 20,000 | 170,985 / 10,000 |
+| Total | 1,972,437 / 1,140,000 | 859,654 / 722,000 |
+
+The store catalog HTML alone exceeds the document ceiling. The CSS and
+JavaScript limits fail independently. Review route costs and aggregate
+storage separately before any policy change. The runner stopped before
+Storybook. No full browser profile, hosted CI, dependency review, device,
+native zoom, assistive technology, live checkout or deployment result is
+claimed. The historical writer remains unidentified. Keep the five issues
+open for their remaining criteria.
+
 ## Website essentials added to final qualification — 2026-10-22
 
 [#90 C](../design/website-essentials-90c.md) retains nine new browser definitions in

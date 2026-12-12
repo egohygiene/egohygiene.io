@@ -412,3 +412,43 @@ for (const mode of ["root-text-200-percent", "400-percent-equivalent-reflow"] as
     }
   });
 }
+
+for (const theme of ["light", "dark", "high-contrast"]) {
+  test(`artist song navigation stays readable and keyboard accessible in ${theme}`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript((value) => localStorage.setItem("egohygiene-theme", value), theme);
+    await page.goto("/store/incompris/artists/play");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const songs = page.getByRole("link", { name: "Shop by song", exact: true });
+    const evidence = [];
+    await tabTo(page, songs);
+    await expect(songs).toBeInViewport();
+    const outline = await contrast(songs, true);
+    expect(outline.outline).toBe("solid");
+    expect(outline.outlineWidth).toBeGreaterThanOrEqual(3);
+    expect(outline.ratio).toBeGreaterThanOrEqual(3);
+    for (const view of ["standalone", "songs"]) {
+      if (view === "songs") {
+        await page.keyboard.press("Enter");
+        await expect(page).toHaveURL("/store/incompris/artists/play?view=songs");
+        await expect(songs).toHaveAttribute("aria-current", "page");
+      }
+      await noOverflow(page);
+      const links = page.locator(".store-artist-views a");
+      await expect(links).toHaveCount(2);
+      for (const sample of [...(await links.all()), page.locator(".store-artist-results")]) {
+        await expect(sample).toBeVisible();
+        const color = await contrast(sample);
+        expect(color.ratio, color.text).toBeGreaterThanOrEqual(4.5);
+        evidence.push({ view, ...color });
+      }
+    }
+    await testInfo.attach("artist-contrast", {
+      body: JSON.stringify({ outline, evidence }),
+      contentType: "application/json",
+    });
+  });
+}

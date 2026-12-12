@@ -130,9 +130,14 @@ function captures(text: string, pattern: RegExp): string[] {
 
 function referencesIn(file: string, text: string): string[] {
   if (/\.html?$/i.test(file)) {
-    return [...text.matchAll(/<(?:script|link|img|source)\b[^>]*>/gi)].flatMap(([tag]) =>
-      captures(tag, /\b(?:src|href)\s*=\s*["']([^"']+)["']/gi),
-    );
+    return [...text.matchAll(/<(?:script|link|img|source)\b[^>]*>/gi)].flatMap(([tag]) => [
+      ...captures(tag, /\b(?:src|href)\s*=\s*["']([^"']+)["']/gi),
+      // Width/density candidates in emitted markup may never load at the test viewport.
+      // Keep embedded commas in data URLs together and drop descriptors.
+      ...captures(tag, /\b(?:image)?srcset\s*=\s*["']([^"']+)["']/gi).flatMap((list) =>
+        captures(list, /(?:^|,)\s*(data:[^\s]+|[^\s,]+)(?:\s+[^,]*)?/gi),
+      ),
+    ]);
   }
   if (/\.css$/i.test(file)) {
     return captures(text, /url\(\s*["']?([^\s"')]+)["']?\s*\)/gi);

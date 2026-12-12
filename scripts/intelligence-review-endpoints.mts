@@ -130,7 +130,15 @@ function supportedSchema(value: unknown, depth = 0): void {
   for (const name of ["properties", "$defs"])
     if (schema[name] !== undefined)
       for (const child of Object.values(object(schema[name]))) supportedSchema(child, depth + 1);
-  for (const name of ["items", "contains", "additionalProperties", "propertyNames", "if", "then", "else"])
+  for (const name of [
+    "items",
+    "contains",
+    "additionalProperties",
+    "propertyNames",
+    "if",
+    "then",
+    "else",
+  ])
     if (schema[name] !== undefined) supportedSchema(schema[name], depth + 1);
   for (const name of ["allOf", "anyOf", "oneOf"])
     for (const child of list(schema[name] ?? [], 32)) supportedSchema(child, depth + 1);
@@ -226,14 +234,16 @@ function shape(value: unknown, schemaValue: unknown, document: Value, depth = 0)
     if (schema["items"] !== undefined)
       for (const item of value) shape(item, schema["items"], document, depth + 1);
     if (schema["contains"] !== undefined)
-      requireInput(value.some((item) => {
-        try {
-          shape(item, schema["contains"], document, depth + 1);
-          return true;
-        } catch {
-          return false;
-        }
-      }));
+      requireInput(
+        value.some((item) => {
+          try {
+            shape(item, schema["contains"], document, depth + 1);
+            return true;
+          } catch {
+            return false;
+          }
+        }),
+      );
   } else if (value !== null && typeof value === "object") {
     const record = object(value);
     const properties = object(schema["properties"] ?? {});
@@ -732,7 +742,9 @@ export async function loadReviewEndpoints(
       process.env[`EGOHYGIENE_INTELLIGENCE_${id.toUpperCase()}_SHA256`];
     if (!filename && !expected) continue;
     try {
-      const asOf = instant(options[`${id}AsOf`] ?? options.asOf ?? process.env["EGOHYGIENE_INTELLIGENCE_AS_OF"]);
+      const asOf = instant(
+        options[`${id}AsOf`] ?? options.asOf ?? process.env["EGOHYGIENE_INTELLIGENCE_AS_OF"],
+      );
       requireInput(filename && expected && hex.test(expected));
       const lock = object(decodeReviewJson(await boundedFile(`${root}/input-lock.json`, 65536)));
       requireInput(
