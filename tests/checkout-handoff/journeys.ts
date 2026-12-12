@@ -61,7 +61,7 @@ async function assertDestination(page: Page) {
   assert.equal(page.context().pages().length, 1, "Checkout must stay in the original tab");
 }
 
-async function tabToLink(page: Page, link: Locator) {
+async function tabToControl(page: Page, link: Locator) {
   await expect(link).toHaveCount(1);
   await expect(link).toBeVisible();
   // Deliberately use browser keyboard traversal, never locator.focus() or DOM focus().
@@ -72,7 +72,19 @@ async function tabToLink(page: Page, link: Locator) {
     }
     if (tabs < 80) await page.keyboard.press("Tab");
   }
-  assert.fail("Expected link was not reachable within 80 Tab presses");
+  assert.fail("Expected control was not reachable within 80 Tab presses");
+}
+
+async function compareVariant(page: Page, action: Locator, touch: boolean) {
+  const size = page.getByRole("radio", { name: "Fictional large size" });
+  if (touch) await size.tap();
+  else {
+    await tabToControl(page, page.getByRole("radio", { name: "Fictional test size" }));
+    await page.keyboard.press("ArrowDown");
+  }
+  await expect(size).toBeChecked();
+  // The provider owns the final choice. Never append a variant to a reviewed URL.
+  await expect(action).toHaveAttribute("href", CHECKOUT_HANDOFF_FIXTURE.checkoutUrl);
 }
 
 async function assertNoHorizontalOverflow(page: Page) {
@@ -110,21 +122,28 @@ export async function runHandoffJourneys(browser: Browser, origin: string, outpu
         if (scenario.hasTouch) {
           await Promise.all([page.waitForURL(expectedUrl), link.tap()]);
         } else {
-          keyboardTabCounts.push(await tabToLink(page, link));
+          keyboardTabCounts.push(await tabToControl(page, link));
           await Promise.all([page.waitForURL(expectedUrl), page.keyboard.press("Enter")]);
         }
       };
 
       await page.goto(origin + CHECKOUT_HANDOFF_FIXTURE.live.path);
       await assertLiveProduct(page, origin);
+      await page.goto(`${origin}/store/collections/${CHECKOUT_HANDOFF_FIXTURE.collection}`);
+      const product = page.locator(
+        `#collection-entries a[href="${CHECKOUT_HANDOFF_FIXTURE.live.path}"]`,
+      );
+      await activate(product, origin + CHECKOUT_HANDOFF_FIXTURE.live.path);
+      await assertLiveProduct(page, origin);
       await page.reload();
       const action = await assertLiveProduct(page, origin);
+      await compareVariant(page, action, scenario.hasTouch);
       const dimensions = await assertNoHorizontalOverflow(page);
       assert.deepEqual(boundary.intercepted, [], "Loading a product must not start checkout");
       if (scenario.hasTouch) {
         await action.scrollIntoViewIfNeeded();
       } else {
-        keyboardTabCounts.push(await tabToLink(page, action));
+        keyboardTabCounts.push(await tabToControl(page, action));
       }
       await expect(action).toBeInViewport();
       await page.screenshot({ path: join(output, scenario.screenshot) });
@@ -201,6 +220,8 @@ export async function runHandoffJourneys(browser: Browser, origin: string, outpu
         liveProduct: CHECKOUT_HANDOFF_FIXTURE.live.id,
         canonicalProductPath: CHECKOUT_HANDOFF_FIXTURE.live.path,
         directProductLoad: true,
+        collection: CHECKOUT_HANDOFF_FIXTURE.collection,
+        comparedVariant: "test-handoff-37a-large",
         productReloads: 2,
         actualLinkActivations: 2,
         destinationReloads: 1,

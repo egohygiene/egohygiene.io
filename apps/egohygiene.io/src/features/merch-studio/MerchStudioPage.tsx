@@ -2,8 +2,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { DraftEditor } from "./DraftEditor";
 import { DraftPreview } from "./DraftPreview";
-import { type MerchDraft, createLocalDraftStore } from "./draft-store";
-import { type StudioAuth, type StudioOwner, createMockStudioAuth } from "./studio-auth";
+import { createLocalDraftStore, type DraftStore, type MerchDraft } from "./draft-store";
+import { createMockStudioAuth, type StudioAuth, type StudioOwner } from "./studio-auth";
 
 type MerchStudioProps = {
   readonly auth: StudioAuth;
@@ -89,16 +89,9 @@ function MerchStudio({ auth, signInLabel, children }: MerchStudioProps) {
   );
 }
 
-function OwnerDrafts() {
+function OwnerDrafts({ store }: { store: DraftStore }) {
   const [preview, setPreview] = useState<MerchDraft | null>(null);
   const previewTrigger = useRef<HTMLElement | null>(null);
-  const [store] = useState(() =>
-    createLocalDraftStore({
-      getItem: (key) => window.localStorage.getItem(key),
-      setItem: (key, value) => window.localStorage.setItem(key, value),
-    }),
-  );
-
   useEffect(() => {
     if (!preview) {
       previewTrigger.current?.focus();
@@ -122,12 +115,27 @@ function OwnerDrafts() {
   );
 }
 
+export function ConnectedMerchStudio({
+  auth,
+  store,
+  signInLabel,
+}: Omit<MerchStudioProps, "children"> & { store: DraftStore }) {
+  return (
+    <MerchStudio auth={auth} signInLabel={signInLabel}>
+      <OwnerDrafts store={store} />
+    </MerchStudio>
+  );
+}
+
 export function MerchStudioPage() {
   const [auth] = useState(createMockStudioAuth);
 
-  return (
-    <MerchStudio auth={auth} signInLabel="Sign in as demo owner">
-      <OwnerDrafts />
-    </MerchStudio>
+  const [store] = useState(() =>
+    createLocalDraftStore({
+      getItem: (key) => window.localStorage.getItem(key),
+      setItem: (key, value) => window.localStorage.setItem(key, value),
+    }),
   );
+
+  return <ConnectedMerchStudio auth={auth} store={store} signInLabel="Sign in as demo owner" />;
 }

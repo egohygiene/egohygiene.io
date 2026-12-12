@@ -1,26 +1,11 @@
-export type NewMerchDraft = {
-  title: string;
-  description: string;
-  productType: string;
-};
+import { type DraftStore, type MerchDraft, parseDraftInput } from "./draft-contract.ts";
 
-export interface MerchDraft extends NewMerchDraft {
-  readonly id: string;
-}
-
-/** Draft records stay private to the selected connector. Saving never publishes a product. */
-export interface DraftStore {
-  list(): Promise<MerchDraft[]>;
-  /** Omit the ID to create a draft; an explicit ID must already exist. */
-  save(input: NewMerchDraft, id?: string): Promise<MerchDraft>;
-  remove(id: string): Promise<void>;
-}
-
-export const merchDraftFieldLimits = {
-  title: 120,
-  description: 1000,
-  productType: 80,
-} as const;
+export {
+  type DraftStore,
+  type MerchDraft,
+  merchDraftFieldLimits,
+  type NewMerchDraft,
+} from "./draft-contract.ts";
 
 export const merchDraftStorageKey = "egohygiene:merch-studio:drafts";
 
@@ -30,23 +15,6 @@ const sampleDraft: MerchDraft = {
   description: "Fictional sample for trying the local merch studio.",
   productType: "Tote bag",
 };
-
-function draftText(value: unknown, label: string, maxLength: number): string {
-  const text = typeof value === "string" ? value.trim() : "";
-  if (text.length === 0 || text.length > maxLength) {
-    throw new Error(`${label} must be between 1 and ${maxLength} characters.`);
-  }
-  return text;
-}
-
-function parseInput(input: Record<string, unknown>): NewMerchDraft {
-  const { title, description, productType } = input;
-  return {
-    title: draftText(title, "Title", merchDraftFieldLimits.title),
-    description: draftText(description, "Description", merchDraftFieldLimits.description),
-    productType: draftText(productType, "Product type", merchDraftFieldLimits.productType),
-  };
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -72,7 +40,7 @@ function parseStoredDrafts(raw: string): MerchDraft[] {
     const { id } = value;
     if (!isDraftId(id) || ids.has(id)) throw new Error("Invalid or duplicate merch draft ID.");
     ids.add(id);
-    return { ...parseInput(value), id };
+    return { ...parseDraftInput(value), id };
   });
 }
 
@@ -110,7 +78,7 @@ export function createLocalDraftStore(
       return readDrafts();
     },
     async save(input, id) {
-      const fields = parseInput(input);
+      const fields = parseDraftInput(input);
       const drafts = readDrafts();
       if (id !== undefined) {
         const index = drafts.findIndex((draft) => draft.id === id);

@@ -138,6 +138,7 @@
     "returnsPolicy": "Returns & refunds",
     "orderSupport": "Order support",
     "storeHelp": "Store help",
+    "compareOptions": "Compare options here. Select your choice again at checkout.",
     "checkoutNote": "Choose your options and confirm the current price, shipping, and returns at the provider’s checkout.",
     "previewStatus": "Preview — not for sale yet",
     "unavailableStatus": "Not available to purchase",

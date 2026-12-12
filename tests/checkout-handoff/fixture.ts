@@ -20,8 +20,8 @@ const swatchPng = Buffer.from(
 );
 
 /** Write only to a newly owned temporary directory; never overlay the real catalog/assets. */
-export async function createCheckoutHandoffFixture() {
-  const { sources, routes } = createCheckoutHandoffInputs();
+export async function createCheckoutHandoffFixture(inputs = createCheckoutHandoffInputs()) {
+  const { sources, routes } = inputs;
   parseStoreCatalog(sources, routes);
   const root = await mkdtemp(join(tmpdir(), "egohygiene-handoff-37a-"));
   const directory = join(root, "catalog", "entries");
