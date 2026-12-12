@@ -55,17 +55,13 @@ that would erase the qualifier receipt namespace. Default app, production-store,
 preview, local studio and component counts may overlap;
 they are not additive unique-user-journey counts.
 
-The [#52 receipt](../docs/development/local-profiles-52.md) records the current
-implementation and exact evidence. Native Storybook currently encounters this
-execution environment's OS interface-enumeration restriction; the normal command
-keeps failing rather than accepting a previously generated artifact. No compatibility
-shim is part of the supported profile. The three existing artifact-budget findings
-also remain strict failures until their policy/disposition is reviewed. A failing
-artifact gate stops `ci:check` before its native Storybook step and stops `full`
-before browsers. `ci:browser` remains separately runnable without claiming those
-non-browser gates passed. The [#29 receipt](../docs/development/ci-baseline-29.md)
-records current local and hosted outcomes. #52 also retains its intermittent
-replaced-homepage output finding; unchanged-source retries were not a fix.
+The [December 12 batch](../docs/store/test-plan.md#storefront-readiness-batch--2026-12-12)
+records the current local results. Eight aggregate size findings stop
+`ci:check` before native Storybook and `full` before browsers. Independent
+browser runs do not clear those limits. The [#52 receipt](../docs/development/local-profiles-52.md)
+and [#29 receipt](../docs/development/ci-baseline-29.md) preserve earlier
+environment and hosted findings. Two matching builds do not identify the
+historical replaced-homepage writer.
 
 The [store test plan](../docs/store/test-plan.md) records detailed scope and historical
 evidence. Existing real-shell keyboard, theme, contrast and motion scenarios are
