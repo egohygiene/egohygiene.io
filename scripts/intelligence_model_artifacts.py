@@ -528,6 +528,9 @@ def finalize(args):
     require(manifest["schema"] == f"egohygiene.website.organization-intelligence-export/v{2 if with_roadmap else 1}"
             and manifest["visibility"] == "public" and manifest["publication"] == "review-only"
             and manifest["target"] == TARGET and manifest["as_of"] == request["as_of"])
+    if with_roadmap:
+        require(closed(manifest.get("module_as_of"), MODULES)
+                == closed(request.get("module_as_of"), MODULES))
     result = {}
     for module in MODULES:
         selected, model = states[module], manifest["models"][module]

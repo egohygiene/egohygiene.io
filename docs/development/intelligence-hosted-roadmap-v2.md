@@ -75,3 +75,14 @@ hosted sidecar and exits unsuccessfully with no output in direct CLI mode. Broad
 consumer recovery and live canary acceptance are not claimed by these local
 checks. Eight existing aggregate size findings and unsupported dependency review
 remain separate. No generated normalized snapshot is committed.
+
+
+## Crossed-clock companion control
+
+The subsequent repository-canary source includes v2-only hardening at
+`b77108cb3a2f461cb802ed30ca0e2cf9cd2ebea2`: finalization requires the manifest's
+closed three `module_as_of` values to equal the request exactly. Twenty focused
+selector tests pass, including a crossed-manifest clock mutation that fails
+before the repair. An owner-denied input keeps its original manifest/request
+clock and redacts receipt source metadata to null. Existing v1 behavior and the
+schema owner remain unchanged.

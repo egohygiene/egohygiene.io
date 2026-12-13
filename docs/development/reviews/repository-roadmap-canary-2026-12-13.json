@@ -1,0 +1,70 @@
+{
+  "scope": "Local preview from actual baseline provider snapshot bytes composed by native captured-input replay; not uploaded fleet, live publication or legacy route acceptance",
+  "cases": [
+    "Exact native six-step source order and canonical represented-commit links",
+    "Direct query, reload, back and perspective navigation preserve repository/context",
+    "Native key filtering and shareable query refresh",
+    "Keyboard-only perspective activation",
+    "Unknown repository selector exposes no name, row or placeholder",
+    "Expanded native details at1280/390/320 without horizontal overflow",
+    "Native no-JavaScript disclosure contains six exact source steps"
+  ],
+  "errors": [],
+  "requests": [],
+  "canonicalSourceLinks": [
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L173",
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L196",
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L222",
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L244",
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L266",
+    "https://github.com/egohygiene/hygiene/blob/cfbaac470019bc17c3fd8ecefef65e30bccdeb69/ROADMAP.md#L314"
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 320,
+      "scroll": 320
+    }
+  ],
+  "status": "passed",
+  "functional_revision": "c8a8667b9a2b8e9b6c302c585c1555201b9ebc28",
+  "export_manifest_sha256": "20976ca8c4c30f9f2a321c704ea6693631e5e427b7a8c40e94b22a0d32d9c13d",
+  "fixed_route_count": 39,
+  "source_legacy_path_emitted": false,
+  "source_observed_at": "2026-12-13T00:17:26Z",
+  "source_artifact": {
+    "repository": "egohygiene/hygiene",
+    "source_revision": "cfbaac470019bc17c3fd8ecefef65e30bccdeb69",
+    "run_id": 49044783039,
+    "run_attempt": 1,
+    "artifact_id": 16646299750,
+    "archive_sha256": "64b21dd702fe4a5ae866e0228a94e2e91f5b3b67a894ee50670ef4c522d41dac",
+    "snapshot_sha256": "9cb21f742fb473a90475f664ec2ba0b0762531c05512b2ee62d6fa6abd0de1fa"
+  },
+  "native_local_fleet_sha256": "c4b5be22dd92003b45d987cb332f6cff41902f29bced681970be5fd673e0e388",
+  "synthetic_isolation": {
+    "status": "passed",
+    "scope": "Synthetic private-exclusion and malformed-core controls through unchanged native input loader",
+    "mixed_public_roadmap_unchanged": true,
+    "protected_marker_serialized": false,
+    "malformed_core_isolated": true,
+    "independent_organization_initiatives": 5
+  },
+  "prior_harness_attempt": {
+    "outcome": "failed expectation",
+    "detail": "HYG-Q02 text search matched its own step and two related dependency references. The existing search behavior is correct; the expected set was corrected and all groups reran without product changes."
+  },
+  "remaining": [
+    "Actual current six-repository fleet selection and uploaded fleet artifact.",
+    "Hosted v2 consumer intake, complete predecessor recovery, publication and live reader journey.",
+    "Deliberate reconciliation of source-declared legacy /roadmap/hygiene/; no route is emitted for it.",
+    "Hygiene native custom host retains its separate actual ADR47 gate."
+  ]
+}
