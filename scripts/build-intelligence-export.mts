@@ -358,8 +358,6 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
       requireInput((error as NodeJS.ErrnoException).code === "ENOENT");
     }
   }
-  // Hosted selection receipts remain the closed v1 three-module contract.
-  requireInput(!withRoadmap || !selectionEvidence);
   const producerRevision = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: repositoryRoot,
     encoding: "utf8",
@@ -406,7 +404,7 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
   });
   const data = snapshot.presentation;
   const organizationRoadmap = data.organizationRoadmap;
-  if (withRoadmap && request["organization_roadmap"] !== null)
+  if (withRoadmap && request["organization_roadmap"] !== null && !selectionEvidence)
     requireInput(
       organizationRoadmap && ["available", "partial"].includes(organizationRoadmap.state),
     );
@@ -575,7 +573,13 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
       );
       await writeFile(
         selectionEvidence,
-        bytes({ export_manifest_sha256: hash(bytes(manifest)), models }),
+        bytes({
+          export_manifest_sha256: hash(bytes(manifest)),
+          models,
+          ...(withRoadmap
+            ? { organization_roadmap: { presentation_state: organizationRoadmap?.state ?? "unavailable" } }
+            : {}),
+        }),
         { flag: "wx" },
       );
     }

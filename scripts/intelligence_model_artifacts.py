@@ -29,6 +29,10 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "egohygiene.website.organization-intelligence-model-selection/v1"
 RECEIPT = "egohygiene.website.organization-intelligence-model-selection-receipt/v1"
+SCHEMA_V2 = SCHEMA.removesuffix("v1") + "v2"
+RECEIPT_V2 = RECEIPT.removesuffix("v1") + "v2"
+ROADMAP = "organization_roadmap"
+ROADMAP_OWNER_REVISION = "5d8e8a2f47daa29e63c154f78931254f3b07692b"
 VERSION = "1.0.0-alpha.1"
 MODULES = ("core", "audits", "sanity")
 TARGET = {"origin": "https://egohygiene.github.io", "base_path": "/.github/"}
@@ -298,7 +302,8 @@ class Provider:
 
 
 def archive(raw, module):
-    allowed = ({"fleet.json", "fleet-artifact.json"} if module == "core" else {
+    allowed = ({"organization-roadmap.json"} if module == ROADMAP else
+        {"fleet.json", "fleet-artifact.json"} if module == "core" else {
         "repository-audits.json", "repository-sanity.json", "fleet-audits.json",
         "fleet-sanity.json", "review-feed-receipt.json"})
     result, total = {}, 0
@@ -368,6 +373,20 @@ def review_bundle(files, selected, module, evaluated):
     return clock, partial, {f"fleet-{module}.json": files[f"fleet-{module}.json"]}
 
 
+def roadmap_bundle(files, selected, evaluated):
+    # Provider binding authenticates transport; the retained native owner remains
+    # the final semantic/public input boundary in the existing exporter.
+    raw = files["organization-roadmap.json"]
+    require(digest(raw) == selected["manifest_sha256"])
+    model = document(raw, MAX_FILE)
+    require(model.get("visibility") == "public"
+            and model.get("schema") == "egohygiene.observatory.organization-roadmap/v1"
+            and model.get("contract_version") == VERSION)
+    clock = model["as_of"]
+    require(instant(clock) <= evaluated)
+    return clock, False, {"organization-roadmap.json": raw}
+
+
 def review_contract(capsule):
     """Compile the exact checked owner bytes, never caller caches or a reopened file."""
     pin = closed(document(read(capsule / "input-lock.json")),
@@ -408,9 +427,12 @@ def prepare(args):
     selection_path = local_path(args.selection)
     raw = read(selection_path, 65536)
     require(SHA.fullmatch(args.selection_sha256) and digest(raw) == args.selection_sha256)
-    value = closed(selection_document(raw), {"schema", "contract_version", "visibility", "target", "as_of", "modules", "publications"})
+    value = selection_document(raw)
+    with_roadmap = isinstance(value, dict) and value.get("schema") == SCHEMA_V2
+    closed(value, {"schema", "contract_version", "visibility", "target", "as_of", "modules", "publications"}
+        | ({ROADMAP} if with_roadmap else set()))
     closed(value["target"], {"origin", "base_path"})
-    require(value["schema"] == SCHEMA and value["contract_version"] == VERSION
+    require(value["schema"] == (SCHEMA_V2 if with_roadmap else SCHEMA) and value["contract_version"] == VERSION
             and value["visibility"] == "public" and value["target"] == TARGET)
     evaluated = instant(value["as_of"])
     require(evaluated <= datetime.now(timezone.utc))
@@ -423,19 +445,22 @@ def prepare(args):
             and (capture_root is None or not inside(capture_root, output) and not inside(output, capture_root)))
     output.mkdir(mode=0o700)
     provider = Provider(output, capture_root)
-    request = {"schema": "egohygiene.website.organization-intelligence-export-request/v1", "contract_version": VERSION,
+    request = {"schema": f"egohygiene.website.organization-intelligence-export-request/v{2 if with_roadmap else 1}", "contract_version": VERSION,
                "target": TARGET, "as_of": value["as_of"], "models": dict.fromkeys(MODULES),
                "module_as_of": dict.fromkeys(MODULES)}
+    if with_roadmap:
+        request[ROADMAP] = None
     states = {}
-    for module in MODULES:
+    for module in (*MODULES, *([ROADMAP] if with_roadmap else [])):
         state = {"state": "unavailable", "code": "NOT_CONFIGURED", "source_as_of": None, "source": None}
         try:
-            selected = choice(modules[module], allowed)
+            selected = choice(value[ROADMAP] if module == ROADMAP else modules[module], allowed)
             if selected is None:
                 states[module] = state
                 continue
             files, created, identity = provider.acquire(module, selected, evaluated)
             clock, partial, admitted = (core_bundle(files, selected, evaluated, identity) if module == "core"
+                                        else roadmap_bundle(files, selected, evaluated) if module == ROADMAP
                                         else review_bundle(files, selected, module, evaluated))
             require(instant(clock) <= created)
             require((evaluated - instant(clock)).total_seconds() <= selected["maximum_age_seconds"], "INPUT_STALE")
@@ -450,44 +475,57 @@ def prepare(args):
                 relative = "models/" + module + "/" + name
                 write(output / relative, content)
                 bindings[name] = {"path": relative, "sha256": digest(content)}
-            request["models"][module] = ({"fleet": bindings["fleet.json"], "manifest": bindings["fleet-artifact.json"],
+            if module == ROADMAP:
+                request[ROADMAP] = {**bindings["organization-roadmap.json"], "as_of": clock}
+            else:
+                request["models"][module] = ({"fleet": bindings["fleet.json"], "manifest": bindings["fleet-artifact.json"],
                                            "publications": None} if module == "core" else bindings[f"fleet-{module}.json"])
             if publication is not None:
                 write(output / "models/core/publications.json", publication)
                 request["models"]["core"]["publications"] = {"path": "models/core/publications.json", "sha256": digest(publication)}
-            request["module_as_of"][module] = clock
+            if module != ROADMAP:
+                request["module_as_of"][module] = clock
             state = {"state": "partial" if partial else "available", "code": "PARTIAL" if partial else "NONE",
                      "source_as_of": clock, "source": source(selected)}
         except Exception as error:
-            request["models"][module] = None
-            request["module_as_of"][module] = None
+            if module == ROADMAP:
+                request[ROADMAP] = None
+            else:
+                request["models"][module] = None
+                request["module_as_of"][module] = None
             code = error.code if isinstance(error, SelectionError) else "INPUT_INCOMPATIBLE"
             state = {"state": "stale" if code == "INPUT_STALE" else "unavailable" if code == "INPUT_UNAVAILABLE" else "incompatible",
                      "code": code, "source_as_of": None, "source": None}
         states[module] = state
     write(output / "export-request.json", encoded(request))
     write(output / "selection-state.json", encoded({"acquisition": "captured-inputs" if capture_root is not None
-        else "github-read-only", "modules": states}))
+        else "github-read-only", "modules": {module: states[module] for module in MODULES},
+        **({ROADMAP: states[ROADMAP]} if with_roadmap else {})}))
     if args.github_output:
         with local_path(args.github_output).open("a", encoding="utf-8") as target:
             target.write("request=" + str(output / "export-request.json") + "\n")
             target.write("request-sha256=" + digest(encoded(request)) + "\n")
             target.write("input-root=" + str(output) + "\n")
+            target.write("export-profile=v" + str(2 if with_roadmap else 1) + "\n")
 
 
 def finalize(args):
     workspace = local_path(args.workspace)
-    staging = closed(document(read(workspace / "selection-state.json")), {"acquisition", "modules"})
+    request = document(read(workspace / "export-request.json"))
+    with_roadmap = request.get("schema") == "egohygiene.website.organization-intelligence-export-request/v2"
+    require(with_roadmap or request.get("schema") == "egohygiene.website.organization-intelligence-export-request/v1")
+    staging = closed(document(read(workspace / "selection-state.json")),
+        {"acquisition", "modules"} | ({ROADMAP} if with_roadmap else set()))
     # Local replay cannot claim a real provider selection in a public receipt.
     require(staging["acquisition"] == "github-read-only")
     states = closed(staging["modules"], MODULES)
     raw = read(local_path(args.export_manifest))
     manifest = document(raw)
-    presentation = closed(document(read(args.presentation_evidence)), {"export_manifest_sha256", "models"})
+    presentation = closed(document(read(args.presentation_evidence)),
+        {"export_manifest_sha256", "models"} | ({ROADMAP} if with_roadmap else set()))
     require(presentation["export_manifest_sha256"] == digest(raw))
     closed(presentation["models"], MODULES)
-    request = document(read(workspace / "export-request.json"))
-    require(manifest["schema"] == "egohygiene.website.organization-intelligence-export/v1"
+    require(manifest["schema"] == f"egohygiene.website.organization-intelligence-export/v{2 if with_roadmap else 1}"
             and manifest["visibility"] == "public" and manifest["publication"] == "review-only"
             and manifest["target"] == TARGET and manifest["as_of"] == request["as_of"])
     result = {}
@@ -502,9 +540,35 @@ def finalize(args):
         require(not admitted or selected["source_as_of"] == request["module_as_of"][module])
         result[module] = {**selected, "presentation_sha256": model["presentation_sha256"] if admitted else None,
                           "presentation_state": detail["presentation_state"]}
-    receipt = {"schema": RECEIPT, "contract_version": VERSION, "visibility": "public", "publication": "review-only",
+    roadmap = None
+    if with_roadmap:
+        model = closed(manifest[ROADMAP], {"state", "schema", "contract_version", "input_sha256",
+            "presentation_sha256", "as_of", "owner"})
+        require(model["schema"] == "egohygiene.observatory.organization-roadmap/v1"
+                and model["contract_version"] == VERSION
+                and model["owner"]["repository"] == "egohygiene/observatory")
+        selected = staging[ROADMAP]
+        admitted = model["state"] in {"available", "partial"}
+        detail = closed(presentation[ROADMAP], {"presentation_state"})
+        require(detail["presentation_state"] == model["state"])
+        if admitted:
+            binding = closed(request[ROADMAP], {"path", "sha256", "as_of"})
+            require(selected["state"] in {"available", "partial"}
+                and selected["source_as_of"] == binding["as_of"] == model["as_of"]
+                and binding["sha256"] == model["input_sha256"]
+                and SHA.fullmatch(model["presentation_sha256"])
+                and model["owner"]["revision"] == ROADMAP_OWNER_REVISION)
+        else:
+            require(all(model[key] is None for key in ("input_sha256", "presentation_sha256", "as_of"))
+                and model["owner"]["revision"] is None)
+            if selected["state"] in {"available", "partial"}:
+                selected = {"state": "incompatible", "code": "OWNER_INPUT_DENIED", "source_as_of": None, "source": None}
+        roadmap = {"selection": {**selected, "presentation_sha256": model["presentation_sha256"] if admitted else None,
+            "presentation_state": detail["presentation_state"]}, "model": model}
+    receipt = {"schema": RECEIPT_V2 if with_roadmap else RECEIPT, "contract_version": VERSION, "visibility": "public", "publication": "review-only",
                "producer": manifest["producer"], "target": TARGET, "evaluated_at": manifest["as_of"],
-               "export_manifest_sha256": digest(raw), "modules": result}
+               "export_manifest_sha256": digest(raw), "modules": result,
+               **({ROADMAP: roadmap} if with_roadmap else {})}
     path = local_path(args.output)
     write(path, encoded(receipt))
     if args.github_output:

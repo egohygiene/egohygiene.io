@@ -289,5 +289,120 @@ class ArtifactAgeBoundary(unittest.TestCase):
         self.assertEqual(calls, ["repository.json", "run.json"])
 
 
+class RoadmapV2Boundary(unittest.TestCase):
+    """Synthetic selected transport controls; these are not provider observations."""
+    def selection(self, version=2):
+        return {"schema": SUBJECT.SCHEMA_V2 if version == 2 else SUBJECT.SCHEMA,
+            "contract_version": SUBJECT.VERSION, "visibility": "public", "target": SUBJECT.TARGET,
+            "as_of": "2026-12-10T06:00:00Z", "modules": dict.fromkeys(SUBJECT.MODULES),
+            "publications": None, **({SUBJECT.ROADMAP: None} if version == 2 else {})}
+
+    def selected(self, raw):
+        return {"visibility": "public", "producer_repository": "egohygiene/observatory",
+            "producer_revision": "a" * 40, "workflow_path": ".github/workflows/fixture.yml",
+            "run_id": 1, "run_attempt": 1, "artifact_id": 2, "artifact_name": "fixture",
+            "archive_sha256": "b" * 64, "manifest_sha256": SUBJECT.digest(raw),
+            "maximum_age_seconds": 86400}
+
+    def prepare(self, root, value, **changes):
+        path = root / "selection.json"
+        path.write_bytes(SUBJECT.encoded(value))
+        output = root / "workspace"
+        args = type("Args", (), {"selection": path, "selection_sha256": SUBJECT.digest(path.read_bytes()),
+            "output": output, "capture_root": None, "github_output": None, **changes})()
+        SUBJECT.prepare(args)
+        return output, json.loads((output / "export-request.json").read_bytes()), json.loads((output / "selection-state.json").read_bytes())
+
+    def test_v2_absence_is_explicit_and_v1_request_bytes_are_preserved(self):
+        for version in (1, 2):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as directory:
+                with patch.object(SUBJECT.Provider, "acquire", side_effect=AssertionError("no provider lookup")):
+                    _, request, state = self.prepare(Path(directory), self.selection(version))
+                expected = {"schema": f"egohygiene.website.organization-intelligence-export-request/v{version}",
+                    "contract_version": SUBJECT.VERSION, "target": SUBJECT.TARGET,
+                    "as_of": "2026-12-10T06:00:00Z", "models": dict.fromkeys(SUBJECT.MODULES),
+                    "module_as_of": dict.fromkeys(SUBJECT.MODULES),
+                    **({SUBJECT.ROADMAP: None} if version == 2 else {})}
+                self.assertEqual(SUBJECT.encoded(request), SUBJECT.encoded(expected))
+                self.assertEqual(set(state["modules"]), set(SUBJECT.MODULES))
+                self.assertEqual(SUBJECT.ROADMAP in state, version == 2)
+
+    def test_selected_roadmap_keeps_original_bytes_clock_and_owner_boundary(self):
+        raw = SUBJECT.encoded({"schema": "egohygiene.observatory.organization-roadmap/v1",
+            "visibility": "public", "contract_version": SUBJECT.VERSION, "as_of": "2026-12-10T05:37:36Z"})
+        value = self.selection()
+        value[SUBJECT.ROADMAP] = self.selected(raw)
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(SUBJECT.Provider, "acquire", return_value=(
+                    {"organization-roadmap.json": raw}, SUBJECT.instant("2026-12-10T05:38:00Z"), {})):
+                output, request, state = self.prepare(Path(directory), value)
+            self.assertEqual((output / request[SUBJECT.ROADMAP]["path"]).read_bytes(), raw)
+            self.assertEqual(request[SUBJECT.ROADMAP]["as_of"], "2026-12-10T05:37:36Z")
+            self.assertEqual(set(request["module_as_of"]), set(SUBJECT.MODULES))
+            self.assertEqual(state[SUBJECT.ROADMAP]["source"]["repository"], "egohygiene/observatory")
+
+    def test_protected_selector_is_ignored_before_provider_or_extra_field_validation(self):
+        value = self.selection()
+        value[SUBJECT.ROADMAP] = {"visibility": "private", "producer_repository": "protected-marker", "bad": object().__class__.__name__}
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(SUBJECT.Provider, "acquire", side_effect=AssertionError("no provider lookup")):
+                _, request, state = self.prepare(Path(directory), value)
+        self.assertIsNone(request[SUBJECT.ROADMAP])
+        self.assertNotIn("protected-marker", json.dumps(state))
+
+    def test_roadmap_archive_is_one_exact_regular_file(self):
+        for names, accepted in [(["organization-roadmap.json"], True),
+                (["organization-roadmap.json", "extra.json"], False), (["fleet.json"], False)]:
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zipped:
+                for name in names:
+                    zipped.writestr(name, b"{}")
+            if accepted:
+                self.assertEqual(SUBJECT.archive(buffer.getvalue(), SUBJECT.ROADMAP), {"organization-roadmap.json": b"{}"})
+            else:
+                with self.assertRaises(SUBJECT.SelectionError):
+                    SUBJECT.archive(buffer.getvalue(), SUBJECT.ROADMAP)
+
+    def test_native_denial_and_stale_transport_cannot_publish_raw_identity(self):
+        for state_code in ("OWNER_INPUT_DENIED", "INPUT_STALE"):
+            with self.subTest(code=state_code), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                output, request, staging = self.prepare(root, self.selection())
+                if state_code == "OWNER_INPUT_DENIED":
+                    staging[SUBJECT.ROADMAP] = {"state": "available", "code": "NONE",
+                        "source_as_of": "2026-12-10T05:37:36Z", "source": SUBJECT.source(self.selected(b"{}"))}
+                    request[SUBJECT.ROADMAP] = {"path": "models/roadmap.json", "sha256": "a" * 64, "as_of": "2026-12-10T05:37:36Z"}
+                else:
+                    staging[SUBJECT.ROADMAP] = {"state": "stale", "code": "INPUT_STALE", "source_as_of": None, "source": None}
+                (output / "selection-state.json").write_bytes(SUBJECT.encoded(staging))
+                (output / "export-request.json").write_bytes(SUBJECT.encoded(request))
+                native = {"state": "incompatible" if state_code == "OWNER_INPUT_DENIED" else "unavailable",
+                    "schema": "egohygiene.observatory.organization-roadmap/v1", "contract_version": SUBJECT.VERSION,
+                    "input_sha256": None, "presentation_sha256": None, "as_of": None,
+                    "owner": {"repository": "egohygiene/observatory", "revision": None}}
+                manifest = {"schema": "egohygiene.website.organization-intelligence-export/v2",
+                    "visibility": "public", "publication": "review-only", "target": SUBJECT.TARGET,
+                    "producer": {"repository": "egohygiene/egohygiene.io", "revision": "a" * 40},
+                    "as_of": request["as_of"], "models": {key: {"state": "unavailable", "presentation_sha256": None} for key in SUBJECT.MODULES},
+                    SUBJECT.ROADMAP: native}
+                manifest_path = root / "manifest.json"
+                manifest_path.write_bytes(SUBJECT.encoded(manifest))
+                evidence_path = root / "evidence.json"
+                evidence_path.write_bytes(SUBJECT.encoded({"export_manifest_sha256": SUBJECT.digest(manifest_path.read_bytes()),
+                    "models": {key: {"presentation_state": "unavailable"} for key in SUBJECT.MODULES},
+                    SUBJECT.ROADMAP: {"presentation_state": native["state"]}}))
+                receipt_path = root / "receipt.json"
+                SUBJECT.finalize(type("Args", (), {"workspace": output, "export_manifest": manifest_path,
+                    "presentation_evidence": evidence_path, "output": receipt_path, "github_output": None})())
+                receipt = json.loads(receipt_path.read_bytes())
+                self.assertEqual(receipt["schema"], SUBJECT.RECEIPT_V2)
+                selected = receipt[SUBJECT.ROADMAP]["selection"]
+                self.assertEqual(selected["code"], state_code)
+                self.assertIsNone(selected["source"])
+                self.assertIsNone(selected["source_as_of"])
+                self.assertIsNone(selected["presentation_sha256"])
+                self.assertEqual(receipt[SUBJECT.ROADMAP]["model"], native)
+
+
 if __name__ == "__main__":
     unittest.main()
