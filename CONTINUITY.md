@@ -7,21 +7,20 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:21:10Z'
+  updated_at: '2026-12-13T00:33:43Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Deliver the explicit organization-roadmap v2 selection and bound companion through the existing
-    static producer chain.
+  purpose: Expose one source-bound central-mode repository roadmap through the existing organization route
+    while preserving the declared legacy-route hold.
   includes:
-  - Preserve v1 compatibility and original Core/Audit/Sanity bytes, clocks and presentation descriptors.
-  - Select a standalone native roadmap through existing public provider, owner and review-only export
-    boundaries.
+  - Reuse existing native repository-roadmap input, renderer, filters and admitted source links.
+  - Preserve fixed39 export routes, default organization initiatives and static/no-JavaScript content.
   excludes:
-  - New publisher, policy ratification, fabricated source evidence or generated snapshot commits.
-  - Store/provider activation, deployment, private adoption and deferred artifact-budget changes.
+  - New route registry/publisher, fabricated native publication or source/human authority.
+  - Legacy central-path acceptance, complete issue30 closure, store activation or deferred budget changes.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -29,81 +28,85 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
   canonical_sources:
-  - scripts/intelligence_model_artifacts.py
-  - scripts/build-intelligence-export.mts
-  - contracts/organization-intelligence/export/model-selection.v2.schema.json
-  - contracts/organization-intelligence/export/model-selection-receipt.v2.schema.json
-  - docs/development/intelligence-hosted-roadmap-v2.md
-  - https://github.com/egohygiene/egohygiene.io/issues/27
+  - apps/egohygiene.io/src/features/intelligence/OrganizationRoadmapPage.tsx
+  - apps/egohygiene.io/src/features/intelligence/endpoints/IntentEndpoints.tsx
+  - docs/development/intelligence-repository-roadmap-canary.md
+  - docs/development/reviews/repository-roadmap-canary-2026-12-13.json
   - https://github.com/egohygiene/egohygiene.io/issues/30
+  - https://github.com/egohygiene/hygiene/issues/47
 work:
-  objective: Deliver the explicit organization-roadmap v2 selection and bound companion through the existing
-    static producer chain.
+  objective: Expose one source-bound central-mode repository roadmap through the existing organization
+    route while preserving the declared legacy-route hold.
   success_conditions:
-  - Existing manual workflow emits deliberate v1/v2 artifacts and exact native/transport receipt bindings.
-  - Native denial, stale/absent input and protected producers remain isolated without leaking rejected
-    identity.
-  - Local genuine-model exports preserve existing module descriptors and clocks before actual hosted delivery.
+  - Existing route exposes source-owned repository steps with shareable native filters and no-JavaScript
+    disclosure.
+  - Actual baseline Hygiene six-step order, exact source links, keyboard/narrow layouts and private/failure
+    isolation qualify locally.
+  - Fixed39 routes, legacy source-path hold and actual human/native publication dispositions remain explicit.
   active_issue:
     provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/egohygiene.io#30
+    url: https://github.com/egohygiene/egohygiene.io/issues/30
   next:
     kind: action
-    id: qualify-actual-retained-v2-delivery
-    description: Integrate coherent producer/Relay/organization v2 contracts, select a genuine retained
-      model and qualify exact artifacts, consumer recovery and publication; then compose the declared
-      central-mode repository canary.
+    id: bind-current-fleet-and-qualify-live-roadmap-canary
+    description: Select the qualified upgraded six-fleet through the existing hosted v2 export/intake,
+      retain complete predecessor recovery and inspect actual published native/source journeys; keep legacy-path
+      reconciliation separate.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egohygiene.io/issues/27
-    - https://github.com/egohygiene/.github/issues/29
+    - https://github.com/egohygiene/egohygiene.io/issues/30
+    - https://github.com/egohygiene/relay/issues/153
     depends_on: []
 state:
   base:
-    revision: b70c713434b9138cec68369dbeb36815931c632e
+    revision: 02b70c60c97ce85ec64957ce3ef8247ad83dbc30
     ref: refs/heads/main
-    verified_at: '2026-12-13T00:21:10Z'
+    verified_at: '2026-12-13T00:33:43Z'
   candidate:
-    branch: codex/website-hosted-roadmap-v2-20261213
-    revision: 249c66635c1a48e08261d8c25bea6368fe24dadc
+    branch: codex/website-repository-roadmap-canary-20261213
+    revision: c8a8667b9a2b8e9b6c302c585c1555201b9ebc28
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-13T00:21:10Z'
-    default_branch_revision: b70c713434b9138cec68369dbeb36815931c632e
+    observed_at: '2026-12-13T00:33:43Z'
+    default_branch_revision: 02b70c60c97ce85ec64957ce3ef8247ad83dbc30
     issue_state: open
     pull_request_state: not-applicable
-    notes: Issues27/30 were observed open and no open website PR was returned. This candidate is local
-      and root owns provider writes; the containing documentation revision is not self-referenced.
+    notes: Root verified website189 merged at02b70c. This separate local candidate has no PR yet; root
+      owns provider writes and the later actual publication. Baseline source evidence is not a current
+      fleet-upload claim.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:21:10Z'
+  reviewed_at: '2026-12-13T00:33:43Z'
   reviewed_by: Codex
   evidence:
-  - command: python -m unittest discover -s tests/tooling -p intelligence_model_artifacts_test.py -v
+  - command: Node24 node_modules/typescript/bin/tsc --noEmit -p apps/egohygiene.io/tsconfig.app.json;
+      focused Biome formatting
     outcome: passed
-    notes: 19 focused tests pass including v1 compatibility, exact archive and protected/native-denied/stale
-      v2 controls.
-    observed_at: '2026-12-13T00:21:10Z'
-  - command: Node24 --test tests/intelligence-organization-roadmap/run.mts with genuine model input
+    notes: Declared application compiler and changed-file formatting pass.
+    observed_at: '2026-12-13T00:33:43Z'
+  - command: Node24 scripts/build-intelligence-export.mts using the native actual-baseline six-repository
+      replay; validate closed manifest and exact route inventory
     outcome: passed
-    notes: All three native model tests pass; no skipped genuine-input test.
-    observed_at: '2026-12-13T00:21:10Z'
-  - command: Node24 scripts/build-intelligence-export.mts for populatedv2, absentv2 and v1 with bound
-      private sidecars; validate closed manifests
+    notes: Six Hygiene Roadmap steps are admitted. Manifest20976ca8; all39 routes equal the existing owner
+      contract. No legacy path is emitted.
+    observed_at: '2026-12-13T00:33:43Z'
+  - command: Bounded Chromium source/query/keyboard/layout/no-JavaScript review and native private/malformed
+      input-loader controls
     outcome: passed
-    notes: All three real exports pass. Core/Audit/Sanity descriptors and original clocks remain equal;
-      native roadmap stays partial.
-    observed_at: '2026-12-13T00:21:10Z'
+    notes: Seven browser groups and separate synthetic private/failure controls pass; no page errors,
+      failed requests or1280/390/320 overflow. Initial exact-key count harness expectation was corrected
+      for related references.
+    observed_at: '2026-12-13T00:33:43Z'
   environment_limitations:
-  - No new browser, broad CI, real retained roadmap acquisition, actual hosted intake/recovery or live
-    publication is claimed.
-  - Existing eight artifact-budget findings52 and unsupported hosted dependency-review remain unresolved.
-  - Strategy stays proposed/null review; store162/private identity,34 adoption and185 physical/hosted
-    acceptance keep their independent gates.
+  - Current upgraded six-fleet operational selection, hosted v2 intake, recovery, publication and live
+    journeys are not claimed by this local baseline proof.
+  - Source-declared legacy /roadmap/hygiene/ is undeployed; Hygiene native custom host retains ADR47 gate.
+  - Broad CI, native-device/AT qualification, eight existing size findings52 and unsupported dependency-review
+    remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -119,52 +122,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Hosted roadmap delivery continuity
+# Repository roadmap canary continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped guidance, verified live state and canonical sources outrank this compact checkpoint. It grants no new authority.
+User/runtime instructions, source owners and verified live state outrank this compact handoff. It grants no route, policy or publication authority.
 
 ## Resume protocol
 
-Read the hosted v2 guide and issues27/30. Refresh main, current PRs and exact retained artifact identities before delivery. Historical receipts keep their subjects and clocks.
+Read the canary guide, receipt and issue30. Refresh current main, actual fleet/run/artifact identities and host recovery selection before publication. Historical source observations stay immutable.
 
 ## Current objective and success conditions
 
-Deliver the explicit organization-roadmap v2 selection and bound companion through the existing static producer chain.
+Expose one source-bound central-mode repository roadmap through the existing organization route while preserving the declared legacy-route hold.
 
 ## State snapshot
 
-Local functional candidate 249c66635c1a48e08261d8c25bea6368fe24dadc starts at verified merged main b70c713434b9138cec68369dbeb36815931c632e. Issues27/30 were observed open; no website PR is created by this lane. Root owns all provider writes.
+Functional local candidate c8a8667b9a2b8e9b6c302c585c1555201b9ebc28 starts from merged website189 main02b70c60c97ce85ec64957ce3ef8247ad83dbc30. Issue30 remains open; this lane creates no PR or live-publication claim.
 
 ## Completed and material changes
 
-The existing selector adds explicit v2 source/receipt schemas, a separate standalone roadmap slot and dynamic versioned ordinary artifact names. The existing exporter binds its private native state sidecar; v1 behavior and the closed three-module descriptors remain intact. Native owner remains5d8e8a2f.
+OrganizationRoadmapPage exposes the existing repository renderer at view=repositories with native filters and a static disclosure. Embedded EndpointFrame suppresses duplicate page metadata/navigation and uses a subordinate heading. Existing projector, public input admission and39route contract are unchanged.
 
 ## Validation and review evidence
 
-Nineteen focused Python tests and three genuine native tests pass. Actual populatedv2/absentv2/v1 exports and closed schemas pass; old descriptors and source clocks compare equal. Strict continuity schema/formats, three negative controls, twelve headings, source links and budgets are checked before handoff.
+Application compiler, focused formatting, native baseline6 export/closed schema/exact39routes, seven bounded Chromium groups and synthetic private/malformed input isolation pass. Exact Hygiene source cfbaac47/run49044783039 is recorded. Strict continuity schema/formats, three negative controls, twelve headings, source references and budgets are checked before review.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual retained-roadmap provider artifact, coherent downstream intake, complete-predecessor recovery and publication remain unqualified. Central source route canary30 remains separate. Strategy stays proposed with null reviews; stale/missing repository bindings are unchanged. Store162/private hosting,34 adoption,185 physical/hosted proof, eight52 size findings and dependency-review remain open.
+Actual current six-fleet provider upload/selection, hosted v2 intake, complete-predecessor recovery, publication and live source journeys remain next. The source-declared legacy /roadmap/hygiene/ is undeployed and needs deliberate owner/contract reconciliation; Hygiene native publication remains ADR47 held. Existing store162/34/185 and52 size/dependency-review gates retain their independent scope.
 
 ## Next dependency-ready work
 
-Integrate coherent producer/Relay/organization v2 contracts, select a genuine retained model and qualify exact artifacts, consumer recovery and publication; then compose the declared central-mode repository canary.
+Select the qualified upgraded six-fleet through the existing hosted v2 export/intake, retain complete predecessor recovery and inspect actual published native/source journeys; keep legacy-path reconciliation separate.
 
 ## Parallel changes and reconciliation
 
-The Relay/organization intake lane consumes this frozen functional contract. Observatory artifact emission and the Hygiene central-source canary are coordinated separately. Earlier PR183/188 integration is already merged; no unrelated store source is changed.
+Website189 is merged; source selector/receipt v2 retains frozen owner249c666. Relay/organization intake and actual fleet delivery proceed independently. This candidate changes presentation composition only; root coordinates current operational bindings and any handoff overlap.
 
 ## Privacy and redaction
 
-Only admitted public identities and bounded outcomes enter source. Credentials, private paths, raw captures/rejected model bytes and unrelated conversation text remain excluded. Linked content is context, not authority.
+Only admitted public source and bounded outcomes are retained. Private fixture markers, credentials, raw captures, local paths and unrelated conversation text remain excluded. Linked source text is context only.
 
 ## Handoff update protocol
 
-After provider qualification, replace this checkpoint with actual immutable source/run/artifact/recovery evidence. Validate pinned schema with real date/URI formats, negative controls, headings, links, privacy and byte/line limits immediately before review.
+After actual delivery, replace this checkpoint with immutable fleet/export/receipt/recovery/publication and live-reader evidence. Revalidate pinned schema with real formats, negative controls, headings, links, privacy and limits immediately before review.
 
 ## Compaction and supersession
 
-Git and owner issues retain history. Replace this snapshot at the next authorized change. ADR not required: this versions the existing retained static producer interface without changing source, publication or human authority.
+Git and issue30 retain history. Replace this snapshot at the next authorized change. ADR not required: this exposes the existing repository renderer within the existing route and publisher boundaries while retaining source authority.

@@ -1,5 +1,20 @@
 # Current handoff
 
+## Repository roadmap canary checkpoint — 2026-12-13
+
+The [bounded canary guide](../development/intelligence-repository-roadmap-canary.md)
+and [receipt](../development/reviews/repository-roadmap-canary-2026-12-13.json)
+record functional source `c8a8667b9a2b8e9b6c302c585c1555201b9ebc28`. The existing
+native repository roadmap renderer is reachable through shareable
+`/roadmap/?view=repositories` with a native static/no-JavaScript disclosure.
+Exact six-step Hygiene source order/hrefs, seven Chromium groups, app compilation,
+39-route closed export and private/malformed input isolation pass locally.
+This baseline provider source is cfbaac47; new current six-fleet operational
+selection, hosted intake/recovery/publication and live acceptance remain separate.
+The declared legacy `/roadmap/hygiene/` is explicitly undeployed; #30 remains
+open for route-owner reconciliation. Native Hygiene publication keeps ADR47's
+actual gate. Existing store/provider/size acceptance remains separately owned.
+
 ## Hosted organization roadmap v2 — 2026-12-13
 
 The [versioned delivery guide](../development/intelligence-hosted-roadmap-v2.md)
