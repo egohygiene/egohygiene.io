@@ -1,5 +1,20 @@
 # Current handoff
 
+## Hosted organization roadmap v2 — 2026-12-13
+
+The [versioned delivery guide](../development/intelligence-hosted-roadmap-v2.md)
+records functional source `249c66635c1a48e08261d8c25bea6368fe24dadc`: existing
+manual selector/export now accepts explicit standalone roadmap v2 and emits a
+separate bound v2 receipt while preserving v1 and the original three clocks.
+Nineteen focused Python tests, three genuine native tests and actual populated/
+absent v2 plus v1 exports pass. Native-denied and stale transport remain explicit.
+Actual retained roadmap acquisition, coherent Relay/organization intake, complete
+predecessor recovery and publication remain the next delivery chain. The earlier
+PR183/188 integration is merged at base `b70c713434b9138cec68369dbeb36815931c632e`;
+older pending-merge statements below are historical. Repository #30 is a separate
+central-mode source/route canary; Hygiene's native custom host remains held by
+its actual human ADR disposition. Store/provider/size acceptance stays separate.
+
 ## Organization roadmap merge repair — 2026-12-12
 
 [PR #183](https://github.com/egohygiene/egohygiene.io/pull/183) remains open/draft

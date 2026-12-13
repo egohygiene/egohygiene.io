@@ -53,9 +53,9 @@ zero-health result.
 
 The existing request/manifest v1 contracts remain unchanged and closed. They reject
 v2, and the current hosted selector, receipt and downstream consumer intake still
-speak v1. The v2 CLI deliberately denies the old selection-evidence option. Before
-hosting this model, extend and qualify that existing producer/consumer chain
-coherently; do not append unsupported fields or add another deployment path.
+speak v1. The [subsequent hosted v2 checkpoint](intelligence-hosted-roadmap-v2.md) extends
+the same selector/sidecar/receipt chain explicitly. Its local qualification does
+not supply actual hosted artifact, intake, recovery or publication evidence.
 Generated normalized snapshots are not committed as website source.
 
 ## Bounded qualification

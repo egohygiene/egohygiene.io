@@ -1,5 +1,9 @@
 # Agent entry point
 
+## Hosted organization roadmap v2 checkpoint — 2026-12-13
+
+Read [CONTINUITY.md](CONTINUITY.md) and the [versioned hosted guide](docs/development/intelligence-hosted-roadmap-v2.md). The existing selector/export has locally qualified v2 receipt support; v1 and original module clocks remain intact. Actual retained-artifact intake/recovery/publication still requires its own provider evidence. Earlier v1-only statements below remain dated source history.
+
 ## Organization roadmap consumer checkpoint — 2026-12-10
 
 Read [CONTINUITY.md](CONTINUITY.md), [current state](docs/context/current-state.md)
