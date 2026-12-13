@@ -163,7 +163,7 @@ jobs:
         id: upload
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: organization-intelligence-static-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          name: organization-intelligence-static-${{ steps.models.outputs.export-profile }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.selection.outputs.artifact }}
           include-hidden-files: true
           if-no-files-found: error
@@ -172,7 +172,7 @@ jobs:
         id: selection_upload
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: organization-intelligence-model-selection-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          name: organization-intelligence-model-selection-${{ steps.models.outputs.export-profile }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.selection.outputs.receipt }}
           if-no-files-found: error
           retention-days: ${{ inputs.retention_days }}
