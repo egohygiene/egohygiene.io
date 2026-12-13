@@ -363,6 +363,31 @@ class RoadmapV2Boundary(unittest.TestCase):
                 with self.assertRaises(SUBJECT.SelectionError):
                     SUBJECT.archive(buffer.getvalue(), SUBJECT.ROADMAP)
 
+    def test_crossed_v2_manifest_module_clocks_are_denied(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output, request, _staging = self.prepare(root, self.selection())
+            native = {"state": "unavailable", "schema": "egohygiene.observatory.organization-roadmap/v1",
+                "contract_version": SUBJECT.VERSION, "input_sha256": None, "presentation_sha256": None,
+                "as_of": None, "owner": {"repository": "egohygiene/observatory", "revision": None}}
+            manifest = {"schema": "egohygiene.website.organization-intelligence-export/v2",
+                "visibility": "public", "publication": "review-only", "target": SUBJECT.TARGET,
+                "producer": {"repository": "egohygiene/egohygiene.io", "revision": "a" * 40},
+                "as_of": request["as_of"], "module_as_of": {**request["module_as_of"], "core": "2026-12-10T05:00:00Z"},
+                "models": {key: {"state": "unavailable", "presentation_sha256": None} for key in SUBJECT.MODULES},
+                SUBJECT.ROADMAP: native}
+            manifest_path = root / "manifest.json"
+            manifest_path.write_bytes(SUBJECT.encoded(manifest))
+            evidence = root / "evidence.json"
+            evidence.write_bytes(SUBJECT.encoded({"export_manifest_sha256": SUBJECT.digest(manifest_path.read_bytes()),
+                "models": {key: {"presentation_state": "unavailable"} for key in SUBJECT.MODULES},
+                SUBJECT.ROADMAP: {"presentation_state": "unavailable"}}))
+            receipt = root / "receipt.json"
+            with self.assertRaises(SUBJECT.SelectionError):
+                SUBJECT.finalize(type("Args", (), {"workspace": output, "export_manifest": manifest_path,
+                    "presentation_evidence": evidence, "output": receipt, "github_output": None})())
+            self.assertFalse(receipt.exists())
+
     def test_native_denial_and_stale_transport_cannot_publish_raw_identity(self):
         for state_code in ("OWNER_INPUT_DENIED", "INPUT_STALE"):
             with self.subTest(code=state_code), tempfile.TemporaryDirectory() as directory:
@@ -383,7 +408,7 @@ class RoadmapV2Boundary(unittest.TestCase):
                 manifest = {"schema": "egohygiene.website.organization-intelligence-export/v2",
                     "visibility": "public", "publication": "review-only", "target": SUBJECT.TARGET,
                     "producer": {"repository": "egohygiene/egohygiene.io", "revision": "a" * 40},
-                    "as_of": request["as_of"], "models": {key: {"state": "unavailable", "presentation_sha256": None} for key in SUBJECT.MODULES},
+                    "as_of": request["as_of"], "module_as_of": request["module_as_of"], "models": {key: {"state": "unavailable", "presentation_sha256": None} for key in SUBJECT.MODULES},
                     SUBJECT.ROADMAP: native}
                 manifest_path = root / "manifest.json"
                 manifest_path.write_bytes(SUBJECT.encoded(manifest))
