@@ -9,7 +9,9 @@ native repository roadmap renderer is reachable through shareable
 `/roadmap/?view=repositories` with a native static/no-JavaScript disclosure.
 Exact six-step Hygiene source order/hrefs, seven Chromium groups, app compilation,
 39-route closed export and private/malformed input isolation pass locally.
-This baseline provider source is cfbaac47; new current six-fleet operational
+The upgraded actual provider source aec67dc6 and native six-fleet72aa9bbc also
+pass the same seven browser groups and a fresh39route export; the current receipt
+retains exact new source/artifact/clock evidence. Uploaded fleet operational
 selection, hosted intake/recovery/publication and live acceptance remain separate.
 The declared legacy `/roadmap/hygiene/` is explicitly undeployed; #30 remains
 open for route-owner reconciliation. Native Hygiene publication keeps ADR47's

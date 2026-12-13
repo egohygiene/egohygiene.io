@@ -2,7 +2,7 @@
 
 ## Repository roadmap canary — 2026-12-13
 
-Read [CONTINUITY.md](CONTINUITY.md) and the [bounded canary guide](docs/development/intelligence-repository-roadmap-canary.md). Existing native repository projections now have a shareable perspective and static disclosure within the unchanged39route export. Local genuine baseline source/browser controls pass; actual current fleet/publication and the source-declared legacy route remain separate acceptance work.
+Read [CONTINUITY.md](CONTINUITY.md) and the [bounded canary guide](docs/development/intelligence-repository-roadmap-canary.md). Existing native repository projections now have a shareable perspective and static disclosure within the unchanged39route export. Local genuine baseline and upgraded provider-source/browser controls pass; actual uploaded fleet/publication and the source-declared legacy route remain separate acceptance work.
 
 ## Hosted organization roadmap v2 checkpoint — 2026-12-13
 

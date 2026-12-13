@@ -21,12 +21,13 @@ repository intent into the separate organization initiative model.
 ## Exact source and route boundary
 
 The bounded canary uses Hygiene's genuine canonical-main ordinary snapshot
-from run [49044783039/1](https://github.com/egohygiene/hygiene/actions/runs/49044783039),
-artifact `16646299750`, represented revision
-`cfbaac470019bc17c3fd8ecefef65e30bccdeb69` and original observation
-`2026-12-13T00:17:26Z`. Its native Roadmap collection contains six steps.
-The local six-repository model is the existing owner's captured-input replay of
-actual provider snapshot pairs. This is source qualification, not a claim that
+from run [49045430238/1](https://github.com/egohygiene/hygiene/actions/runs/49045430238),
+artifact `16646852363`, represented revision
+`aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad` and original observation
+`2026-12-13T00:24:25Z`. Its native Roadmap collection contains six steps.
+The local upgraded six-repository model is the existing owner's captured-input
+replay of actual provider snapshot pairs, SHA-256
+`72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4`. This is source qualification, not a claim that
 this local fleet was uploaded or that the organization host was republished.
 
 Hygiene's source still records historical central publication intent at
@@ -45,7 +46,7 @@ app TypeScript compiler and focused formatting. An actual native v2 export
 admits all six Hygiene steps and validates against the existing closed manifest;
 its route inventory equals the unchanged 39-route owner contract exactly.
 The manifest SHA-256 is
-`20976ca8c4c30f9f2a321c704ea6693631e5e427b7a8c40e94b22a0d32d9c13d`.
+`b9ca850534dd328c2bb9b1c09e0c824dd0dccbe76980e11559d3d459bf04195f`.
 
 Seven bounded Chromium groups pass: exact six-step order/represented-source
 hrefs; direct URL, refresh, Back and context retention; text/related-reference
@@ -59,12 +60,23 @@ product change.
 Separate synthetic controls through the unchanged input loader prove that an
 ignored private row does not alter the admitted public roadmap, and malformed
 Core input leaves the independent five-initiative organization model available.
-[The bounded receipt](reviews/repository-roadmap-canary-2026-12-13.json) records
-these facts and the exact baseline source/artifact identity.
+[The current source receipt](reviews/repository-roadmap-canary-current-2026-12-13.json)
+records the upgraded model and exact current provider source/artifact identity.
+The earlier [baseline receipt](reviews/repository-roadmap-canary-2026-12-13.json)
+retains its original cfba source, browser and synthetic-isolation attribution.
 
-The current upgraded six-fleet provider selection, hosted export/intake,
+The current upgraded six-fleet provider upload/selection, hosted export/intake,
 complete-predecessor recovery, publication and live reader acceptance remain
 the next operational checkpoint. Source publication intent is not deployed-route
 evidence; #30 remains open for that route reconciliation and remaining acceptance.
 Broad CI, assistive-technology/native-device review and the unrelated existing
 artifact-budget/dependency-review findings are not relabelled passing.
+
+
+A separate v2 receipt hardening at
+`b77108cb3a2f461cb802ed30ca0e2cf9cd2ebea2` requires the manifest's three original
+module clocks to equal the bound request exactly. All20 focused selector tests
+pass, and the crossed-clock mutation fails before that guard. Native denial
+still retains the manifest/request clock while redacting rejected receipt
+source metadata. This changes no UI, v1 schema, route or native output; the
+browser source above remains the same qualified presentation implementation.

@@ -1,0 +1,71 @@
+{
+  "scope": "Local preview from actual upgraded provider snapshot bytes composed by native captured-input replay; not uploaded fleet, live publication or legacy route acceptance",
+  "cases": [
+    "Exact native six-step source order and canonical represented-commit links",
+    "Direct query, reload, back and perspective navigation preserve repository/context",
+    "Native key filtering and shareable query refresh",
+    "Keyboard-only perspective activation",
+    "Unknown repository selector exposes no name, row or placeholder",
+    "Expanded native details at1280/390/320 without horizontal overflow",
+    "Native no-JavaScript disclosure contains six exact source steps"
+  ],
+  "errors": [],
+  "requests": [],
+  "canonicalSourceLinks": [
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L173",
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L196",
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L222",
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L244",
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L266",
+    "https://github.com/egohygiene/hygiene/blob/aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad/ROADMAP.md#L314"
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 320,
+      "scroll": 320
+    }
+  ],
+  "status": "passed",
+  "functional_revision": "c8a8667b9a2b8e9b6c302c585c1555201b9ebc28",
+  "export_source_revision": "7e9239d67e0c6986f21511b3a15f67b9a54efb4e",
+  "export_manifest_sha256": "b9ca850534dd328c2bb9b1c09e0c824dd0dccbe76980e11559d3d459bf04195f",
+  "native_local_fleet_sha256": "72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4",
+  "source_observed_at": "2026-12-13T00:24:25Z",
+  "source_artifact": {
+    "repository": "egohygiene/hygiene",
+    "source_revision": "aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad",
+    "run_id": 49045430238,
+    "run_attempt": 1,
+    "artifact_id": 16646852363,
+    "archive_sha256": "12ccd9b5b7d103f43bc47a0581993cb30863ac32475d3b8cf9f3eb86d1733f55",
+    "snapshot_sha256": "835c57d91a9fdfae5a55215a33c2ba1875f28f6f4a94b4a8ed24cfbeb35c0298"
+  },
+  "organization_roadmap": {
+    "producer_revision": "726c84825aa83d0b0ba964216a442ee802386887",
+    "run_id": 49045541151,
+    "run_attempt": 1,
+    "artifact_id": 16647381113,
+    "model_sha256": "c3c33aa28ca31204df2f63e3536ec8b56237578f848ced0bca3fc7ffb59b001a",
+    "as_of": "2026-12-13T00:25:19Z"
+  },
+  "fixed_route_count": 39,
+  "source_legacy_path_emitted": false,
+  "remaining": [
+    "Actual uploaded fleet/provider selection and hosted export/intake/recovery/publication.",
+    "Live reader source/native acceptance and source-declared legacy-path reconciliation."
+  ],
+  "companion_clock_guard": {
+    "revision": "b77108cb3a2f461cb802ed30ca0e2cf9cd2ebea2",
+    "focused_tests": 20,
+    "crossed_clock_mutation": "fails before guard;passes after guard",
+    "native_denied_original_manifest_clock_preserved": true
+  }
+}

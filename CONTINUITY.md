@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:33:43Z'
+  updated_at: '2026-12-13T00:37:19Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -32,6 +32,7 @@ scope:
   - apps/egohygiene.io/src/features/intelligence/endpoints/IntentEndpoints.tsx
   - docs/development/intelligence-repository-roadmap-canary.md
   - docs/development/reviews/repository-roadmap-canary-2026-12-13.json
+  - docs/development/reviews/repository-roadmap-canary-current-2026-12-13.json
   - https://github.com/egohygiene/egohygiene.io/issues/30
   - https://github.com/egohygiene/hygiene/issues/47
 work:
@@ -40,7 +41,7 @@ work:
   success_conditions:
   - Existing route exposes source-owned repository steps with shareable native filters and no-JavaScript
     disclosure.
-  - Actual baseline Hygiene six-step order, exact source links, keyboard/narrow layouts and private/failure
+  - Actual upgraded Hygiene six-step order, exact source links, keyboard/narrow layouts and retained private/failure
     isolation qualify locally.
   - Fixed39 routes, legacy source-path hold and actual human/native publication dispositions remain explicit.
   active_issue:
@@ -65,7 +66,7 @@ state:
     verified_at: '2026-12-13T00:33:43Z'
   candidate:
     branch: codex/website-repository-roadmap-canary-20261213
-    revision: c8a8667b9a2b8e9b6c302c585c1555201b9ebc28
+    revision: b77108cb3a2f461cb802ed30ca0e2cf9cd2ebea2
     pull_request: null
     handoff_state: ready-for-review
   live:
@@ -80,30 +81,35 @@ state:
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:33:43Z'
+  reviewed_at: '2026-12-13T00:37:19Z'
   reviewed_by: Codex
   evidence:
   - command: Node24 node_modules/typescript/bin/tsc --noEmit -p apps/egohygiene.io/tsconfig.app.json;
       focused Biome formatting
     outcome: passed
     notes: Declared application compiler and changed-file formatting pass.
-    observed_at: '2026-12-13T00:33:43Z'
-  - command: Node24 scripts/build-intelligence-export.mts using the native actual-baseline six-repository
-      replay; validate closed manifest and exact route inventory
+    observed_at: '2026-12-13T00:35:42Z'
+  - command: Node24 scripts/build-intelligence-export.mts using the native actual upgraded six-repository
+      replay; validate closed manifest and exact39routes
     outcome: passed
-    notes: Six Hygiene Roadmap steps are admitted. Manifest20976ca8; all39 routes equal the existing owner
-      contract. No legacy path is emitted.
-    observed_at: '2026-12-13T00:33:43Z'
+    notes: All six Hygiene steps from actual aec67 source are admitted. Current native fleet72aa9bbc and
+      actual Observatory modelc3c33 produce manifestb9ca8505; all39routes remain unchanged.
+    observed_at: '2026-12-13T00:35:42Z'
   - command: Bounded Chromium source/query/keyboard/layout/no-JavaScript review and native private/malformed
       input-loader controls
     outcome: passed
-    notes: Seven browser groups and separate synthetic private/failure controls pass; no page errors,
-      failed requests or1280/390/320 overflow. Initial exact-key count harness expectation was corrected
-      for related references.
-    observed_at: '2026-12-13T00:33:43Z'
+    notes: All seven Chromium groups pass again on upgraded actual provider sources. Synthetic private/failure
+      controls retain baseline attribution; no page/request errors or1280/390/320 overflow.
+    observed_at: '2026-12-13T00:35:42Z'
+  - command: python -m unittest discover -s tests/tooling -p intelligence_model_artifacts_test.py -q;
+      verify crossed-clock mutation fails without v2 equality guard
+    outcome: passed
+    notes: 20focused tests pass. V2 manifest/request clocks bind exactly; native-denied receipt redaction
+      and original manifest clocks retain distinct semantics. UI/browser source remains c8a8667 unchanged.
+    observed_at: '2026-12-13T00:37:19Z'
   environment_limitations:
-  - Current upgraded six-fleet operational selection, hosted v2 intake, recovery, publication and live
-    journeys are not claimed by this local baseline proof.
+  - Uploaded current six-fleet operational selection, hosted v2 intake, recovery, publication and live
+    journeys are not claimed by these local native/source proofs.
   - Source-declared legacy /roadmap/hygiene/ is undeployed; Hygiene native custom host retains ADR47 gate.
   - Broad CI, native-device/AT qualification, eight existing size findings52 and unsupported dependency-review
     remain separate.
@@ -142,11 +148,11 @@ Functional local candidate c8a8667b9a2b8e9b6c302c585c1555201b9ebc28 starts from 
 
 ## Completed and material changes
 
-OrganizationRoadmapPage exposes the existing repository renderer at view=repositories with native filters and a static disclosure. Embedded EndpointFrame suppresses duplicate page metadata/navigation and uses a subordinate heading. Existing projector, public input admission and39route contract are unchanged.
+OrganizationRoadmapPage exposes the existing repository renderer at view=repositories with native filters and a static disclosure. Embedded EndpointFrame suppresses duplicate page metadata/navigation and uses a subordinate heading. Existing projector, public input admission and39route contract are unchanged. A separate v2 finalization guard binds manifest/request module clocks; native-denied receipt redaction keeps its original semantics.
 
 ## Validation and review evidence
 
-Application compiler, focused formatting, native baseline6 export/closed schema/exact39routes, seven bounded Chromium groups and synthetic private/malformed input isolation pass. Exact Hygiene source cfbaac47/run49044783039 is recorded. Strict continuity schema/formats, three negative controls, twelve headings, source references and budgets are checked before review.
+Application compiler, focused formatting, native baseline and upgraded6 export/closed schema/exact39routes, seven bounded Chromium groups on both source captures and synthetic private/malformed input isolation pass. Current Hygiene aec67dc6/run49045430238 and original00:24:25 clock are recorded separately from earlier cfba baseline evidence. Twenty focused producer tests also pass, with a crossed-clock mutation failing before the guard. Strict continuity schema/formats, three negative controls, twelve headings, source references and budgets are checked before review.
 
 ## Blockers, risks, unknowns, and deferred work
 
