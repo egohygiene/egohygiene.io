@@ -65,10 +65,11 @@ function Decision({ record }: { readonly record: EndpointRecord }) {
   );
 }
 
-export function RoadmapEndpoint() {
+export function RoadmapEndpoint({ embedded = false }: { readonly embedded?: boolean }) {
   return (
     <EndpointFrame
       id="roadmap"
+      embedded={embedded}
       question="What do the repository-owned roadmaps intend to deliver, and what prerequisites and evidence does each step declare?"
       renderRecord={(record) => <RoadmapStep record={record} />}
     >

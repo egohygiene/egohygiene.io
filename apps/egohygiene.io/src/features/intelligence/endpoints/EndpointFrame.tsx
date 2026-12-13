@@ -77,13 +77,16 @@ export function EndpointFrame({
   children,
   renderRecord,
   showEmpty = true,
+  embedded = false,
 }: {
   readonly showEmpty?: boolean;
+  readonly embedded?: boolean;
   readonly id: string;
   readonly question: string;
   readonly children?: ReactNode;
   readonly renderRecord?: (record: EndpointRecord) => ReactNode;
 }) {
+  const Heading = embedded ? "h2" : "h1";
   const ready = useSyncExternalStore(subscribe, browser, server);
   const [browserParams, setParams] = useSearchParams();
   const params = ready ? browserParams : new URLSearchParams();
@@ -104,11 +107,11 @@ export function EndpointFrame({
   };
   return (
     <article className="oi-page oi-endpoint-page">
-      <PageMetadata title={module?.title ?? id} description={question} />
+      {!embedded ? <PageMetadata title={module?.title ?? id} description={question} /> : null}
       <header className="oi-endpoint-header">
         <div>
           <p className="site-eyebrow">Organization Intelligence</p>
-          <h1>{module?.title ?? id.replaceAll("_", " ")}</h1>
+          <Heading>{module?.title ?? id.replaceAll("_", " ")}</Heading>
           <p className="oi-lede">{question}</p>
         </div>
         <div className="oi-endpoint-snapshot">
@@ -126,20 +129,22 @@ export function EndpointFrame({
           </p>
         </div>
       </header>
-      <nav className="oi-section-nav oi-endpoint-nav" aria-label="Intelligence views">
-        <Link to={{ pathname: "/intelligence/", search: params.toString() }}>Overview</Link>
-        {intelligenceData.modules
-          .filter((item) => item.implemented && item.id !== "intelligence")
-          .map((item) => (
-            <Link
-              aria-current={item.id === id ? "page" : undefined}
-              key={item.id}
-              to={{ pathname: item.path, search: params.toString() }}
-            >
-              {item.title}
-            </Link>
-          ))}
-      </nav>
+      {!embedded ? (
+        <nav className="oi-section-nav oi-endpoint-nav" aria-label="Intelligence views">
+          <Link to={{ pathname: "/intelligence/", search: params.toString() }}>Overview</Link>
+          {intelligenceData.modules
+            .filter((item) => item.implemented && item.id !== "intelligence")
+            .map((item) => (
+              <Link
+                aria-current={item.id === id ? "page" : undefined}
+                key={item.id}
+                to={{ pathname: item.path, search: params.toString() }}
+              >
+                {item.title}
+              </Link>
+            ))}
+        </nav>
+      ) : null}
       <details className="oi-panel oi-endpoint-boundary">
         <summary>Evidence boundary and sources</summary>
         <div className="oi-endpoint-boundary-body">
