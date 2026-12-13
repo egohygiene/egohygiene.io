@@ -11,8 +11,10 @@ Exact six-step Hygiene source order/hrefs, seven Chromium groups, app compilatio
 39-route closed export and private/malformed input isolation pass locally.
 The upgraded actual provider source aec67dc6 and native six-fleet72aa9bbc also
 pass the same seven browser groups and a fresh39route export; the current receipt
-retains exact new source/artifact/clock evidence. Uploaded fleet operational
-selection, hosted intake/recovery/publication and live acceptance remain separate.
+retains exact new source/artifact/clock evidence. Actual fleet run49046266555/artifact16646774619 now reproduces those exact bytes
+and is selected with independent Observatory artifact16647381113. Old review
+selectors retain their original86400-second stale policy. Hosted website
+export/intake/recovery/publication and live acceptance remain separate.
 The declared legacy `/roadmap/hygiene/` is explicitly undeployed; #30 remains
 open for route-owner reconciliation. Native Hygiene publication keeps ADR47's
 actual gate. Existing store/provider/size acceptance remains separately owned.

@@ -1,0 +1,68 @@
+{
+  "as_of": "2026-12-13T00:38:57Z",
+  "contract_version": "1.0.0-alpha.1",
+  "modules": {
+    "audits": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    },
+    "core": {
+      "archive_sha256": "5816a148422c61ef2b72ce569d596c2b678949e0a333bf7634f29de9919a349f",
+      "artifact_id": 16646774619,
+      "artifact_name": "public-repository-intelligence-fleet-v1-49046266555-1",
+      "manifest_sha256": "3150cafec43cdcdc260f788b2c0465fd74c09c2d28389fb8ba66c586bb76918b",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/relay",
+      "producer_revision": "a058a330a2e86408dfa654abbbe73cd7cdaf731c",
+      "run_attempt": 1,
+      "run_id": 49046266555,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence.yml"
+    },
+    "sanity": {
+      "archive_sha256": "7e9165a2424600af0a602cf47258b962fb4199ef98c7a8211a0da988ec6deb8d",
+      "artifact_id": 16173944693,
+      "artifact_name": "repository-intelligence-real-review-v1-48077296449-1",
+      "manifest_sha256": "9990ef2aa6ab2596e38ed77ba865909aa48003cbb7adec54665d4430d88ab104",
+      "maximum_age_seconds": 86400,
+      "producer_repository": "egohygiene/.github",
+      "producer_revision": "c4f843ad6aa30a178cf9407d1bb600843986fdc4",
+      "run_attempt": 1,
+      "run_id": 48077296449,
+      "visibility": "public",
+      "workflow_path": ".github/workflows/repository-intelligence-canary.yml"
+    }
+  },
+  "organization_roadmap": {
+    "archive_sha256": "3e0c98ece6f90d3a72ec418b6b511a2303453bdaa6b2afb115ef0b3a12e3b844",
+    "artifact_id": 16647381113,
+    "artifact_name": "organization-roadmap-v1-49045541151-1",
+    "manifest_sha256": "c3c33aa28ca31204df2f63e3536ec8b56237578f848ced0bca3fc7ffb59b001a",
+    "maximum_age_seconds": 86400,
+    "producer_repository": "egohygiene/observatory",
+    "producer_revision": "726c84825aa83d0b0ba964216a442ee802386887",
+    "run_attempt": 1,
+    "run_id": 49045541151,
+    "visibility": "public",
+    "workflow_path": ".github/workflows/ci.yml"
+  },
+  "publications": {
+    "path": "contracts/organization-intelligence/export/selections/public-fleet-source-2026-12-09.publications.json",
+    "sha256": "b04658667d7dd75031a5e1239be136861b3a93967d75045378067f46cf52c4ce"
+  },
+  "schema": "egohygiene.website.organization-intelligence-model-selection/v2",
+  "target": {
+    "base_path": "/.github/",
+    "origin": "https://egohygiene.github.io"
+  },
+  "visibility": "public"
+}

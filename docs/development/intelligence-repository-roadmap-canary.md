@@ -27,8 +27,11 @@ artifact `16646852363`, represented revision
 `2026-12-13T00:24:25Z`. Its native Roadmap collection contains six steps.
 The local upgraded six-repository model is the existing owner's captured-input
 replay of actual provider snapshot pairs, SHA-256
-`72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4`. This is source qualification, not a claim that
-this local fleet was uploaded or that the organization host was republished.
+`72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4`. The exact same fleet bytes were subsequently retained by successful canonical
+main [Relay run49046266555/1](https://github.com/egohygiene/relay/actions/runs/49046266555),
+artifact16646774619. Native owner replay reproduces those retained bytes exactly.
+This supplies a real fleet artifact; website export/intake/publication remain
+separate evidence.
 
 Hygiene's source still records historical central publication intent at
 `/roadmap/hygiene/`. That path is not emitted. The existing export stays at its
@@ -65,7 +68,7 @@ records the upgraded model and exact current provider source/artifact identity.
 The earlier [baseline receipt](reviews/repository-roadmap-canary-2026-12-13.json)
 retains its original cfba source, browser and synthetic-isolation attribution.
 
-The current upgraded six-fleet provider upload/selection, hosted export/intake,
+The current upgraded six-fleet is now retained and explicitly selected. Hosted export/intake,
 complete-predecessor recovery, publication and live reader acceptance remain
 the next operational checkpoint. Source publication intent is not deployed-route
 evidence; #30 remains open for that route reconciliation and remaining acceptance.
@@ -80,3 +83,21 @@ pass, and the crossed-clock mutation fails before that guard. Native denial
 still retains the manifest/request clock while redacting rejected receipt
 source metadata. This changes no UI, v1 schema, route or native output; the
 browser source above remains the same qualified presentation implementation.
+
+
+## Actual retained selection
+
+The checked-in
+[canonical-main-roadmap-2026-12-13.json](../../contracts/organization-intelligence/export/selections/canonical-main-roadmap-2026-12-13.json)
+binds that actual Relay six-fleet and the actual Observatory
+run49045541151/1 artifact16647381113 independently. Core retains its original
+00:32:22 clock; the standalone roadmap retains00:25:19. Original Audit/Sanity
+selectors and publication sidecar are byte-value unchanged from the prior
+reviewed selection. Their existing86400-second transport policy truthfully
+reports the December8 artifacts stale at this new evaluation boundary; it is
+not increased and their original evidence is not retimed.
+
+Root dispatches the existing website model-artifact workflow with this exact
+checked-in path/hash after integration. Require admitted six-repository Core and
+partial native roadmap, independently stale old review slots, the v2 companion's
+actual manifest/source/clock bindings and consumer recovery before publication.

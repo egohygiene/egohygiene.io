@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:37:19Z'
+  updated_at: '2026-12-13T00:38:57Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -33,6 +33,7 @@ scope:
   - docs/development/intelligence-repository-roadmap-canary.md
   - docs/development/reviews/repository-roadmap-canary-2026-12-13.json
   - docs/development/reviews/repository-roadmap-canary-current-2026-12-13.json
+  - contracts/organization-intelligence/export/selections/canonical-main-roadmap-2026-12-13.json
   - https://github.com/egohygiene/egohygiene.io/issues/30
   - https://github.com/egohygiene/hygiene/issues/47
 work:
@@ -81,7 +82,7 @@ state:
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:37:19Z'
+  reviewed_at: '2026-12-13T00:38:57Z'
   reviewed_by: Codex
   evidence:
   - command: Node24 node_modules/typescript/bin/tsc --noEmit -p apps/egohygiene.io/tsconfig.app.json;
@@ -107,9 +108,16 @@ review:
     notes: 20focused tests pass. V2 manifest/request clocks bind exactly; native-denied receipt redaction
       and original manifest clocks retain distinct semantics. UI/browser source remains c8a8667 unchanged.
     observed_at: '2026-12-13T00:37:19Z'
+  - command: Validate closed selection v2 and exact actual Relay/Observatory provider tuples; compare
+      prior Audit/Sanity selectors/publications and raw retained fleet/manifest hashes
+    outcome: passed
+    notes: Actual fleet49046266555/1 artifact16646774619 is byte-identical to native local72aa model.
+      Core/roadmap clocks remain00:32:22/00:25:19; unchanged December8 review slots retain86400-second
+      policy and expected stale state.
+    observed_at: '2026-12-13T00:38:57Z'
   environment_limitations:
-  - Uploaded current six-fleet operational selection, hosted v2 intake, recovery, publication and live
-    journeys are not claimed by these local native/source proofs.
+  - Actual fleet provider upload and exact source selection are qualified; website hosted export/intake,
+    recovery, publication and live journeys remain pending.
   - Source-declared legacy /roadmap/hygiene/ is undeployed; Hygiene native custom host retains ADR47 gate.
   - Broad CI, native-device/AT qualification, eight existing size findings52 and unsupported dependency-review
     remain separate.
@@ -156,7 +164,7 @@ Application compiler, focused formatting, native baseline and upgraded6 export/c
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual current six-fleet provider upload/selection, hosted v2 intake, complete-predecessor recovery, publication and live source journeys remain next. The source-declared legacy /roadmap/hygiene/ is undeployed and needs deliberate owner/contract reconciliation; Hygiene native publication remains ADR47 held. Existing store162/34/185 and52 size/dependency-review gates retain their independent scope.
+Actual current six-fleet provider run49046266555/1 is retained, native-reproduced and explicitly selected with the independent actual Observatory model. Website hosted v2 export/intake, complete-predecessor recovery, publication and live source journeys remain next. The source-declared legacy /roadmap/hygiene/ is undeployed and needs deliberate owner/contract reconciliation; Hygiene native publication remains ADR47 held. Existing store162/34/185 and52 size/dependency-review gates retain their independent scope.
 
 ## Next dependency-ready work
 
@@ -164,7 +172,7 @@ Select the qualified upgraded six-fleet through the existing hosted v2 export/in
 
 ## Parallel changes and reconciliation
 
-Website189 is merged; source selector/receipt v2 retains frozen owner249c666. Relay/organization intake and actual fleet delivery proceed independently. This candidate changes presentation composition only; root coordinates current operational bindings and any handoff overlap.
+Website189 is merged; source selector/receipt v2 retains frozen owner249c666. Relay/organization intake and actual fleet delivery proceed independently. This candidate exposes existing presentation and selects actual retained inputs; root coordinates hosted operations and any handoff overlap.
 
 ## Privacy and redaction
 

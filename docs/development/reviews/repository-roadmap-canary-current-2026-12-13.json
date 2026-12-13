@@ -59,13 +59,33 @@
   "fixed_route_count": 39,
   "source_legacy_path_emitted": false,
   "remaining": [
-    "Actual uploaded fleet/provider selection and hosted export/intake/recovery/publication.",
-    "Live reader source/native acceptance and source-declared legacy-path reconciliation."
+    "Hosted website v2 export/companion intake, complete predecessor recovery, publication and live reader/source journeys.",
+    "Deliberate source-declared legacy-route reconciliation and independent native human/publication gates."
   ],
   "companion_clock_guard": {
     "revision": "b77108cb3a2f461cb802ed30ca0e2cf9cd2ebea2",
     "focused_tests": 20,
     "crossed_clock_mutation": "fails before guard;passes after guard",
     "native_denied_original_manifest_clock_preserved": true
+  },
+  "native_fleet_provider": {
+    "repository": "egohygiene/relay",
+    "source_revision": "a058a330a2e86408dfa654abbbe73cd7cdaf731c",
+    "run_id": 49046266555,
+    "run_attempt": 1,
+    "artifact_id": 16646774619,
+    "archive_sha256": "5816a148422c61ef2b72ce569d596c2b678949e0a333bf7634f29de9919a349f",
+    "manifest_sha256": "3150cafec43cdcdc260f788b2c0465fd74c09c2d28389fb8ba66c586bb76918b",
+    "fleet_sha256": "72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4",
+    "original_observed_at": "2026-12-13T00:32:22Z",
+    "qualification": "actual owner replay reproduces retained fleet bytes exactly"
+  },
+  "selection": {
+    "path": "contracts/organization-intelligence/export/selections/canonical-main-roadmap-2026-12-13.json",
+    "sha256": "e3e6f7600bcd41c5fe79eb66504dfab0511e8489327352aee38c13c4d2f644da",
+    "as_of": "2026-12-13T00:38:57Z",
+    "old_audits_sanity_selectors_preserved": true,
+    "old_audits_sanity_age_policy_seconds": 86400,
+    "old_audits_sanity_expected_transport_state": "stale"
   }
 }
