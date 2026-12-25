@@ -35,3 +35,5 @@ Preserve intent/rationale here and implementation results in the owning receipt.
 [ADR0019 — Blog/feed foundation](0019-blog-feed-foundation.md) is proposed for the private issue11 article and RSS/Atom projection contract; no real posts, public routes or feeds are activated.
 
 [ADR 0020 — Commerce foundation](0020-commerce-foundation.md) proposes retaining static delivery and provider-confirmed options for #61 and #69.
+
+[ADR 0021 — Studio draft variants](0021-studio-draft-variants.md) proposes private draft options without creating sellable variants for #163.

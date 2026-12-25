@@ -1,5 +1,29 @@
 # Current handoff
 
+## Storefront handoff: draft variants — 2026-12-25
+
+[Draft #191](https://github.com/egohygiene/egohygiene.io/pull/191) on
+`feat/studio-variants-163` covers [#163](https://github.com/egohygiene/egohygiene.io/issues/163)
+at `ed29c8ea13415754132867657840762543cd8f03`, based on main `606a6b5`.
+[Try the fictional tee](../roadmaps/private-merch-studio.md#review-sizes-and-colors-163):
+save proposed sizes/colors and an artwork key, correct duplicate rows, reload,
+then preview. Existing three-field drafts still work. See
+[ADR 0021](../architecture/decisions/0021-studio-draft-variants.md) and
+[the dated receipt](provenance.md#storefront-draft-variants--2026-12-25).
+Local checks and focused Chromium journeys passed. Eight aggregate size
+findings remain. Hosted CI stopped at formatting in two unchanged files;
+dependency review was unsupported and CodeQL passed on the implementation
+commit. Refresh PR checks for the current head.
+
+Next: review #191. Keep #162 real authentication/storage and #185 engineering
+acceptance separate. A private owner review can start with **one physical
+item**. Only after selection and approval use the [#116 packet](../store/first-product-packet-116.md)
+for exact public-safe copy, imagery, credit, placement and any explicit work
+link. No item was selected for sale, no catalog product added, no purchase
+route enabled and no deployment performed. #115 retains owner facts and native
+review; #38/#39 own real checkout qualification and launch. The organization
+roadmap checkpoint below is independent.
+
 ## Repository roadmap canary checkpoint — 2026-12-13
 
 The [bounded canary guide](../development/intelligence-repository-roadmap-canary.md)

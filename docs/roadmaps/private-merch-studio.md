@@ -21,6 +21,26 @@ node scripts/store-environment.mjs studio
 
 Open <http://127.0.0.1:5173/store/studio> and choose **Sign in as demo owner**. If port 5173 is occupied, set `STORE_DEV_PORT` to a free port. Use fictional details in this prototype. Drafts are browser-local for the same origin and profile. The mock identity resets on reload. The development route is excluded from the public and isolated static preview artifacts.
 
+### Review sizes and colors (#163)
+
+In a fresh browser profile, edit **Signal Grid Tee**. A profile with existing drafts
+keeps them instead. Choose **Add variant**, enter one size and color per row, and
+save. Try a repeated pair to check the inline error. Open **Preview**, then reload
+and sign back in to check persistence. A three-field draft remains valid. Clear
+the artwork key or remove all rows to return to that shape.
+
+- Keep the optional artwork key short: lowercase letters, digits and hyphens,
+  e.g. `signal-grid-v1`. It is a reminder, not a file lookup or permission to print.
+- Up to 32 rows retain their identity and order across edits. The preview shows
+  the proposed pairs alongside placeholder art, outside the purchase model.
+  These rows are not inventory, verified supplier options or public catalog data.
+- [ADR 0021](../architecture/decisions/0021-studio-draft-variants.md) describes
+  the v1 read/v2 write behavior and private adapter upgrade. Keep the existing
+  browser profile intact; old clients cannot read v2. No hosted login is implied.
+- Next, use the [first-product packet](../store/first-product-packet-116.md)
+  for a privately selected, reviewed physical item. This local demo is not a
+  place to enter real supplier data or upload original artwork.
+
 ## Replacing the mock connectors
 
 The studio accepts an owner-session adapter and an asynchronous draft repository. Keep the same contracts and change their composition when a real private backend is selected. A hosted studio must enforce owner authorization on the server for every draft read and write, and keep private artwork and records in their owning stores. The demo button, browser storage, and a draft visibility field provide no hosted access control.
