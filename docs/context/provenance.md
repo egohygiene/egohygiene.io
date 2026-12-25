@@ -1,5 +1,55 @@
 # Context provenance ledger
 
+## Storefront draft variants — 2026-12-25
+
+- **Request and scope.** Advance the store independently and reserve the
+  decisions that only the owner can make for later. Refreshed main at
+  `606a6b501b8251f3b85195f37cfa5cf79e6c90fc`; #163 was open and there
+  was no open pull request. [Draft #191](https://github.com/egohygiene/egohygiene.io/pull/191)
+  on `feat/studio-variants-163` contains implementation
+  [ed29c8ea13415754132867657840762543cd8f03](https://github.com/egohygiene/egohygiene.io/commit/ed29c8ea13415754132867657840762543cd8f03).
+- **A — decision.** [ADR 0021](../architecture/decisions/0021-studio-draft-variants.md)
+  keeps proposed variants and a text-only artwork key on a draft, outside
+  catalog, rights, provider and purchase models. The bounded form reuses React
+  state and Zod; no dependency or public schema change. Signal Grid Tee is a
+  fictional fixture. No private images, records or locators were committed.
+- **B — delivery.** The form preserves ordered row UUIDs, focuses new or invalid
+  fields and catches repeated size/color pairs. The local preview retains
+  placeholder art and disabled purchasing. Old browser snapshots remain
+  untouched on read and upgrade to v2 on mutation. The #162 SQLite adapter
+  adds an options column and reads/writes against the current owner. The
+  local studio still uses browser storage and demo sign-in.
+- **C — local evidence.** Node 24.21.0, pnpm 11.28.5, frozen setup. Workspace
+  checks, app/store, tooling, Vitest and browser TypeScript projects passed.
+  Changed-file Biome checks: four pre-existing literal-key suggestions in
+  the public-build test, no remaining warnings or errors. Two Node SQLite
+  tests passed including a legacy fixture upgrade, restart, owner separation
+  and corrupt options. 101 store/studio/Fourthwall Vitest tests passed with
+  two workers after four initial 5s timeouts under concurrent load. All 177
+  catalog tests passed. Rechecked normal/isolated studio exclusion after form
+  extraction. Normal build produced 45 pages, 10 sitemap entries and a
+  noindex 404. Chromium 152.0.7977.0 (temporary external executable via the
+  existing override; system binary missing, Playwright download HTTP 403)
+  passed three studio journeys including 320px keyboard corrections, removal,
+  reload and preview, plus 28 normal `storefront` and `storefront-journey`
+  cases. [Local walkthrough](../roadmaps/private-merch-studio.md#review-sizes-and-colors-163).
+- **Limits.** Local artifact qualification: 65 files, 335 references, eight
+  size failures (raw/gzip JS, CSS, documents and total; #52/#185). Thresholds
+  unchanged. [Hosted dependency review](https://github.com/egohygiene/egohygiene.io/actions/runs/51738629035)
+  reported unsupported repository/dependency graph configuration on the
+  implementation commit. On that same commit [CodeQL](https://github.com/egohygiene/egohygiene.io/actions/runs/51738628999)
+  passed and [CI](https://github.com/egohygiene/egohygiene.io/actions/runs/51738629032)
+  stopped at repository formatting in two unchanged files:
+  `docs/development/reviews/organization-roadmap-29-merge-2026-12-12.json` and
+  `scripts/build-intelligence-export.mts`. Refresh the current PR head separately.
+  This is not full qualification, real authentication, native device/AT
+  testing, proof of an offer, deployment or payment validation.
+- **Resume.** Review #191 without overwriting existing browser drafts. Continue
+  #185 engineering and #162 hosted access independently. The next creative
+  input is one privately chosen physical item for [#116 B](../store/first-product-packet-116.md).
+  No real artwork association, public rights, provider, price or purchase
+  route is inferred. #115, #38 and #39 retain the later decisions.
+
 ## Repository roadmap canary checkpoint — 2026-12-13
 
 The [bounded canary guide](../development/intelligence-repository-roadmap-canary.md)
