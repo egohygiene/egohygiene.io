@@ -1,11 +1,7 @@
-import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
-import {
-  type DraftStore,
-  type MerchDraft,
-  merchDraftFieldLimits,
-  type NewMerchDraft,
-} from "./draft-store";
+import { DraftForm } from "./DraftForm";
+import type { DraftStore, MerchDraft, NewMerchDraft } from "./draft-store";
 
 import "./draft-editor.css";
 
@@ -14,14 +10,7 @@ type DraftEditorProps = {
   readonly onPreview?: (draft: MerchDraft) => void;
 };
 
-type EditSession = { readonly id?: string; readonly input: NewMerchDraft };
-
-const blankDraft: NewMerchDraft = { title: "", productType: "", description: "" };
-const fields = [
-  { name: "title", label: "Product title" },
-  { name: "productType", label: "Product type" },
-  { name: "description", label: "Description" },
-] as const;
+type EditSession = { readonly session: number; readonly draft: MerchDraft | undefined };
 
 function operationError(error: unknown, fallback: string) {
   return error instanceof Error && error.message ? error.message : fallback;
@@ -30,7 +19,6 @@ function operationError(error: unknown, fallback: string) {
 export function DraftEditor({ store, onPreview }: DraftEditorProps) {
   const headingId = useId();
   const listHeading = useRef<HTMLHeadingElement>(null);
-  const titleField = useRef<HTMLInputElement>(null);
   const [drafts, setDrafts] = useState<MerchDraft[]>();
   const [editing, setEditing] = useState<EditSession>();
   const [removeId, setRemoveId] = useState<string>();
@@ -56,34 +44,12 @@ export function DraftEditor({ store, onPreview }: DraftEditorProps) {
     };
   }, [store]);
 
-  const editId = editing ? (editing.id ?? "new") : undefined;
-  useEffect(() => {
-    if (editId !== undefined) titleField.current?.focus();
-  }, [editId]);
-
   function beginEdit(draft?: MerchDraft) {
     setError("");
     setFeedback("");
     setRemoveId(undefined);
-    setEditing(
-      draft
-        ? {
-            id: draft.id,
-            input: {
-              title: draft.title,
-              productType: draft.productType,
-              description: draft.description,
-            },
-          }
-        : { input: blankDraft },
-    );
-    titleField.current?.focus();
-  }
-
-  function updateField(name: keyof NewMerchDraft, value: string) {
-    setEditing((session) =>
-      session ? { ...session, input: { ...session.input, [name]: value } } : undefined,
-    );
+    // Starting again on the same draft also resets unsaved rows, errors and focus.
+    setEditing((current) => ({ draft, session: (current?.session ?? 0) + 1 }));
   }
 
   async function refresh() {
@@ -101,14 +67,13 @@ export function DraftEditor({ store, onPreview }: DraftEditorProps) {
     }
   }
 
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function save(input: NewMerchDraft) {
     if (!editing || busy) return;
-    setBusy(true);
     setError("");
     setFeedback("");
+    setBusy(true);
     try {
-      const saved = await store.save(editing.input, editing.id);
+      const saved = await store.save(input, editing.draft?.id);
       setDrafts((current) =>
         current?.some((draft) => draft.id === saved.id)
           ? current.map((draft) => (draft.id === saved.id ? saved : draft))
@@ -131,7 +96,7 @@ export function DraftEditor({ store, onPreview }: DraftEditorProps) {
     try {
       await store.remove(draft.id);
       setDrafts((current) => current?.filter((item) => item.id !== draft.id));
-      if (editing?.id === draft.id) setEditing(undefined);
+      if (editing?.draft?.id === draft.id) setEditing(undefined);
       setRemoveId(undefined);
       setFeedback(`Removed ${draft.title}.`);
       listHeading.current?.focus();
@@ -232,50 +197,16 @@ export function DraftEditor({ store, onPreview }: DraftEditorProps) {
         </div>
 
         {editing ? (
-          <form className="merch-draft-editor__form" onSubmit={(event) => void save(event)}>
-            <h3>{editing.id ? "Edit draft" : "Create a draft"}</h3>
-            {fields.map(({ name, label }) => (
-              <label key={name} htmlFor={`${headingId}-${name}`}>
-                {label}
-                {name === "description" ? (
-                  <textarea
-                    id={`${headingId}-${name}`}
-                    value={editing.input[name]}
-                    disabled={busy}
-                    onChange={(event) => updateField(name, event.currentTarget.value)}
-                    maxLength={merchDraftFieldLimits[name]}
-                    rows={5}
-                    required
-                  />
-                ) : (
-                  <input
-                    id={`${headingId}-${name}`}
-                    ref={name === "title" ? titleField : undefined}
-                    value={editing.input[name]}
-                    disabled={busy}
-                    onChange={(event) => updateField(name, event.currentTarget.value)}
-                    maxLength={merchDraftFieldLimits[name]}
-                    required
-                  />
-                )}
-              </label>
-            ))}
-            <div className="merch-draft-editor__actions">
-              <button type="submit" className="store-button" disabled={busy}>
-                Save draft
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  setEditing(undefined);
-                  listHeading.current?.focus();
-                }}
-              >
-                Cancel editing
-              </button>
-            </div>
-          </form>
+          <DraftForm
+            key={editing.session}
+            draft={editing.draft}
+            busy={busy}
+            onSave={save}
+            onCancel={() => {
+              setEditing(undefined);
+              listHeading.current?.focus();
+            }}
+          />
         ) : null}
       </div>
     </section>

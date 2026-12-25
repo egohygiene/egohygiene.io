@@ -265,7 +265,11 @@ test("normal and isolated static website builds exclude the dev-only merch studi
       profile === "preview",
       `${profile}: preview route control does not match the build flags`,
     );
-    assert.doesNotMatch(runtime, /store\/studio|Merch studio|Sign in as demo owner/, profile);
+    assert.doesNotMatch(
+      runtime,
+      /store\/studio|Merch studio|Sign in as demo owner|Signal Grid Tee|signal-grid-v1/,
+      profile,
+    );
     const studioModule = /(?:merch|store)[-_]?studio/i;
     for (const [path, content] of Object.entries(files)) {
       assert.doesNotMatch(path, studioModule, profile);

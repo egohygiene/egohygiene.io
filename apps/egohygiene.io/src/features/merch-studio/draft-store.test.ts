@@ -8,6 +8,9 @@ const input = {
   productType: "Hoodie",
 };
 
+const variant = { id: "5e04df69-05c2-49d7-9037-6bd3ec29c419", size: "M", color: "Ink" };
+const otherId = "6b65c4e1-e997-48d3-926b-e60228bce183";
+
 function memoryStorage() {
   const values = new Map<string, string>();
   return {
@@ -63,6 +66,52 @@ describe("local merch draft connector", () => {
     );
   });
 
+  it("reads v1 without rewriting, upgrades on edit and preserves ordered row identities", async () => {
+    const storage = memoryStorage();
+    const old = { ...input, id: "existing" };
+    const raw = JSON.stringify({ version: 1, drafts: [old] });
+    storage.setItem(merchDraftStorageKey, raw);
+    const store = createLocalDraftStore(storage);
+    expect(await store.list()).toEqual([old]);
+    expect(storage.getItem(merchDraftStorageKey)).toBe(raw);
+    const large = { ...variant, id: otherId, size: "L" };
+    const options = { artworkRef: "aurora-v1", variants: [large, variant] };
+    await store.save({ ...input, ...options }, old.id);
+    expect(JSON.parse(storage.getItem(merchDraftStorageKey) ?? "null").version).toBe(2);
+    const reloaded = createLocalDraftStore(storage);
+    expect(await reloaded.list()).toEqual([{ ...old, ...options }]);
+    const resized = { ...large, size: " XL " };
+    await reloaded.save({ ...input, variants: [variant, resized] }, old.id);
+    expect(await store.list()).toEqual([{ ...old, variants: [variant, { ...large, size: "XL" }] }]);
+    await store.save(input, old.id);
+    expect(await reloaded.list()).toEqual([old]);
+  });
+
+  it.each([
+    { artworkRef: "https://example.test/private" },
+    { artworkRef: "../masters/image.png" },
+    { artworkRef: "x".repeat(merchDraftFieldLimits.artworkRef + 1) },
+    { variants: [{ ...variant, id: "not-a-uuid" }] },
+    { variants: [{ ...variant, size: " " }] },
+    { variants: [{ ...variant, color: "x".repeat(merchDraftFieldLimits.color + 1) }] },
+    { variants: [{ ...variant, sku: "not-inventory" }] },
+    { variants: [variant, { ...variant, id: variant.id.toUpperCase(), size: "S" }] },
+    { variants: [variant, { ...variant, id: otherId, size: " m ", color: "INK" }] },
+    {
+      variants: Array.from({ length: merchDraftFieldLimits.variants + 1 }, (_, index) => ({
+        ...variant,
+        id: crypto.randomUUID(),
+        size: String(index),
+      })),
+    },
+  ])("rejects invalid or ambiguous options before overwriting a draft (%#)", async (options) => {
+    const storage = memoryStorage();
+    const store = createLocalDraftStore(storage, () => "keep-me");
+    const saved = await store.save({ ...input, variants: [variant] });
+    await expect(store.save({ ...input, ...options }, saved.id)).rejects.toThrow();
+    expect(await store.list()).toContainEqual(saved);
+  });
+
   it("keeps both drafts when saves start together in the same page", async () => {
     let id = 0;
     const store = createLocalDraftStore(memoryStorage(), () => `test-draft-${++id}`);
@@ -73,7 +122,12 @@ describe("local merch draft connector", () => {
 
   it.each([
     "invalid json",
-    JSON.stringify({ version: 2, drafts: [] }),
+    JSON.stringify({ version: 3, drafts: [] }),
+    JSON.stringify({
+      version: 2,
+      drafts: [{ ...input, id: "bad-row", variants: [{ size: "S" }] }],
+    }),
+    JSON.stringify({ version: 1, drafts: [{ ...input, id: "bad-shape", variants: [] }] }),
     JSON.stringify({ version: 1, drafts: [{ ...input, id: "valid-id", title: " " }] }),
     JSON.stringify({
       version: 1,

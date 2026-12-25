@@ -65,8 +65,10 @@
   margin: 0;
 }
 
-.merch-draft-editor__form label {
+.merch-draft-editor__field {
   display: grid;
+  align-content: start;
+  min-inline-size: 0;
   gap: 0.3rem;
   font-weight: 600;
 }
@@ -83,6 +85,7 @@
 
 .merch-draft-editor :is(input, textarea) {
   box-sizing: border-box;
+  min-inline-size: 0;
   width: 100%;
   font-weight: 400;
 }
@@ -102,4 +105,49 @@
 .merch-draft-editor button:disabled {
   cursor: default;
   opacity: 0.6;
+}
+
+.merch-draft-editor__options,
+.merch-draft-editor__variant {
+  display: grid;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+
+.merch-draft-editor__options h4 {
+  margin: 0;
+}
+
+.merch-draft-editor__variant {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin: 0;
+  padding: 0.8rem;
+  background: var(--store-soft);
+  border: 1px solid var(--store-line);
+  border-radius: 0.75rem;
+}
+
+.merch-draft-editor__variant button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.merch-draft-editor [aria-invalid="true"] {
+  border: 2px solid currentColor;
+}
+
+.merch-draft-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.merch-draft-variants li {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--store-line);
+  border-radius: 0.55rem;
+  overflow-wrap: anywhere;
 }
