@@ -1,5 +1,16 @@
 # Current handoff
 
+## Local hosting rehearsal · 2026-12-26 · #21 / #89 A / #96 A
+
+[Draft #192](https://github.com/egohygiene/egohygiene.io/pull/192) on
+`feat/host-rehearsal-96` is independent of #191. Preserve both histories.
+[Runbook](../development/host-rehearsal.md) · [ADR 0022](../architecture/decisions/0022-static-host-rehearsal.md).
+Local Workers HTTP passes 770 requests on 45 pages. Overall result fails the
+same eight size limits. No public stage, purchase routes, provider changes or
+DNS actions. Do not infer hosted CI from local results. Next: resolve cost
+findings and confirm domain control, access protection and a rollback target
+before a private rehearsal. Public construction mode (#97) remains separate.
+
 ## Repository roadmap canary checkpoint — 2026-12-13
 
 The [bounded canary guide](../development/intelligence-repository-roadmap-canary.md)

@@ -1,5 +1,25 @@
 # Context provenance ledger
 
+## Local hosting rehearsal · 2026-12-26 · #21 / #89 A / #96 A
+
+[Draft #192](https://github.com/egohygiene/egohygiene.io/pull/192) ·
+[implementation 5c939f2089e34f9f1799db2b93ed62ef4c8aa3fb](https://github.com/egohygiene/egohygiene.io/commit/5c939f2089e34f9f1799db2b93ed62ef4c8aa3fb)
+on main base 606a6b501b8251f3b85195f37cfa5cf79e6c90fc. [Local-only design](../architecture/decisions/0022-static-host-rehearsal.md)
+and [runbook](../development/host-rehearsal.md). No services or account changes.
+
+- Node 24.21.0 / pnpm 11.28.5. 34 focused Node tests pass; after Worker
+  cleanup the 3 host cases and Biome on the four JS files pass.
+- Wrangler 4.177.0, `node scripts/rehearse-host.mjs --target local`:
+  45 public pages, 10 sitemap entries, 65 files; all 770 loopback requests pass.
+  Exit 1: eight existing raw/gzip size findings for JS, CSS, documents and total
+  (1,910,342 bytes overall). No other artifact findings. Thresholds unchanged.
+- Receipt `test-results/store-qualification/host/local.json` (local):
+  artifact manifest SHA-256 `b0f3f00d0db5a3b2f4629c52ba727952d870afc6cf885b0f3dec7c771fd3e111`,
+  Worker `add6fe32ec27bb4a7715e9dcc25d784de6c36d6d43f6f36b2d6e8c0783ad497a`,
+  configuration `1e2f60b1794464a0f1bf2f26a652fc8137cafb550e50522bba8ac42872fee931`.
+- No hosted CI claim, browser, Docker, provider, production traffic, DNS,
+  live access control or rollback test. Keep #97 and actual hosting open.
+
 ## Repository roadmap canary checkpoint — 2026-12-13
 
 The [bounded canary guide](../development/intelligence-repository-roadmap-canary.md)
