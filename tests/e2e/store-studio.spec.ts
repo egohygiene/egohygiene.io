@@ -87,3 +87,66 @@ test("mobile studio stays in the viewport and supports keyboard activation", asy
     await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
   ).toBe(true);
 });
+
+test("a narrow-screen owner can correct, remove and reload proposed variants by keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto(studio);
+  await signIn(page).click();
+  const edit = page.getByRole("button", { name: "Edit Signal Grid Tee" });
+  await edit.click();
+  const key = page.getByLabel("Artwork key (optional)");
+  const save = page.getByRole("button", { name: "Save draft" });
+  const add = page.getByRole("button", { name: "Add variant" });
+  const row = (index: number) => page.getByRole("group", { name: `Variant ${index}`, exact: true });
+  const size = (index: number) => row(index).getByLabel("Size");
+  const color = (index: number) => row(index).getByLabel("Color");
+  await expect(key).toHaveValue("signal-grid-v1");
+  await key.fill("https://example.test/file.png");
+  await save.press("Enter");
+  await expect(key).toBeFocused();
+  await expect(key).toHaveAccessibleDescription(/short artwork key/);
+  await key.fill("signal-grid-v2");
+  await add.press("Enter");
+  await expect(size(3)).toBeFocused();
+  await save.press("Enter");
+  await expect(size(3)).toBeFocused();
+  await expect(size(3)).toHaveAttribute("aria-invalid", "true");
+  await size(3).fill(" m ");
+  await color(3).fill("INK");
+  await save.press("Enter");
+  await expect(color(3)).toBeFocused();
+  await expect(color(3)).toHaveAccessibleDescription(/matches variant 1/);
+  await expect(page.getByText("Saved Signal Grid Tee.")).toHaveCount(0);
+  await size(3).fill("XL");
+  await color(3).fill("Plum");
+  await row(1).getByRole("button").press("Enter");
+  await expect(size(1)).toBeFocused();
+  await expect(size(1)).toHaveValue("L");
+  await add.press("Enter");
+  await row(3).getByRole("button").press("Enter");
+  await expect(add).toBeFocused();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+  await save.press("Enter");
+  await expect(page.getByText("Saved Signal Grid Tee.")).toBeVisible();
+  await page.reload();
+  await signIn(page).click();
+  await page.getByRole("button", { name: "Preview Signal Grid Tee" }).click();
+  await expect(page.getByText("signal-grid-v2", { exact: true })).toBeVisible();
+  await expect(page.getByRole("article").getByRole("listitem")).toHaveText([
+    "L · Ink",
+    "XL · Plum",
+  ]);
+  await expect(page.getByText("Purchasing disabled", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /checkout|buy now/i })).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBe(true);
+  await page.getByRole("button", { name: "Back to drafts" }).click();
+  await edit.click();
+  await expect(size(2)).toHaveValue("XL");
+  await expect(color(2)).toHaveValue("Plum");
+});

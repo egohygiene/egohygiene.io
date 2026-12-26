@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import {
   type DraftStore,
+  draftOptionsSchema,
   parseDraftInput,
 } from "../apps/egohygiene.io/src/features/merch-studio/draft-contract.ts";
 
@@ -14,6 +15,13 @@ export function openPrivateDrafts(filename: string) {
     description TEXT NOT NULL, productType TEXT NOT NULL
   ) STRICT;
   CREATE INDEX IF NOT EXISTS drafts_owner ON drafts_v1(owner);`);
+  // Existing rows predate options. Upgrade once, preserving their owner and stable ID.
+  const optionsColumn = db.prepare(
+    "SELECT 1 FROM pragma_table_info('drafts_v1') WHERE name='options'",
+  );
+  if (!optionsColumn.get()) {
+    db.exec("ALTER TABLE drafts_v1 ADD COLUMN options TEXT NOT NULL DEFAULT '{}'");
+  }
   function connect(resolve: () => Promise<Principal | null>): DraftStore {
     async function owner() {
       const principal = await resolve();
@@ -32,13 +40,15 @@ export function openPrivateDrafts(filename: string) {
         const subject = await owner();
         return db
           .prepare(
-            "SELECT id,title,description,productType FROM drafts_v1 WHERE owner=? ORDER BY rowid",
+            "SELECT id,title,description,productType,options FROM drafts_v1 WHERE owner=? ORDER BY rowid",
           )
           .all(subject)
           .map((row) => {
-            const { id } = row;
+            const { id, options, ...fields } = row;
             if (typeof id !== "string") throw new Error("Invalid draft identifier.");
-            return { ...parseDraftInput(row), id };
+            if (typeof options !== "string") throw new Error("Invalid draft options.");
+            const extras = draftOptionsSchema.parse(JSON.parse(options));
+            return { ...parseDraftInput(fields), ...extras, id };
           });
       },
       async save(input, id) {
@@ -49,17 +59,18 @@ export function openPrivateDrafts(filename: string) {
           fields.title,
           fields.description,
           fields.productType,
+          JSON.stringify({ artworkRef: fields.artworkRef, variants: fields.variants }),
           subject,
           key,
         ] as const;
         if (id === undefined)
           db.prepare(
-            "INSERT INTO drafts_v1 (title,description,productType,owner,id) VALUES (?,?,?,?,?)",
+            "INSERT INTO drafts_v1 (title,description,productType,options,owner,id) VALUES (?,?,?,?,?,?)",
           ).run(...values);
         else if (
           !db
             .prepare(
-              "UPDATE drafts_v1 SET title=?,description=?,productType=? WHERE owner=? AND id=?",
+              "UPDATE drafts_v1 SET title=?,description=?,productType=?,options=? WHERE owner=? AND id=?",
             )
             .run(...values).changes
         )

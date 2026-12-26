@@ -45,6 +45,26 @@ export function DraftPreview({ draft, onBack }: DraftPreviewProps) {
               <dt>Product type</dt>
               <dd>{draft.productType}</dd>
             </div>
+            {draft.artworkRef ? (
+              <div>
+                <dt>Artwork key</dt>
+                <dd>{draft.artworkRef}</dd>
+              </div>
+            ) : null}
+            {draft.variants?.length ? (
+              <div>
+                <dt>Planned variants</dt>
+                <dd>
+                  <ul className="merch-draft-variants">
+                    {draft.variants.map(({ id, size, color }) => (
+                      <li key={id}>
+                        {size} · {color}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ) : null}
           </dl>
           <div className="store-purchase-panel">
             <strong className="store-purchase-status">Purchasing disabled</strong>

@@ -36,6 +36,15 @@ describe("local merchandise draft preview", () => {
     });
   });
 
+  it("keeps private references and unverified options outside the catalog graph", () => {
+    const enriched = createDraftPreviewCatalog({
+      ...draft,
+      artworkRef: "demo-key-v1",
+      variants: [{ id: "b3267de6-6c64-40c8-96dc-ca170a2aba25", size: "XS", color: "Fog" }],
+    });
+    expect(enriched.catalog).toEqual(createDraftPreviewCatalog(draft).catalog);
+  });
+
   it("derives preview identities from the draft ID while keeping editable copy", () => {
     const original = createDraftPreviewCatalog(draft);
     const renamed = createDraftPreviewCatalog({ ...draft, title: "Updated title" });

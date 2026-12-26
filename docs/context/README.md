@@ -5,6 +5,7 @@ the existing Aether architecture graph to current implementation and evidence.
 
 | Need | Read |
 | --- | --- |
+| Draft studio options | [#163 walkthrough](../roadmaps/private-merch-studio.md#review-sizes-and-colors-163), [ADR 0021](../architecture/decisions/0021-studio-draft-variants.md) and [2026-12-25 evidence](provenance.md#storefront-draft-variants--2026-12-25) for draft #191; private product selection remains separate |
 | Current merged readiness roadmap | [Ordered remaining issues](../roadmaps/product-readiness-2026-11-10.md): all three drafts merged, #53 closed; engineering first, #115/#116 owner batch, final #37/#88, publication later |
 | Current relationships / creation packet | [#34 / #116 A contract](../store/relationship-boundary-34.md): optional public references/listing summaries implemented; 23 focused contracts pass; [45-route creation packet](../store/first-product-packet-116.md) and owner templates prepared |
 | Current stack research / next batch | [Research #135](../research/maintainer-stack-2026-11-10.md): dated releases, actual native compiler comparison, ranked operator-effort roadmap; #34/#116 A next, owner choices #115/#116 B |
