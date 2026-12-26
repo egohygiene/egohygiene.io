@@ -1,4 +1,9 @@
-import { type DraftStore, type MerchDraft, parseDraftInput } from "./draft-contract.ts";
+import {
+  type DraftStore,
+  legacyDraftSchema,
+  type MerchDraft,
+  parseDraftInput,
+} from "./draft-contract.ts";
 
 export {
   type DraftStore,
@@ -10,10 +15,15 @@ export {
 export const merchDraftStorageKey = "egohygiene:merch-studio:drafts";
 
 const sampleDraft: MerchDraft = {
-  id: "mock-signal-grid-tote",
-  title: "Signal Grid Tote",
+  id: "mock-signal-grid-tee",
+  title: "Signal Grid Tee",
   description: "Fictional sample for trying the local merch studio.",
-  productType: "Tote bag",
+  productType: "T-shirt",
+  artworkRef: "signal-grid-v1",
+  variants: [
+    { id: "31764b52-5c0c-44d0-841c-e1ba98eaf390", size: "M", color: "Ink" },
+    { id: "ee5c7244-6af6-4442-956b-dd5c57c52e1b", size: "L", color: "Ink" },
+  ],
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -30,17 +40,18 @@ function parseStoredDrafts(raw: string): MerchDraft[] {
   const envelope: unknown = JSON.parse(raw);
   if (!isRecord(envelope)) throw new Error("Invalid merch draft storage envelope.");
   const { version, drafts } = envelope;
-  if (version !== 1 || !Array.isArray(drafts))
+  if ((version !== 1 && version !== 2) || !Array.isArray(drafts))
     throw new Error("Unsupported merch draft storage format.");
 
   const ids = new Set<string>();
   return drafts.map((value: unknown) => {
     if (!isRecord(value)) throw new Error("Invalid stored merch draft.");
 
-    const { id } = value;
+    const { id, ...input } = value;
     if (!isDraftId(id) || ids.has(id)) throw new Error("Invalid or duplicate merch draft ID.");
     ids.add(id);
-    return { ...parseDraftInput(value), id };
+    const fields = version === 1 ? legacyDraftSchema.parse(input) : parseDraftInput(input);
+    return { ...fields, id };
   });
 }
 
@@ -56,7 +67,7 @@ export function createLocalDraftStore(
     } catch (cause) {
       throw new Error("Could not read merch drafts from browser storage.", { cause });
     }
-    if (raw === null) return [{ ...sampleDraft }];
+    if (raw === null) return [structuredClone(sampleDraft)];
 
     try {
       return parseStoredDrafts(raw);
@@ -67,7 +78,7 @@ export function createLocalDraftStore(
 
   function writeDrafts(drafts: MerchDraft[]): void {
     try {
-      storage.setItem(merchDraftStorageKey, JSON.stringify({ version: 1, drafts }));
+      storage.setItem(merchDraftStorageKey, JSON.stringify({ version: 2, drafts }));
     } catch (cause) {
       throw new Error("Could not save merch drafts to browser storage.", { cause });
     }
