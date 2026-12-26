@@ -89,6 +89,11 @@ tasks:
     cmds:
       - node scripts/store-environment.mjs run qualify:local
 
+  qualify:host:local:
+    desc: "Rebuild and exercise the public site on loopback Workers (see docs/development/host-rehearsal.md)"
+    cmds:
+      - node scripts/rehearse-host.mjs --target local
+
   qualify:static:
     desc: "Build a fresh local Docker image and verify context, artifacts and Caddy HTTP behavior"
     cmds:

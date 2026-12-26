@@ -1,8 +1,19 @@
 # Current handoff
 
+## Local hosting rehearsal · 2026-12-26 · #21 / #89 A / #96 A
+
+[Draft #192](https://github.com/egohygiene/egohygiene.io/pull/192) on
+`feat/host-rehearsal-96` is independent of #191. Preserve both histories.
+[Runbook](../development/host-rehearsal.md) · [ADR 0022](../architecture/decisions/0022-static-host-rehearsal.md).
+Local Workers HTTP passes 770 requests on 45 pages. Overall result fails the
+same eight size limits. No public stage, purchase routes, provider changes or
+DNS actions. Do not infer hosted CI from local results. Next: resolve cost
+findings and confirm domain control, access protection and a rollback target
+before a private rehearsal. Public construction mode (#97) remains separate.
+
 ## Storefront handoff: draft variants — 2026-12-25
 
-[Draft #191](https://github.com/egohygiene/egohygiene.io/pull/191) on
+[Merged #191](https://github.com/egohygiene/egohygiene.io/pull/191) on
 `feat/studio-variants-163` covers [#163](https://github.com/egohygiene/egohygiene.io/issues/163)
 at `ed29c8ea13415754132867657840762543cd8f03`, based on main `606a6b5`.
 [Try the fictional tee](../roadmaps/private-merch-studio.md#review-sizes-and-colors-163):
@@ -15,7 +26,7 @@ findings remain. Hosted CI stopped at formatting in two unchanged files;
 dependency review was unsupported and CodeQL passed on the implementation
 commit. Refresh PR checks for the current head.
 
-Next: review #191. Keep #162 real authentication/storage and #185 engineering
+Keep #162 real authentication/storage and #185 engineering
 acceptance separate. A private owner review can start with **one physical
 item**. Only after selection and approval use the [#116 packet](../store/first-product-packet-116.md)
 for exact public-safe copy, imagery, credit, placement and any explicit work
