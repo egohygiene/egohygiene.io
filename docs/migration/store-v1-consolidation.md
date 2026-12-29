@@ -1,5 +1,11 @@
 # Store v1 consolidation ledger
 
+**29 December 2026 · Retain the private design and sample workspace.**
+Keep its source, proofs and attachments private. The former plan to archive
+it is superseded. Preserve outstanding rights and recovery work under #31
+and #59. [The standalone public Store](store-retirement/README.md) is the
+only retirement target under #100. This inventory is historical.
+
 Checkpoint: [#32 A — Inventory and agree on architecture](https://github.com/egohygiene/egohygiene.io/issues/32). Observed: 2026-10-10. Parent: [#31](https://github.com/egohygiene/egohygiene.io/issues/31). Milestone: [Store v1](https://github.com/egohygiene/egohygiene.io/milestone/1).
 
 This is an inventory and disposition plan. No source files, issues, attachments, or history have been migrated, archived, deleted, or marked finished by this checkpoint. Proposed destinations below are not claims that those files already exist.
@@ -12,7 +18,7 @@ This is an inventory and disposition plan. No source files, issues, attachments,
 | --- | --- | --- |
 | A: inventory and architecture | Prepared for review in this change | Review this ledger and architecture, then sync in chat |
 | B: bounded migration | Not started | Migrate reviewed research, preserve MIT notices, select artwork policy, and reconcile backlog with reciprocal links |
-| C: verification and retirement | Not started | Verify migrated links and app behavior, preserve recoverable source/attachments, then prepare archival handoff |
+| C: verification and retention | Private workspace retained | Verify authorized imports, links and recovery. Keep private materials with the creative team. |
 
 Do not close #32 after A. Do not advance to B before the checkpoint sync. A clean starting prompt is: “Continue egohygiene.io #32 checkpoint B from the accepted consolidation ledger; recheck source heads and the draft PR before editing.”
 
@@ -121,7 +127,7 @@ The main tree is `a6f81f52207c93e788104d262d487a30619f35db`; research tree is `d
 
 | Research-branch change | Provenance | Planned disposition |
 | --- | --- | --- |
-| `README.md` | Research head above; blob `b45545ec26d7ad4ae656c956e53c8eb00c088f34` | Preserve in source; rewrite a destination notice only at verified retirement. Do not replace website README. |
+| `README.md` | Research head above; blob `b45545ec26d7ad4ae656c956e53c8eb00c088f34` | Preserve in the private source. Keep the public website instructions here. |
 | `merch/00_system/research/2026-10-09-provider-scout.md` | Research head above; blob `7e5db8c9347ba7788b71087929ae1fd42f1b2c2f` | B: review and adapt publishable research into proposed `docs/research/merch/2026-10-09-provider-scout.md`, with source path/ref/license and explicit amendments. Not copied yet. |
 
 Research facts remain dated 2026-10-09 evidence. The separate-repository and comic-first recommendations are superseded by #31 and the current architecture; preserve that change in an amendment note rather than silently altering historical intent. Recheck provider capabilities and economics at product activation. Do not copy personal circumstances or private operational details into public research.
@@ -140,7 +146,7 @@ All four source issues are open and unfinished with zero comments. PR #5 is open
 | [merch#4](https://github.com/incomprisllc/merch/issues/4), blanket hoodie | Materials/lining/template, quotes, sample and laundering validation | Reviewed successor outside Store v1; capture remaining product-development gates. |
 | [merch PR #5](https://github.com/incomprisllc/merch/pull/5) | Provider research and obsolete planning recommendations | Keep source branch/PR intact until adapted research is accepted with a destination link and preserved history. Then close as superseded/migrated, not as product delivery. |
 
-Three image references live in issue attachments outside Git. They were identified from issue bodies, not downloaded or visually/rightfully qualified in this checkpoint. A Git bundle alone cannot preserve them or issues/PR discussions. Before retirement, store originals in an appropriate private location with source issue, original attachment reference, byte count, content hash, retrieval result, and rights/publication status. Do not put raw private exports or attachment URLs in the public ledger. If anything cannot be retrieved, mark it unresolved and keep the source accessible.
+Three image references live in issue attachments outside Git. They were identified from issue bodies, not downloaded or visually/rightfully qualified in this checkpoint. A Git bundle alone cannot preserve them or issues/PR discussions. For recovery, store originals in an appropriate private location with source issue, original attachment reference, byte count, content hash, retrieval result, and rights/publication status. Do not put raw private exports or attachment URLs in the public ledger. If anything cannot be retrieved, mark it unresolved and keep the source accessible.
 
 [Sample packs](https://github.com/incomprisllc/samplepacks/issues/1) and [beat licensing](https://github.com/incomprisllc/beatstore/issues/1) retain their own repositories and future issues. They are not source repos to merge during this milestone.
 
@@ -153,13 +159,15 @@ Three image references live in issue attachments outside Git. They were identifi
 5. Keep empty scaffolds in preserved history; do not import empty files merely to recreate folder shape. Place actual catalog configuration through #34's contract work.
 6. Validate imported relative links and review the diff for accidental private fields. Record the destination commit and remaining deferrals. Stop for chat sync with a draft PR.
 
-## Checkpoint C preservation, retirement, and rollback
+## Checkpoint C preservation and rollback
 
-Before archiving, confirm that every ledger row has a verified destination, retained-private location, or explicit deferral. Preserve both source branch tips and reachable commits in a private recovery copy, plus a separate private export of issues, PR metadata/discussions, and all three attachment originals. Record checksums and a recovery test, not just a backup command. No backup or recovery test has been performed yet.
+Verify each retained, deferred or approved item. Preserve source branches,
+reachable commits, issues, PR discussions and the three attachments privately.
+Keep checksums and test private recovery. These checks remain open.
 
-Verify the destination's relevant app behavior and migrated links. Add a source README notice naming the canonical website and migration receipt. Archive `incomprisllc/merch` as the default reversible retirement after acceptance; deletion is a separate later action. Archiving must preserve its existing private visibility. Keep any unresolved source work readable and clearly routed.
-
-Rollback: before archival, revert only the reviewed destination migration commits if needed; source branches remain unchanged. After archival, unarchive the private source and recover from the verified private copy if needed. Do not roll back unrelated website changes. Store activation later has its own catalog/build rollback in the architecture plan.
+For any approved public import, check the migrated links and application
+behavior. If necessary, revert the destination change alone. The private source
+stays active. Catalog and checkout rollback remain separate.
 
 ## Verification receipt for checkpoint A
 

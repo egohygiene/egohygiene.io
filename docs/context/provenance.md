@@ -1,5 +1,22 @@
 # Context provenance ledger
 
+## Standalone store recovery · 2026-12-29 · #100
+
+Website base `c7b06f5c0b4e9b7f44cdc296312a667f2cd67dea`, recovery revision
+`0dcd7c7e01c090070fef6e1464b464d80cb0472e` on `docs/store-retirement-100`.
+Store changed from `e1a6f675d6139a5e7af2220f4a014358007b99e6` to
+`a78e48a265edc759ec09a026d6b418e0035627c3` via [Store PR #38](https://github.com/egohygiene/store/pull/38).
+[ADR 0014](../architecture/decisions/0014-standalone-store-retirement.md)
+records reversible archival and retention of the private design workspace.
+
+- [Recovery evidence](../migration/store-retirement/verification.json) covers
+  all 32 named refs, 44 commits, 116 files and the original license. Five
+  altered inputs were rejected. Matched 16 issue briefs, 22 PRs and 12 comments
+  to the pre-closure capture. No private repository export was included.
+- [Disposition and limits](../migration/store-retirement/README.md) record
+  service state outside Git. Confirm archive status on [#100](https://github.com/egohygiene/egohygiene.io/issues/100).
+  No product, provider, application, DNS or gate changes.
+
 ## Local hosting rehearsal · 2026-12-26 · #21 / #89 A / #96 A
 
 [Draft #192](https://github.com/egohygiene/egohygiene.io/pull/192) ·

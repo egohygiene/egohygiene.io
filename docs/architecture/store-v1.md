@@ -121,7 +121,7 @@ SoundCloud is an optional entry point, not the catalog's source of truth. In #39
 
 | Issue | Bounded responsibility |
 | --- | --- |
-| #32 | Inventory, reviewed migration, preservation, and reversible retirement |
+| #32 | Inventory, reviewed imports and private source retention. Public Store retirement is #100. |
 | #33 / #29 | App/toolchain baseline and routing; hosting owner resolves deployment |
 | #34 | Versioned catalog contracts, projection, and migration proof |
 | #35–#36 | Brand foundation, professional mock listing/detail/collection experiences |

@@ -1,7 +1,7 @@
 # ADR 0014 — Preserve the standalone store before retiring its repository
 
 - Date: 2026-10-25 (America/New_York).
-- Status: Migration prepared in a draft; source retirement is not complete.
+- Status: Read-only archive selected on 2026-12-29. See #100 for execution status.
 - Owner: [#100](https://github.com/egohygiene/egohygiene.io/issues/100).
 - Prior decision: [ADR 0007](0007-canonical-storefront-owner.md).
 
@@ -37,12 +37,16 @@ and the remaining cutover requirements.
 - GitHub issue/PR bodies and captured discussions need a separate export; Git
   history alone does not preserve them. An individually addressable ledger keeps
   deferred ideas available without making every product concept a sprint blocker.
-- Archiving preserves GitHub-native links/history; deletion makes old URLs and
-  uncaptured platform data unavailable. The current user goal is removal after
-  migration, but the repository remains intact until the destination is integrated
-  and remaining wiki/platform-state questions are resolved.
+- Archiving preserves GitHub-native links and history. Deletion would lose
+  unexported service data and break existing references. Retain the public
+  repository as a read-only archive after integrating and verifying the
+  [handoff](../../migration/store-retirement/README.md). Keep unresolved
+  administration in [#100](https://github.com/egohygiene/egohygiene.io/issues/100).
+- The private creative workspace remains active for design and proofing.
+  Keep its preservation and publication review separate under #31 and #59.
+  This supersedes earlier private-workspace retirement proposals.
 
 No private Incompris source, master artwork, customer/business data, account
 configuration, provider activation or spending is included. No application tests
 or production qualification are implied by successful archive verification.
-Existing setup order resumes at #49; #100 owns the outstanding retirement step.
+The [sprint tracker](https://github.com/egohygiene/egohygiene.io/issues/193) records the remaining order.

@@ -1,11 +1,11 @@
 # Original store issue records
 
-Captured 2026-10-25. This is a readable export of historical issue bodies from the public
-`egohygiene/store` repository, with original status and provenance. Bare issue numbers
-and relative links inside them retain their original source-repository meaning.
-Trailing line whitespace is normalized here; exact original bodies remain in
-`github-records.json.gz`. Research claims and provider/legal references are unverified historical inputs, not
-current recommendations or completed work. See [the disposition ledger](backlog.md).
+Captured 2026-12-29. These are historical records from the public
+`egohygiene/store` repository. Bare issue numbers and relative links inside
+them refer to that source. Use the [disposition ledger](backlog.md) for active
+work. The export normalizes trailing whitespace. The compressed public records
+preserve exact bodies and comments. Treat historical instructions and provider
+or legal claims as unverified research.
 
 ## Store #9 — Explore AI-assisted custom fashion design and fulfillment integrations
 
@@ -206,7 +206,6 @@ This discovery issue is complete when:
 
 Backlog exploration. No implementation is scheduled by creating this issue.
 
-
 ### Original conversation comments
 
 No conversation comments at capture.
@@ -215,9 +214,18 @@ No conversation comments at capture.
 
 Source: https://github.com/egohygiene/store/issues/11 · State: **open** · Author: szmyty
 
-Created: 2026-08-22T19:28:38Z · Updated: 2026-08-22T19:28:38Z
+Created: 2026-08-22T19:28:38Z · Updated: 2026-12-11T22:35:50Z
 
 ### Original body
+
+<!-- full-website-publication-2026-12-11:start -->
+## Owner-selected full publication scope — 2026-12-11 UTC
+
+Deliver the descriptive commerce portion of W04 for the complete publication suite: source-backed Product/Offer identity, visible price/currency/availability, approved media, seller and policy references, with unknown values preserved. egohygiene/holon#7 renders the projection; Store remains authoritative for commerce meaning. Executable cart/checkout capabilities and WebMCP integration remain a separate stage with the original safeguards; they are not prerequisites for descriptive metadata or the file suite.
+
+Canonical complete checklist: https://github.com/egohygiene/hygiene/issues/134. Site adoption: https://github.com/egohygiene/egohygiene.io/issues/184; Incompris adoption: https://github.com/incomprisllc/business/issues/104. Track all selected mechanisms with truthful per-site applicability and evidence. The owner selected full coverage; WebMCP/MCP-B stays independently tracked at https://github.com/egohygiene/holon/issues/9 . This update records planned work, not implementation, profile ratification or deployment.
+
+<!-- full-website-publication-2026-12-11:end -->
 
 ## Outcome
 
@@ -699,7 +707,7 @@ No conversation comments at capture.
 
 Source: https://github.com/egohygiene/store/issues/20 · State: **open** · Author: szmyty
 
-Created: 2026-09-11T15:16:46Z · Updated: 2026-09-25T04:53:09Z
+Created: 2026-09-11T15:16:46Z · Updated: 2026-12-22T22:24:07Z
 
 ### Original body
 
@@ -1005,12 +1013,23 @@ Optimize for **low capital risk and low recurring operational attention**, not s
 - Copying another store's branding, product artwork, photography, or copy.
 - Automating the first canary before the manual lifecycle is understood.
 
+<!-- BEGIN 2026-11-20 REFERENCE INTAKE -->
+## Reference intake — 2026-11-20
+
+Compare the existing Fourthwall path with Printify, Flyp and Cotton Bureau for one synthetic merch item. Record catalog fit, upfront and per-order cost, fulfillment, shipping/returns, branding, interface and any owner approval before spending. Keep the neutral commerce contract and mock mode. Wall textiles remain in #29.
+
+https://printify.com/ · https://flyp.space/ · https://cottonbureau.com/ · https://fourthwall.com/
+<!-- END 2026-11-20 REFERENCE INTAKE -->
+
 ### Original conversation comments
 
 szmyty · 2026-09-25T04:53:09Z · https://github.com/egohygiene/store/issues/20#issuecomment-5826959274
 
 Bounded execution checkpoints added after the current code/issue audit: [artist collections #30](https://github.com/egohygiene/store/issues/30), [one distinct artist hoodie #31](https://github.com/egohygiene/store/issues/31), and [cart/hosted-checkout verification #32](https://github.com/egohygiene/store/issues/32). Reuse the implemented Fourthwall adapter and mock mode; the earlier Bandzoogle-first sequence is historical for this pilot, with an owned collection + selected provider as the current direction. #21 retains its separate splatter-heart design. No product was created or published.
 
+szmyty · 2026-12-22T22:24:07Z · https://github.com/egohygiene/store/issues/20#issuecomment-7969995495
+
+- [ ] Evaluate [Blurb](https://www.blurb.com/) alongside Lulu Direct for illustrated books and comics. Verify whether our storefront can submit print orders and retrieve fulfillment status through an API or supported integration. If only manual ordering or an external checkout is available, document that limitation. Compare the delivered cost of one full-color hardcover, print file requirements, and turnaround. Research only.
 
 ## Store #21 — Pilot the canonical merch lifecycle with the splatter-heart design
 
@@ -1275,7 +1294,6 @@ This becomes evidence for later Renderflow, Store, Aether, Relay, or provider-ad
 szmyty · 2026-09-25T04:53:10Z · https://github.com/egohygiene/store/issues/21#issuecomment-5826959397
 
 The new [artist hoodie pilot #31](https://github.com/egohygiene/store/issues/31) reuses this source → master → print output → mockup → listing lifecycle while retaining a separate design identity. This issue remains the splatter-heart pilot. For the new pilot, Bandzoogle is not a prerequisite; provider selection begins with the implemented Fourthwall path and the artist collection in #30.
-
 
 ## Store #22 — Research and prototype an original Ego Hygiene trading card game
 
@@ -1792,13 +1810,11 @@ tool / article / garden / community / related project
 - egohygiene/egohygiene.io#3 — product-domain architecture and navigation
 - egohygiene/hygiene#17 — public-site community/commercial/trust surface policy
 
-
 ### Original conversation comments
 
 szmyty · 2026-09-25T04:53:10Z · https://github.com/egohygiene/store/issues/28#issuecomment-5826959514
 
 The concrete collection/destination slice is now [#30](https://github.com/egohygiene/store/issues/30), primarily owned by #20 and related here for artist/music/story links. It consumes approved public data, preserves provider-independent design identities, and keeps private source records outside Store.
-
 
 ## Store #29 — Research custom tapestry and wall-textile print-on-demand pipeline
 
