@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-10-25T16:44:04.530296+00:00",
+  "capturedAt": "2026-12-29T05:20:29+00:00",
   "sourceRepository": "egohygiene/store",
-  "sourceMain": "5786fd40bfe40b0d338eb96087355b98f7e16d42",
-  "sourceMainTree": "65404b0dda75c001cc2192125c090c908c3572d4",
+  "sourceMain": "a78e48a265edc759ec09a026d6b418e0035627c3",
+  "sourceMainTree": "f1b5432c8373a8a04b096ac912f7015c2d7bcbff",
   "sourceMainFiles": [
     {
       "path": ".changeset/README.md",
@@ -78,23 +78,23 @@
     {
       "path": "AGENTS.md",
       "mode": "100644",
-      "gitBlob": "6894c146ef17012a72847136df813c78f2cec6e5",
-      "bytes": 2534,
-      "sha256": "38eb5149b121966e281e6150af73bd61feee711f54c0a54b82f72aa89dbaac85"
+      "gitBlob": "d2b8d6a38a34d9e468616384ea541c0d41e50a89",
+      "bytes": 3090,
+      "sha256": "ce368de819843eaefe42d0cc9d6c46f9563494705a01b1b93b901b9adaf34d93"
     },
     {
       "path": "AI_CONSTITUTION.md",
       "mode": "100644",
-      "gitBlob": "d5a96ef163bf28c88ab841752cbddbe7b9ad2115",
-      "bytes": 3088,
-      "sha256": "8ee66a9107a6d5925cc46fd23d832bc61a473c476b84ca65d2a93c9738e88822"
+      "gitBlob": "a662aba440a0a75dfb11ca743468ed0fc04013ea",
+      "bytes": 3443,
+      "sha256": "410637ee1869b93574c49e3f2ac7014698b78b833e171f04fbd7470ca659dbeb"
     },
     {
       "path": "ARCHITECTURE.md",
       "mode": "100644",
-      "gitBlob": "5f18dcfd8091a8b2ec421e4d95feffb0c3a4760e",
-      "bytes": 3452,
-      "sha256": "ee228d29b63c26e93d98d3aaa983773c5f1b54b0f47de85b63301d632eedf24b"
+      "gitBlob": "61b0a6b3d5e8fab9738e163250a9d1e65a6ee970",
+      "bytes": 3451,
+      "sha256": "684ceab99abfd43f50f4584983f10cd0dae8a8e68f0612eb73e6194b2a8c0b9b"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -113,37 +113,37 @@
     {
       "path": "DECISIONS.md",
       "mode": "100644",
-      "gitBlob": "7c758cf689e2205cc1ccb7c276ccfc897104f2b7",
-      "bytes": 11262,
-      "sha256": "2c7bc447a644b261fbcbfee9071d4436c504e28a53bb9a6815c24d44b9870138"
+      "gitBlob": "da9cb74c206ac0331b988d6bda51143f61859d3c",
+      "bytes": 12047,
+      "sha256": "23aa77eb073040413484490d9e400a71329bb754fb85944877cdfa064bb74960"
     },
     {
       "path": "DESIGN.md",
       "mode": "100644",
-      "gitBlob": "fd50a04903affcd67049528cdc4fac08b4768077",
-      "bytes": 2620,
-      "sha256": "0fec8816feefe1438230804700146f69af43487c69c4da61719d989bc283653e"
+      "gitBlob": "488ff0bddca876e94408d6e49bf8442ed3b39952",
+      "bytes": 2615,
+      "sha256": "eddf1e3847e8ee1eac89e24f5305cbbabafb7e15247fbb73c173dd1510b4706a"
     },
     {
       "path": "DESIGN_SYSTEM.md",
       "mode": "100644",
-      "gitBlob": "c706f9bd983f21d6de5dbc01a1583fd9bb082bc4",
-      "bytes": 2828,
-      "sha256": "4b3636caf988baca4774bae743232bb970e0da8ba8148aad82be2b248e1a44c5"
+      "gitBlob": "10e9d020c07205948c5cfb18fe80bedb2e2d73df",
+      "bytes": 3073,
+      "sha256": "f921a61386a397ce99fcb4cbf6d0574d0af2e5972fe8ab39a54a58077ecdced8"
     },
     {
       "path": "EPISTEMOLOGY.md",
       "mode": "100644",
-      "gitBlob": "9d0c23d0fad872ec3c778aeca1691203b3e4c630",
-      "bytes": 2467,
-      "sha256": "278112643b25d99747139d9ca43350d8779d47c431bb2daa7183cc96cb9b9354"
+      "gitBlob": "16602cf2f8b910b57a53ce0591b62d8498f36de1",
+      "bytes": 2648,
+      "sha256": "a32bf27885a1884a784b3e823c44cb937484c6d65f6d6f825520f4976650621b"
     },
     {
       "path": "FOUNDATIONS.md",
       "mode": "100644",
-      "gitBlob": "91fb977976a1881fb20f205c5e5aafb6c1be89ff",
-      "bytes": 2638,
-      "sha256": "2ae3cd59f289064772546a6cb2d6a746f1e66c74b4fcf871eb5a2577161cba19"
+      "gitBlob": "1668b2665f4f7f5813c4d79dbccd407ed8f2999b",
+      "bytes": 2635,
+      "sha256": "f7cf1e7eba7f25184b4cedefb4e55f1868f3f15566dec07b81530879a6ae05d3"
     },
     {
       "path": "LICENSE",
@@ -155,72 +155,72 @@
     {
       "path": "MANIFESTO.md",
       "mode": "100644",
-      "gitBlob": "de66cad1982c399c67dbd70cda69cc53c002ffa1",
-      "bytes": 2309,
-      "sha256": "65d137dfe95d5f504ed95e7052d47f23bac3b65ffa9653b0fbcc750e490e8b19"
+      "gitBlob": "ecbc00ff156bd96aa51445696bba030c1343a067",
+      "bytes": 2304,
+      "sha256": "29dde676bc3d5a12b2a0e9a7cc31999254e727a675a7400cba1f19685f427ac8"
     },
     {
       "path": "META.md",
       "mode": "100644",
-      "gitBlob": "d9eb03d5b4647d68e03c700e6e18575bdb4fa665",
-      "bytes": 7624,
-      "sha256": "322ea7128c740633ba543fec01c216ea22966e935068956d2ce5e89c1008c6ac"
+      "gitBlob": "39ad9b9fcadf4a4c97c831af8ce4bfa31883695b",
+      "bytes": 9142,
+      "sha256": "75fda8ffeed7d46ffabecf9de001dba3b0dd6b3ec484464b17a9716a2fb35ae8"
     },
     {
       "path": "METHODOLOGY.md",
       "mode": "100644",
-      "gitBlob": "d5b0c4721c08ddeabefaaa884b43b6ac77c4c849",
-      "bytes": 2909,
-      "sha256": "cd41a61e5e04465cf226b37f69a7a39b0b8cca5a4eccd9a95e106199c411c18f"
+      "gitBlob": "7570f88aacbdd1308e161b17d4a148897301bcc7",
+      "bytes": 2902,
+      "sha256": "872179a2e76b19c3823069fd822db95bac1baccd311f2775d48631e96f349f56"
     },
     {
       "path": "ONTOLOGY.md",
       "mode": "100644",
-      "gitBlob": "d165ad86dacf9f71c834af443577636685a0f8bb",
-      "bytes": 3653,
-      "sha256": "d10b4b959bd375480fbed93dd9eeeb140a315699fbcf24eeb7b20b23d11fa9ff"
+      "gitBlob": "ac94c31aef55b17527b6ca17b2abca54220a851f",
+      "bytes": 3996,
+      "sha256": "bd41ff09e99c2803ddf5a9cdfd52865ae2b1a2328902a9445118c866894a68c9"
     },
     {
       "path": "PERSONAL_MODEL.md",
       "mode": "100644",
-      "gitBlob": "a42520970d456d439b4db1598a62cd4e5edc1e87",
-      "bytes": 2527,
-      "sha256": "9174e912177e25278a95ed69e72e6a92a3f073a94727240a9892aa1df01452df"
+      "gitBlob": "d255f855d2210a28f931971503719345af676821",
+      "bytes": 2520,
+      "sha256": "8a98800daa0d250cea6be6ae2cc1cb2a24154cc1167a7ce448e810924707dde7"
     },
     {
       "path": "PILLARS.md",
       "mode": "100644",
-      "gitBlob": "7d9abdc07f11b8c20e12182aa2fd38e86d62fd0a",
-      "bytes": 2302,
-      "sha256": "bf10db9356847dc0229c3e3adec5c9f86751cb345cd84b72c8b73c0bbe90d1ff"
+      "gitBlob": "a3764b0baad3d7674e8e6edbdc1aa1070d8e504a",
+      "bytes": 2299,
+      "sha256": "4077a6df693897128b70344852a1c81b26b489dc6dbf576c1fbf7db1f38cd083"
     },
     {
       "path": "PRINCIPLES.md",
       "mode": "100644",
-      "gitBlob": "ec6bf93027b6b3c6c5eb984a5a3c96d9c947241e",
-      "bytes": 2913,
-      "sha256": "cc926738e747de243fcee425b7829cec46f2526ab0a918cf138b8e51f67866d1"
+      "gitBlob": "0305fdff2c147719939d1564ad0517684fcf6753",
+      "bytes": 2912,
+      "sha256": "2365b01a38e3640d59c73bd1c9f2f1d68431295389e06ba8bda1d8813fa3af6f"
     },
     {
       "path": "PURPOSE.md",
       "mode": "100644",
-      "gitBlob": "c56d9e797b121f8cefadefdc2ebe2bde8480c007",
-      "bytes": 2102,
-      "sha256": "33a5fea3bb3396101a9d97b8850c313db806f70b8c1a0181992c369fed5f3172"
+      "gitBlob": "6ef9fe7dbe1c9e5acca340b1a7892c69ce7b5292",
+      "bytes": 2105,
+      "sha256": "444c4912c8b03697012002550a56a7ceedfd5d6267f3519e7b947d97964c307c"
     },
     {
       "path": "README.md",
       "mode": "100644",
-      "gitBlob": "f1dad0ec4e9737ddf0935171760d50f271cd9c0f",
-      "bytes": 3565,
-      "sha256": "e6d6e1d60fba29461b5dce5bede1f11cc1667ccaf6e387b6fba35ea7a0cc99aa"
+      "gitBlob": "2cc665f244f14a0497a55972a1d6f0d7a00e9e21",
+      "bytes": 3618,
+      "sha256": "38efd7e15fb214bf068d732fad7e3e7907f7acadc3dd2724c197ab002d8d46ee"
     },
     {
       "path": "ROADMAP.md",
       "mode": "100644",
-      "gitBlob": "e64e948a539a6edab4ba33f5149105eb072e2e21",
-      "bytes": 9609,
-      "sha256": "d714fa7b2e87118d32aaa7acbb3a73b7b1fa9605bd6764ca1dfd379685bd7c7d"
+      "gitBlob": "dfbffb494dc28f082549f794cd9333dc8d2433bf",
+      "bytes": 9339,
+      "sha256": "5abe1531f255701e4df655ad39d6536c56639739368a39d6832a755132bb572d"
     },
     {
       "path": "SECURITY.md",
@@ -232,9 +232,9 @@
     {
       "path": "SYSTEM.md",
       "mode": "100644",
-      "gitBlob": "7f0423779efba97d652459d0305677fbb19db252",
-      "bytes": 3772,
-      "sha256": "21d7f337229a1b20ccd513b9a4571c58de72d19665884b899615334e3bd6ff9d"
+      "gitBlob": "da6ef3a089b3a0196d8ea6d5468467cd324e6a51",
+      "bytes": 4199,
+      "sha256": "5d81546eddf865717ee1b2939ee5d21b3a634be3a1b94ffd0e4a3aef5174364d"
     },
     {
       "path": "Taskfile.yml",
@@ -246,9 +246,9 @@
     {
       "path": "VISION.md",
       "mode": "100644",
-      "gitBlob": "3c313af612c46edd5eaf40662ff6008158b8dd1b",
-      "bytes": 2218,
-      "sha256": "432c5e33c36e1174f2dbda300cea0376f22c8a7f9f757c6eaa930b1cf2dfcd8b"
+      "gitBlob": "c45c92d79b4eea4633e3b6c32ad01a9de2c0a779",
+      "bytes": 2219,
+      "sha256": "fb03ea9ecc38a182a1296874dbf1c10067acf5a720ca73c736337b9a19185eff"
     },
     {
       "path": "apps/storefront/index.html",
@@ -260,9 +260,9 @@
     {
       "path": "apps/storefront/package.json",
       "mode": "100644",
-      "gitBlob": "75f520e646519027fc331fb8cce4882cad5fe706",
-      "bytes": 1005,
-      "sha256": "b9c58cdb2b04bb5e913a64476e3bfacb875471881891902e677f722815741525"
+      "gitBlob": "db816cb9f319b008b5d15103eb319522e61f433a",
+      "bytes": 1004,
+      "sha256": "b7b9f4342c2f0d006e2bd52a16429c20454d6bdac88b2fab0a7d160c4d0f247d"
     },
     {
       "path": "apps/storefront/public/favicon.svg",
@@ -526,37 +526,72 @@
     {
       "path": "docs/architecture.md",
       "mode": "100644",
-      "gitBlob": "5f3b726492b7ce0cc8ab5690930af472ccb14e29",
-      "bytes": 2885,
-      "sha256": "92c03f80975267575e566d07ef68b94c60d3c9b8e487ff39fd746bfb95fc8b15"
+      "gitBlob": "8088c7daf6a8b668780957227e2c28cccadb8c45",
+      "bytes": 2823,
+      "sha256": "fbf2795fca1aa9ff4ca23c462b659250cf104dffe41865ae8f40c6904464fe22"
     },
     {
       "path": "docs/context/2026-10-16-store-launch-discussion.md",
       "mode": "100644",
-      "gitBlob": "22c1cc974b489c4ed49bc6eeaf3f23f3e9a2f310",
-      "bytes": 6041,
-      "sha256": "cd4d464201965de874b3aa9ad0f82261d395dce19993d6c5a5c567fb9d368419"
+      "gitBlob": "2f6616ae5371c74f14ce7cedf6e264db5af5a9d2",
+      "bytes": 7152,
+      "sha256": "52bbd98d7efadaf50f3dae3b5eee00781f56ecc5ec0942441687fa30537ebd2e"
     },
     {
       "path": "docs/context/2026-10-17-storefront-ownership.md",
       "mode": "100644",
-      "gitBlob": "7cc79045164db6e1d88019182340bfa0f0d74fd0",
-      "bytes": 6276,
-      "sha256": "9c68c5fcaca4e573ca131f36abfa0a3caa98666dc82c9013a6b46b1959af17c2"
+      "gitBlob": "7a630cc8cd79b80ab3a335850ede5d9501cde4d1",
+      "bytes": 7342,
+      "sha256": "bd27def7ac2c6ecc0b2726c0f82a269d0bae82ca98f78243a289d413da5e9930"
+    },
+    {
+      "path": "docs/context/2026-11-09-ownership-acceptance.md",
+      "mode": "100644",
+      "gitBlob": "dbae071733aeb2ef888a57d19c4c28f20889168f",
+      "bytes": 3003,
+      "sha256": "c34a1170107deee6854da6fc009b866a2ae0f7f96ae833ddbc5a25bb816416e5"
+    },
+    {
+      "path": "docs/context/2026-12-06-cart-assertion.md",
+      "mode": "100644",
+      "gitBlob": "5b9575043fc8bb008bf76a637335fa4d6b7f4acb",
+      "bytes": 2131,
+      "sha256": "05e02ba6d5276aa41967c6d83d57475677c7c56d7aaf17d1bdfc8cf3be0738d7"
+    },
+    {
+      "path": "docs/context/2026-12-06-dependencies.md",
+      "mode": "100644",
+      "gitBlob": "7d8ad58354a2f47025f68ddf73cf05db82f93453",
+      "bytes": 2214,
+      "sha256": "12b526616d89982e7ef6d3ae86f34cf43ce4851af3666f55e446f09a34b64b4a"
+    },
+    {
+      "path": "docs/context/2026-12-13-development-tools.md",
+      "mode": "100644",
+      "gitBlob": "47e8e10cb437ed80042b9a69fb89a55bda027d26",
+      "bytes": 1590,
+      "sha256": "a22154ef6e3476885edb2fff9545ebef6beb914ec91f30e6cbf400508b3dd87b"
+    },
+    {
+      "path": "docs/context/2026-12-29-retirement.md",
+      "mode": "100644",
+      "gitBlob": "54c70baeda62cf893b47bd5bb132f034bdd27326",
+      "bytes": 1654,
+      "sha256": "1efb6a4243d96fa678d642b9abb4447c15bc6b4f53537472e1a4dc2100aa1765"
     },
     {
       "path": "docs/context/current-state.md",
       "mode": "100644",
-      "gitBlob": "6454fc59e4851de6c6d0e0217d813791b3e86059",
-      "bytes": 4753,
-      "sha256": "33b418f2aab3fc9eb3e74879cb909440b3b9a1a01ae8eb0589e4a5851cfe278d"
+      "gitBlob": "068be144b286ae499b40c89c36d8f2d0026a4c46",
+      "bytes": 8829,
+      "sha256": "b57ced674d3199df10d0475bb6b532bc61c40f7fb6dda06dc73379cbcacc1eb0"
     },
     {
       "path": "docs/domain-routing.md",
       "mode": "100644",
-      "gitBlob": "c6b473531155f85fb1d988c20cdf11f5b2ace38a",
-      "bytes": 2417,
-      "sha256": "94cc084df7d54e31833faa9a5cc09653c44e31652656c31afb393082b40dccb1"
+      "gitBlob": "bace15509235e48d2d7f5a255894c511bd686c31",
+      "bytes": 1563,
+      "sha256": "a756348b9fdb743c743b5ee80699e4d80e9679b5354636182f7bad1bbbf13f2a"
     },
     {
       "path": "docs/fourthwall-setup.md",
@@ -568,23 +603,23 @@
     {
       "path": "docs/roadmap.md",
       "mode": "100644",
-      "gitBlob": "1eb45303f83c744b259b6ae34b1d88bc2d86025a",
-      "bytes": 814,
-      "sha256": "40f794ff00a03b9c570df8dc17d61f2ee7408086d550817e0465918d07293472"
+      "gitBlob": "93a6ea6698c55b038b28bb386da8b96160bca433",
+      "bytes": 1025,
+      "sha256": "5117e70c91b07c1284fa17030f014a3ca516c08dd506597b0ad221321b34772c"
     },
     {
       "path": "package.json",
       "mode": "100644",
-      "gitBlob": "d548205f6269f23f979c95f918ab8242860bc495",
-      "bytes": 1093,
-      "sha256": "3ce3da3683177b676c11dc64300ba349403b738bf008ef49b13fbf75b7840ae2"
+      "gitBlob": "1bce6e6ba134e0d6ffd5924c72db6051c434c6f5",
+      "bytes": 1095,
+      "sha256": "5b45fd6a50fcd9a7a4b34c132b4b9ea43a7ec2ddb8f5634ce5978910aa25a396"
     },
     {
       "path": "packages/commerce/package.json",
       "mode": "100644",
-      "gitBlob": "5d8420940b06eed8ed7f39d670953ef91571a12a",
-      "bytes": 538,
-      "sha256": "f762c6ecce610534c7d98640ca3efc0328e857d138252a1454b8d18cdc9bf91a"
+      "gitBlob": "aadac3371f368c6f04c942b9d7bd8dc7694c20aa",
+      "bytes": 536,
+      "sha256": "42a509965dd58d8196affc8429d91ef590a7141669c3ca093e57a1d66949126d"
     },
     {
       "path": "packages/commerce/src/create-commerce-client.ts",
@@ -652,9 +687,9 @@
     {
       "path": "packages/store-config/package.json",
       "mode": "100644",
-      "gitBlob": "c1381d50bf8acc4db0c305f8ff4837c4e98c66a7",
-      "bytes": 495,
-      "sha256": "629d29f4679a61291bdbae0a6f4930ce5cdc224e0b693ff3db5d567bec56a20d"
+      "gitBlob": "dac3e3c7d01a43f9051ff4dba7827aae5d5db26e",
+      "bytes": 493,
+      "sha256": "2e06c27756a1874788a25963270621c4abb273e2cd4a7b1b8e4fb2a3b674825f"
     },
     {
       "path": "packages/store-config/src/index.test.ts",
@@ -680,9 +715,9 @@
     {
       "path": "packages/store-ui/package.json",
       "mode": "100644",
-      "gitBlob": "5b97b8b3bda9f71f56163fc1c3cfb9b757d3b129",
-      "bytes": 662,
-      "sha256": "4f7e122d61c2694bcbb50c15e3dcf53ac0b643a5cbf361599e3c18024b0d178e"
+      "gitBlob": "8218398609eaca2222a97bb748757c65d70d89c4",
+      "bytes": 660,
+      "sha256": "6933f44ce8b4db6000cdb4520a939549d2875dd31878d9417037b8d142353edc"
     },
     {
       "path": "packages/store-ui/src/Button.tsx",
@@ -729,9 +764,9 @@
     {
       "path": "pnpm-lock.yaml",
       "mode": "100644",
-      "gitBlob": "520875593f97bba91b3b7195440fc49e2062811e",
-      "bytes": 81911,
-      "sha256": "73bdfee2d0846645b1cf98c0d03128522951e767b4a17ad63c11b66a803e27f3"
+      "gitBlob": "e87543a5e7d5b45951f3dab61e1dc8f6796ac232",
+      "bytes": 66935,
+      "sha256": "d4b33c0d9fdbd8599753bed5b8901dbc54835a5cde8575b0ec4dd771816cae6b"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -757,9 +792,9 @@
     {
       "path": "tests/e2e/storefront.spec.ts",
       "mode": "100644",
-      "gitBlob": "56f61983b57b4eb826bcb13e3476be62706227a8",
-      "bytes": 700,
-      "sha256": "b5242926cbe9c57489886daaf1ac9f5a931473b032fc957857b5e7b165af7438"
+      "gitBlob": "1de505d0bb13c0649d9c62bc2f7f203eb1855872",
+      "bytes": 764,
+      "sha256": "bcb51319131c7f02a890b87aa66360f6d50bf0170fc3d72bf6fc0b603e958571"
     },
     {
       "path": "tsconfig.base.json",
@@ -784,13 +819,16 @@
     }
   ],
   "refs": {
+    "refs/heads/agent/cart-dialog-e2e-20261206": "160e26c887449724de8b5869513b234d6c0c827c",
     "refs/heads/codex/four-digit-decision-ids": "8074e66546d5d261819c524c65006cdb0c7a7531",
-    "refs/heads/dependabot/npm_and_yarn/development-dependencies-04a4addbc8": "1c3682a0b4f22d0eceea0941bda4e940e9e5a922",
-    "refs/heads/dependabot/npm_and_yarn/production-dependencies-9aa8a1372c": "cf07396998f2f66b593c68a65096c09fa75e0e1a",
+    "refs/heads/dependabot/npm_and_yarn/development-dependencies-04a4addbc8": "88d943a5f1492a3d0b19227eb487c599d919af63",
+    "refs/heads/dependabot/npm_and_yarn/production-dependencies-9aa8a1372c": "e6dd12547a4cf36c240f8428cf8f87aa4358b805",
     "refs/heads/docs/holistic-roadmap-2026-08-24": "8d20f7dbaa0be9959a6443b4ff12900a093ae82e",
+    "refs/heads/docs/ownership-acceptance-75": "cbcc9228248f9c71c61aa9f7b4709eb9d275ba43",
     "refs/heads/docs/store-launch-direction-20261016": "39a478e1a395c98f61537e6b72b06df22616e34c",
     "refs/heads/docs/storefront-ownership-75": "3c2a46ad74057b4ed4c7e9298bfc08193eff804f",
-    "refs/heads/main": "5786fd40bfe40b0d338eb96087355b98f7e16d42",
+    "refs/heads/docs/website-handoff-100": "b9fdbdf3acdefe7bf1e9d7acf9232a1989b09323",
+    "refs/heads/main": "a78e48a265edc759ec09a026d6b418e0035627c3",
     "refs/pull/1/head": "e4ef636ad95479629c5732f495d4bd0a43f1d764",
     "refs/pull/10/head": "feaeeca30dc210049c0e41f671c4f83f3d844c24",
     "refs/pull/14/head": "8d20f7dbaa0be9959a6443b4ff12900a093ae82e",
@@ -799,71 +837,78 @@
     "refs/pull/17/head": "413e832164516d56927234851a974bf52a23b268",
     "refs/pull/2/head": "06ec75bac31b3ba0fa5db2e8a3cc60a9091d776b",
     "refs/pull/24/head": "3bee755d399154e1fd961ad55a8eeddabb9f8840",
-    "refs/pull/26/head": "cf07396998f2f66b593c68a65096c09fa75e0e1a",
-    "refs/pull/26/merge": "33a62215cfee7e464c1f625c129f21509851e76a",
-    "refs/pull/27/head": "1c3682a0b4f22d0eceea0941bda4e940e9e5a922",
-    "refs/pull/27/merge": "e3766c8c73d595278568cfb55a7c00bedbb90828",
+    "refs/pull/26/head": "e6dd12547a4cf36c240f8428cf8f87aa4358b805",
+    "refs/pull/27/head": "88d943a5f1492a3d0b19227eb487c599d919af63",
     "refs/pull/3/head": "8b0c689888ca305ad256022f879caa324be8bae2",
     "refs/pull/33/head": "39a478e1a395c98f61537e6b72b06df22616e34c",
     "refs/pull/34/head": "3c2a46ad74057b4ed4c7e9298bfc08193eff804f",
     "refs/pull/35/head": "8074e66546d5d261819c524c65006cdb0c7a7531",
+    "refs/pull/36/head": "cbcc9228248f9c71c61aa9f7b4709eb9d275ba43",
+    "refs/pull/37/head": "160e26c887449724de8b5869513b234d6c0c827c",
+    "refs/pull/38/head": "b9fdbdf3acdefe7bf1e9d7acf9232a1989b09323",
     "refs/pull/4/head": "79858b62df486dc88fc5206e70d3bb4920a9382f",
     "refs/pull/5/head": "9be7b131e0894a64d282fa1da4c3bffdfbfe7ac6",
     "refs/pull/6/head": "2b603fd040363e30f42eb258aaaae050550030b0",
     "refs/pull/7/head": "ee5c8992564172f50bee56d2d80f2698435d63a3",
     "refs/pull/8/head": "745a2ffdf61f7699b9d7bf0bbe845230a5f8991a"
   },
-  "commitCount": 35,
+  "commitCount": 44,
   "tagCount": 0,
-  "pullRequestHeadCount": 19,
+  "pullRequestHeadCount": 22,
   "artifacts": {
     "store-source.bundle": {
-      "bytes": 224880,
-      "sha256": "75e3852f3f8865e81ea2b9d541c28690ad0d15f79ca08f0b262081f2ccbfaa87"
+      "bytes": 321059,
+      "sha256": "d7ce20745a3a63c11e7171ced920128d39047fc5d6f2c975201de7bea32874cc"
     },
     "github-records.json.gz": {
-      "bytes": 138225,
-      "sha256": "4095b1b2b032f0ad3e955abd1967ac0e18a425433886c863dfd15691e83b09b2"
+      "bytes": 127219,
+      "sha256": "bfaba18c905dc509cefbbdc7b2fb939c06e9e0f0152e7652b5508c9b4ae7bc7c"
     },
     "LICENSE-MIT.txt": {
       "bytes": 1068,
       "sha256": "1deb55b00af813e1c8f086e851d0e1ed2084ea942a54996f069df05cd0561372"
     },
     "issues.md": {
-      "bytes": 97718,
-      "sha256": "daa24b00f54c57320e41ddbaf9acdf4c6f5304370298e838192a925b4aea1bce"
+      "bytes": 99884,
+      "sha256": "6a7aad2a1c19ab03dd26fa9695fe437935641633635c91f29b5c6b68d032ef51"
+    },
+    "backlog.md": {
+      "bytes": 14436,
+      "sha256": "4efbb32e59939c4d5c07668bcf8b2d31fd743e78e01d01d3252edca8f2cff2b7"
+    },
+    "capabilities.md": {
+      "bytes": 3468,
+      "sha256": "3b611b6798810dd62759b212163dd588a19130c0169982259aec155aae61accb"
     }
   },
   "githubRecordCounts": {
-    "records": 35,
+    "records": 38,
     "issues": 16,
-    "pullRequests": 19,
+    "pullRequests": 22,
     "openIssues": 16,
-    "openPullRequests": 2,
-    "conversationComments": 11,
-    "combinedReviewActivity": 8,
+    "openPullRequests": 0,
+    "conversationComments": 12,
+    "combinedReviewActivity": 0,
     "inlineReviewComments": 0,
     "releases": 0
   },
   "gitScan": {
-    "objects": 354,
-    "blobs": 192,
+    "objects": 438,
+    "blobs": 243,
     "targetedCredentialPatterns": 6,
     "findings": [],
     "lfsPointers": [],
     "gitmodulesFiles": [],
-    "scope": "Read-only high-confidence pattern scan of reachable Git blobs; not a complete secret or rights audit."
+    "scope": "Targeted read-only pattern checks of reachable blobs. No full secrets or rights audit."
   },
   "recordScan": {
     "targetedCredentialPatterns": 6,
     "findings": 0,
-    "scope": "Same limited high-confidence patterns applied to exported public GitHub record text."
+    "scope": "Same targeted checks on the public record export."
   },
   "limits": [
-    "Source is not archived or deleted; destination must be integrated and source deltas refreshed before retirement.",
-    "Wiki enabled in repository metadata, but wiki Git endpoint could not be read; state/content unverified.",
-    "Repository settings, webhooks, integrations, projects, discussion timelines/events/reactions, Actions logs/artifacts and other service metadata are not completely exported.",
-    "Capture preserves historical dependency PR proposals without adopting their versions.",
-    "No code execution, provider calls, purchases, deployment, Chromium or application qualification is claimed."
+    "This is a point-in-time snapshot. Later activity and GitHub archive status are tracked in website issue 100.",
+    "Wiki, projects, settings, integrations, timeline events and Actions service data stay on GitHub under native retention.",
+    "No private source, deployment, account or product qualification."
   ]
 }

@@ -1,112 +1,86 @@
-# Standalone store retirement handoff
+# Recovering the former standalone store
 
-Recorded 2026-10-25 (America/New_York). Owner:
-[#100](https://github.com/egohygiene/egohygiene.io/issues/100), linked from roadmap #84.
-Alan requested useful material be migrated before removing `egohygiene/store`.
-This checkpoint preserves source/history and moves its knowledge/backlog into the
-website. **The source repository is still present; retirement is not complete.**
+**Use [the website](../../../README.md) for the landing page and all shop work.**
+The accepted [ownership decision](../../architecture/decisions/0007-canonical-storefront-owner.md)
+covers the root, /store, Incompris and artist routes in a single build.
+[Website #100](https://github.com/egohygiene/egohygiene.io/issues/100) tracks the
+read-only archive and any remaining administration. Preserve GitHub’s native
+history in place. Do not delete the source.
 
-## What moved and what did not
-
-The website remains the single customer-facing storefront under ADR 0007. Its
-catalog, curated artist/song views, readiness, preview and hosted-handoff work
-already cover much of the separate app's intended role. No application source,
-workspace package, provider configuration, deployment config or dependency was
-added to the active website by this migration.
-
-The source's useful asynchronous commerce client, Fourthwall pagination/cart
-operations, injected-fetch seam, mock carts, cart UI/state patterns, tests and
-research are preserved in a self-contained Git bundle. They can be recovered
-without the old GitHub URL. They are **inactive reference code**, not a newly
-qualified integration. [The capability guide](capabilities.md) identifies actual
-reuse candidates and known defects. [The backlog ledger](backlog.md) maps all
-16 open source issues to existing website owners or individually retained later
-research. [Original issue bodies and comments](issues.md) preserve their detailed
-requirements without forcing all product ideas into the setup milestone.
-
-## Pinned inventory
-
-| Item | Captured state |
+| Need | Record |
 | --- | --- |
-| Source main | `5786fd40bfe40b0d338eb96087355b98f7e16d42` |
-| Source main tree | `65404b0dda75c001cc2192125c090c908c3572d4` |
-| Source main files | 111, with paths, Git blob IDs, bytes and SHA-256 in manifest.json |
-| Git history | 35 reachable commits; 28 named refs: 7 branches, 19 PR heads, 2 PR merge refs; bundle also names HEAD |
-| Git tags / releases | None observed |
-| GitHub records | 16 open issues and 19 PR records, including 2 open Dependabot PRs |
-| Discussion text | 11 conversation comments; all 19 PRs queried for combined review activity (8 duplicate conversation entries); no inline review comments returned |
-| Website base | Draft #99, `f901ed6e064f8045eea5d9e1633a43707b96e924` |
-| Website main | `07d25941ceeefa53089afa025b612c6aa54f36c4`, unchanged |
+| Where to continue an old issue | [All 16 dispositions](backlog.md) and [the website roadmap](https://github.com/egohygiene/egohygiene.io/issues/84) |
+| What was requested | [Readable source issues](issues.md) and exact public records in `github-records.json.gz` |
+| What code can be reused | [Capability guide](capabilities.md) and [original MIT notice](LICENSE-MIT.txt) |
+| Recovery evidence | [Manifest](manifest.json), [verification](verification.json) and [recovery script](verify.py) |
 
-`github-records.json.gz` contains normalized public issue/PR bodies, states,
-authors, timestamps, labels, assignees, milestone data and captured discussion
-text. PR branch/commit/merge metadata is retained; repeated repository/avatar API
-objects and HTML renderings are omitted. Original Markdown bodies are preserved.
-This is a content/history export, not a native GitHub issue transfer or a complete
-backup of every GitHub service. All list responses were below their 100-item page
-limit. The source remains the live tracker until final handoff reconciliation.
+## Snapshot on 29 December 2026
 
-The original [MIT notice](LICENSE-MIT.txt) applies to preserved source; it is not
-relicensed as Apache-2.0 by moving this archive. Website #59 still owns its existing
-license-declaration reconciliation. Private Incompris creative/business records
-were neither read into this archive nor moved. The four mock-product SVGs remain
-synthetic examples, not approved merchandise.
+The [October handoff](https://github.com/egohygiene/egohygiene.io/tree/c7b06f5c0b4e9b7f44cdc296312a667f2cd67dea/docs/migration/store-retirement)
+remains in website history, including earlier PR refs and descriptions.
+Store had advanced 11 main-history commits across 36 files before the final
+[documentation handoff](https://github.com/egohygiene/store/pull/38).
+The new bundle includes that merge, the ownership correction, dependency
+updates and repaired mock-cart assertion. Both hosted Store jobs passed on
+the handoff PR and its merge. This evidence covers the reference app only.
 
-## Recover and verify
+| Inventory | Captured |
+| --- | --- |
+| Source main | `a78e48a265edc759ec09a026d6b418e0035627c3` |
+| Source tree | `f1b5432c8373a8a04b096ac912f7015c2d7bcbff` · 116 files |
+| Reachable history | 44 commits · 10 branch refs · 22 PR heads · HEAD points to main |
+| Public discussion | 16 issues · 22 closed PRs · 12 conversation comments before handoff notices |
+| Additional review | Zero formal reviews, inline comments, commit comments, releases or tags |
 
-Run from the website repository root with Python 3 and Git:
+This snapshot preserves the original issues before their retirement closures.
+The updated #11 brief, #20 provider research and December book-printing
+comment are included. All REST lists fit in one page of 100. The review count
+excludes ordinary PR conversation comments, which appear once. Git and record
+checks cover common credential patterns, LFS pointers, submodules and linked
+attachments. They cannot prove completeness of rights, privacy or safety.
+No contents of private repositories were used to build this archive.
+
+## Offline restore
+
+Run from the website repository root with Python 3 and Git.
 
 ```sh
 python3 docs/migration/store-retirement/verify.py
 ```
 
-The verifier checks artifact hashes and exported-record counts, verifies the
-bundle, restores an offline mirror in an owned temporary directory, runs Git
-object checks, compares all 28 named refs/35 commits, and checks every source-main
-file plus the original license. It does not install or execute the archived app,
-call a provider or contact GitHub. [Verification evidence](verification.json)
-records the actual result and limits.
+The verifier checks artifact hashes and record counts, verifies the bundle,
+restores a fresh mirror in a temporary directory, runs Git object checks and
+compares every ref, the commit count, main tree, file contents and license.
+It disables network Git protocols and does not run the app or install packages.
 
-To retain your own restored mirror for inspection:
+To keep your own restored mirror, choose an empty destination.
 
 ```sh
 git clone --mirror docs/migration/store-retirement/store-source.bundle ../store-restored.git
 git --git-dir=../store-restored.git show main:packages/commerce/src/fourthwall/fourthwall-client.ts
 ```
 
-To read the complete GitHub record export, decompress `github-records.json.gz`
-with a gzip-compatible tool. Do not confuse old instructions or proposed dependency
-PRs in that snapshot with the website's current commands or approved versions.
+Decompress `github-records.json.gz` separately for exact public bodies, comments,
+states, dates and PR metadata. The MIT license travels with the archived source.
+No source is added to the active site runtime. For rollback, an administrator
+can unarchive the repository and reopen a specific issue using the map. A new
+shop or independent deployment would require a separate ownership decision.
 
-## What still prevents retirement
+## GitHub state retained in place
 
-1. Integrate and verify this destination handoff; a draft-only copy is not the
-   final retirement destination. Keep an independently recoverable copy available.
-2. Refresh source refs and issue/PR changes immediately before retirement and
-   recapture any delta. Preserve the two open dependency PR proposals; they do
-   not need to be merged or adopted to retire the old app.
-3. Reconcile each source issue disposition with the website owner/index. The
-   original issues are still open; no work is silently marked completed. Original
-   source URLs will stop being useful if the repository is deleted, so use these
-   local records and the website's issue #100 as the durable lookup.
-4. Check the wiki with repository access. GitHub says the wiki feature is enabled,
-   but its Git endpoint could not be read. That is **unverified**, not proof that
-   there are no wiki pages. Also inventory/dispose of any projects, settings,
-   integrations/webhooks, Actions artifacts/logs and other service data worth
-   retaining; Git bundles do not contain them. No attachment URLs were found in
-   the captured issue/PR/comment text, no releases were listed, and no LFS pointers
-   or submodule files were found in the reachable source objects.
-5. Update the old README/active links during cutover. The website product registry
-   already points the Store card to `/store` with no old-store repository link; a
-   search of active apps/packages/scripts/tests found no `egohygiene/store` URL.
-   Historical documentation links remain provenance and broader incoming links
-   still need cutover review. Then carry out the selected
-   archive/delete operation only after the remaining items have concrete results.
-   The connected GitHub tools used here do not expose repository archive/delete
-   administration. No deletion or archive operation has been attempted.
-
-The preservation work does not require an active cart, real product, live checkout,
-paid service or second deployment. #49 remains next in the functional setup queue;
-#100 retains this separate retirement follow-up. Chromium and final engineering
-stay in their approved places; prior size/hosted failures are not changed or
-represented as passing by this documentation/archive checkpoint.
+- Pages and Discussions were off. No deployments, environments, releases,
+  milestones or downloadable Actions artifacts were listed. Leave logs and
+  caches to GitHub’s normal retention. Keep historical runs with the source.
+- The wiki feature was enabled. The public wiki URL redirected to the repo
+  and its Git remote returned “repository not found”. Treat wiki contents as
+  unverified and retain the wiki in place.
+- No repository-linked Projects v2 were returned. Issues 9, 11, 12 and 13 each
+  reported a project item. The integration could not read their details.
+  Preserve their original issue URLs and project relationships.
+- Leave repository settings, hooks, keys, app installations and organization
+  configuration in place. Administrative details were not fully readable.
+  Before archiving, check for dependencies that require writes and redirect
+  any active automation to the website. Track unresolved checks in
+  [#193](https://github.com/egohygiene/egohygiene.io/issues/193).
+  The bundle cannot restore GitHub service state. Never infer that an
+  inaccessible service is empty.
