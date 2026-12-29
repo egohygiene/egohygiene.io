@@ -1,5 +1,7 @@
-import type { BrowserContext, Locator, Page } from "@playwright/test";
+import type { BrowserContext, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
+
+import { contrast, tabTo } from "./computed-accessibility";
 
 const origin = "http://127.0.0.1:4173";
 const unexpected = new WeakMap<BrowserContext, string[]>();
@@ -32,80 +34,12 @@ test.afterEach(async ({ context }) => {
   expect(unexpected.get(context)).toEqual([]);
 });
 
-async function tabTo(page: Page, locator: Locator) {
-  for (let count = 0; count < 60; count += 1) {
-    await page.keyboard.press("Tab");
-    if (await locator.evaluate((element) => element === document.activeElement)) return;
-  }
-  throw new Error("Expected control was not reachable by Tab");
-}
-
 async function noOverflow(page: Page) {
   const sizes = await page.evaluate(() => ({
     content: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth,
   }));
   expect(sizes.content).toBeLessThanOrEqual(sizes.viewport + 1);
-}
-
-/** Selected flat surfaces only: resolve CSS colors and composite translucent ancestors. */
-async function contrast(locator: Locator, focus = false) {
-  return locator.evaluate((element, checkFocus) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 1;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    type Rgb = [number, number, number];
-    type Rgba = [number, number, number, number];
-    function rgba(value: string): Rgba {
-      if (!context) throw new Error("Color parser is unavailable");
-      context.clearRect(0, 0, 1, 1);
-      context.fillStyle = value;
-      context.fillRect(0, 0, 1, 1);
-      const [red = 0, green = 0, blue = 0, alpha = 0] = context.getImageData(0, 0, 1, 1).data;
-      return [red, green, blue, alpha / 255];
-    }
-    function over(front: Rgba, back: Rgb): Rgb {
-      const alpha = front[3];
-      return [
-        front[0] * alpha + back[0] * (1 - alpha),
-        front[1] * alpha + back[1] * (1 - alpha),
-        front[2] * alpha + back[2] * (1 - alpha),
-      ];
-    }
-    function composedBackground(start: Element | null): Rgb {
-      if (!start) throw new Error("No opaque contrast background");
-      const style = getComputedStyle(start);
-      if (style.backgroundImage !== "none" || style.opacity !== "1") {
-        throw new Error("Selected contrast surface requires visual background review");
-      }
-      const color = rgba(style.backgroundColor);
-      if (color[3] === 1) return [color[0], color[1], color[2]];
-      return over(color, composedBackground(start.parentElement));
-    }
-
-    const background = composedBackground(checkFocus ? element.parentElement : element);
-    const style = getComputedStyle(element);
-    const foreground = over(rgba(checkFocus ? style.outlineColor : style.color), background);
-    function luminance(color: Rgb) {
-      function linear(value: number) {
-        const normalized = value / 255;
-        return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
-      }
-      return linear(color[0]) * 0.2126 + linear(color[1]) * 0.7152 + linear(color[2]) * 0.0722;
-    }
-    const foregroundLuminance = luminance(foreground);
-    const backgroundLuminance = luminance(background);
-    return {
-      text: element.textContent?.trim().slice(0, 100),
-      foreground,
-      background,
-      ratio:
-        (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
-        (Math.min(foregroundLuminance, backgroundLuminance) + 0.05),
-      outline: style.outlineStyle,
-      outlineWidth: Number.parseFloat(style.outlineWidth),
-    };
-  }, focus);
 }
 
 for (const theme of ["light", "dark", "high-contrast"]) {
@@ -450,5 +384,35 @@ for (const theme of ["light", "dark", "high-contrast"]) {
       body: JSON.stringify({ outline, evidence }),
       contentType: "application/json",
     });
+  });
+}
+
+for (const theme of ["light", "dark", "high-contrast"]) {
+  test(`roadmap perspectives have legible links and keyboard focus in ${theme}`, async ({
+    page,
+  }, testInfo) => {
+    await page.addInitScript((value) => localStorage.setItem("egohygiene-theme", value), theme);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/roadmap/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const links = page.getByRole("navigation", { name: "Roadmap perspectives" }).getByRole("link");
+    await expect(links).toHaveCount(2);
+    const evidence = [];
+    for (const link of await links.all()) {
+      await tabTo(page, link);
+      const text = await contrast(link);
+      const focus = await contrast(link, true);
+      evidence.push({ text, focus });
+      expect(text.ratio).toBeGreaterThanOrEqual(4.5);
+      expect(focus.ratio).toBeGreaterThanOrEqual(3);
+      expect(focus.outlineWidth).toBeGreaterThanOrEqual(3);
+    }
+    await testInfo.attach("roadmap-contrast", {
+      body: JSON.stringify(evidence),
+      contentType: "application/json",
+    });
+    await page.keyboard.press("Enter");
+    await expect(links.last()).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   });
 }
