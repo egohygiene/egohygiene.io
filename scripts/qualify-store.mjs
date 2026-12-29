@@ -95,8 +95,10 @@ async function freshBuildSmoke() {
   const invocationId = randomUUID();
   report.smokeInvocationId = invocationId;
   await rm(path.join(root, smokeReceiptPath), { force: true });
-  // Only these three owned generated outputs are cleared; source and unrelated outputs stay intact.
+  // The website builder must acquire exclusive ownership before clearing either
+  // target. Never remove a concurrent writer's public or preview artifact here.
   for (const app of smokeApps) {
+    if (app === "egohygiene.io") continue;
     await rm(path.join(root, "apps", app, "dist"), { recursive: true, force: true });
   }
   const source = await smokeSourceIdentity(root);
@@ -165,7 +167,6 @@ async function browserChecks() {
   // This profile is independent of ci-check and cannot consume an earlier build.
   await run("maintained browser discovery", [environmentRunner, "run", "test:browser:discover"]);
   await freshBuildSmoke();
-  await rm(path.join(root, "apps/egohygiene.io/dist-preview"), { recursive: true, force: true });
   await run("fresh isolated preview build", [environmentRunner, "build"]);
   await freshStorybook();
   await rm(path.join(root, ".cache/component-styles-53/dist"), { recursive: true, force: true });
