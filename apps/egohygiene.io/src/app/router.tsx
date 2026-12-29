@@ -17,6 +17,7 @@ import {
 } from "../features/store";
 import { RootLayout } from "../layouts/RootLayout";
 import { IntelligencePage } from "../features/intelligence/IntelligencePage";
+import { FlowLabPage } from "../features/flowlab/FlowLabPage";
 import { AboutPage } from "../pages/AboutPage";
 import { AccessibilityPage } from "../pages/AccessibilityPage";
 import { EcosystemPage } from "../pages/EcosystemPage";
@@ -76,6 +77,7 @@ const fixedPages: Record<(typeof fixedPublicRoutes)[number]["page"], ReactElemen
   intelligence: <IntelligencePage />,
   home: <HomePage />,
   about: <AboutPage />,
+  flowlab: <FlowLabPage />,
   help: <HelpPage />,
   accessibility: <AccessibilityPage />,
   ecosystem: <EcosystemPage />,

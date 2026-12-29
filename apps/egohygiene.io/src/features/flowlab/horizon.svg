@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340">
+  <title>Dreamscape at twilight</title>
+  <defs>
+    <radialGradient id="dusk" cx=".7" cy=".65" r=".67">
+      <stop stop-color="#ffb9a6" />
+      <stop offset=".3" stop-color="#b779a5" />
+      <stop offset=".64" stop-color="#554077" />
+      <stop offset="1" stop-color="#211936" />
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff8ce" />
+      <stop offset=".9" stop-color="#ffa497" />
+    </linearGradient>
+    <path
+      id="wave"
+      d="M0 219 Q126 161 241 222 T466 241 Q550 200 634 255 T820 253"
+      fill="none"
+      stroke="#ae87c6"
+    />
+    <path id="spark" fill="#ffeed4" d="M0-9Q0 0 7 0Q0 0 0 9Q0 0-7 0Q0 0 0-9Z" />
+  </defs>
+  <path d="M0 0h820v340H0z" fill="url(#dusk)" />
+  <g fill="none" stroke="#ffd8c9" opacity=".45">
+    <circle cx="586" cy="171" r="132" />
+    <circle cx="586" cy="171" r="161" />
+    <ellipse cx="585" cy="171" rx="234" ry="55" transform="rotate(-19 585 171)" />
+  </g>
+  <circle cx="586" cy="171" r="94" fill="url(#sun)" />
+  <g fill="none" stroke="#ab629c" stroke-width="3" opacity=".58">
+    <path d="M486 176h200M486 185h200M486 194h200M486 203h200M486 212h200" />
+  </g>
+  <g fill="#ffe1ba">
+    <circle cx="418" cy="154" r="3" />
+    <circle cx="708" cy="66" r="3.5" />
+    <circle cx="356" cy="72" r="2" />
+    <circle cx="789" cy="35" r="2" />
+    <circle cx="496" cy="34" r="2" />
+  </g>
+  <use href="#spark" x="379" y="118" />
+  <use href="#spark" x="746" y="135" />
+  <use href="#spark" x="530" y="74" />
+  <path d="M0 276 345 210 415 150 496 214 547 196 652 242 740 164 820 217V340H0Z" fill="#79578f" />
+  <path d="M0 252Q210 176 363 227T645 211L720 237 820 177V340H0Z" fill="#473466" />
+  <path d="M0 217Q139 167 241 222T466 241Q550 200 634 255T820 253V340H0Z" fill="#251e45" />
+  <g opacity=".65">
+    <use href="#wave" />
+    <use href="#wave" y="8" />
+    <use href="#wave" y="16" />
+    <use href="#wave" y="24" />
+    <use href="#wave" y="32" />
+    <use href="#wave" y="40" />
+    <use href="#wave" y="48" />
+    <use href="#wave" y="56" />
+    <use href="#wave" y="64" />
+    <use href="#wave" y="72" />
+    <use href="#wave" y="80" />
+    <use href="#wave" y="88" />
+    <use href="#wave" y="96" />
+  </g>
+</svg>

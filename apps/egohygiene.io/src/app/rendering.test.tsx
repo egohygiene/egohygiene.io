@@ -52,7 +52,7 @@ async function hydrate(path: string, browserPath = path) {
 describe("public rendering and browser adapter (simulated DOM)", () => {
   const pages = listPublicPages();
   it("keeps every approved current destination in the render inventory", () => {
-    expect(pages).toHaveLength(45);
+    expect(pages).toHaveLength(46);
     expect(pages.filter((page) => page.indexable)).toHaveLength(10);
   });
 

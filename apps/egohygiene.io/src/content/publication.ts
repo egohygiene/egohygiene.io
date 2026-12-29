@@ -43,6 +43,15 @@ export const fixedPublicRoutes = [
     reason: "Public Ego Hygiene introduction.",
   },
   {
+    page: "flowlab",
+    path: "/flowlab",
+    titleKey: "pages.flow.title",
+    descriptionKey: "pages.flow.description",
+    storeTitle: false,
+    indexable: false,
+    reason: "Dreamscape experiment with a local mock service, pending publication review.",
+  },
+  {
     page: "about",
     path: "/about",
     titleKey: "pages.aboutTitle",
