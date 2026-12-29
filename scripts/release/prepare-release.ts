@@ -119,7 +119,10 @@ function main() {
   const directory = ".cache/release";
   const destination = join(directory, `${source}.json`);
   const previous = mode === "verify" || existsSync(destination) ? read(destination) : null;
-  execFileSync("pnpm", ["build"], {
+  // Use the same two steps as pnpm build without permitting an implicit install.
+  execFileSync(process.execPath, ["scripts/store-catalog.mts", "validate"], { stdio: "inherit" });
+  execFileSync(process.execPath, ["../../scripts/build-public-site.mts"], {
+    cwd: "apps/egohygiene.io",
     stdio: "inherit",
     env: { ...env, VITE_STORE_PREVIEW: "false", VITE_STORE_STUDIO: "false" },
   });
