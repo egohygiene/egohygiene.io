@@ -1,5 +1,29 @@
 # Current handoff
 
+## Sprint 1 · website and store · 2026-12-29
+
+Review [PR #195](https://github.com/egohygiene/egohygiene.io/pull/195) on
+`sprint/store-readiness`. The implementation reference is `3e8a735`.
+The sprint closed #163, #34, #49, #24, #16, #25 and #17 against the
+review branch and existing merged work. Preserve these fixes at integration.
+The [evidence ledger](provenance.md) distinguishes checks on earlier
+commits from the integrated candidate.
+
+Three issues need further evidence. See [#193](https://github.com/egohygiene/egohygiene.io/issues/193).
+
+- **#29** — Confirm Dependency graph configuration and rerun normal PR
+  validation. The service still reports an unsupported repository.
+- **#52** — Review aggregate storage and route delivery separately before
+  changing any limit. All eight [cost checks](../development/site-build-52.md)
+  still fail. Hosted browsers did not run.
+- **#70** — Use the [test plan](../store/test-plan.md) with #115 for
+  physical devices, native zoom and assistive technology. Recheck the
+  intermittent transition from the relationship map to Explore views.
+
+The [release pilot](../architecture/decisions/0023-static-release-candidate.md)
+prepares evidence only. Keep the public catalog synthetic and purchases
+disabled. No new deployment, release or commerce action occurred.
+
 ## Batch 0 · website and store · 2026-12-29
 
 Use this repository for all public website and shop work. The prior Store

@@ -1,5 +1,33 @@
 # Context provenance ledger
 
+## Sprint 1 · 2026-12-29 · PR #195
+
+Base `af0e429625ed54933a41dac23a3e8f6942204bc4`. Integrated implementation
+[3e8a735](https://github.com/egohygiene/egohygiene.io/commit/3e8a73524b562a97cef80acc309357ad6bd34b96)
+on Linux with Node 24.21.0 and pnpm 11.28.5.
+
+| Scope | Implementation and observations |
+| --- | --- |
+| #29 | `68f986e` and `dfb0923` restored formatting and stable row keys. Parsed historical JSON values match. |
+| #52 | `b7353aa`, `d57476f` and `a949af0` reproduce and prevent destructive build overlap. See [cost comparisons and limits](../development/site-build-52.md). |
+| #163 | Existing #191 editor at `dfb0923` passed 25 unit, two SQLite and three Chromium journeys, including 320 px keyboard editing. No studio markers in 65 public files. |
+| #34 | `176fcfe` rejects stale withdrawals and future observations. All 39 synthetic producer tests ran, including a fresh export, website build and private receipt verification. Keep real records private. |
+| #49 | `dc5f7b4` adds computed documentation and roadmap checks. The first store accessibility and motion run passed 48 cases. Three timed out under load and passed serially. Docs checks passed across three themes after giving the focus ring a solid background. |
+| #70 | `f8e84d1` extends [responsive tests](../store/test-plan.md). On `3e8a735` all 18 new cases passed on Chromium, Firefox and WebKit. Of the three graph journeys WebKit timed out once selecting Explore views and passed unchanged on retry. Physical platforms remain open. |
+| #24 | `017aee7` includes the [legacy ledger and MIT credit](../migration/legacy-source-ledger.md), 48 parity comparisons, localized preview money handling and package checks. |
+| #16 | `fd6433d` adds [isolated profiles](../development/workspace-profiles.md). On `3e8a735` the site and lab installed 60 and 49 packages. The respective 65 and 15 output files matched the full builds. |
+| #25 | `00eff54` adds [two studies and a template](../../apps/playground/README.md). Seven browser journeys, 14 theme checks and four isolation cases passed. |
+| #17 | `2741de2`, `bce7428` and `3e8a735` add the [read-only candidate workflow](../contributing/releases.md). Two clean builds produced inventory digest `d14710493d6824598d84ce78cedda4ab7799ba36f150f6b16b1ed4dc4213e977`. No workflow dispatch, tag or deployment. |
+
+[Hosted validation](https://github.com/egohygiene/egohygiene.io/actions/runs/52585288820)
+passed compiler profiles, 180 catalog tests, 172 tooling cases, 471 units,
+four semantic checks and 45 rendered pages before the eight size findings.
+All 471 units also passed locally in a single three-worker rerun after
+earlier timeouts under concurrent load.
+[CodeQL passed](https://github.com/egohygiene/egohygiene.io/actions/runs/52585288873).
+[Dependency review](https://github.com/egohygiene/egohygiene.io/actions/runs/52585288824)
+reported unsupported configuration. Record unresolved decisions in #193.
+
 ## Standalone store recovery · 2026-12-29 · #100
 
 Website base `c7b06f5c0b4e9b7f44cdc296312a667f2cd67dea`, recovery revision

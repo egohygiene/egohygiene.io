@@ -26,6 +26,8 @@ Use full paths/links and titles in issues, handoffs and provenance.
 | [0016 — Website references and listing evidence](0016-website-reference-and-listing-boundary.md) | Proposed/selected under #34 | Optional v1 public recording references, derived design/product work links and exact listing bindings; private canonical contracts remain separate |
 | [0017 — Portable Intelligence export](0017-portable-intelligence-export.md) | Proposed producer interface; source implementation only | Isolated Intelligence components/models, explicit reviewed origin/base and sealed ordinary review artifact; hosting/catalog reconciliation and runtime qualification remain separate |
 
+[ADR 0023 — Static release candidates](0023-static-release-candidate.md) proposes isolated validation, version ownership and reproducible preparation in #195.
+
 [ADR 0022 — Rehearse static hosting](0022-static-host-rehearsal.md) proposes a local Worker trial for #21, #89 A and #96 A; no resources or release.
 
 This table records a dated delivery snapshot, not live merge status. Refresh the
