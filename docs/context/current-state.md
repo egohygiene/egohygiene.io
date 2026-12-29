@@ -17,8 +17,8 @@ Three issues need further evidence. See [#193](https://github.com/egohygiene/ego
   changing any limit. All eight [cost checks](../development/site-build-52.md)
   still fail. Hosted browsers did not run.
 - **#70** — Use the [test plan](../store/test-plan.md) with #115 for
-  physical devices, native zoom and assistive technology. Recheck the
-  intermittent transition from the relationship map to Explore views.
+  physical devices, native zoom and assistive technology. The updated
+  map-to-views test passed twice in each of the three desktop engines.
 
 The [release pilot](../architecture/decisions/0023-static-release-candidate.md)
 prepares evidence only. Keep the public catalog synthetic and purchases

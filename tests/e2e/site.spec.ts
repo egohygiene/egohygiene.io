@@ -95,7 +95,12 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
   await graph.focus();
   await page.keyboard.press("ArrowRight");
   await expect.poll(() => graph.getAttribute("viewBox")).not.toBe(before);
-  await page.getByRole("tab", { name: "Explore views", exact: true }).click();
+  // Finish scrolling after SVG focus so WebKit can target the tab during the click.
+  const views = page.getByRole("tab", { name: "Explore views", exact: true });
+  await views.evaluate((element) =>
+    element.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await views.click();
   await page
     .getByRole("tabpanel", { name: "Explore views", exact: true })
     .getByRole("link", { name: "Roadmap", exact: true })

@@ -33,6 +33,15 @@ one Firefox timeout while changing tabs. The isolated Firefox rerun passed
 with reduced motion configured through Playwright's context options.
 The runner supplied the installed WebKit executable and supplemental
 system libraries locally. The matrix allowed 55 seconds per case.
+
+On the integrated build from `3e8a735`, all 18 new cases passed. The
+graph journey intermittently timed out in WebKit after focusing the SVG.
+Centering the tab with instant scrolling before Playwright clicks it
+prevents a race with the focus scroll. The test still presses ArrowRight,
+checks the graph viewBox and follows the Roadmap link after a real click.
+It passed twice per engine in a single run with default motion and
+without retries. The application scroll behavior is unchanged.
+
 Physical devices, native text resizing, browser zoom and assistive
 technology remain in #115. A scaled root font or CSS viewport does not
 establish native behavior.
