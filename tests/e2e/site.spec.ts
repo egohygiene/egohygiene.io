@@ -618,3 +618,159 @@ test("shop help links reach the right section without sharing order details", as
     expect(new URL(page.url()).search).toBe("?lang=en");
   }
 });
+
+test.describe("Flow Lab", () => {
+  test.beforeEach(async ({ page, browserName }) => {
+    if (browserName !== "webkit") return;
+    // WebKit draws native audio controls with local blob images that HTTP fetch cannot load.
+    await page.route(/^blob:/, (route) => {
+      const request = route.request();
+      if (
+        request.method() === "GET" &&
+        request.resourceType() === "image" &&
+        new URL(request.url()).origin === new URL(page.url()).origin
+      ) {
+        return route.continue();
+      }
+      return route.fallback();
+    });
+  });
+
+  const sessionKey = "dreamscape.flow.v1";
+  const savedSession = (page: Page) =>
+    page.evaluate((key) => {
+      const raw = window.sessionStorage.getItem(key);
+      return raw === null ? null : JSON.parse(raw);
+    }, sessionKey);
+
+  async function openLab(page: Page, width: number) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/flowlab");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Flow Lab");
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://egohygiene.io/flowlab",
+    );
+    return {
+      main,
+      sample: main.getByRole("button", { name: "Try a sample", exact: true }),
+      title: main.getByLabel("Title", { exact: true }),
+      create: main.getByRole("button", { name: "Create preview", exact: true }),
+      status: main.getByRole("status"),
+      audio: main.locator("audio[controls]"),
+    };
+  }
+
+  test("a keyboard-created brief resumes after refresh and plays a local preview", async ({
+    page,
+  }) => {
+    const { main, sample, title, create, status, audio } = await openLab(page, 1440);
+    await expect(sample).toBeEnabled();
+    await tabToEssential(page, sample);
+    await page.keyboard.press("Enter");
+    await expect(title).toBeFocused();
+    await expect(title).not.toHaveValue("");
+    const name = "Lanterns over the reservoir";
+    await title.fill(name);
+    await main.getByLabel("World", { exact: true }).fill("A quiet floating village");
+    await main.getByLabel("Mood", { exact: true }).fill("Curious");
+    const brief = main.getByRole("region", { name: "Creative brief", exact: true });
+    await expect(brief.locator("dd")).toHaveCount(11);
+    await expect(brief).toContainText(name);
+    await expect(brief).toContainText("A quiet floating village");
+    await expect(brief).toContainText("Curious");
+    await tabToEssential(page, create);
+    await page.keyboard.press("Enter");
+    await expect(status).toContainText("Queued");
+    await expect(main.getByRole("heading", { name, exact: true })).toBeFocused();
+    const queued = await savedSession(page);
+    expect(queued).toMatchObject({
+      version: 1,
+      simulateFailure: false,
+      brief: { title: name, world: "A quiet floating village", mood: "Curious" },
+    });
+    await expect(page).toHaveURL("/flowlab");
+    await page.reload();
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    expect(await savedSession(page)).toEqual(queued);
+    await expect(page).toHaveURL("/flowlab");
+    await expect(audio).toBeVisible();
+    await expect(audio).toHaveAttribute("src", /^(?:data:audio\/|blob:)/);
+    const seconds = await audio.evaluate(async (player: HTMLAudioElement) => {
+      player.muted = true;
+      await player.play();
+      player.pause();
+      return player.duration;
+    });
+    expect(seconds).toBeCloseTo(3, 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      1440,
+    );
+
+    await main.getByRole("button", { name: "Edit brief", exact: true }).click();
+    await expect(audio).toHaveCount(0);
+    await expect.poll(() => savedSession(page)).toBeNull();
+    await expect(title).toBeFocused();
+    await expect(title).toHaveValue(name);
+    await expect(main.getByLabel("World", { exact: true })).toHaveValue("A quiet floating village");
+    await expect(main.getByLabel("Mood", { exact: true })).toHaveValue("Curious");
+    await main.getByRole("button", { name: "Clear all", exact: true }).click();
+    await expect(title).toHaveValue("");
+    await expect.poll(() => savedSession(page)).toBeNull();
+  });
+
+  test("a failed preview retries the same brief at 320px", async ({ page }) => {
+    const { main, sample, title, create, status, audio } = await openLab(page, 320);
+    await title.fill("Grove before sunrise");
+    await sample.click();
+    await expect(title).toHaveValue("Grove before sunrise");
+    await expect(main.getByLabel("World", { exact: true })).not.toHaveValue("");
+    await main.getByRole("checkbox", { name: "Simulate failure" }).check();
+    await create.click();
+    await expect(status).toContainText("Working");
+    await expect(status).toContainText("Preview failed", { timeout: 10_000 });
+    await expect(audio).toHaveCount(0);
+    const failed = await savedSession(page);
+    expect(failed).toMatchObject({
+      simulateFailure: true,
+      brief: { title: "Grove before sunrise" },
+    });
+    await main.getByRole("button", { name: "Retry", exact: true }).click();
+    await expect(status).toContainText("Queued");
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    expect(await savedSession(page)).toMatchObject({ simulateFailure: false, brief: failed.brief });
+    await expect(audio).toBeVisible();
+    await expect(page).toHaveURL("/flowlab");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+    await main.getByRole("button", { name: "Clear all", exact: true }).click();
+    await expect.poll(() => savedSession(page)).toBeNull();
+    await expect(audio).toHaveCount(0);
+    await expect(title).toHaveValue("");
+  });
+
+  test("denying session storage warns about refresh and still allows a preview", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new DOMException("Storage denied", "SecurityError");
+        },
+      });
+    });
+    const { main, sample, create, status, audio } = await openLab(page, 1440);
+    await sample.click();
+    await create.click();
+    await expect(main).toContainText("Refresh recovery unavailable");
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    await expect(audio).toBeVisible();
+    await page.reload();
+    await expect(sample).toBeEnabled();
+    await expect(audio).toHaveCount(0);
+    await expect(page).toHaveURL("/flowlab");
+  });
+});
