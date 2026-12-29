@@ -518,3 +518,26 @@ test.describe("website essentials", () => {
     });
   }
 });
+
+test("shop help links reach the right section without sharing order details", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/store/help?lang=en");
+  const links = page.getByRole("navigation", { name: "Where to get help" }).getByRole("link");
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    const heading = page.getByRole("heading", { name: await link.innerText(), exact: true });
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    await expect
+      .poll(async () => {
+        const header = await page.locator(".site-header").boundingBox();
+        const target = await heading.boundingBox();
+        return header && target && target.y >= header.y + header.height - 1;
+      })
+      .toBe(true);
+    expect(new URL(page.url()).search).toBe("?lang=en");
+  }
+});

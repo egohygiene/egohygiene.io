@@ -17,6 +17,20 @@ export function StoreHelpPage() {
       <h1>{t("pages.storeHelp.title")}</h1>
       <p>{t("pages.storeHelp.intro")}</p>
 
+      <nav aria-label={t("pages.storeHelp.jumpHeading")}>
+        <ul>
+          <li>
+            <a href="#store-help-orders">{t("pages.storeHelp.ordersHeading")}</a>
+          </li>
+          <li>
+            <a href="#store-help-billing">{t("pages.storeHelp.billingHeading")}</a>
+          </li>
+          <li>
+            <a href="#store-help-website">{t("pages.storeHelp.websiteHeading")}</a>
+          </li>
+        </ul>
+      </nav>
+
       <section aria-labelledby="store-help-products">
         <h2 id="store-help-products">{t("pages.storeHelp.productsHeading")}</h2>
         <p>{t("pages.storeHelp.products")}</p>
@@ -32,13 +46,24 @@ export function StoreHelpPage() {
       </section>
 
       <section aria-labelledby="store-help-orders">
-        <h2 id="store-help-orders">{t("pages.storeHelp.ordersHeading")}</h2>
+        <h2 id="store-help-orders" tabIndex={-1}>
+          {t("pages.storeHelp.ordersHeading")}
+        </h2>
         <p>{t("pages.storeHelp.orders")}</p>
         <p>{t("pages.storeHelp.orderPrivacy")}</p>
       </section>
 
+      <section aria-labelledby="store-help-billing">
+        <h2 id="store-help-billing" tabIndex={-1}>
+          {t("pages.storeHelp.billingHeading")}
+        </h2>
+        <p>{t("pages.storeHelp.billing")}</p>
+      </section>
+
       <section aria-labelledby="store-help-website">
-        <h2 id="store-help-website">{t("pages.storeHelp.websiteHeading")}</h2>
+        <h2 id="store-help-website" tabIndex={-1}>
+          {t("pages.storeHelp.websiteHeading")}
+        </h2>
         <p>{t("pages.storeHelp.website")}</p>
         <WebsiteFeedback
           warning={t("pages.websiteFeedback.warning")}

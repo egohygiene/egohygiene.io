@@ -61,11 +61,14 @@
     "orders": "Use the order-support link on the available product’s page. Check your order confirmation for any order-specific support instructions. This website has no order-support form.",
     "orderPrivacy": "Send order numbers, delivery addresses, and other private details only through the appropriate private support channel. Public website feedback is not an order-support channel.",
     "websiteHeading": "Website problems and accessibility feedback",
-    "website": "If a page or control is difficult to use, you can report it through the website’s GitHub issues. Include the page URL, what you were trying to do, and what happened. Browser or assistive-technology details can help if you choose to share them.",
+    "website": "For a broken page or an accessibility issue, you can report the page address and what happened on GitHub. Remove private details from links and screenshots first.",
     "feedbackLink": "Report a website problem on GitHub",
     "policiesHeading": "Website policy drafts",
     "policies": "These pages explain the current website and remain provisional. Their presence is not a claim of legal, privacy, security, or accessibility compliance.",
-    "back": "Back to the store"
+    "back": "Back to the store",
+    "billingHeading": "Payment, delivery or a refund",
+    "billing": "Check your confirmation for the seller and the service that processed your payment. For a charge, a missing delivery or a return, use the private contact listed for that order. Return windows and refund amounts depend on the terms of the sale.",
+    "jumpHeading": "Where to get help"
   },
   "product": {
     "title": "{{name}} · Ego Hygiene",

@@ -58,6 +58,21 @@ describe("store help disclosures", () => {
     expect(result.getByRole("link", { name: "Terms draft" })).toHaveAttribute("href", "/terms");
   });
 
+  it("keeps payment and order queries away from public reporting", () => {
+    const result = setup("/store/help?lang=en");
+    const nav = within(result.getByRole("navigation", { name: "Where to get help" }));
+    const links = nav.getAllByRole("link");
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      const target = result.getByRole("heading", { name: link.textContent ?? "", level: 2 });
+      expect(link).toHaveAttribute("href", `#${target.id}`);
+      expect(target).toHaveAttribute("tabindex", "-1");
+    }
+    const billing = result.getByRole("region", { name: "Payment, delivery or a refund" });
+    expect(billing).toHaveTextContent("private contact listed for that order");
+    expect(billing.querySelector("a,form")).toBeNull();
+  });
+
   it("uses the shared messages and retains language only on internal policy and store links", () => {
     const result = setup("/store/help?lang=qps-Ploc");
     expect(result.getByRole("heading", { level: 1 })).toHaveTextContent("Translated store help");
