@@ -22,7 +22,7 @@ async function fixture(t) {
     );
   }
   const command = `
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 const args = process.argv.slice(2);
 const script = path.relative(process.cwd(), process.argv[1]);
@@ -33,6 +33,8 @@ if (process.env.FIXTURE_FAIL && identity.includes(process.env.FIXTURE_FAIL)) pro
 if (script === "scripts/store-environment.mjs" && args.at(-1) === "build") {
   const app = args.includes("@egohygiene/docs") ? "docs" : args.includes("@egohygiene/playground") ? "playground" : "egohygiene.io";
   const output = path.join("apps", app, args[0] === "build" ? "dist-preview" : "dist");
+  // The actual website builder clears output after acquiring its target lock.
+  if (app === "egohygiene.io") rmSync(output, { recursive: true, force: true });
   mkdirSync(path.join(output, "assets"), { recursive: true });
   writeFileSync(path.join(output, "index.html"), '<!doctype html><html><head><title data-page-metadata>Ego Hygiene fixture</title><script type="module" src="/assets/app.js"></script><link rel="stylesheet" href="/assets/app.css"></head><body><div id="root"><main><h1>Fixture</h1></main></div></body></html>');
   writeFileSync(path.join(output, "assets/app.js"), "export const built = true;\\n");
@@ -117,6 +119,22 @@ async function runProfile(root, profile, fail = "", tamper = "") {
     .map((line) => JSON.parse(line));
   return { result, report, commands };
 }
+
+test("a refused website or preview writer leaves the other builder's output untouched", async (t) => {
+  for (const [command, target] of [
+    ["store-environment.mjs run build", "dist"],
+    ["store-environment.mjs build", "dist-preview"],
+  ]) {
+    const root = await fixture(t);
+    const { result, report } = await runProfile(root, "ci-browser", command);
+    assert.equal(result.status, 1, result.stderr);
+    assert.equal(report.steps.at(-1).exitCode, 23);
+    assert.equal(
+      await readFile(path.join(root, "apps/egohygiene.io", target, "stale.txt"), "utf8"),
+      "stale",
+    );
+  }
+});
 
 test("a later build cannot rebaseline a replaced homepage or extra old JavaScript", async (t) => {
   for (const tamper of ["homepage", "old-js"]) {

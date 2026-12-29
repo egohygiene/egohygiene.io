@@ -20,3 +20,132 @@
 .playground-grid pre {
   overflow-x: auto;
 }
+
+.playground-header,
+.experiment-tools {
+  flex-wrap: wrap;
+}
+.experiments {
+  border-block: 1px solid var(--color-border);
+  padding-block: 1.5rem;
+}
+.experiments button,
+.experiments select,
+.experiments input {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.8rem;
+  max-width: 100%;
+}
+.experiments input[type="color"] {
+  width: 4.5rem;
+  padding: 0.2rem;
+}
+.experiments button {
+  cursor: pointer;
+}
+.experiment-tools {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+}
+.experiment-tools h2 {
+  margin: 0 auto 0.3rem 0;
+}
+.experiments label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+.lab-count,
+.study-layout nav span {
+  font-size: 0.88rem;
+}
+.study-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+  gap: 1.25rem;
+}
+.study-layout nav {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+.study-layout nav button {
+  display: grid;
+  text-align: start;
+  gap: 0.15rem;
+  padding: 1rem;
+}
+.study-layout button[aria-pressed="true"] {
+  background: var(--color-action-background);
+  color: var(--color-action-foreground);
+  border-color: currentColor;
+}
+.study-layout article {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+}
+.study-layout h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+.study-layout p {
+  margin: 0.3rem 0 1rem;
+}
+.study-layout summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.study-layout dt {
+  font-weight: 600;
+}
+.study-layout dd {
+  margin: 0 0 0.65rem;
+}
+.experiment-body {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.ink-proof {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  min-height: 10rem;
+  font-weight: 650;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-align: center;
+  border-radius: var(--radius-md);
+}
+.orbit-proof .eh-orbit {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.playground-stack,
+.study-layout,
+.experiment-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.playground-stack > *,
+.experiment-tools label {
+  min-width: 0;
+}
+@media (max-width: 42rem) {
+  .study-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-layout nav {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  }
+}

@@ -206,22 +206,20 @@ export function getStoreListingEvidenceStatus(
   context: StoreListingContext,
   asOf: string,
 ): StoreListingEvidence["state"] | "stale" {
-  const clock = z.iso.datetime({ offset: true }).parse(asOf);
+  const clock = Date.parse(z.iso.datetime({ offset: true }).parse(asOf));
   const evidence = createStoreListingEvidenceSchema().parse(input);
   const current = getStoreListingBinding(catalog, evidence.productId, context);
   if (evidence.state === "unknown") return "unknown";
-  if (evidence.state === "withdrawn") {
-    if (Date.parse(evidence.withdrawal.observedAt) > Date.parse(clock))
-      throw new Error("Withdrawal is in the future");
-    return "withdrawn";
-  }
-  if ("review" in evidence && Date.parse(evidence.review.reviewedAt) > Date.parse(clock))
+  // An impossible date is invalid even if a newer build superseded the evidence.
+  if (evidence.state === "withdrawn" && Date.parse(evidence.withdrawal.observedAt) > clock)
+    throw new Error("Withdrawal is in the future");
+  if ("review" in evidence && Date.parse(evidence.review.reviewedAt) > clock)
     throw new Error("Review is in the future");
-  if (stableJson(evidence.binding) !== stableJson(current)) return "stale";
   if (evidence.state === "observed") {
-    if (Date.parse(evidence.observation.observedAt) > Date.parse(clock))
+    if (Date.parse(evidence.observation.observedAt) > clock)
       throw new Error("Observation is in the future");
-    if (Date.parse(evidence.observation.validUntil) <= Date.parse(clock)) return "stale";
+    if (Date.parse(evidence.observation.validUntil) <= clock) return "stale";
   }
+  if (stableJson(evidence.binding) !== stableJson(current)) return "stale";
   return evidence.state;
 }

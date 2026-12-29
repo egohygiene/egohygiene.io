@@ -210,3 +210,56 @@ test("observations require a known result, exact destination and valid chronolog
       ),
     );
 });
+
+test("withdrawal applies only to the reviewed product, destination and build", () => {
+  const { catalog, current, base } = sample();
+  const withdrawn = {
+    ...base,
+    state: "withdrawn",
+    withdrawal: {
+      observedAt: asOf,
+      destination: base.binding.destination,
+      result: "withdrawn",
+      evidenceId: "synthetic-withdrawal",
+    },
+  };
+  const status = (input: StoreListingContext) =>
+    getStoreListingEvidenceStatus(catalog, withdrawn, input, asOf);
+  assert.equal(status(current), "withdrawn");
+  assert.equal(status({ ...current, websiteOrigin: "https://other.example" }), "stale");
+  assert.equal(status({ ...current, buildSha256: "e".repeat(64) }), "stale");
+  const product = catalog.entries.find((entry) => entry.id === productId);
+  assert.ok(product?.kind === "product");
+  product.title = "Revised edition";
+  assert.equal(status(current), "stale");
+});
+
+test("future observations and withdrawals are rejected even when the listing changed", () => {
+  const { catalog, current, base } = sample();
+  current.buildSha256 = "e".repeat(64);
+  const future = {
+    observedAt: "2026-11-11T11:00:00Z",
+    destination: base.binding.destination,
+    evidenceId: "synthetic-future",
+  };
+  const status = (input: unknown) => getStoreListingEvidenceStatus(catalog, input, current, asOf);
+  assert.throws(
+    () =>
+      status({
+        ...base,
+        state: "withdrawn",
+        withdrawal: { ...future, result: "withdrawn" },
+      }),
+    /Withdrawal is in the future/,
+  );
+  assert.throws(
+    () =>
+      status({
+        ...base,
+        state: "observed",
+        review,
+        observation: { ...future, result: "published", validUntil: "2026-11-12T12:00:00Z" },
+      }),
+    /Observation is in the future/,
+  );
+});

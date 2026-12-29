@@ -94,8 +94,11 @@ price/inventory source. It binds public asset hashes/revisions, projection/build
 and website source identity. Partial build/asset/provider facts can be prepared
 but cannot assert approval. Observation requires the exact destination, explicit
 published result, timestamp, evidence reference and freshness boundary. Withdrawal
-has a separate explicit result/destination/time. Future observations are rejected;
-changed bindings/expired observation are stale. No helper creates an approval,
+has a separate explicit result/destination/time. Future reviews, observations and withdrawals are rejected
+even when their binding has changed. A withdrawal describes the exact recorded
+listing. A different destination, product revision or build makes the old
+withdrawal stale, just like an expired observation. Neither state implies
+permission to sell. No helper creates an approval,
 visits a URL or certifies the supplied evidence as authentic/remote publication.
 
 The [#116 A packet](first-product-packet-116.md) includes the existing-route matrix,

@@ -152,3 +152,53 @@ test("forced colors preserve shared controls, loading status and readable visual
     }
   }
 });
+
+test("keyboard discovery, lazy loading and recovery from an empty search", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  const response = await page.goto("/");
+  expect(response?.headers()["x-robots-tag"]).toContain("noindex");
+  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
+  const search = page.getByRole("searchbox", { name: "Search experiments" });
+  const article = page.getByRole("region", { name: "Experiments" }).getByRole("article");
+  await expect(article).toContainText("threshold for normal text");
+  const ink = page.getByLabel("Ink", { exact: true });
+  const paper = page.getByLabel("Paper", { exact: true });
+  const before = await ink.inputValue();
+  await page.getByRole("button", { name: "Swap colors" }).press("Enter");
+  await expect(paper).toHaveValue(before);
+  await search.fill("visualization");
+  await expect(article).toHaveAccessibleName("Orbit scale");
+  const slider = page.getByRole("slider");
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("210");
+  await search.fill("unknown");
+  await page.getByRole("button", { name: "Clear filters" }).press("Enter");
+  await expect(search).toBeFocused();
+  await page.getByRole("combobox", { name: "Status", exact: true }).selectOption("active");
+  await expect(article).toHaveAccessibleName("Orbit scale");
+  await page.getByRole("combobox", { name: "Status", exact: true }).selectOption("");
+  const navigation = page.getByRole("navigation", { name: "Select an experiment" });
+  const orbit = navigation.getByRole("button", { name: /Orbit scale/ });
+  await orbit.press("Enter");
+  await expect(orbit).toHaveAttribute("aria-pressed", "true");
+  await expect(slider).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("a failed optional study stays isolated from shared controls", async ({ page }) => {
+  let requested = false;
+  await page.route("**/assets/orbit-*.js", (route) => {
+    requested = true;
+    return route.abort();
+  });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Swap colors" })).toBeVisible();
+  expect(requested).toBe(false);
+  await page.getByRole("button", { name: /Orbit scale/ }).click();
+  await expect(page.getByRole("alert")).toContainText("could not load");
+  expect(requested).toBe(true);
+  await page.getByRole("button", { name: /Ink and paper/ }).click();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Swap colors" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Primary", exact: true })).toBeVisible();
+});

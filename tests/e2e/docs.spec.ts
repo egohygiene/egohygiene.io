@@ -1,3 +1,4 @@
+import { contrast, tabTo } from "./computed-accessibility";
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
@@ -112,3 +113,32 @@ test("docs home navigation and missing-page recovery reach the current guides", 
     page.getByRole("link", { name: "Read the development guide", exact: true }),
   ).toBeVisible();
 });
+
+for (const theme of ["light", "dark", "high-contrast"]) {
+  test(`documentation active link and focus contrast in ${theme}`, async ({ page }, testInfo) => {
+    await page.addInitScript((value) => localStorage.setItem("egohygiene-theme", value), theme);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/getting-started");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const link = page.locator('.docs-nav a[aria-current="page"]');
+    await expect(link).toHaveText("Getting started");
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+    await tabTo(page, link);
+    const text = await contrast(link);
+    const focus = await contrast(link, true);
+    await testInfo.attach("docs-contrast", {
+      body: JSON.stringify({ text, focus }),
+      contentType: "application/json",
+    });
+    expect(text.ratio).toBeGreaterThanOrEqual(4.5);
+    expect(focus.outlineWidth).toBeGreaterThanOrEqual(3);
+    expect(focus.ratio).toBeGreaterThanOrEqual(3);
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+    await expect(link).toBeFocused();
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(link).toHaveCSS("outline-style", "solid");
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+  });
+}

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -10,6 +10,7 @@ import {
   renderMetadataHead,
   renderPageDocument,
   renderSitemap,
+  stageSiteBuild,
   validatePublicPages,
   writePublicSite,
 } from "../../scripts/public-site-output.mts";
@@ -61,6 +62,7 @@ test("static metadata escapes text and attributes and keeps one consistent publi
   assert.ok(document.includes('data-prerendered-path="/"'));
   assert.ok(document.includes("<main>Keep $& literally</main>"));
   assert.ok(document.includes("/assets/index-hash.js"));
+  assert.ok(!document.includes("public-page-head:"));
   assert.equal((document.match(/<title\b/g) ?? []).length, 1);
 });
 
@@ -255,4 +257,47 @@ test("failed routes and copied-file collisions do not replace the client shell w
     assert.equal(await readFile(join(root, file), "utf8"), "copied discovery collision");
     await rm(join(root, file));
   }
+});
+
+test("normal and preview outputs exclude overlapping writers without exposing a client-only shell", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "site-build-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const read = (target: string) => readFile(join(root, target, "index.html"), "utf8");
+  const render = async (stage: string, contents: string) => {
+    await mkdir(stage);
+    await writeFile(join(stage, "index.html"), contents);
+  };
+  await stageSiteBuild(
+    root,
+    "dist",
+    async (stage) => {
+      await render(stage, "client shell");
+      await assert.rejects(read("dist"), { code: "ENOENT" });
+      await assert.rejects(
+        stageSiteBuild(root, "dist", async () => assert.fail()),
+        /Another build owns dist/,
+      );
+      await stageSiteBuild(root, "dist-preview", (preview) => render(preview, "preview"));
+      await writeFile(join(stage, "index.html"), "rendered");
+    },
+    async () => {
+      await assert.rejects(
+        stageSiteBuild(root, "dist", async () => assert.fail()),
+        /Another build owns dist/,
+      );
+      assert.equal(await read("dist"), "rendered");
+    },
+  );
+  assert.equal(await read("dist"), "rendered");
+  await assert.rejects(
+    stageSiteBuild(root, "dist", async (stage) => {
+      await render(stage, "partial");
+      throw new Error("failed SSR");
+    }),
+    /failed SSR/,
+  );
+  await assert.rejects(read("dist"), { code: "ENOENT" });
+  assert.equal(await read("dist-preview"), "preview");
+  await stageSiteBuild(root, "dist", (stage) => render(stage, "fresh"));
+  assert.equal(await read("dist"), "fresh");
 });

@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import colors from "../../design-tokens/src/tokens/color.json";
 
+import { flatContrastRatio } from "./flat-contrast";
+
 type Variables = Record<string, string>;
 
 // This checks declared flat-color contracts, not computed styles or browser
@@ -34,19 +36,21 @@ function colorValue(value: string, variables: Variables, seen: readonly string[]
   return colorValue(variables[reference], variables, [...seen, reference]);
 }
 
-function luminance(hex: string): number {
-  const color = colorValue(hex, {});
-  return [0.2126, 0.7152, 0.0722].reduce((sum, weight, index) => {
-    const channel = Number.parseInt(color.slice(index * 2 + 1, index * 2 + 3), 16) / 255;
-    const linear = channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-    return sum + weight * linear;
-  }, 0);
-}
+it("handles contrast endpoints and refuses transparent or incomplete colors", () => {
+  expect(flatContrastRatio("#000000", "#FFFFFF")).toBe(21);
+  expect(flatContrastRatio("#FFFFFF", "#000000")).toBe(21);
+  expect(flatContrastRatio("#aaaabb", "#aaaabb")).toBe(1);
+  expect(flatContrastRatio("#777777", "#ffffff")).toBeCloseTo(4.478, 3);
+  for (const invalid of ["transparent", "#ff000080", "#fff", "var(--color)"]) {
+    expect(() => flatContrastRatio(invalid, "#ffffff")).toThrow(TypeError);
+  }
+});
 
 function contrast(variables: Variables, foreground: string, background: string): number {
-  const first = luminance(colorValue(`var(${foreground})`, variables));
-  const second = luminance(colorValue(`var(${background})`, variables));
-  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+  return flatContrastRatio(
+    colorValue(`var(${foreground})`, variables),
+    colorValue(`var(${background})`, variables),
+  );
 }
 
 const base = {

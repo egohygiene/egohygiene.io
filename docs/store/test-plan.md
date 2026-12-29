@@ -2,6 +2,50 @@
 
 The mock-store journey suite uses the built website and the versioned preview catalog: heartburst artwork alongside explicitly fictional product examples. It never sends a request to a checkout provider or payment service. Adding a real product is a separate release step: update the fixture assumptions and qualify the selected provider before enabling its purchase link.
 
+## Responsive store and Intelligence review · #70 · 2026-12-29
+
+The production suite now covers 17 route and breakpoint combinations on
+`/intelligence/`, `/intelligence/dashboard/`, `/roadmap/` and `/store/incompris`.
+Each runs at the media-query boundary and one CSS pixel on either side, then
+at 2560 × 1440 and 320 × 256. The document may grow by up to one rounding pixel.
+The overview tab strip can scroll independently. Home and End must reveal
+the focused tab, and a repository filter must survive a viewport change.
+A separate 200% root-font test checks the graph control at 768 × 1024.
+
+The touch journey opens the fictional Static Bloom Mug viewer, rotates
+the viewport from 390 × 844 to 844 × 390, then presses Escape and checks
+focus restoration, the preview label and absence of a checkout link.
+Playwright attaches portrait and landscape captures at 2× pixel density.
+On the graph-to-roadmap journey the old exact heading failed in Chromium.
+The assertion now matches the English “Organization roadmap” heading before
+and after reload, preserving the canonical URL check.
+
+```sh
+pnpm build
+pnpm exec playwright test -c playwright.store.config.ts --browser=all \
+  -g 'production reflow across|Intelligence keyboard tabs|artwork, focus and purchase state|integrated Intelligence'
+```
+
+The local preview used a copy of the normal build from `dfb0923` on a
+separate loopback port. Chromium 151.0.7922.34, Firefox 153.0 and WebKit
+26.5 on Linux ran the seven cases each. The first pass had 20 passes and
+one Firefox timeout while changing tabs. The isolated Firefox rerun passed
+with reduced motion configured through Playwright's context options.
+The runner supplied the installed WebKit executable and supplemental
+system libraries locally. The matrix allowed 55 seconds per case.
+
+On the integrated build from `3e8a735`, all 18 new cases passed. The
+graph journey intermittently timed out in WebKit after focusing the SVG.
+Centering the tab with instant scrolling before Playwright clicks it
+prevents a race with the focus scroll. The test still presses ArrowRight,
+checks the graph viewBox and follows the Roadmap link after a real click.
+It passed twice per engine in a single run with default motion and
+without retries. The application scroll behavior is unchanged.
+
+Physical devices, native text resizing, browser zoom and assistive
+technology remain in #115. A scaled root font or CSS viewport does not
+establish native behavior.
+
 ## Storefront readiness batch — 2026-12-12
 
 Local Linux evidence for #29, #37, #49, #52 and #70. Base
