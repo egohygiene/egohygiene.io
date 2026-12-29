@@ -2,6 +2,7 @@ import { act, render } from "@testing-library/react";
 import { Suspense } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { isIntelligencePath } from "../content/intelligence-routes";
 import { listPublicPages, renderPublicPage } from "../entry-server";
 import { App } from "./App";
 import { mountBrowserApp } from "./browser";
@@ -170,6 +171,27 @@ describe("public rendering and browser adapter (simulated DOM)", () => {
       `https://egohygiene.io${path}`,
     );
   });
+
+  it.each(pages.filter(({ pathname }) => isIntelligencePath(pathname)))(
+    "keeps the published Intelligence head after hydrating $pathname",
+    async ({ pathname, metadata }) => {
+      await hydrate(pathname);
+      expect(document.title).toBe(metadata.title);
+      for (const key of ["title", "description"] as const) {
+        for (const selector of [`meta[property="og:${key}"]`, `meta[name="twitter:${key}"]`]) {
+          expect(document.querySelector(selector)).toHaveAttribute("content", metadata[key]);
+        }
+      }
+      expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
+        "content",
+        metadata.description,
+      );
+      expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        metadata.canonical,
+      );
+    },
+  );
 
   it("hydrates ecosystem links before restoring the explicit language query", async () => {
     const result = await hydrate("/ecosystem", "/ecosystem?lang=en");
