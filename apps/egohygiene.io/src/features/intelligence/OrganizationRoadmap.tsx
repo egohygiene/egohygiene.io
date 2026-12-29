@@ -23,6 +23,18 @@ export function organizationRoadmapData(): OrganizationRoadmapPresentation {
   return intelligenceData.organizationRoadmap ?? unavailableOrganizationRoadmap;
 }
 
+// Repeated criteria have no source IDs. Count only identical labels so reordering
+// unrelated criteria keeps the same identities.
+function withOccurrenceKeys<T>(items: readonly T[], label: (item: T) => string) {
+  const counts = new Map<string, number>();
+  return items.map((item) => {
+    const name = label(item);
+    const count = (counts.get(name) ?? 0) + 1;
+    counts.set(name, count);
+    return { item, key: `${count}:${name}` };
+  });
+}
+
 function RoadmapNodeDetails({
   node,
   search,
@@ -66,11 +78,13 @@ function RoadmapNodeDetails({
         <div>
           <h5>{t("intelligence.organizationRoadmap.criteria")}</h5>
           <ul>
-            {observation.criteria.map((criterion, index) => (
-              <li key={`${index}:${criterion.text}`}>
-                <span aria-hidden="true">{criterion.complete ? "☑" : "☐"}</span> {criterion.text}
-              </li>
-            ))}
+            {withOccurrenceKeys(observation.criteria, (criterion) => criterion.text).map(
+              ({ item: criterion, key }) => (
+                <li key={key}>
+                  <span aria-hidden="true">{criterion.complete ? "☑" : "☐"}</span> {criterion.text}
+                </li>
+              ),
+            )}
           </ul>
           <p className="oi-muted">{t("intelligence.organizationRoadmap.criteriaBoundary")}</p>
         </div>
@@ -445,9 +459,9 @@ export function OrganizationRoadmapTimeline({
                 <div className="oi-roadmap-axis" aria-hidden="true">
                   <span>{t("intelligence.organizationRoadmap.initiative")}</span>
                   <ol>
-                    {Array.from({ length: columns }, (_, index) => (
-                      <li key={index}>
-                        {t("intelligence.organizationRoadmap.contribution", { number: index + 1 })}
+                    {Array.from({ length: columns }, (_, index) => index + 1).map((number) => (
+                      <li key={number}>
+                        {t("intelligence.organizationRoadmap.contribution", { number })}
                       </li>
                     ))}
                   </ol>
@@ -530,8 +544,10 @@ export function OrganizationRoadmapTimeline({
               ))}
             </ul>
             <ol>
-              {model.conditionalParallelLayers.map((layer, index) => (
-                <li key={index}>
+              {withOccurrenceKeys(model.conditionalParallelLayers, (layer) =>
+                JSON.stringify(layer),
+              ).map(({ item: layer, key }, index) => (
+                <li key={key}>
                   {t("intelligence.organizationRoadmap.layer", { number: index + 1 })}:{" "}
                   {layer.join(", ")}
                 </li>
