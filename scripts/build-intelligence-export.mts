@@ -577,7 +577,11 @@ export async function buildIntelligenceExport(arguments_: string[] = []): Promis
           export_manifest_sha256: hash(bytes(manifest)),
           models,
           ...(withRoadmap
-            ? { organization_roadmap: { presentation_state: organizationRoadmap?.state ?? "unavailable" } }
+            ? {
+                organization_roadmap: {
+                  presentation_state: organizationRoadmap?.state ?? "unavailable",
+                },
+              }
             : {}),
         }),
         { flag: "wx" },
