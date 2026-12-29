@@ -14,3 +14,8 @@
   gap: var(--eh-spacing-lg);
   padding-block: var(--eh-spacing-2xl);
 }
+
+/* Keep linked help headings clear of the sticky site navigation. */
+.site-prose h2[id] {
+  scroll-margin-block-start: 8rem;
+}

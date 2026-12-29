@@ -202,3 +202,109 @@ test("a failed optional study stays isolated from shared controls", async ({ pag
   await expect(page.getByRole("button", { name: "Swap colors" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Primary", exact: true })).toBeVisible();
 });
+
+async function openMug(page: Page, touch = false) {
+  const scenes: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.includes("mug-scene")) scenes.push(path);
+  });
+  await page.goto("/");
+  const choice = page
+    .getByRole("navigation", { name: "Select an experiment" })
+    .getByRole("button", { name: /Wraparound mug/ });
+  if (touch) await choice.tap();
+  else await choice.press("Enter");
+  const study = page.getByRole("article", { name: "Wraparound mug" });
+  const poster = study.getByRole("img", { name: "Sunrise mug, front view", exact: true });
+  const start = study.getByRole("button", { name: "Start 3D", exact: true });
+  const canvas = study.locator("canvas");
+  await expect(poster).toBeVisible();
+  await expect(canvas).toHaveCount(0);
+  expect(scenes).toEqual([]);
+  return { study, poster, start, canvas, scenes };
+}
+
+test.describe("Wraparound mug", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" }, serviceWorkers: "block" });
+
+  test("loads the scene only on request and turns with buttons, arrows and drag", async ({
+    page,
+  }) => {
+    const { study, poster, start, canvas, scenes } = await openMug(page);
+    await start.press("Enter");
+    await expect(canvas).toBeVisible();
+    await expect(poster).toHaveCount(0);
+    expect(scenes).toHaveLength(1);
+
+    const angle = study.locator("output");
+    await expect(angle).toHaveText("0°");
+    await study.getByRole("button", { name: "Turn right" }).click();
+    await expect(angle).toHaveText("30°");
+    await study.getByRole("button", { name: "Turn left" }).click();
+    await expect(angle).toHaveText("0°");
+    await canvas.press("ArrowRight");
+    await expect(angle).toHaveText("30°");
+    await canvas.press("ArrowLeft");
+    await expect(angle).toHaveText("0°");
+
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    if (!box) throw new Error("Missing mug canvas");
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width / 3, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + (2 * box.width) / 3, y, { steps: 5 });
+    await page.mouse.up();
+    await expect(angle).not.toHaveText("0°");
+    await study.getByRole("button", { name: "Reset view" }).click();
+    await expect(angle).toHaveText("0°");
+    await study.getByRole("button", { name: "Show still" }).click();
+    await expect(poster).toBeVisible();
+    await expect(canvas).toHaveCount(0);
+  });
+
+  test("a browser without WebGL2 retains the poster and usable library", async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+        apply(target, canvas, args) {
+          return args[0] === "webgl2" ? null : Reflect.apply(target, canvas, args);
+        },
+      });
+    });
+    const { study, poster, start, canvas } = await openMug(page);
+    await start.click();
+    await expect(study).toContainText("3D unavailable");
+    await expect(poster).toBeVisible();
+    await expect(canvas).toHaveCount(0);
+    await page.getByRole("button", { name: /Ink and paper/ }).click();
+    await expect(page.getByRole("button", { name: "Swap colors" })).toBeVisible();
+  });
+
+  test("reduced motion keeps the study static at desktop width", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const { start, scenes } = await openMug(page);
+    await expect(start).toHaveCount(0);
+    expect(scenes).toEqual([]);
+  });
+
+  test.describe("touch", () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+    test("the poster fits a phone and remains the only view through 600px", async ({ page }) => {
+      const { poster, start, canvas, scenes } = await openMug(page, true);
+      for (const width of [390, 600]) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(start).toHaveCount(0);
+        await expect(poster).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        );
+      }
+      await page.setViewportSize({ width: 601, height: 844 });
+      await expect(start).toBeVisible();
+      await expect(canvas).toHaveCount(0);
+      expect(scenes).toEqual([]);
+    });
+  });
+});

@@ -1,5 +1,37 @@
 # Context provenance ledger
 
+## Sprint 2 · 2026-12-29 · PR #196
+
+Base `31858c708c560eee1ecf230b869f5045fe6e3b4c`. Linux, Node 24.21.0,
+pnpm 11.28.5. [Branch review](https://github.com/egohygiene/egohygiene.io/pull/196)
+and [remaining work](https://github.com/egohygiene/egohygiene.io/issues/193).
+
+| Issue | Implementation and verification |
+| --- | --- |
+| #22 | `79e93ea`, `527a4f9`. Corrected all 17 metadata mismatches across 19 Intelligence routes. Nine raw, hydration and navigation cases across Chromium, Firefox and WebKit. |
+| #90 | `ef7dce1`. Six information pages, 16 focused tests and nine Chromium journeys. [Owner review](../design/website-essentials-90c.md) still required. |
+| #9 | `ce9b015`. [Operator matrix](../store/commerce-applicability.md), five synthetic and 14 page tests, ten Chromium cases. No provider or legal qualification. |
+| #184 | `5bd3601`, `22409b7`. [Product comparison](../store/product-discovery.md) and 25 dispositions. Five comparisons, 19 tooling checks and 30 browser cases. Withheld unverified offers and JSON-LD. |
+| #11 | `0cf8586`. [Feed rehearsal](../development/blog-feed-foundation-11.md) used synthetic records, 13 tests and script-free review of four pages at two widths. No approved posts were published. |
+| #28 | `f2413c5`, `8795f0d`. Seven project cards and a filterable map from the public registry. Fixed narrow-screen overflow. Eleven Chromium journeys and three each in Firefox and WebKit. |
+| #15 | `2a6c0ad`. All 189 names reconciled. Twelve pinned category trials passed locally, 103 blocked and 74 deferred. Eleven tooling checks. The manual workflow was not dispatched. |
+| #165 | `fbcc84f`, `54d157b`, `ede3450`. [Three profile measurements](../../apps/playground/README.md) and 11 Chromium checks. Original wrap SVG, still illustration and procedural geometry in the private mug directory. Software WebGL and touch emulation only. |
+| #110 | `56a8188`, `350c7c2`. Original horizon SVG and deterministic wind fixture in the Flow Lab feature. Nine local browser cases in three engines. One isolated About test initially lacked the router needed for the new link. It now exercises the real route, and the full unit rerun passed. |
+| #21 | `f60af9d`. [ADR 0024](../architecture/decisions/0024-preview-environments.md) defers Pulumi. Sixteen hosting, qualification and release tests. No external mutation. |
+
+The integrated application at [350c7c2](https://github.com/egohygiene/egohygiene.io/commit/350c7c292fc80935385c946b5d76ccecaaf4716a)
+passed 501 unit and four semantic tests. Local Wrangler 4.177.0 verified
+788 HTTP requests across a 46-page build with ten sitemap entries. Overall
+qualification **failed** on the raw and gzip budgets for JavaScript, CSS,
+documents and total output. All 345 file references resolved. The frozen
+base profile measured 1,885,417 / 848,285 bytes. The integrated 69-file
+artifact measures 1,918,012 / 859,246 (+32,595 / +10,961). The website's
+output remained byte-identical across the three private lab comparisons.
+The [host rehearsal](../development/host-rehearsal.md) reports its own
+ordered file digest. The [dependency review](https://github.com/egohygiene/egohygiene.io/actions/runs/52623350288)
+and [CodeQL](https://github.com/egohygiene/egohygiene.io/actions/runs/52623350365)
+passed on the application revision. No hosted browser or live-release claim.
+
 ## Sprint 1 · 2026-12-29 · PR #195
 
 Base `af0e429625ed54933a41dac23a3e8f6942204bc4`. Integrated implementation

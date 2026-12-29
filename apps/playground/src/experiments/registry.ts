@@ -1,4 +1,4 @@
-import { lazy, type ComponentType } from "react";
+import { type ComponentType, lazy } from "react";
 
 export const phases = ["idea", "active", "stable", "archived"] as const;
 export type Experiment = {
@@ -44,5 +44,20 @@ export const experiments: readonly Experiment[] = [
     destination: "Visualizations package after narrow-screen review",
     decision: "retain",
     View: lazy(() => import("./orbit")),
+  },
+  {
+    id: "wraparound-mug",
+    title: "Wraparound mug",
+    summary: "Follow a sunrise around a fictional ceramic cup. Find the crescent on the back.",
+    tags: ["merch", "inspection", "3D"],
+    phase: "active",
+    source: "Original vector landscape and a procedural ceramic shape. No catalog item.",
+    controls: "Drag, press the arrow keys, or turn in 30° steps. Reset to compare the front.",
+    constraints: "Still only on small screens, with reduced motion or without WebGL 2.",
+    findings:
+      "The still shows the front. Rotation reveals the night sky and the join behind the handle.",
+    destination: "Private playground only, pending device and cost review",
+    decision: "retain",
+    View: lazy(() => import("./mug")),
   },
 ];

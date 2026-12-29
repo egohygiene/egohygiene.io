@@ -40,11 +40,17 @@ describe("page interface messages", () => {
     const before = document.title;
     const { getByRole, getByText, rerender, unmount } = render(
       <I18nProvider messages={messages}>
-        <AboutPage />
+        <MemoryRouter initialEntries={["/about"]}>
+          <AboutPage />
+        </MemoryRouter>
       </I18nProvider>,
     );
     expect(getByRole("heading", { level: 1 })).toHaveTextContent("Translated about title");
     expect(getByText("Translated introduction")).toBeInTheDocument();
+    expect(getByRole("link", { name: resources.pages.flow.link })).toHaveAttribute(
+      "href",
+      "/flowlab",
+    );
     expect(document.title).toBe("Translated about title");
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
       "content",
@@ -52,7 +58,9 @@ describe("page interface messages", () => {
     );
     rerender(
       <I18nProvider messages={resources}>
-        <AboutPage />
+        <MemoryRouter initialEntries={["/about"]}>
+          <AboutPage />
+        </MemoryRouter>
       </I18nProvider>,
     );
     expect(document.title).toBe(resources.pages.aboutTitle);

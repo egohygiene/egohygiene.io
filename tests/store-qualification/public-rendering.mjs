@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -12,6 +12,7 @@ import {
   intelligencePathFile,
   isIntelligencePath,
 } from "../../apps/egohygiene.io/src/content/intelligence-routes.ts";
+import { assertDescriptiveMetadata, jsonLdScripts } from "./commerce-metadata.ts";
 
 const publicOrigin = "https://egohygiene.io";
 const digest = (value) => createHash("sha256").update(value).digest("hex");
@@ -70,11 +71,23 @@ export function inspectPublicDocument(html, route) {
         0,
       );
     }
-    assert.equal(
-      document.querySelectorAll('script[type="application/ld+json"]').length,
-      0,
-      "No Product/Offer structured data is approved by #91",
+    const blocks = Array.from(
+      document.querySelectorAll(jsonLdScripts),
+      (script) => script.textContent,
     );
+    assertDescriptiveMetadata(route.pathname, blocks);
+    // W04 candidate checks do not authorize adding even descriptive data to the current site.
+    assert.equal(blocks.length, 0, `Unexpected JSON-LD in published HTML: ${route.pathname}`);
+    if (route.pathname.startsWith("/store/products/")) {
+      assert.equal(route.robots, "noindex,follow", "Fictional products must not be indexed");
+      assert.equal(
+        document.querySelectorAll(
+          '.store-purchase-panel :is(a:not([href="/store/help"]), button, form, input, [role="button"])',
+        ).length,
+        0,
+        `Unexpected purchase action: ${route.pathname}`,
+      );
+    }
     assert.ok(!/<!--\$(?:!|\?)-->/.test(html), "Unresolved rendering fallback");
     return {
       title,

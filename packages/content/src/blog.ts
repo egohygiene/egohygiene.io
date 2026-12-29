@@ -17,7 +17,10 @@ function xml(value: string): string {
     .replace(/</gu, "&lt;")
     .replace(/>/gu, "&gt;")
     .replace(/"/gu, "&quot;")
-    .replace(/'/gu, "&apos;");
+    .replace(/'/gu, "&apos;")
+    .replace(/\r/gu, "&#13;")
+    .replace(/\n/gu, "&#10;")
+    .replace(/\t/gu, "&#9;");
 }
 type Immutable<T> = T extends readonly (infer Item)[]
   ? readonly Immutable<Item>[]
@@ -25,7 +28,13 @@ type Immutable<T> = T extends readonly (infer Item)[]
     ? { readonly [Key in keyof T]: Immutable<T[Key]> }
     : T;
 export type PublicBlogArticle = Immutable<
-  BlogPost & { guid: string; canonicalUrl: string; html: string; modifiedAt: string }
+  BlogPost & {
+    publishedAt: string;
+    guid: string;
+    canonicalUrl: string;
+    html: string;
+    modifiedAt: string;
+  }
 >;
 
 function articleHtml(post: BlogPost): string {
@@ -61,7 +70,7 @@ export function createBlogProjection(
   const articles: readonly PublicBlogArticle[] = freeze(
     source.posts
       .filter(
-        (post) =>
+        (post): post is BlogPost & { publishedAt: string } =>
           post.visibility === "public" &&
           post.review.status === "approved" &&
           post.publication !== "draft" &&
@@ -75,11 +84,18 @@ export function createBlogProjection(
         guid: `urn:uuid:${post.id}`,
         canonicalUrl: `${source.site.baseUrl}${post.slug}/`,
         html: articleHtml(post),
-        modifiedAt: post.updatedAt ?? post.publishedAt ?? asOf,
+        modifiedAt: post.updatedAt ?? post.publishedAt,
       }))
-      .sort((a, b) => compare(b.publishedAt ?? "", a.publishedAt ?? "") || compare(a.id, b.id)),
+      .sort((a, b) => compare(b.publishedAt, a.publishedAt) || compare(a.id, b.id)),
   );
   const site = freeze(source.site);
+  const updated = articles.reduce(
+    (latest, post) => (post.modifiedAt > latest ? post.modifiedAt : latest),
+    articles[0]?.modifiedAt ?? asOf,
+  );
+  const rssUrl = `${site.baseUrl}feed.xml`;
+  const atomUrl = `${site.baseUrl}atom.xml`;
+  const jsonUrl = `${site.baseUrl}feed.json`;
   return Object.freeze({
     schemaVersion: source.schemaVersion,
     site,
@@ -92,14 +108,20 @@ export function createBlogProjection(
       {
         rel: "alternate",
         type: "application/rss+xml",
-        href: `${site.baseUrl}rss.xml`,
+        href: rssUrl,
         title: `${site.title} RSS`,
       },
       {
         rel: "alternate",
         type: "application/atom+xml",
-        href: `${site.baseUrl}atom.xml`,
+        href: atomUrl,
         title: `${site.title} Atom`,
+      },
+      {
+        rel: "alternate",
+        type: "application/feed+json",
+        href: jsonUrl,
+        title: `${site.title} JSON Feed`,
       },
     ]),
     sitemap: freeze(articles.map((post) => ({ loc: post.canonicalUrl, lastmod: post.modifiedAt }))),
@@ -107,23 +129,52 @@ export function createBlogProjection(
       const items = articles
         .map((post) => {
           const enclosure = post.media.find((media) => media.byteLength !== null);
-          return `<item><guid isPermaLink="false">${xml(post.guid)}</guid><link>${xml(post.canonicalUrl)}</link><title>${xml(post.title)}</title><description>${xml(post.summary)}</description><pubDate>${new Date(post.publishedAt ?? asOf).toUTCString()}</pubDate><category>${xml(post.category)}</category>${post.authors.map((author) => `<dc:creator>${xml(author.name)}</dc:creator>`).join("")}<content:encoded>${xml(post.html)}</content:encoded>${enclosure ? `<enclosure url="${xml(enclosure.url)}" type="${xml(enclosure.mimeType)}" length="${enclosure.byteLength}"/>` : ""}</item>`;
+          return `<item><guid isPermaLink="false">${xml(post.guid)}</guid><link>${xml(post.canonicalUrl)}</link><title>${xml(post.title)}</title><description>${xml(post.summary)}</description><pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate><dc:date>${post.modifiedAt}</dc:date><category>${xml(post.category)}</category>${post.authors.map((author) => `<dc:creator>${xml(author.name)}</dc:creator>`).join("")}<content:encoded>${xml(post.html)}</content:encoded>${enclosure ? `<enclosure url="${xml(enclosure.url)}" type="${xml(enclosure.mimeType)}" length="${enclosure.byteLength}"/>` : ""}</item>`;
         })
         .join("");
-      return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(site.title)}</title><link>${xml(site.baseUrl)}</link><description>${xml(site.description)}</description><language>${site.language}</language><lastBuildDate>${new Date(asOf).toUTCString()}</lastBuildDate><atom:link href="${xml(site.baseUrl)}rss.xml" rel="self" type="application/rss+xml"/>${items}</channel></rss>\n`;
+      return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${xml(site.title)}</title><link>${xml(site.baseUrl)}</link><description>${xml(site.description)}</description><language>${site.language}</language><lastBuildDate>${new Date(updated).toUTCString()}</lastBuildDate><atom:link href="${xml(rssUrl)}" rel="self" type="application/rss+xml"/>${items}</channel></rss>\n`;
+    },
+    json(): string {
+      const items = articles.map((post) => ({
+        id: post.guid,
+        url: post.canonicalUrl,
+        title: post.title,
+        summary: post.summary,
+        content_html: post.html,
+        date_published: post.publishedAt,
+        date_modified: post.modifiedAt,
+        tags: [post.category],
+        authors: post.authors.map(({ name, url }) => (url ? { name, url } : { name })),
+        ...(post.media.length
+          ? {
+              attachments: post.media.map(({ url, mimeType, alt, byteLength }) => ({
+                url,
+                mime_type: mimeType,
+                title: alt,
+                ...(byteLength === null ? {} : { size_in_bytes: byteLength }),
+              })),
+            }
+          : {}),
+      }));
+      const feed = {
+        version: "https://jsonfeed.org/version/1.1",
+        title: site.title,
+        description: site.description,
+        language: site.language,
+        home_page_url: site.baseUrl,
+        feed_url: jsonUrl,
+        items,
+      };
+      return `${JSON.stringify(feed, null, 2)}\n`;
     },
     atom(): string {
-      const updated = articles.reduce(
-        (latest, post) => (post.modifiedAt > latest ? post.modifiedAt : latest),
-        articles[0]?.modifiedAt ?? asOf,
-      );
       const entries = articles
         .map(
           (post) =>
             `<entry><id>${xml(post.guid)}</id><title>${xml(post.title)}</title><link rel="alternate" href="${xml(post.canonicalUrl)}"/><published>${post.publishedAt}</published><updated>${post.modifiedAt}</updated><summary>${xml(post.summary)}</summary><content type="html">${xml(post.html)}</content><category term="${post.category}"/>${post.authors.map((author) => `<author><name>${xml(author.name)}</name>${author.url ? `<uri>${xml(author.url)}</uri>` : ""}</author>`).join("")}${post.license ? `<rights>${xml(post.license.name)}</rights>` : ""}${post.source.url ? `<link rel="related" href="${xml(post.source.url)}"/>` : ""}${post.media.map((media) => `<link rel="enclosure" href="${xml(media.url)}" type="${media.mimeType}" title="${xml(media.alt)}"${media.byteLength === null ? "" : ` length="${media.byteLength}"`}/>`).join("")}</entry>`,
         )
         .join("");
-      return `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${site.language}"><id>${xml(site.baseUrl)}</id><title>${xml(site.title)}</title><subtitle>${xml(site.description)}</subtitle><updated>${updated}</updated><link rel="alternate" href="${xml(site.baseUrl)}"/><link rel="self" type="application/atom+xml" href="${xml(site.baseUrl)}atom.xml"/>${entries}</feed>\n`;
+      return `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${site.language}"><id>${xml(site.baseUrl)}</id><title>${xml(site.title)}</title><subtitle>${xml(site.description)}</subtitle><updated>${updated}</updated><link rel="alternate" href="${xml(site.baseUrl)}"/><link rel="self" type="application/atom+xml" href="${xml(atomUrl)}"/>${entries}</feed>\n`;
     },
   });
 }

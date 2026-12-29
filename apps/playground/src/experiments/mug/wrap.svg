@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+  <title>Sunrise hills and a crescent moon over the sea</title>
+  <defs>
+    <linearGradient id="sky">
+      <stop stop-color="#222851" />
+      <stop offset=".18" stop-color="#465182" />
+      <stop offset=".38" stop-color="#ffbd83" />
+      <stop offset=".5" stop-color="#ffe4b3" />
+      <stop offset=".64" stop-color="#ffb779" />
+      <stop offset=".85" stop-color="#414977" />
+      <stop offset="1" stop-color="#222851" />
+    </linearGradient>
+    <path id="star" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#fff0c2" />
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v520H0z" />
+  <circle cx="800" cy="213" r="114" fill="#f65126" />
+  <path fill="#fff0c2" d="M154 100a75 75 0 1 0 83 99 79 79 0 0 1-83-99Z" />
+  <use href="#star" x="1390" y="195" />
+  <use href="#star" x="255" y="107" />
+  <use href="#star" x="358" y="230" />
+  <use href="#star" x="1510" y="135" />
+  <use href="#star" x="1250" y="90" />
+  <use href="#star" x="41" y="161" />
+  <path
+    d="M0 310 Q176 142 328 275 T612 203 L790 328 953 181 1056 277 1128 211 Q1224 337 1370 288 T1600 310V520H0Z"
+    fill="#bd6065"
+  />
+  <path
+    d="M0 335 Q155 282 296 303 T582 273 Q676 227 817 322 T1110 302 Q1287 184 1440 290 T1600 335V520H0Z"
+    fill="#704373"
+  />
+  <path
+    d="M0 353 Q152 262 338 367 T684 346 Q873 205 1018 318 T1320 358 Q1470 268 1600 353V520H0Z"
+    fill="#253962"
+  />
+  <path
+    d="M0 397 Q167 332 352 412 T670 389 Q785 343 937 373 T1279 408 Q1420 307 1600 397V520H0Z"
+    fill="#197672"
+  />
+  <path
+    d="M0 426 Q123 393 303 445 T674 418 T1003 421 Q1187 474 1338 426 T1600 426"
+    stroke="#7bd1b0"
+    stroke-width="7"
+    fill="none"
+  />
+  <path
+    d="M0 464 Q118 478 355 469 T670 455 Q812 411 965 451 T1288 451 Q1417 425 1600 464V520H0Z"
+    fill="#152b45"
+  />
+  <path
+    stroke="#fff1ca"
+    stroke-width="6"
+    stroke-linecap="round"
+    fill="none"
+    d="M642 156h92m-40 18h71m72 51h107m-71-18h90"
+  />
+</svg>

@@ -2,11 +2,13 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import ts from "typescript";
+import { parseArgs } from "node:util";
 
 const revision = "77ec2f42468722e38061f1067dc00656399e1223";
 const register = "catalog/frontend-capabilities.v1.json";
 const expected = "ec69600921835477f78b757e45d07481fcb7bac209626339053454f54060e4e9";
+// #15's requested inventory in order, comma-space separated with one final LF.
+const original = "011f9ac6154009ba23770611922ae8b7d89f39da3f34834d36a217f2172076a5";
 const native = {
   animation: "CSS transitions, Web Animations",
   canvas: "Canvas and SVG",
@@ -26,6 +28,15 @@ export function decisions(bytes) {
   if (createHash("sha256").update(bytes).digest("hex") !== expected)
     throw new Error("Review upstream register changes before updating the pin.");
   const input = JSON.parse(bytes);
+  const names = input.candidates.map((candidate) => candidate.requested);
+  if (
+    names.length !== 189 ||
+    input.source.sha256 !== original ||
+    createHash("sha256")
+      .update(`${names.join(", ")}\n`)
+      .digest("hex") !== original
+  )
+    throw new Error("Reconcile the requested inventory with website #15.");
   return {
     source: `https://github.com/egohygiene/holon/blob/${revision}/${register}`,
     digest: expected,
@@ -60,7 +71,60 @@ export function decisions(bytes) {
   };
 }
 
-function consumers() {
+/** Preview each upstream trial separately. Never resolve, install or execute candidates here. */
+export function trialPlan(catalog) {
+  const counts = { blocked: 0, deferred: 0, trial: 0 };
+  const trials = [];
+  let directUnpackedBytes = 0;
+  for (const row of catalog.candidates) {
+    if (!Object.hasOwn(counts, row.status)) throw new Error("Unknown Holon status.");
+    counts[row.status]++;
+    if (row.status !== "trial") continue;
+    const { resolved, registry, fixture, lock_sha256 } = row;
+    if (
+      !resolved ||
+      !registry?.version ||
+      !registry.license ||
+      !Number.isSafeInteger(registry.unpacked_bytes) ||
+      registry.unpacked_bytes < 0 ||
+      !fixture ||
+      !/^[a-f0-9]{64}$/u.test(lock_sha256)
+    )
+      throw new Error("Incomplete Holon trial metadata.");
+    directUnpackedBytes += registry.unpacked_bytes;
+    trials.push({
+      ...row,
+      manifest: {
+        name: "holon-frontend-trial",
+        version: "0.0.0",
+        private: true,
+        dependencies: { [resolved]: registry.version },
+      },
+    });
+  }
+  return {
+    mode: "plan",
+    source: catalog.source,
+    digest: catalog.digest,
+    observed: catalog.observed,
+    requested: catalog.candidates.map((row) => row.requested),
+    counts,
+    // Registry estimates exclude transitive packages and build tools. The
+    // catalog pins disposable lock digests, but doesn't contain their bytes.
+    impact: {
+      directUnpackedBytes,
+      workspaceLockDeltaBytes: 0,
+      isolatedLockBytes: null,
+      installedBytes: null,
+    },
+    removal: catalog.removal,
+    requiredBeforePromotion: catalog.requiredBeforePromotion,
+    trials,
+  };
+}
+
+async function consumers() {
+  const { default: ts } = await import("typescript");
   const root = JSON.parse(readFileSync("package.json", "utf8"));
   const direct = new Map();
   for (const section of ["dependencies", "devDependencies"]) {
@@ -87,8 +151,19 @@ function consumers() {
 }
 
 if (import.meta.main) {
-  const holon = process.argv[2];
-  if (!holon) throw new Error("Provide a local Holon repository containing the pinned revision.");
-  const catalog = decisions(execFileSync("git", ["-C", holon, "show", `${revision}:${register}`]));
-  process.stdout.write(`${JSON.stringify({ ...catalog, root: consumers() }, null, 2)}\n`);
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { plan: { type: "boolean" } },
+  });
+  if (positionals.length !== 1 || !positionals[0])
+    throw new Error(
+      "Usage: node scripts/capability-inventory.mjs [--plan] <local-holon-repository>",
+    );
+  const catalog = decisions(
+    execFileSync("git", ["-C", positionals[0], "show", `${revision}:${register}`], {
+      env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+    }),
+  );
+  const report = values.plan ? trialPlan(catalog) : { ...catalog, root: await consumers() };
+  process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 }

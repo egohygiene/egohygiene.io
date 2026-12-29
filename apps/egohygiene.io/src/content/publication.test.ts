@@ -15,9 +15,9 @@ const heartburst = storeCatalog.entries.find(
 )!;
 
 describe("reviewed public route inventory", () => {
-  it("derives all 45 current paths with exactly the ten reviewed sitemap destinations", () => {
+  it("derives all 46 current paths with exactly the ten reviewed sitemap destinations", () => {
     const routes = getPublicRoutes(input);
-    expect(routes).toHaveLength(45);
+    expect(routes).toHaveLength(46);
     expect(routes.filter((route) => route.indexable).map((route) => route.path)).toEqual([
       "/",
       "/about",
@@ -30,7 +30,7 @@ describe("reviewed public route inventory", () => {
       "/store/incompris",
       "/store/incompris/artists/play",
     ]);
-    expect(routes.filter((route) => !route.indexable)).toHaveLength(35);
+    expect(routes.filter((route) => !route.indexable)).toHaveLength(36);
     expect(
       routes.filter((route) => route.kind === "intelligence").map((route) => route.path),
     ).toEqual([
@@ -53,6 +53,10 @@ describe("reviewed public route inventory", () => {
       "/search/",
       "/status/",
     ]);
+    expect(routes.find((route) => route.path === "/flowlab")).toMatchObject({
+      indexable: false,
+      kind: "page",
+    });
     expect(routes.every((route) => route.reason.length > 0)).toBe(true);
     expect(routes.some((route) => /preview|songs/.test(route.path))).toBe(false);
     expect(routes.some((route) => route.entryId === "song-demo-static-bloom")).toBe(false);
@@ -177,6 +181,14 @@ describe("shared page metadata", () => {
     for (const path of [
       "/missing",
       "/missing/deep",
+      "/store/products/",
+      "/store/products/%2F",
+      "/store/products/unknown?lang=en#checkout",
+      "/intelligence/dashboard/missing/",
+      "/articles/",
+      "/articles/draft",
+      "/synapses/missing",
+      "/terms/unknown",
       "/store/designs/missing",
       "/store/incompris/artists/missing",
       "/about/",

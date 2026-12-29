@@ -91,3 +91,14 @@ health at `/healthz` is a liveness signal; also check real pages and assets.
 
 Keep #21's infrastructure choice, #89 environment work, #96 hosted proof and
 #97 public preview open. Do not infer control of DNS or readiness from this run.
+
+## 29 December 2026 · Sprint 2
+
+[ADR 0024](../architecture/decisions/0024-preview-environments.md) now resolves
+the #21 tool decision above. At `350c7c2` the same local Wrangler 4.177.0
+rehearsal inspected 46 pages and 69 files. The largest was 674,543 bytes.
+All 788 HTTP requests passed. The command correctly returned failure for
+the eight aggregate size findings under #52. The ordered file digest was
+`7f3279301c089b0bdaa5eb32a37b3b489209aec92cff7b39b5abc40dda68c3d9`.
+The result provides local routing evidence. #89 still owns external validation,
+host selection, domain rights, cost acceptance and actual rollback.

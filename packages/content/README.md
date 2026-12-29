@@ -1,9 +1,12 @@
 # Shared documentation content
 
 The private [`@egohygiene/content/blog`](../../docs/development/blog-feed-foundation-11.md)
-entry point adds pure article/RSS2/Atom projections over supplied reviewed blog
-source. It reuses this CommonMark owner and does not activate public posts,
-routes or publication. Existing root Markdown exports remain unchanged.
+entry point projects one reviewed collection into articles, RSS 2.0, Atom and
+JSON Feed 1.1. Read `view.discovery` for the three media types and URLs, then
+use `view.rss()`, `view.atom()` and `view.json()` for the serialized documents.
+[ADR 0019](../../docs/architecture/decisions/0019-blog-feed-foundation.md)
+records the unpublished RSS path change. The package performs no publication.
+Existing root Markdown exports remain unchanged.
 
 `@egohygiene/content` is a private, framework-independent CommonMark boundary.
 It parses strings with `mdast-util-from-markdown` and converts them to a constrained

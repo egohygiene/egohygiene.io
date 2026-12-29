@@ -2,6 +2,7 @@ import { useI18n } from "@egohygiene/i18n";
 import { useEffect, useMemo } from "react";
 import { useInRouterContext, useLocation } from "react-router-dom";
 
+import { isIntelligencePath } from "../../content/intelligence-routes";
 import { resolvePageMetadata, type PageMetadataValue } from "../../content/publication";
 import { storeCatalog, storefrontCuration } from "../../content/store";
 import { useStoreContent } from "../../features/store/useStoreContent";
@@ -84,19 +85,18 @@ function LocatedPageMetadata({ title, description, error }: PageMetadataProps) {
   const { pathname } = useLocation();
   const { t } = useI18n();
   const { selection } = useStoreContent();
-  const metadata = useMemo(
-    () => ({
-      ...resolvePageMetadata(
-        pathname,
-        { catalog: storeCatalog, curation: storefrontCuration, t, selection },
-        { error: error ?? false },
-      ),
-      // Existing isolated consumers can provide synthetic dictionaries/catalogs.
-      title,
-      description,
-    }),
-    [pathname, t, selection, error, title, description],
-  );
+  const metadata = useMemo(() => {
+    const published = resolvePageMetadata(
+      pathname,
+      { catalog: storeCatalog, curation: storefrontCuration, t, selection },
+      { error: error ?? false },
+    );
+    // Module headings and introductory questions are display copy. The route
+    // registry owns the document and social metadata for Intelligence.
+    if (isIntelligencePath(pathname) && !error) return published;
+    // Other pages may supply localized catalog or preview content.
+    return { ...published, title, description };
+  }, [pathname, t, selection, error, title, description]);
   return <MetadataEffect metadata={metadata} />;
 }
 

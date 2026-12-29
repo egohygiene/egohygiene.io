@@ -175,3 +175,22 @@ Keep #90 open for remaining acceptance. The next implementation issue in the
 approved setup order is #91 A; it has not started here.
 
 [pr]: https://github.com/egohygiene/egohygiene.io/pull/94
+
+## Sprint 2 review · 29 December 2026
+
+The six routes now give specific next steps for browser settings, keyboard
+navigation and existing orders. The branch describes only selected accessibility
+tests. It keeps the public GitHub warning next to every feedback link and
+leaves the legal pages labelled as drafts.
+
+| Review in #115 | Proposed wording or action | If the fact is missing |
+| --- | --- | --- |
+| About | “This site brings together Ego Hygiene projects, artwork and artist collections.” | Keep the story limited to what is visible on the site. |
+| Feedback during setup | “A private website-feedback channel is not published here yet.” | Keep the public reporting warning. Confirm this temporary choice or supply a monitored, accessible route. |
+| Private alternative | “Send a private accessibility report” | Add only after the maintainer has approved and tested a destination, permissions, response ownership and retention. Never route order data there. |
+| Privacy and Terms | “Details about hosting and data retention still need review.” | Keep draft labels until #89 and #9 can substantiate the facts. Confirm actual support and return terms under #38. |
+
+On the local build, all 16 page tests and nine Chromium journeys passed.
+The journeys cover direct entry, reload, footer navigation, language links
+and keyboard paths at 390 and 1280 CSS pixels. Physical devices, assistive
+technology, contact approval and a public deployment remain separate.

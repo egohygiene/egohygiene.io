@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-
+import { gzipSync } from "node:zlib";
 import { decisions } from "../../scripts/capability-inventory.mjs";
-import { projectRoot } from "../../scripts/workspace-profile.mjs";
+import { measureOutput, projectRoot } from "../../scripts/workspace-profile.mjs";
 
 const read = (name) => readFileSync(new URL(`../../${name}`, import.meta.url), "utf8");
 const original = read("pnpm-lock.yaml");
@@ -36,4 +38,25 @@ test("unreviewed graph formats, missing pins and missing workspace importers sto
   assert.throws(() => projectRoot(manifest, original, [...keep, "absent"], selected), /missing/);
   assert.throws(() => projectRoot(manifest, original, keep, new Set(["apps/missing"])), /importer/);
   assert.throws(() => decisions(Buffer.from("{}")), /upstream register/);
+});
+
+test("output counts independent gzip streams and distinguishes chunks from installed packages", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "profile-test-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "assets"));
+  const script = "export const sample='☀';";
+  const page = "<main></main>";
+  const compressed = (text) => gzipSync(text, { level: 9 }).length;
+  writeFileSync(join(root, "assets/test.js"), script);
+  writeFileSync(join(root, "index.html"), page);
+  const result = measureOutput(root);
+  assert.equal(result.files, 2);
+  assert.equal(result.bytes, Buffer.byteLength(script + page));
+  assert.equal(result.gzipBytes, compressed(script) + compressed(page));
+  assert.deepEqual(result.scripts, [
+    { path: "assets/test.js", bytes: Buffer.byteLength(script), gzipBytes: compressed(script) },
+  ]);
+  assert.deepEqual(result, measureOutput(root));
+  writeFileSync(join(root, "index.html"), "x");
+  assert.notEqual(measureOutput(root).outputSha256, result.outputSha256);
 });

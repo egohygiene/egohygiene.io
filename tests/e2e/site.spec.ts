@@ -69,6 +69,73 @@ test("primary site loads, navigates, and supports theming", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A little more human.");
 });
 
+test.describe("Intelligence metadata", () => {
+  const dashboard = "/intelligence/dashboard/";
+
+  async function expectDashboard(page: Page) {
+    const canonical = `https://egohygiene.io${dashboard}`;
+    const title = "Intelligence Dashboard";
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dashboard");
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('head meta[name="twitter:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      canonical,
+    );
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex,follow",
+    );
+  }
+
+  test.describe("before scripts", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the generated dashboard has its own title and canonical URL", async ({ page }) => {
+      await page.goto(dashboard);
+      await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", dashboard);
+      await expectDashboard(page);
+    });
+  });
+
+  test("client navigation and hydration preserve the published dashboard identity", async ({
+    page,
+  }) => {
+    await page.goto("/intelligence/");
+    await page.getByRole("tab", { name: "Explore views", exact: true }).click();
+    await page
+      .getByRole("tabpanel", { name: "Explore views", exact: true })
+      .getByRole("link", { name: "Dashboard", exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/intelligence\/dashboard\/(?:\?|$)/);
+    // Client navigation retains the overview document. Reload serves the dashboard itself.
+    await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", "/intelligence/");
+    await expectDashboard(page);
+    await page.reload();
+    await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", dashboard);
+    // This control is disabled in the generated HTML until the graph is interactive.
+    await expect(page.getByRole("combobox", { name: "Inspect a node" })).toBeEnabled();
+    await expectDashboard(page);
+  });
+
+  test("an unknown dashboard path drops the fallback document's canonical URL", async ({
+    page,
+  }) => {
+    await page.goto(`${dashboard}missing/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+    await expect(page).toHaveTitle("Page not found");
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex,follow",
+    );
+    await expect(
+      page.locator('head link[rel="canonical"], head meta[property="og:url"]'),
+    ).toHaveCount(0);
+  });
+});
+
 test("integrated Intelligence preserves graph interaction and slash-canonical deep routes", async ({
   page,
 }) => {
@@ -122,13 +189,13 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
 // #60: retained for the final local Chromium pass, using the same production artifact
 // and local-only request guard. These cases never activate an external repository.
 const ecosystemDestinations = [
-  { name: "Mindcap", path: "/mindcap", status: "development" },
-  { name: "Mindgarden", path: "/mindgarden", status: "planned" },
-  { name: "Renderflow", path: "/renderflow", status: "planned" },
-  { name: "Egolint", path: "/egolint", status: "development" },
-  { name: "Reflector", path: "/reflector", status: "planned" },
-  { name: "Aether", path: "/aether", status: "development" },
-  { name: "Store", path: "/store", status: "development" },
+  { name: "Mindcap", path: "/mindcap", status: "development", category: "knowledge" },
+  { name: "Mindgarden", path: "/mindgarden", status: "planned", category: "knowledge" },
+  { name: "Renderflow", path: "/renderflow", status: "planned", category: "creative" },
+  { name: "Egolint", path: "/egolint", status: "development", category: "engineering" },
+  { name: "Reflector", path: "/reflector", status: "planned", category: "platform" },
+  { name: "Aether", path: "/aether", status: "development", category: "platform" },
+  { name: "Store", path: "/store", status: "development", category: "commerce" },
 ] as const;
 
 async function expectEcosystemDestination(
@@ -234,6 +301,83 @@ test.describe("ecosystem card navigation", () => {
       await expect(page).toHaveURL("/ecosystem?lang=en");
     }
     await expect(main.locator("h2 a")).toHaveCount(7);
+  });
+});
+
+test.describe("ecosystem map", () => {
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("all seven project cards still navigate directly", async ({ page }) => {
+      await page.goto("/ecosystem?lang=en");
+      const main = page.getByRole("main");
+      await expect(main.locator("h2 a")).toHaveCount(ecosystemDestinations.length);
+      for (const { name, path } of ecosystemDestinations) {
+        const card = main
+          .getByRole("heading", { name, level: 2, exact: true })
+          .getByRole("link", { name, exact: true });
+        // The static document has canonical links before the locale provider starts.
+        await expect(card).toHaveAttribute("href", path);
+        await card.click();
+        await expect(page).toHaveURL(path);
+        await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+          path === "/store" ? "The Ego Hygiene store." : name,
+        );
+        await page.goBack();
+        await expect(page).toHaveURL("/ecosystem?lang=en");
+      }
+    });
+  });
+
+  test("every category filters the map and card list together", async ({ page }) => {
+    await page.goto("/ecosystem?lang=en");
+    const map = page.getByRole("region", { name: "Project map", exact: true });
+    const filter = map.getByRole("combobox", { name: "Filter projects", exact: true });
+    const cards = page.getByRole("main").locator("h2 a");
+    const categories = new Set(ecosystemDestinations.map(({ category }) => category));
+    for (const category of categories) {
+      await filter.selectOption(category);
+      const shown = ecosystemDestinations.filter((project) => project.category === category);
+      await expect(cards).toHaveText(shown.map(({ name }) => name));
+      await expect(map.getByRole("button")).toHaveCount(shown.length);
+      for (const { name } of shown) {
+        await expect(map.getByRole("button", { name, exact: true })).toBeVisible();
+      }
+    }
+    await filter.selectOption({ label: "All categories" });
+    await expect(cards).toHaveText(ecosystemDestinations.map(({ name }) => name));
+    await expect(map.getByRole("button")).toHaveCount(ecosystemDestinations.length);
+  });
+
+  test("keyboard selection preserves language at 320px with reduced motion", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ecosystem?lang=en");
+    const map = page.getByRole("region", { name: "Project map", exact: true });
+    await expect(map.getByRole("button")).toHaveCount(ecosystemDestinations.length);
+    const store = map.getByRole("button", { name: "Store", exact: true });
+    await tabToEssential(page, store);
+    await expect(store).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(store).toHaveAttribute("aria-pressed", "true");
+    const summary = map.locator('[aria-live="polite"]');
+    await expect(summary).toContainText("commerce · development");
+    await expect(summary).toContainText("Explore the merchandise concepts in development.");
+    const visit = map.getByRole("link", { name: "Visit Store", exact: true });
+    await expect(visit).toHaveAttribute("href", "/store?lang=en");
+    await expect(map.getByRole("link", { name: /^Visit / })).toHaveCount(1);
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await tabToEssential(page, visit);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/store?lang=en");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Ego Hygiene store.");
+    // Finish the destination's lazy artwork request before the local request guard closes.
+    const artwork = page.getByRole("img", { name: /fuchsia heart/i });
+    await artwork.scrollIntoViewIfNeeded();
+    await artwork.evaluate((image: HTMLImageElement) => image.decode());
   });
 });
 
@@ -450,4 +594,183 @@ test.describe("website essentials", () => {
       }
     });
   }
+});
+
+test("shop help links reach the right section without sharing order details", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/store/help?lang=en");
+  const links = page.getByRole("navigation", { name: "Where to get help" }).getByRole("link");
+  await expect(links).toHaveCount(3);
+  for (const link of await links.all()) {
+    const heading = page.getByRole("heading", { name: await link.innerText(), exact: true });
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    await expect
+      .poll(async () => {
+        const header = await page.locator(".site-header").boundingBox();
+        const target = await heading.boundingBox();
+        return header && target && target.y >= header.y + header.height - 1;
+      })
+      .toBe(true);
+    expect(new URL(page.url()).search).toBe("?lang=en");
+  }
+});
+
+test.describe("Flow Lab", () => {
+  test.beforeEach(async ({ page, browserName }) => {
+    if (browserName !== "webkit") return;
+    // WebKit draws native audio controls with local blob images that HTTP fetch cannot load.
+    await page.route(/^blob:/, (route) => {
+      const request = route.request();
+      if (
+        request.method() === "GET" &&
+        request.resourceType() === "image" &&
+        new URL(request.url()).origin === new URL(page.url()).origin
+      ) {
+        return route.continue();
+      }
+      return route.fallback();
+    });
+  });
+
+  const sessionKey = "dreamscape.flow.v1";
+  const savedSession = (page: Page) =>
+    page.evaluate((key) => {
+      const raw = window.sessionStorage.getItem(key);
+      return raw === null ? null : JSON.parse(raw);
+    }, sessionKey);
+
+  async function openLab(page: Page, width: number) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/flowlab");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Flow Lab");
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://egohygiene.io/flowlab",
+    );
+    return {
+      main,
+      sample: main.getByRole("button", { name: "Try a sample", exact: true }),
+      title: main.getByLabel("Title", { exact: true }),
+      create: main.getByRole("button", { name: "Create preview", exact: true }),
+      status: main.getByRole("status"),
+      audio: main.locator("audio[controls]"),
+    };
+  }
+
+  test("a keyboard-created brief resumes after refresh and plays a local preview", async ({
+    page,
+  }) => {
+    const { main, sample, title, create, status, audio } = await openLab(page, 1440);
+    await expect(sample).toBeEnabled();
+    await tabToEssential(page, sample);
+    await page.keyboard.press("Enter");
+    await expect(title).toBeFocused();
+    await expect(title).not.toHaveValue("");
+    const name = "Lanterns over the reservoir";
+    await title.fill(name);
+    await main.getByLabel("World", { exact: true }).fill("A quiet floating village");
+    await main.getByLabel("Mood", { exact: true }).fill("Curious");
+    const brief = main.getByRole("region", { name: "Creative brief", exact: true });
+    await expect(brief.locator("dd")).toHaveCount(11);
+    await expect(brief).toContainText(name);
+    await expect(brief).toContainText("A quiet floating village");
+    await expect(brief).toContainText("Curious");
+    await tabToEssential(page, create);
+    await page.keyboard.press("Enter");
+    await expect(status).toContainText("Queued");
+    await expect(main.getByRole("heading", { name, exact: true })).toBeFocused();
+    const queued = await savedSession(page);
+    expect(queued).toMatchObject({
+      version: 1,
+      simulateFailure: false,
+      brief: { title: name, world: "A quiet floating village", mood: "Curious" },
+    });
+    await expect(page).toHaveURL("/flowlab");
+    await page.reload();
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    expect(await savedSession(page)).toEqual(queued);
+    await expect(page).toHaveURL("/flowlab");
+    await expect(audio).toBeVisible();
+    await expect(audio).toHaveAttribute("src", /^(?:data:audio\/|blob:)/);
+    const seconds = await audio.evaluate(async (player: HTMLAudioElement) => {
+      player.muted = true;
+      await player.play();
+      player.pause();
+      return player.duration;
+    });
+    expect(seconds).toBeCloseTo(3, 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      1440,
+    );
+
+    await main.getByRole("button", { name: "Edit brief", exact: true }).click();
+    await expect(audio).toHaveCount(0);
+    await expect.poll(() => savedSession(page)).toBeNull();
+    await expect(title).toBeFocused();
+    await expect(title).toHaveValue(name);
+    await expect(main.getByLabel("World", { exact: true })).toHaveValue("A quiet floating village");
+    await expect(main.getByLabel("Mood", { exact: true })).toHaveValue("Curious");
+    await main.getByRole("button", { name: "Clear all", exact: true }).click();
+    await expect(title).toHaveValue("");
+    await expect.poll(() => savedSession(page)).toBeNull();
+  });
+
+  test("a failed preview retries the same brief at 320px", async ({ page }) => {
+    const { main, sample, title, create, status, audio } = await openLab(page, 320);
+    await title.fill("Grove before sunrise");
+    await sample.click();
+    await expect(title).toHaveValue("Grove before sunrise");
+    await expect(main.getByLabel("World", { exact: true })).not.toHaveValue("");
+    await main.getByRole("checkbox", { name: "Simulate failure" }).check();
+    await create.click();
+    await expect(status).toContainText("Working");
+    await expect(status).toContainText("Preview failed", { timeout: 10_000 });
+    await expect(audio).toHaveCount(0);
+    const failed = await savedSession(page);
+    expect(failed).toMatchObject({
+      simulateFailure: true,
+      brief: { title: "Grove before sunrise" },
+    });
+    await main.getByRole("button", { name: "Retry", exact: true }).click();
+    await expect(status).toContainText("Queued");
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    expect(await savedSession(page)).toMatchObject({ simulateFailure: false, brief: failed.brief });
+    await expect(audio).toBeVisible();
+    await expect(page).toHaveURL("/flowlab");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      320,
+    );
+    await main.getByRole("button", { name: "Clear all", exact: true }).click();
+    await expect.poll(() => savedSession(page)).toBeNull();
+    await expect(audio).toHaveCount(0);
+    await expect(title).toHaveValue("");
+  });
+
+  test("denying session storage warns about refresh and still allows a preview", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "sessionStorage", {
+        get() {
+          throw new DOMException("Storage denied", "SecurityError");
+        },
+      });
+    });
+    const { main, sample, create, status, audio } = await openLab(page, 1440);
+    await sample.click();
+    await create.click();
+    await expect(main).toContainText("Refresh recovery unavailable");
+    await expect(status).toContainText("Preview ready", { timeout: 10_000 });
+    await expect(audio).toBeVisible();
+    await page.reload();
+    await expect(sample).toBeEnabled();
+    await expect(audio).toHaveCount(0);
+    await expect(page).toHaveURL("/flowlab");
+  });
 });

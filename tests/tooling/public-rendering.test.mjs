@@ -7,9 +7,11 @@ import path from "node:path";
 import { test } from "node:test";
 
 import { writePublicSite } from "../../scripts/public-site-output.mts";
+import { assertDescriptiveMetadata } from "../store-qualification/commerce-metadata.ts";
 import {
   inspectLocalResponses,
   inspectPublicArtifact,
+  inspectPublicDocument,
 } from "../store-qualification/public-rendering.mjs";
 
 const origin = "https://egohygiene.io";
@@ -79,6 +81,75 @@ test("raw inspection parses escaped metadata and matching discovery without exec
   assert.deepEqual(report.sitemapUrls, [`${origin}/`]);
   assert.equal(report.pages[0].title, 'A "quoted" title & <tag>');
   assert.ok(report.pages[0].description.includes("<script>"));
+});
+
+test("descriptive candidate data cannot bypass the current site's JSON-LD gate", async (t) => {
+  const root = await fixture(t);
+  const descriptive = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Product and Offer glossary",
+    potentialAction: { "@type": "SearchAction" },
+  };
+  assert.doesNotThrow(() => assertDescriptiveMetadata("/", [JSON.stringify(descriptive)]));
+  await changePage(root, (html) =>
+    html.replace(
+      "</head>",
+      `<script type="application/ld+json">${JSON.stringify(descriptive)}</script></head>`,
+    ),
+  );
+  await assert.rejects(inspectPublicArtifact(root), /Unexpected JSON-LD in published HTML/);
+});
+
+test("JSON-LD rejects nested offers, products and checkout actions", async (t) => {
+  const root = await fixture(t);
+  const { pages } = await inspectPublicArtifact(root);
+  const html = await readFile(path.join(root, "index.html"), "utf8");
+  const inspect = (text) =>
+    inspectPublicDocument(
+      html.replace(
+        "</body>",
+        `<script type="Application/LD+JSON; profile=test">${text}</script></body>`,
+      ),
+      pages[0],
+    );
+  for (const data of [
+    { "@type": "Product" },
+    [{ "@graph": [{ mainEntity: { "@type": ["Thing", "https://schema.org/Offer"] } }] }],
+    { itemListElement: [{ item: { "@type": "schema:AggregateOffer" } }] },
+    { potentialAction: [{ "@type": "BuyAction" }] },
+    { potentialAction: { "@type": "https://schema.org/OrderAction" } },
+    { offers: { price: "10" } },
+    { "https://schema.org/checkoutPageURLTemplate": "https://example.invalid/" },
+  ]) {
+    assert.throws(() => inspect(JSON.stringify(data)), /Unapproved commerce/);
+  }
+  assert.throws(() => inspect("{"), SyntaxError);
+});
+
+test("fictional products retain the noindex, no JSON-LD and no checkout boundary", async (t) => {
+  const root = await fixture(t, ["/", "/store/products/fixture"]);
+  const { pages } = await inspectPublicArtifact(root);
+  const product = pages[1];
+  const html = await readFile(path.join(root, product.file), "utf8");
+  const inspect = (markup) =>
+    inspectPublicDocument(html.replace("</main>", `${markup}</main>`), product);
+  assert.throws(
+    () => inspect('<script type="application/ld+json">{"@type":"WebPage"}</script>'),
+    /No JSON-LD approved/,
+  );
+  assert.throws(
+    () => inspect('<div class="store-purchase-panel"><a href="/checkout">Order now</a></div>'),
+    /Unexpected purchase action/,
+  );
+  assert.throws(
+    () =>
+      inspectPublicDocument(html.replace("noindex,follow", "index,follow"), {
+        ...product,
+        robots: "index,follow",
+      }),
+    /Fictional products must not be indexed/,
+  );
 });
 
 test("raw inspection preserves declared Intelligence slash URLs without accepting arbitrary slash routes", async (t) => {
