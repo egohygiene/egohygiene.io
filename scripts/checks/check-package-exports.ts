@@ -15,3 +15,6 @@ for (const name of readdirSync(path.join(root, "packages"))) {
 }
 
 console.log("Package exports resolve to files.");
+
+import { checkPortability } from "./package-portability.mts";
+console.log(`Checked portability of ${checkPortability(root)} package source files.`);

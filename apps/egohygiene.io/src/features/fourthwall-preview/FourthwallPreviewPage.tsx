@@ -17,6 +17,7 @@ import { fourthwallPreviewAdapter } from "./adapter.ts";
 import { createFourthwallFixture } from "./fixture";
 
 import "../store/store-presentation.css";
+import { createPreviewFormatter, previewMinimum } from "./preview-money";
 import "./fourthwall-preview.css";
 
 const canonicalProduct = storeCatalog.entries.find(
@@ -36,16 +37,7 @@ const product =
 const availableVariants = product?.variants.filter((variant) =>
   product ? canPreviewStoreVariant(product, variant.id) : false,
 );
-const firstPrice = availableVariants?.[0]?.price;
-// A starting price is meaningful only when the available variants use one currency.
-const startingPrice =
-  firstPrice &&
-  availableVariants?.every((variant) => variant.price.currency === firstPrice.currency)
-    ? {
-        amount: Math.min(...availableVariants.map((variant) => variant.price.amount)),
-        currency: firstPrice.currency,
-      }
-    : undefined;
+const startingPrice = previewMinimum(availableVariants ?? []);
 
 /** Loaded only by the explicit local preview route; all checkout behavior is inert. */
 export function FourthwallPreviewPage() {
@@ -58,17 +50,7 @@ export function FourthwallPreviewPage() {
   const selected = product?.variants.find((variant) => variant.id === selectedId);
   const canPreview = product ? canPreviewStoreVariant(product, selectedId, quantity) : false;
   const displayedPrice = selected?.price ?? startingPrice;
-  const formatMoney = useMemo(() => {
-    const currencies = new Map<string, Intl.NumberFormat>();
-    return (value: number, currency: string) => {
-      let formatter = currencies.get(currency);
-      if (!formatter) {
-        formatter = new Intl.NumberFormat(locale, { style: "currency", currency });
-        currencies.set(currency, formatter);
-      }
-      return formatter.format(value);
-    };
-  }, [locale]);
+  const formatMoney = useMemo(() => createPreviewFormatter(locale), [locale]);
 
   if (!product) {
     return (
