@@ -374,6 +374,10 @@ test.describe("ecosystem map", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL("/store?lang=en");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Ego Hygiene store.");
+    // Finish the destination's lazy artwork request before the local request guard closes.
+    const artwork = page.getByRole("img", { name: /fuchsia heart/i });
+    await artwork.scrollIntoViewIfNeeded();
+    await artwork.evaluate((image: HTMLImageElement) => image.decode());
   });
 });
 
