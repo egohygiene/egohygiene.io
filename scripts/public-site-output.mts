@@ -1,12 +1,48 @@
-import {
-  isIntelligencePath,
-  intelligencePathFile,
-} from "../apps/egohygiene.io/src/content/intelligence-routes.ts";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import {
+  intelligencePathFile,
+  isIntelligencePath,
+} from "../apps/egohygiene.io/src/content/intelligence-routes.ts";
 
 import type { PageMetadataValue } from "../apps/egohygiene.io/src/content/publication-types.ts";
+
+/** A losing builder must never clean another process's output, even on failure.
+ * The staged directory and the final artifact share a filesystem for rename.
+ * A crashed owner leaves its lock for inspection, never an automatic retry. */
+export async function stageSiteBuild(
+  root: string,
+  target: "dist" | "dist-preview",
+  produce: (stage: string) => Promise<void>,
+  inspect?: (published: string) => Promise<void>,
+) {
+  const scratch = join(root, ".tmp");
+  const lock = join(scratch, `site-build-${target}`);
+  const output = join(root, target);
+  const stage = join(lock, "client");
+  await mkdir(scratch, { recursive: true });
+  try {
+    await mkdir(lock);
+  } catch (cause) {
+    if ((cause as NodeJS.ErrnoException).code !== "EEXIST") throw cause;
+    throw new Error(
+      `Another build owns ${target}. Inspect ${lock} and remove it only after confirming no build is running.`,
+      { cause },
+    );
+  }
+  try {
+    await rm(output, { recursive: true, force: true });
+    await produce(stage);
+    await rename(stage, output);
+    await inspect?.(output);
+  } catch (error) {
+    await rm(output, { recursive: true, force: true });
+    throw error;
+  } finally {
+    await rm(lock, { recursive: true, force: true });
+  }
+}
 
 export interface PublicPage {
   readonly pathname: string;
@@ -124,7 +160,7 @@ export function renderMetadataHead(metadata: PageMetadataValue): string {
           meta("name", "twitter:image:alt", metadata.image.alt),
         ]
       : []),
-  ].join("\n    ");
+  ].join("");
 }
 
 export function renderPageDocument(
@@ -143,7 +179,7 @@ export function renderPageDocument(
   const start = template.indexOf(headStart);
   const end = template.indexOf(headEnd);
   if (end <= start) throw new Error("Static head template markers are reversed.");
-  const withHead = `${template.slice(0, start)}${headStart}\n    ${renderMetadataHead(rendered.metadata)}\n    ${template.slice(end)}`;
+  const withHead = `${template.slice(0, start)}${renderMetadataHead(rendered.metadata)}${template.slice(end + headEnd.length)}`;
   return withHead.replace(
     rootPlaceholder,
     () =>
@@ -249,21 +285,17 @@ export async function writePublicSite(
   outputs.set("llms.txt", renderLlmsSummary(pages));
   outputs.set(
     "public-routes.json",
-    `${JSON.stringify(
-      {
-        schemaVersion: 1,
-        publicOrigin: renderer.publicOrigin,
-        publicInputSha256: publicInputDigest,
-        routes: receipt,
-        notFound: {
-          file: "404.html",
-          status: "requires-host-configuration",
-          robots: "noindex,follow",
-        },
+    `${JSON.stringify({
+      schemaVersion: 1,
+      publicOrigin: renderer.publicOrigin,
+      publicInputSha256: publicInputDigest,
+      routes: receipt,
+      notFound: {
+        file: "404.html",
+        status: "requires-host-configuration",
+        robots: "noindex,follow",
       },
-      null,
-      2,
-    )}\n`,
+    })}\n`,
   );
   for (const [file, contents] of outputs) {
     await mkdir(dirname(join(outputDirectory, file)), { recursive: true });
