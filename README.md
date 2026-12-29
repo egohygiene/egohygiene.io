@@ -1,6 +1,12 @@
 # Ego Hygiene website
 
-The website and Store v1 catalog live in this monorepo.
+**Start here for the public website and shared shop.** The landing page at
+`/`, Ego Hygiene merchandise at `/store`, the Incompris collection at
+`/store/incompris` and artist pages such as `/store/incompris/artists/play`
+share one application and catalog. Use the [roadmap](https://github.com/egohygiene/egohygiene.io/issues/84)
+for new work and the [launch issue](https://github.com/egohygiene/egohygiene.io/issues/31)
+for the first real product. [Public garden work](https://github.com/egohygiene/egohygiene.io/issues/7)
+also belongs here. Mindgarden supplies the tools for reviewed content.
 
 ## Workspace
 
@@ -17,12 +23,12 @@ issue/PR status. The [context map](docs/context/README.md) connects implementati
 decisions, provenance and verification receipts to the existing [META](META.md)
 architecture graph.
 
-The [2026-10-16 website/store launch plan](docs/architecture/store-launch-plan.md)
-and [proposed milestones](docs/roadmaps/store-launch.md) capture the current
-direction. [Issue #75's comparison](docs/architecture/storefront-ownership.md)
-selects this website as the V1 storefront owner with one composed build, retaining
-useful separate-store commerce code for bounded future adaptation. The decision
-is submitted for review; deployment and code migration have not occurred.
+[ADR 0007](docs/architecture/decisions/0007-canonical-storefront-owner.md)
+records the accepted single build. The earlier standalone store is retained
+as a [recoverable reference](docs/migration/store-retirement/README.md).
+[Find the website owner for an old issue](docs/migration/store-retirement/backlog.md).
+Keep artwork masters, proofs and private creative records with their producers.
+Use only approved public data here.
 
 ## Local website
 
@@ -86,8 +92,10 @@ pnpm catalog:test
 
 ## Deployment and remaining work
 
-Local build verification does not establish production hosting. [Issue #29](https://github.com/egohygiene/egohygiene.io/issues/29) owns host configuration, SPA rewrites, remote CI, and deployment. The wider dependency lab, Storybook, formatting/lint cleanup, and separate product gateways remain independent workstreams. Private package publishing remains disabled.
-
+Use [#29](https://github.com/egohygiene/egohygiene.io/issues/29) for local
+validation and CI. [#89](https://github.com/egohygiene/egohygiene.io/issues/89)
+owns host choice, DNS, HTTPS, deep links and rollback. The [local rehearsal](docs/development/host-rehearsal.md)
+leaves production hosting open. Keep private package publishing disabled.
 
 ## Licensing and provenance
 

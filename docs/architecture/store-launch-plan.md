@@ -2,13 +2,11 @@
 
 Version: **0.2.0**. Conversation checkpoint: **2026-10-16**, America/New_York.
 Ownership checkpoint: **2026-10-17 UTC**, issue #75.
-Status: accepted product direction and development preference; delivery plan
-proposed for review, with first ownership task authorized and delivered for review.
-This file records the plan, not a deployed system.
-
-Start with [current state](../context/current-state.md), then this plan,
-[ADR 0006](decisions/0006-store-launch-direction.md), and the
-[proposed milestone backlog](../roadmaps/store-launch.md).
+**Updated 2026-12-29.** [ADR 0007](decisions/0007-canonical-storefront-owner.md)
+records accepted ownership. Follow the [website roadmap](../roadmaps/store-launch.md)
+and [current handoff](../context/current-state.md). Older proposals for hosts,
+previews and rollout order below are historical. [#89](https://github.com/egohygiene/egohygiene.io/issues/89)
+owns the actual deployment target.
 
 ## Scope and authority
 
@@ -44,7 +42,7 @@ Preserve current working product/design/collection links when adding them.
 | Address | Purpose | Current qualification |
 | --- | --- | --- |
 | `/` | Mission, project introduction, eventual core-product entry | Website route exists; content refinement proposed |
-| `/store` | Curated community storefront | Website selected under #75 for review; separate source preserved |
+| `/store` | Curated community storefront | Website accepted under #75, separate source preserved |
 | `/store/products/:slug` | Stable merchandise destination | Existing website route; preserve compatibility |
 | `/store/designs/:slug` | Design context and associated products | Existing website route; preserve compatibility |
 | `/store/collections/:slug` | Curated artist, brand, character, or theme | Existing website route; preserve compatibility |
@@ -75,12 +73,9 @@ The [pinned implementation comparison](storefront-ownership.md) and
 The website already owns catalog/publication safeguards, artwork approvals,
 canonical URLs and shared shell. The separate store's cart/provider code remains
 valuable reference for bounded adaptation, with its MIT notice and source history.
-The selection is submitted in paired documentation PRs for maintainer review.
-
-On acceptance this reaffirms website high-level ADR-0004 and resolves store
-ADR-0003's conflicting independent V1 deployment direction through reciprocal
-store ADR-0005. Historical decisions and the original private-merch migration
-ledger remain intact. No code is copied or repository retired by this checkpoint.
+The accepted selection resolves the independent deployment proposal through
+Store ADR-0005. See [the preservation ledger](../migration/store-retirement/backlog.md)
+for current destinations. The private creative workspace remains active.
 
 The selected V1 delivery is one website build/deployment coordinator for `/` and
 `/store`. Do not combine competing application outputs or create an independent
@@ -184,11 +179,7 @@ cart, and a large multi-cloud infrastructure layer are not first-sale gates.
 Docker is an existing option; Pulumi can follow actual chosen resources rather
 than requiring an infrastructure rewrite before a preview works.
 
-See the [proposed roadmap](../roadmaps/store-launch.md) for candidate parent
-issues, sub-issues, dependencies, existing work to reuse, and exit criteria.
-The first ownership issue #75 is underway; next is review of its paired PRs,
-then #29's existing CI slice and development-preview implementation. Remaining
-roadmap creation/reparenting still awaits sync.
+See the [roadmap](../roadmaps/store-launch.md) for current owners and exit criteria.
 
 ## Sources and provenance
 
@@ -207,5 +198,4 @@ transcript. Source repository revisions are pinned above. External sources:
 
 Planning receipts: [website #74](https://github.com/egohygiene/egohygiene.io/pull/74)
 and [store #33](https://github.com/egohygiene/store/pull/33), both merged.
-The current companion [ownership checkpoint](https://github.com/egohygiene/store/blob/docs/storefront-ownership-75/docs/context/current-state.md)
-is submitted for review; refresh its PR state before resuming.
+See the [merged ownership receipt](https://github.com/egohygiene/store/blob/a78e48a265edc759ec09a026d6b418e0035627c3/docs/context/2026-11-09-ownership-acceptance.md).

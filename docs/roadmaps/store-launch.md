@@ -1,6 +1,22 @@
 # Store launch roadmap and milestone history
 
-## Current sprint closeout; review/pages at the end — 2026-11-09
+## One website and store · 29 December 2026
+
+[Batch 0](https://github.com/egohygiene/egohygiene.io/issues/100) preserves the
+[former store](../migration/store-retirement/README.md) and maps
+[all 16 briefs](../migration/store-retirement/backlog.md). Keep the private
+creative workspace active. Use this repository for the landing page, public
+garden and one shared shop with artist collections. #89 owns hosting.
+
+Use the [current sequence and blockers](https://github.com/egohygiene/egohygiene.io/issues/193)
+under [roadmap #84](https://github.com/egohygiene/egohygiene.io/issues/84).
+Batch 1 covers #29, #52, #163 and #34. Reuse the existing synthetic catalog
+handoff test and confirm the consumer actually runs. #88 owns readiness,
+#115 owner decisions, #116 the product draft and #31 the release. Keep
+qualified purchase and publication checks separate from repository retirement.
+Older implementation orders below are dated evidence.
+
+## Earlier sprint closeout — 2026-11-09
 
 The [detailed issue/closure map](sprint-closeout-2026-11-09.md) now owns scheduling
 under #84/#88. First reconcile delivered #51/#75/#61/#69 acceptance, finish #34's

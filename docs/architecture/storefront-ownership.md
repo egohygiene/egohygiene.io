@@ -1,10 +1,12 @@
 # Storefront ownership comparison and preservation plan
 
 Date: **2026-10-17 UTC**. Owner: [issue #75](https://github.com/egohygiene/egohygiene.io/issues/75).
-Status: comparison complete; selected direction submitted for review in paired
-documentation PRs. No application code, deployment, repository settings or
-provider configuration changed. [ADR 0007](decisions/0007-canonical-storefront-owner.md)
-records the rationale; [current state](../context/current-state.md) owns receipts.
+**Current disposition · 2026-12-29.** The paired decisions merged.
+[ADR 0007](decisions/0007-canonical-storefront-owner.md) records acceptance.
+[Website #100](https://github.com/egohygiene/egohygiene.io/issues/100) and
+[the updated handoff](../migration/store-retirement/README.md) supersede the
+October preservation and scheduling instructions below. The original comparison
+remains evidence for its pinned revisions.
 
 ## Selected owner
 
@@ -12,7 +14,7 @@ Use **`egohygiene/egohygiene.io`, inside `apps/egohygiene.io`**, for the V1
 customer-facing storefront. Build the root site and `/store` as one composed
 static application. The website owns the deployment coordinator. Preserve
 `egohygiene/store` as the existing commerce implementation/reference and research
-backlog; adapt individual capabilities only when the website needs them.
+history. Use the [website ledger](../migration/store-retirement/backlog.md) for all active work.
 
 This keeps the public catalog and artwork approval boundary, stable URLs, and
 shared site shell together. The separate store has useful cart code, but adopting
@@ -97,7 +99,7 @@ These are integration requirements, not claims of an observed production inciden
 | `apps/storefront/src/features/storefront/`, `components/CartDrawer.tsx`, product page | Selective state/interaction patterns under #61/#37 | Accessible focus, locale-ready strings, concurrency/error recovery, canonical variant mapping; no wholesale shell copy |
 | Tests and `LICENSE` | Regression cases plus notices/provenance alongside each adopted slice | Add missing adapter/handoff cases; retain source repository, exact SHA/path, adaptation description and MIT notice |
 | Vercel/base-path config, independent app shell | Retain in source as historical runnable reference | No second V1 deployment, build output overwrite or blind prefix stripping |
-| Research/backlog, source history | Remain in `egohygiene/store` | Link relevant website owners; no silent closure, deletion or mass issue move |
+| Research and source history | [Website preservation ledger](../migration/store-retirement/backlog.md) | Keep original source links and individually addressable requirements |
 
 No code has been copied. This ledger is a disposition plan, not a completed
 migration. First checkout may remain a reviewed external product handoff under

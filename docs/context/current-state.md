@@ -1,5 +1,21 @@
 # Current handoff
 
+## Batch 0 · website and store · 2026-12-29
+
+Use this repository for all public website and shop work. The prior Store
+[redirect](https://github.com/egohygiene/store/pull/38) merged. The [handoff](../migration/store-retirement/README.md)
+on `docs/store-retirement-100` preserves its source, public records and MIT
+notice. All [16 issues](../migration/store-retirement/backlog.md) have a website
+destination or retained research entry. Private creative work stays private.
+See [#100](https://github.com/egohygiene/egohygiene.io/issues/100) for the final
+archive operation and [#193](https://github.com/egohygiene/egohygiene.io/issues/193)
+for unresolved checks. Do not delete the source. Historical work queues below
+are superseded by [the roadmap](../roadmaps/store-launch.md).
+
+Next engineering batch is #29, #52, #163 and #34. #191 and #192 have merged.
+Hosted validation and size findings remain open. No deployment or sale was
+authorized by the repository handoff.
+
 ## Local hosting rehearsal · 2026-12-26 · #21 / #89 A / #96 A
 
 [Draft #192](https://github.com/egohygiene/egohygiene.io/pull/192) on
