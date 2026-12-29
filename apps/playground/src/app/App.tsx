@@ -1,3 +1,4 @@
+import { Library } from "../experiments/Library";
 import { tokens } from "@egohygiene/design-tokens";
 import { ThemeProvider } from "@egohygiene/themes";
 import {
@@ -19,13 +20,11 @@ export function App() {
           <header className="playground-header">
             <div>
               <h1>Playground</h1>
-              <p>
-                Shared UI components, theme controls, token previews, and a visualization smoke
-                surface.
-              </p>
+              <p>Explore color and size, then compare the shared components below.</p>
             </div>
             <ThemeToggle />
           </header>
+          <Library />
           <section className="playground-grid">
             <Card>
               <h2>Buttons</h2>
