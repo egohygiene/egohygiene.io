@@ -28,6 +28,17 @@
       "creative": "creative",
       "platform": "platform",
       "commerce": "commerce"
+    },
+    "map": {
+      "title": "Project map",
+      "choose": "Choose a project",
+      "filter": "Filter projects",
+      "all": "All categories",
+      "hint": "Select a project to see what it does and where to find it. The directory below has the same destinations.",
+      "scope": "This map uses the public directory at build time. Status can change. A missing link means we have no confirmed connection. Categories describe purpose, not technical dependencies.",
+      "visit": "Visit {{name}}",
+      "same": "In the same category",
+      "version": "Public directory"
     }
   },
   "privacy": {

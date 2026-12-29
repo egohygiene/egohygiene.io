@@ -189,13 +189,13 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
 // #60: retained for the final local Chromium pass, using the same production artifact
 // and local-only request guard. These cases never activate an external repository.
 const ecosystemDestinations = [
-  { name: "Mindcap", path: "/mindcap", status: "development" },
-  { name: "Mindgarden", path: "/mindgarden", status: "planned" },
-  { name: "Renderflow", path: "/renderflow", status: "planned" },
-  { name: "Egolint", path: "/egolint", status: "development" },
-  { name: "Reflector", path: "/reflector", status: "planned" },
-  { name: "Aether", path: "/aether", status: "development" },
-  { name: "Store", path: "/store", status: "development" },
+  { name: "Mindcap", path: "/mindcap", status: "development", category: "knowledge" },
+  { name: "Mindgarden", path: "/mindgarden", status: "planned", category: "knowledge" },
+  { name: "Renderflow", path: "/renderflow", status: "planned", category: "creative" },
+  { name: "Egolint", path: "/egolint", status: "development", category: "engineering" },
+  { name: "Reflector", path: "/reflector", status: "planned", category: "platform" },
+  { name: "Aether", path: "/aether", status: "development", category: "platform" },
+  { name: "Store", path: "/store", status: "development", category: "commerce" },
 ] as const;
 
 async function expectEcosystemDestination(
@@ -301,6 +301,79 @@ test.describe("ecosystem card navigation", () => {
       await expect(page).toHaveURL("/ecosystem?lang=en");
     }
     await expect(main.locator("h2 a")).toHaveCount(7);
+  });
+});
+
+test.describe("ecosystem map", () => {
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("all seven project cards still navigate directly", async ({ page }) => {
+      await page.goto("/ecosystem?lang=en");
+      const main = page.getByRole("main");
+      await expect(main.locator("h2 a")).toHaveCount(ecosystemDestinations.length);
+      for (const { name, path } of ecosystemDestinations) {
+        const card = main
+          .getByRole("heading", { name, level: 2, exact: true })
+          .getByRole("link", { name, exact: true });
+        // The static document has canonical links before the locale provider starts.
+        await expect(card).toHaveAttribute("href", path);
+        await card.click();
+        await expect(page).toHaveURL(path);
+        await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+          path === "/store" ? "The Ego Hygiene store." : name,
+        );
+        await page.goBack();
+        await expect(page).toHaveURL("/ecosystem?lang=en");
+      }
+    });
+  });
+
+  test("every category filters the map and card list together", async ({ page }) => {
+    await page.goto("/ecosystem?lang=en");
+    const map = page.getByRole("region", { name: "Project map", exact: true });
+    const filter = map.getByRole("combobox", { name: "Filter projects", exact: true });
+    const cards = page.getByRole("main").locator("h2 a");
+    const categories = new Set(ecosystemDestinations.map(({ category }) => category));
+    for (const category of categories) {
+      await filter.selectOption(category);
+      const shown = ecosystemDestinations.filter((project) => project.category === category);
+      await expect(cards).toHaveText(shown.map(({ name }) => name));
+      await expect(map.getByRole("button")).toHaveCount(shown.length);
+      for (const { name } of shown) {
+        await expect(map.getByRole("button", { name, exact: true })).toBeVisible();
+      }
+    }
+    await filter.selectOption({ label: "All categories" });
+    await expect(cards).toHaveText(ecosystemDestinations.map(({ name }) => name));
+    await expect(map.getByRole("button")).toHaveCount(ecosystemDestinations.length);
+  });
+
+  test("keyboard selection preserves language at 320px with reduced motion", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/ecosystem?lang=en");
+    const map = page.getByRole("region", { name: "Project map", exact: true });
+    await expect(map.getByRole("button")).toHaveCount(ecosystemDestinations.length);
+    const store = map.getByRole("button", { name: "Store", exact: true });
+    await tabToEssential(page, store);
+    await expect(store).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(store).toHaveAttribute("aria-pressed", "true");
+    const summary = map.locator('[aria-live="polite"]');
+    await expect(summary).toContainText("commerce · development");
+    await expect(summary).toContainText("Explore the merchandise concepts in development.");
+    const visit = map.getByRole("link", { name: "Visit Store", exact: true });
+    await expect(visit).toHaveAttribute("href", "/store?lang=en");
+    await expect(map.getByRole("link", { name: /^Visit / })).toHaveCount(1);
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await tabToEssential(page, visit);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/store?lang=en");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Ego Hygiene store.");
   });
 });
 
