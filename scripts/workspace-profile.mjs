@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { gzipSync } from "node:zlib";
 
 const shared = ["react", "react-dom", "@types/react", "@types/react-dom", "typescript"];
 const profiles = {
@@ -106,6 +107,33 @@ function stage(profile, cwd, commit) {
   return { direct: [...direct].sort(), lock: project.lock };
 }
 
+// Independent gzip streams approximate per-resource transfer. File lists
+// describe the build, not which chunks a particular interaction will load.
+export function measureOutput(dist) {
+  const paths = readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((file) => file.isFile())
+    .map((file) => join(file.parentPath, file.name).slice(dist.length + 1))
+    .sort();
+  let bytes = 0;
+  let gzipBytes = 0;
+  const scripts = [];
+  const output = paths.map((path) => {
+    const data = readFileSync(join(dist, path));
+    const gzip = gzipSync(data, { level: 9 }).length;
+    bytes += data.length;
+    gzipBytes += gzip;
+    if (/\.m?js$/u.test(path)) scripts.push({ path, bytes: data.length, gzipBytes: gzip });
+    return [path, hash(data)];
+  });
+  return {
+    files: paths.length,
+    outputSha256: hash(JSON.stringify(output)),
+    bytes,
+    gzipBytes,
+    scripts,
+  };
+}
+
 function run() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
@@ -141,15 +169,6 @@ function run() {
       execute(process.execPath, ["../../scripts/build-public-site.mts"], app);
     } else execute(process.execPath, ["node_modules/vite/bin/vite.js", "build"], app);
     const dist = join(app, "dist");
-    const files = readdirSync(dist, { recursive: true, withFileTypes: true }).filter((f) =>
-      f.isFile(),
-    );
-    const output = files
-      .map((f) => [
-        join(f.parentPath, f.name).slice(dist.length + 1),
-        hash(readFileSync(join(f.parentPath, f.name))),
-      ])
-      .sort();
     const virtualStore = readdirSync(join(cwd, "node_modules/.pnpm"), {
       withFileTypes: true,
     }).filter((e) => e.isDirectory() && e.name !== "node_modules");
@@ -160,8 +179,7 @@ function run() {
         direct,
         packages: virtualStore.length,
         lockBytes: Buffer.byteLength(lock),
-        files: output.length,
-        outputSha256: hash(JSON.stringify(output)),
+        ...measureOutput(dist),
       })}\n`,
     );
   } finally {

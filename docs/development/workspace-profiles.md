@@ -91,3 +91,21 @@ site profile reported output SHA-256
 `923ce07606049828fbd5c0265f38b4fc8143baf7892b41b0564e8e10913438ad`.
 This proves exclusion for the measured build. The separate size limits in
 [#52](https://github.com/egohygiene/egohygiene.io/issues/52) still apply.
+
+## Reproduce the #15 category review
+
+Run `node scripts/capability-inventory.mjs --plan /path/to/holon` from the
+site checkout with the pinned Holon commit available locally. The command
+checks the digest of all 189 names, prints exact disposable trial manifests,
+and neither installs packages nor modifies either checkout. Review one
+category at a time using the [trial procedure and results](lab-trials-15.md).
+The manual **Review isolated frontend lab** workflow verifies that plan and
+runs the frozen lab profile without a website build or deployment. It does
+not execute arbitrary catalog packages or publish artifacts.
+
+Each profile's final JSON line reports the directory count in the installed
+virtual store and the projected lock length separately from build output.
+`bytes` and `gzipBytes` sum the emitted files, each compressed independently
+at level 9. `scripts` lists the chunks, including those loaded on demand.
+Use a browser trace to attribute bytes to a visit or interaction. A large
+optional chunk affects build output even when the user never requests it.

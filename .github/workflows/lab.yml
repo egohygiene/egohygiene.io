@@ -1,0 +1,37 @@
+name: Review isolated frontend lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HOLON_CHECKOUT: .lab-holon
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version: 24.21.0
+          package-manager-cache: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: egohygiene/holon
+          ref: 77ec2f42468722e38061f1067dc00656399e1223
+          path: ${{ env.HOLON_CHECKOUT }}
+          sparse-checkout: catalog/frontend-capabilities.v1.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify inventory and preview isolated trials without installing them
+        run: |
+          node tests/tooling/capability-plan.test.mjs "$HOLON_CHECKOUT"
+          node scripts/capability-inventory.mjs --plan "$HOLON_CHECKOUT"
+      - run: corepack enable
+      - name: Install, type check and build the disposable lab
+        run: node scripts/workspace-profile.mjs lab
