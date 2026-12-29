@@ -1,5 +1,7 @@
 # Agent entry point
 
+For release work, read [the repository release profile](docs/ecosystem/REPOSITORY_RELEASE.md).
+
 ## Repository roadmap canary — 2026-12-13
 
 Read [CONTINUITY.md](CONTINUITY.md) and the [bounded canary guide](docs/development/intelligence-repository-roadmap-canary.md). Existing native repository projections now have a shareable perspective and static disclosure within the unchanged39route export. Local genuine baseline and upgraded provider-source/browser controls pass; actual uploaded fleet/publication and the source-declared legacy route remain separate acceptance work.

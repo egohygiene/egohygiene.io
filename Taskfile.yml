@@ -108,3 +108,23 @@ tasks:
     desc: "Build fresh browser prerequisites and run all maintained browser journeys"
     cmds:
       - node scripts/store-environment.mjs run ci:browser
+
+  release:plan:
+    desc: "Inspect the static website version and pending changes"
+    cmds:
+      - node scripts/release/prepare-release.ts plan
+
+  release:prepare:
+    desc: "Build a clean local candidate and retain its review manifest"
+    cmds:
+      - node scripts/release/prepare-release.ts prepare
+
+  release:verify:
+    desc: "Rebuild and compare the exact revision to the prepared manifest"
+    cmds:
+      - node scripts/release/prepare-release.ts verify
+
+  release:publish:
+    desc: "Report the manual handoff only, with publication disabled"
+    cmds:
+      - node scripts/release/prepare-release.ts publish

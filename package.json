@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "@egohygiene/website",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "\ud83e\udde0 A privacy-first platform for self-awareness, knowledge cultivation, research, publishing, and AI-assisted personal growth.",
   "keywords": [
     "ego-hygiene",
@@ -46,9 +46,6 @@
   "resolutions": {
     "postcss": "8"
   },
-  "release": {
-    "extends": "semantic-release-config-gitmoji"
-  },
   "scripts": {
     "dev": "pnpm --filter @egohygiene/egohygiene.io dev",
     "build": "pnpm catalog:validate && pnpm --filter @egohygiene/egohygiene.io build",
@@ -64,14 +61,13 @@
     "biome:lint": "biome lint .",
     "biome:lint:fix": "biome lint --write .",
     "commit": "cz",
-    "changelog": "changeset",
-    "changelog:version": "changeset version",
-    "changelog:publish": "changeset publish",
     "knip": "knip",
     "storybook": "storybook dev --port 6006 --exact-port --host 127.0.0.1 --config-dir .storybook --disable-telemetry",
     "typecheck": "tsc --project apps/egohygiene.io/tsconfig.app.json --noEmit && tsc --project tsconfig.store.json --noEmit && tsc --project tsconfig.store-domain.json --noEmit",
     "typedoc": "typedoc --options config/typedoc.json",
-    "release": "semantic-release",
+    "release:plan": "node scripts/release/prepare-release.ts plan",
+    "release:prepare": "node scripts/release/prepare-release.ts prepare",
+    "release:verify": "node scripts/release/prepare-release.ts verify",
     "catalog:validate": "node scripts/store-catalog.mts validate",
     "catalog:add-design": "node scripts/store-catalog.mts add-design",
     "catalog:test": "node --test --test-concurrency=2 tests/store/*.test.ts",
