@@ -46,3 +46,41 @@ The loopback host, crawler headers, robots file and metadata reduce accidental
 exposure. Crawler directives cannot secure private content. The website build
 rejects playground modules and assets. Keep this directory out of deployed
 output. The supported deployment artifact remains the website's dist alone.
+
+## Wraparound mug · #165
+
+The original SVG landscape in `src/experiments/mug/wrap.svg` supplies both
+the illustration and the printed band on an invented ceramic lathe and tube
+model. No artist source, store SKU, remote texture or camera is used. Try
+finding the crescent and checking the handle placement from the still alone.
+Turning the cup reveals both, but adds substantial cost for a single object.
+Keep a still by default. This observation is not a shopper study or approval
+to use a model for real products.
+
+The [isolated Linux profiles](../../docs/development/workspace-profiles.md)
+on 29 December 2026 measured three builds. Sizes in bytes use independent
+level-9 gzip streams. The scene is the extra JS requested by **Start 3D**.
+
+| Lab build | Installed directories | All files raw / gzip | Scene raw / gzip |
+| --- | ---: | ---: | ---: |
+| Before the study, `2a6c0ad` | 49 | 468,715 / 315,657 | — |
+| Direct Three.js comparison, `fbcc84f` | 57 | 1,012,918 / 452,367 | 535,755 / 133,148 |
+| React Three Fiber with Drei shapes, `54d157b` | 109 | 1,160,161 / 498,155 | 682,272 / 178,637 |
+
+The final study loads a controller and artwork (7,064 raw / 2,832 gzip bytes
+of JS) and one small stylesheet before requesting any scene. Both 3D versions
+exceed Vite's chunk warning threshold. Chromium with software WebGL drew the
+same front and 145° views in both implementations, then issued zero draws
+during a 900 ms idle sample. Phone touch emulation and reduced motion loaded
+the poster without the scene.
+There is no idle animation loop. Resolution is capped at 1.5 device pixels per
+CSS pixel. Drag horizontally, press Left/Right or Home, or use the buttons.
+Small screens through 600 CSS pixels and reduced motion stay on the still.
+Missing WebGL, context loss and failed imports return to that same illustration.
+
+All three isolated site builds and the full website build matched byte for byte
+across 65 files, SHA-256 `f55e7eb2fa9c0bb86af0fb52e12ab44b7c76d7a6a39e0e39ec04cdc46cf15b3b`
+using the [workspace profile method](../../docs/development/workspace-profiles.md).
+Keep this private pending real-device, GPU and user review. To retire the
+study remove its registry entry, directory, browser cases and the four lab
+pins, then regenerate the lock and repeat both profiles.
