@@ -2,6 +2,10 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 import { installHandoffBoundary } from "../checkout-handoff/network";
+import {
+  assertDescriptiveMetadata,
+  jsonLdScripts,
+} from "../store-qualification/commerce-metadata.ts";
 
 const observed = new WeakMap<
   Page,
@@ -52,7 +56,29 @@ async function expectIdentity(page: Page, path: string, robots = "index,follow")
     "content",
     await page.title(),
   );
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  assertDescriptiveMetadata(path, await page.locator(jsonLdScripts).allTextContents());
+  await expect(page.locator(jsonLdScripts)).toHaveCount(0);
+}
+
+const fictionalProducts = [
+  { path: "/store/products/signal-heart-hoodie", heading: "Signal Heart Hoodie" },
+  { path: "/store/products/static-bloom-mug", heading: "Static Bloom Mug" },
+  { path: "/store/products/unwritten-realm-comic", heading: "Unwritten Realm Comic" },
+] as const;
+
+async function expectNoCheckout(page: Page, helpPath: string) {
+  const panel = page.locator(".store-purchase-panel");
+  await expect(panel.getByRole("link", { name: "Store help", exact: true })).toHaveAttribute(
+    "href",
+    helpPath,
+  );
+  await expect(panel.locator("a, button, form, input, [role=button], [role=link]")).toHaveCount(1);
+  await expect(panel.locator(".store-purchase-status")).toHaveText(
+    /not for sale yet|not available to purchase/i,
+  );
+  const checkout = /buy now|checkout|purchase|order now|add to cart|fourthwall/i;
+  await expect(page.getByRole("link", { name: checkout })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: checkout })).toHaveCount(0);
 }
 
 const rawDestinations = [
@@ -80,12 +106,12 @@ const rawDestinations = [
     title: "heartburst · Ego Hygiene",
     indexable: true,
   },
-  {
-    path: "/store/products/static-bloom-mug",
-    heading: "Static Bloom Mug",
-    title: "Static Bloom Mug · Ego Hygiene",
+  ...fictionalProducts.map(({ path, heading }) => ({
+    path,
+    heading,
+    title: `${heading} · Ego Hygiene`,
     indexable: false,
-  },
+  })),
   {
     path: "/store/collections/static-bloom-collection",
     heading: "The Static Bloom Collection",
@@ -121,6 +147,9 @@ test.describe("generated content without JavaScript", () => {
           destination.path,
           destination.indexable ? "index,follow" : "noindex,follow",
         );
+        if (destination.path.startsWith("/store/products/")) {
+          await expectNoCheckout(page, "/store/help");
+        }
         await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
         await expect(
           page.getByRole("link", { name: /buy now|checkout|purchase|order now/i }),
@@ -129,6 +158,16 @@ test.describe("generated content without JavaScript", () => {
     });
   }
 });
+
+for (const product of fictionalProducts) {
+  test(`${product.path} stays non-purchasable after hydration`, async ({ page }) => {
+    await page.goto(`${product.path}?lang=en`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(product.heading);
+    // LocaleLink appends the query only after restoring browser state.
+    await expectNoCheckout(page, "/store/help?lang=en");
+    await expectIdentity(page, product.path, "noindex,follow");
+  });
+}
 
 test("catalog hydration reuses raw content before restoring theme, language and query state", async ({
   page,
