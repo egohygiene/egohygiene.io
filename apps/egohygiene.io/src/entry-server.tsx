@@ -39,22 +39,31 @@ function requireSynchronousRoutes(definitions: RouteObject[]) {
   }
 }
 
+// A build uses one immutable public snapshot. Recheck each route when it renders,
+// without resolving all other page matches and metadata for every document.
+const publicRoutes = getPublicRoutes(input);
+const byPath = new Map(publicRoutes.map((page) => [page.path, page]));
+
+function assertRoute(page: (typeof publicRoutes)[number]) {
+  const expectedRoute =
+    page.kind === "intelligence"
+      ? `intelligence:${page.endpointId}`
+      : page.kind === "page"
+        ? `page:${page.page}`
+        : page.kind === "ecosystem"
+          ? "ecosystem-product"
+          : page.kind === "artist"
+            ? "artist"
+            : `store-${storeCatalog.entries.find((entry) => entry.id === page.entryId)?.kind}`;
+  const matches = matchRoutes(routes, page.path);
+  if (matches?.at(-1)?.route.id !== expectedRoute) {
+    throw new Error(`Public path does not resolve to its declared page: ${page.path}`);
+  }
+}
+
 export function listPublicPages() {
-  return getPublicRoutes(input).map((page) => {
-    const expectedRoute =
-      page.kind === "intelligence"
-        ? `intelligence:${page.endpointId}`
-        : page.kind === "page"
-          ? `page:${page.page}`
-          : page.kind === "ecosystem"
-            ? "ecosystem-product"
-            : page.kind === "artist"
-              ? "artist"
-              : `store-${storeCatalog.entries.find((entry) => entry.id === page.entryId)?.kind}`;
-    const matches = matchRoutes(routes, page.path);
-    if (matches?.at(-1)?.route.id !== expectedRoute) {
-      throw new Error(`Public path does not resolve to its declared page: ${page.path}`);
-    }
+  return publicRoutes.map((page) => {
+    assertRoute(page);
     return {
       pathname: page.path,
       metadata: resolvePageMetadata(page.path, input),
@@ -68,7 +77,8 @@ export async function renderPublicPage(pathname: string) {
   requireSynchronousRoutes(routes);
   // Known paths have already passed the publication inventory's validation.
   // Unknown paths intentionally render the friendly missing UI for the 404 artifact.
-  const known = listPublicPages().some((page) => page.pathname === pathname);
+  const known = byPath.get(pathname);
+  if (known) assertRoute(known);
   const url = new URL(pathname, PUBLIC_ORIGIN);
   if (url.origin !== PUBLIC_ORIGIN || url.pathname !== pathname || url.search || url.hash) {
     throw new Error(`Static rendering requires a canonical pathname: ${pathname}`);

@@ -4,10 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { listPublicPages, renderPublicPage } from "../entry-server";
 import { App } from "./App";
-import { AppProviders } from "./providers";
-import { routes } from "./router";
 import { mountBrowserApp } from "./browser";
+import { AppProviders } from "./providers";
 import { prerenderedPathAttribute } from "./rendering";
+import { routes } from "./router";
 
 let mounted: ReturnType<typeof mountBrowserApp> | undefined;
 
@@ -49,32 +49,36 @@ async function hydrate(path: string, browserPath = path) {
 }
 
 describe("public rendering and browser adapter (simulated DOM)", () => {
-  it("renders every approved current destination as meaningful HTML with its metadata", async () => {
-    const pages = listPublicPages();
+  const pages = listPublicPages();
+  it("keeps every approved current destination in the render inventory", () => {
     expect(pages).toHaveLength(45);
     expect(pages.filter((page) => page.indexable)).toHaveLength(10);
-    for (const page of pages) {
-      const rendered = await renderPublicPage(page.pathname);
-      expect(rendered.status, page.pathname).toBe(200);
-      expect(rendered.metadata, page.pathname).toEqual(page.metadata);
-      const fragment = document.createElement("template");
-      fragment.innerHTML = rendered.markup;
-      expect(fragment.content.querySelectorAll("main h1"), page.pathname).toHaveLength(1);
-      expect(
-        fragment.content.querySelector("main")?.textContent?.trim().length,
-        page.pathname,
-      ).toBeGreaterThan(40);
-      expect(rendered.markup).not.toMatch(/<!--\$(?:!|\?)-->/);
-      expect(rendered.markup).not.toContain("Buy now");
-    }
   });
 
-  it("rejects a publication path whose route would fall through to missing-page UI", () => {
+  it.each(pages)("renders $pathname as meaningful HTML with its metadata", async (page) => {
+    const rendered = await renderPublicPage(page.pathname);
+    expect(rendered.status, page.pathname).toBe(200);
+    expect(rendered.metadata, page.pathname).toEqual(page.metadata);
+    const fragment = document.createElement("template");
+    fragment.innerHTML = rendered.markup;
+    expect(fragment.content.querySelectorAll("main h1"), page.pathname).toHaveLength(1);
+    expect(
+      fragment.content.querySelector("main")?.textContent?.trim().length,
+      page.pathname,
+    ).toBeGreaterThan(40);
+    expect(rendered.markup).not.toMatch(/<!--\$(?:!|\?)-->/);
+    expect(rendered.markup).not.toContain("Buy now");
+  });
+
+  it("rejects a publication path whose route would fall through to missing-page UI", async () => {
     const gateway = routes[0]!.children!.find((route) => route.id === "ecosystem-product")!;
     const originalPath = gateway.path;
     try {
       gateway.path = "disconnected/:product";
       expect(() => listPublicPages()).toThrow("does not resolve to its declared page");
+      await expect(renderPublicPage("/mindgarden")).rejects.toThrow(
+        "does not resolve to its declared page",
+      );
     } finally {
       gateway.path = originalPath!;
     }
