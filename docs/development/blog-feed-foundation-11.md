@@ -3,7 +3,7 @@
 Issue [#11](https://github.com/egohygiene/egohygiene.io/issues/11) has a private,
 experimental article and syndication boundary. `@egohygiene/schemas/blog` owns
 the strict runtime contract, inferred types and generated JSON Schema;
-`@egohygiene/content/blog` owns deterministic article, RSS2 and Atom projections.
+`@egohygiene/content/blog` owns deterministic article, RSS2, Atom and JSON Feed projections.
 It reuses the existing constrained CommonMark owner, without MDX execution,
 React, router, DOM, Node APIs, storage or provider calls.
 
@@ -15,6 +15,7 @@ const view = createBlogProjection(reviewedRepositorySource, {
 });
 // view.articles / view.get(slug): immutable article metadata and constrained HTML
 // view.rss() / view.atom(): deterministic XML strings, no filesystem writes
+// view.json() returns JSON Feed 1.1
 // view.discovery / view.sitemap: consumer-owned routing/build descriptors
 assertBlogHistory(previousRepositorySource, reviewedRepositorySource);
 ```
@@ -82,3 +83,23 @@ exercise date/GUID/history, scheduling, deep immutability, disclosure/provenance
 escaping, malformed drafts and generated-schema drift. Package/app type and
 normal public-build checks are recorded in the PR; no local test establishes
 browser/deployment or feed-reader provider qualification.
+
+## Sprint 2 · Read the three feeds together
+
+Run `node scripts/review-blog.mjs` from the repository root. The command
+creates a fresh, isolated `.cache/blog-review-*` folder with a manifest,
+three fictional articles, a list page and three feeds. No file goes into
+the public build. The links intentionally use the reserved example.invalid
+origin. Use the manifest's URL, response type and path to intercept local
+browser requests. Never publish the review folder or substitute its samples
+for approved writing.
+
+`node --test tests/tooling/blog*.test.mjs` runs the comparisons. RSS uses
+`feed.xml`, Atom uses `atom.xml` and JSON Feed uses `feed.json`. Discovery
+points to those same files. The adapter refuses an unreviewed base address
+and withholds the entire output for an empty eligible set. It accepts only
+the fixture base or the proposed website article base. Any public activation
+requires editorial approval, revision comparison, a compatible Holon
+projection that preserves UUIDs and author history, actual route ownership,
+sitemap and MIME checks, and a deployed reader test. See
+[ADR 0019](../architecture/decisions/0019-blog-feed-foundation.md).
