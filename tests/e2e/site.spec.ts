@@ -69,6 +69,73 @@ test("primary site loads, navigates, and supports theming", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A little more human.");
 });
 
+test.describe("Intelligence metadata", () => {
+  const dashboard = "/intelligence/dashboard/";
+
+  async function expectDashboard(page: Page) {
+    const canonical = `https://egohygiene.io${dashboard}`;
+    const title = "Intelligence Dashboard";
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dashboard");
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('head meta[name="twitter:title"]')).toHaveAttribute("content", title);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      canonical,
+    );
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex,follow",
+    );
+  }
+
+  test.describe("before scripts", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the generated dashboard has its own title and canonical URL", async ({ page }) => {
+      await page.goto(dashboard);
+      await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", dashboard);
+      await expectDashboard(page);
+    });
+  });
+
+  test("client navigation and hydration preserve the published dashboard identity", async ({
+    page,
+  }) => {
+    await page.goto("/intelligence/");
+    await page.getByRole("tab", { name: "Explore views", exact: true }).click();
+    await page
+      .getByRole("tabpanel", { name: "Explore views", exact: true })
+      .getByRole("link", { name: "Dashboard", exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/intelligence\/dashboard\/(?:\?|$)/);
+    // Client navigation retains the overview document. Reload serves the dashboard itself.
+    await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", "/intelligence/");
+    await expectDashboard(page);
+    await page.reload();
+    await expect(page.locator("#root")).toHaveAttribute("data-prerendered-path", dashboard);
+    // This control is disabled in the generated HTML until the graph is interactive.
+    await expect(page.getByRole("combobox", { name: "Inspect a node" })).toBeEnabled();
+    await expectDashboard(page);
+  });
+
+  test("an unknown dashboard path drops the fallback document's canonical URL", async ({
+    page,
+  }) => {
+    await page.goto(`${dashboard}missing/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
+    await expect(page).toHaveTitle("Page not found");
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex,follow",
+    );
+    await expect(
+      page.locator('head link[rel="canonical"], head meta[property="og:url"]'),
+    ).toHaveCount(0);
+  });
+});
+
 test("integrated Intelligence preserves graph interaction and slash-canonical deep routes", async ({
   page,
 }) => {
