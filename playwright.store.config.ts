@@ -14,6 +14,7 @@ export default defineConfig({
     "store-metadata.spec.ts",
     "store-public-rendering.spec.ts",
     "store-accessibility.spec.ts",
+    "responsive-journeys.spec.ts",
   ],
   fullyParallel: true,
   workers: 2,

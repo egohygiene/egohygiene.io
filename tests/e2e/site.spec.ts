@@ -101,9 +101,13 @@ test("integrated Intelligence preserves graph interaction and slash-canonical de
     .getByRole("link", { name: "Roadmap", exact: true })
     .click();
   await expect(page).toHaveURL(/\/roadmap\//);
-  await expect(page.getByRole("heading", { level: 1, name: "Roadmap", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Organization roadmap", exact: true }),
+  ).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Roadmap", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Organization roadmap", exact: true }),
+  ).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://egohygiene.io/roadmap/",
