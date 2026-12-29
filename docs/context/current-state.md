@@ -1,8 +1,33 @@
 # Current handoff
 
-## Sprint 1 · website and store · 2026-12-29
+## Sprint 2 · website and discovery · 2026-12-29
 
-Review [PR #195](https://github.com/egohygiene/egohygiene.io/pull/195) on
+Review [draft #196](https://github.com/egohygiene/egohygiene.io/pull/196)
+on `sprint/site-and-discovery`, based on merged #195 (`31858c7`).
+The integrated application is `350c7c2`. The [environment decision](../architecture/decisions/0024-preview-environments.md)
+is `f60af9d`. [Evidence by issue](provenance.md) and [rolling actions](https://github.com/egohygiene/egohygiene.io/issues/193)
+distinguish branch work from production verification.
+
+- Closed against the branch · #28 public ecosystem map, #165 private mug
+  inspection, #110 [Dreamscape mock](../development/flow-lab-110.md) and #21
+  environment decision. Keep the private studies and fixtures out of the site.
+- Six staged owners stay open · #22 approved content and live routes, #90
+  and #9 operator/copy review, #184 the [publication register](../development/publication-status-184.md),
+  #11 editorial and feed approval, and #15 the [remaining capability decisions](../development/lab-trials-15.md).
+- [Dependency review](https://github.com/egohygiene/egohygiene.io/actions/runs/52622051581)
+  now passes. #52's eight size checks still block qualification. The full
+  website is 1,918,012 raw bytes, 859,246 gzip bytes. Keep thresholds active,
+  distinguish transfer per route from storage across the whole build and
+  rerun CI with hosted browsers after remediation. #70 native device, zoom
+  and assistive technology checks remain open.
+- Review copy, private contact ownership and real product/provider facts at
+  #115 and #38. #89 A still needs a host decision. The manual local path is
+  available. No new public deployment, DNS change, payment, model call or
+  release has taken place. Checkout remains disabled.
+
+## Earlier checkpoint · Sprint 1 · website and store · 2026-12-29
+
+Merged [PR #195](https://github.com/egohygiene/egohygiene.io/pull/195) from
 `sprint/store-readiness`. The implementation reference is `3e8a735`.
 The sprint closed #163, #34, #49, #24, #16, #25 and #17 against the
 review branch and existing merged work. Preserve these fixes at integration.
