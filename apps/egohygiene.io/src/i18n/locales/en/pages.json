@@ -7,9 +7,9 @@
   "about": {
     "description": "The ideas behind Ego Hygiene: balance, awareness, empathy, and growth.",
     "intro": "Ego Hygiene is a framework for building steadier relationships with identity, emotion, creativity, and technology.",
-    "balance": "Balance sits at the center: not as perfection, but as a practice of noticing, adjusting, and reconnecting.",
+    "balance": "Practicing balance starts with noticing what has changed, adjusting and reconnecting.",
     "identity": "The galaxy yin-yang identity represents movement, contrast, and an ongoing effort to bring awareness and empathy into the tools we make.",
-    "progress": "The platform is evolving in public, starting with a small, honest foundation."
+    "progress": "This site brings together Ego Hygiene projects, artwork and artist collections. The store lets you explore designs and preview physical products."
   },
   "ecosystem": {
     "description": "Explore the tools and projects taking shape in the Ego Hygiene ecosystem.",
@@ -32,25 +32,25 @@
   },
   "privacy": {
     "description": "A provisional explanation of the current website’s privacy practices.",
-    "intro": "This provisional draft is here to explain the current state plainly.",
+    "intro": "This draft covers browsing the public website.",
     "current": "This website does not require sign-in and has no form for submitting order or payment details.",
     "external": "Checkout and support links can take you to a separate service. Review that service’s privacy information before sharing personal or order details. Website feedback on GitHub is public.",
-    "future": "Future changes will update this page before stronger guarantees are claimed.",
-    "preferences": "The site can save theme and language preferences in your browser. If saving is blocked, those preferences may not be remembered on a later visit."
+    "future": "Details about hosting and data retention still need review.",
+    "preferences": "Your browser can remember theme and language preferences. You can remove them by clearing site data in your browser. If you block storage, you may need to choose those preferences again."
   },
   "terms": {
     "description": "Provisional terms for the Ego Hygiene public website.",
-    "intro": "These terms are provisional and describe a minimal public website release.",
+    "intro": "These provisional terms cover browsing the public website and its product previews.",
     "use": "Product previews and unfinished features are labeled and may change. A design preview is not a product purchase or permission to reuse the artwork.",
-    "store": "Available physical products link to a separate checkout. Before paying, review the actual product, options, total, delivery eligibility, returns policy, and support information there. These website terms do not replace the terms shown for that purchase.",
+    "store": "If a product becomes available, check the options, final total, delivery area, returns policy and support information at checkout. The terms shown there apply to that purchase.",
     "limits": "No warranties or service-level guarantees are implied by this draft."
   },
   "storeHelp": {
     "title": "Store help",
     "description": "Understand product previews, hosted checkout, delivery information, and where to get help with the Ego Hygiene store.",
-    "intro": "A guide to browsing the store and checking the details before you buy.",
+    "intro": "Start on the product page to check availability. If you already have an order, use the support instructions in your confirmation.",
     "productsHeading": "Products and artwork previews",
-    "products": "The store is for physical products bearing designs. Design pages show the artwork behind those products; they do not offer artwork files for download or a license to reuse them.",
+    "products": "Design pages show the artwork behind physical products. Browsing a design does not give you an artwork file or a license to reuse it.",
     "previews": "Products marked Preview or Unavailable cannot be purchased. Fictional examples are labeled in their descriptions and are not real offers.",
     "images": "Artwork previews and concept images do not show a finished product. A product mockup is not evidence of a received or physically inspected sample. Check the provider’s actual product details before buying.",
     "checkoutHeading": "Before you buy",
@@ -79,12 +79,12 @@
   "help": {
     "title": "Help",
     "description": "Find website help, accessibility feedback, store guidance and policy information for Ego Hygiene.",
-    "intro": "Find your way around the website, report a problem, or learn how the store works.",
+    "intro": "Choose a topic below. If you already placed an order, start with the instructions in your order confirmation.",
     "exploreHeading": "Explore Ego Hygiene",
     "explore": "Read About Ego Hygiene for the ideas behind the project. Visit the store to explore designs and clearly labelled product previews. Store help explains product availability, checkout and where to find order support.",
     "accessibilityLink": "Accessibility information",
     "feedbackHeading": "Website feedback",
-    "feedback": "To report a website problem, share the page address, what you were trying to do and what happened. Remove any private information from links or screenshots. Browser or assistive-technology details are optional; share them only if you are comfortable doing so.",
+    "feedback": "Tell us which page you visited, what you tried and what happened. Remove private details from links and screenshots. Include your browser or assistive technology only if you want to.",
     "ordersHeading": "Help with an order",
     "orders": "Public website feedback is not an order-support channel. For an available product, use its order-support link and any instructions in your order confirmation. Send private order details only through the appropriate private support channel. This website has no order-support form.",
     "storeHelpLink": "Read store help",
@@ -97,9 +97,9 @@
     "description": "Current accessibility information, review limitations and ways to report a problem using the Ego Hygiene website.",
     "intro": "We are working to make this website easier to use. Accessibility review is ongoing. We have not completed an assessment of every page, browser or assistive technology.",
     "usingHeading": "Using this website",
-    "using": "The website includes a Skip to content link and theme controls. These can help with navigation and appearance, but they do not establish that every page or control is accessible.",
+    "using": "Press Tab to reach Skip to content and Enter to move to the main content. Use the theme control to switch to high contrast. With reduced motion enabled on your device, the shop limits transitions.",
     "reviewHeading": "Review in progress",
-    "review": "Keyboard and focus behavior, contrast, reduced motion, zoom and smaller-screen layouts still need a complete review. Testing with assistive technologies is also incomplete. We will update this information as those checks are completed.",
+    "review": "We tested keyboard focus, text contrast and reduced motion on selected pages, including the store. Checks on physical phones, browser zoom and assistive technologies are still in progress.",
     "feedbackHeading": "Report a barrier",
     "feedback": "If a page or control is difficult to use, tell us which page you visited, what you were trying to do and what happened. You can include browser or assistive-technology details if you choose. Do not include private information.",
     "feedbackLink": "Report an accessibility problem on GitHub"
