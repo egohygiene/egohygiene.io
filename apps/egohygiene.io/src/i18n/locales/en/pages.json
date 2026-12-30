@@ -47,7 +47,14 @@
     "current": "This website does not require sign-in and has no form for submitting order or payment details.",
     "external": "Checkout and support links can take you to a separate service. Review that service’s privacy information before sharing personal or order details. Website feedback on GitHub is public.",
     "future": "Details about hosting and data retention still need review.",
-    "preferences": "Your browser can remember theme and language preferences. You can remove them by clearing site data in your browser. If you block storage, you may need to choose those preferences again. Flow Lab keeps a submitted practice brief in this tab for refresh recovery when storage is available. Use Clear all in Flow Lab to remove it."
+    "preferences": "Your browser can remember theme and language preferences. You can remove them by clearing site data in your browser. If you block storage, you may need to choose those preferences again. Flow Lab keeps a submitted practice brief in this tab for refresh recovery when storage is available. Use Clear all in Flow Lab to remove it.",
+    "choices": "Your privacy choices",
+    "analytics": "Visitor analytics are off for everyone. You do not need to opt out. The site adds no analytics cookies or tracking scripts. A host still receives your network address to deliver pages.",
+    "sustainability": "How we measure website size",
+    "method": "On 30 December 2026 we checked four shop pages in a fresh browser at phone and desktop widths. Each requested 587,661 bytes of scripts and styles, or 165,715 bytes when we compressed each file using gzip level 9.",
+    "limits": "These local tests exclude images, page text and network overhead. Your browser may reuse files. We have no measurements of visitor traffic, device energy or hosting emissions, so we cannot estimate a carbon footprint from these numbers.",
+    "source": "Read the measurements for build 394377e",
+    "intelligence": "Explore Repository Intelligence"
   },
   "terms": {
     "description": "Provisional terms for the Ego Hygiene public website.",

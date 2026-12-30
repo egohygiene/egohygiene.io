@@ -805,3 +805,13 @@ test.describe("static Intelligence", () => {
     ).toBe(true);
   });
 });
+
+test("privacy works with Do Not Track and no analytics provider", async ({ page, context }) => {
+  await context.setExtraHTTPHeaders({ DNT: "1", "Sec-GPC": "1" });
+  await page.goto("/privacy#choices");
+  await expect(page.getByText(/Visitor analytics are off/)).toBeVisible();
+  await expect(page.locator("#sustainability")).toBeVisible();
+  expect(await context.cookies()).toEqual([]);
+  await page.getByRole("link", { name: "Explore Repository Intelligence" }).click();
+  await expect(page.locator("#oi-dashboard-title")).toBeVisible();
+});

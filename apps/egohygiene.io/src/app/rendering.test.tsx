@@ -267,3 +267,17 @@ describe("public rendering and browser adapter (simulated DOM)", () => {
     expect(element.querySelector("main h1")).not.toBeNull();
   });
 });
+
+it("explains analytics choices and the dated measurement boundary without running scripts", async () => {
+  const article = document.createElement("div");
+  article.innerHTML = (await renderPublicPage("/privacy")).markup;
+  expect(article.querySelector("#choices")?.nextElementSibling?.textContent).toContain(
+    "analytics are off",
+  );
+  expect(article.querySelector("#sustainability")?.nextElementSibling?.textContent).toContain(
+    "30 December 2026",
+  );
+  expect(article.textContent).toContain("cannot estimate a carbon footprint");
+  expect(article.querySelector('a[href*="storefront-transfer-185.md"]')).toBeTruthy();
+  expect(article.querySelector("script,iframe,pixel")).toBeNull();
+});
