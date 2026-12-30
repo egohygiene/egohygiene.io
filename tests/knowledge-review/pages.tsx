@@ -61,7 +61,7 @@ export function documents() {
           <meta name="robots" content="noindex,nofollow" />
           <meta name="referrer" content="no-referrer" />
           <link href="/review.css" rel="stylesheet" />
-          <title>{page.title} · Knowledge review</title>
+          <title>{`${page.title} · Knowledge review`}</title>
         </head>
         <body>
           <a className="skip" href="#main">

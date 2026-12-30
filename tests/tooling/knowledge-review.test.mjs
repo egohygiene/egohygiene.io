@@ -6,6 +6,7 @@ test("static detail routes use only reviewed nodes and resolve every internal li
   const files = await renderReview();
   const term = files.get("glossary/listening/index.html");
   assert.match(term, /Giving a sound/);
+  assert.match(term, /<title>Listening · Knowledge review<\/title>/u);
   assert.equal(term.match(/href="\/synapses\/window"/gu)?.length, 1);
   assert.match(term, /href="\/glossary\/stillness"/);
   assert.match(files.get("pillars/pillar-1/index.html"), /href="\/synapses\/window"/);
@@ -13,6 +14,7 @@ test("static detail routes use only reviewed nodes and resolve every internal li
   for (const [file, body] of files) {
     if (!file.endsWith(".html")) continue;
     assert.match(body, /noindex,nofollow/);
+    assert.match(body, /<title>[^<]+ · Knowledge review<\/title>/u);
     const script = '<script defer="" src="/term-audio.js"></script>';
     if (body.includes("<audio")) assert(body.includes(script));
     assert.doesNotMatch(
