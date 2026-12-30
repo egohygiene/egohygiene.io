@@ -3,14 +3,14 @@ import { Suspense } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { isIntelligencePath } from "../content/intelligence-routes";
-import { listPublicPages, renderPublicPage } from "../entry-server";
+import { listPublicPages, renderPublicPage, routes } from "../entry-server";
 import { App } from "./App";
 import { mountBrowserApp } from "./browser";
 import { AppProviders } from "./providers";
 import { prerenderedPathAttribute } from "./rendering";
-import { routes } from "./router";
+import { initialRoutes } from "./router";
 
-let mounted: ReturnType<typeof mountBrowserApp> | undefined;
+let mounted: Awaited<ReturnType<typeof mountBrowserApp>> | undefined;
 
 beforeEach(() => {
   vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
@@ -42,7 +42,7 @@ async function hydrate(path: string, browserPath = path) {
   const onRecoverableError = vi.fn();
   const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
   await act(async () => {
-    mounted = mountBrowserApp(element, { onRecoverableError });
+    mounted = await mountBrowserApp(element, { onRecoverableError });
   });
   expect(onRecoverableError).not.toHaveBeenCalled();
   expect(consoleError).not.toHaveBeenCalled();
@@ -50,6 +50,14 @@ async function hydrate(path: string, browserPath = path) {
 }
 
 describe("public rendering and browser adapter (simulated DOM)", () => {
+  it("keeps the static tree synchronous and only loads dashboard views for their own routes", async () => {
+    const lazy = (tree: typeof routes) =>
+      tree[0]?.children?.find((route) => route.id === "intelligence:dashboard")?.lazy;
+    expect(lazy(routes)).toBeUndefined();
+    expect(lazy(await initialRoutes("/store"))).toBeTypeOf("function");
+    expect(lazy(await initialRoutes("/intelligence/dashboard/"))).toBeUndefined();
+    expect(lazy(await initialRoutes("/dashboard"))).toBeUndefined();
+  });
   const pages = listPublicPages();
   it("keeps every approved current destination in the render inventory", () => {
     expect(pages).toHaveLength(46);
@@ -253,9 +261,23 @@ describe("public rendering and browser adapter (simulated DOM)", () => {
     const element = document.createElement("div");
     document.body.append(element);
     await act(async () => {
-      mounted = mountBrowserApp(element);
+      mounted = await mountBrowserApp(element);
     });
     expect(mounted?.hydrated).toBe(false);
     expect(element.querySelector("main h1")).not.toBeNull();
   });
+});
+
+it("explains analytics choices and the dated measurement boundary without running scripts", async () => {
+  const article = document.createElement("div");
+  article.innerHTML = (await renderPublicPage("/privacy")).markup;
+  expect(article.querySelector("#choices")?.nextElementSibling?.textContent).toContain(
+    "analytics are off",
+  );
+  expect(article.querySelector("#sustainability")?.nextElementSibling?.textContent).toContain(
+    "30 December 2026",
+  );
+  expect(article.textContent).toContain("cannot estimate a carbon footprint");
+  expect(article.querySelector('a[href*="storefront-transfer-185.md"]')).toBeTruthy();
+  expect(article.querySelector("script,iframe,pixel")).toBeNull();
 });

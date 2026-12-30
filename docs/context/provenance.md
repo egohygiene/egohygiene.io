@@ -1,5 +1,36 @@
 # Context provenance ledger
 
+## Sprint 3 · 2026-12-30 · PR #197
+
+Base `b9c3fdeccbdf1240025d774545191f63f3a2e238`. Linux, Node 24.21.0 and
+pnpm 11.28.5. Earlier sprint entries are historical. Check [the PR](https://github.com/egohygiene/egohygiene.io/pull/197)
+for final hosted status. Scope and local evidence follow in implementation order.
+
+| Issue | Revision and review boundary |
+| --- | --- |
+| #185 | `394377e`. Intelligence loads on demand. Chromium traced four shop routes and one dashboard at 390 and 1280 px. Direct static CSS and client navigation have separate checks. |
+| #18 | `d73148f`, `14b941a`. Twelve private dispositions and one isolated tarball. Hosted npm 11.19.0 failed to install unpacked local dependencies offline. Packing all six pinned dependencies first passed local tests on npm 11.9.0, 11.19.0 and 12.2.3. No publication. |
+| #19 | `4754acc`. Four policy cases and 18 browser checks using a local adapter and mock scripts. ADR 0025 defers c15t. |
+| #13 | `fc845d3`. Privacy draft and ADR 0026 report the earlier dated sample. No tracking or emissions estimate. |
+| #14 | `3011d9b`. ADR 0027 proposes self-funding. OTF terms could not be verified directly. |
+| #23 | `8a79491`. Legacy inventory and static detail renderer. The website still has no reviewed public corpus. |
+| #111 | `9cee509`, `51f7437`. Seven attributed spiritual labels and optional reviewed associations. Checked keyboard, static pagination, direct links and reduced motion. |
+| #112 | `51f7437`. Synthetic metadata, two generated non-musical wind effects, local captions and opt-in controls. WebKit requested files under preload none, so source URLs attach to the player only on explicit activation. |
+| #7 | `fbfcf48`. Two pinned fictional public members. Five Node and nine browser cases. Real membership, host and publication remain outstanding. |
+| #5 | `a6515d0`. Twelve channel profiles and seven tests. The Egolint dry run lacks a release and approved assets. All 84 current product and channel combinations are blocked. |
+
+The knowledge suite passed ten Node checks, four app cases and 24 browser
+cases across Chromium, Firefox and WebKit. The three isolated browser
+suites ran all engines after bypassing a local WebKit libGLES preflight
+warning. The site, documentation and playground passed 54 local Chromium
+cases. No hosted browser or device qualification follows from these runs.
+
+After the privacy copy, shop JS and CSS together measured 589093 bytes
+or 166209 gzip versus 796652 or 207434 on #196. The whole build grew
+to 1922093 or 862105 bytes. The artifact inspector found eight existing
+size violations across 71 files. Static inspection passed all 46 pages.
+Keep the original limits and record deployment evidence separately.
+
 ## Sprint 2 · 2026-12-29 · PR #196
 
 Base `31858c708c560eee1ecf230b869f5045fe6e3b4c`. Linux, Node 24.21.0,

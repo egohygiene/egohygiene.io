@@ -20,6 +20,8 @@
     "packages/*/src/**/*.test.tsx",
     "tests/accessibility/**/*.ts",
     "tests/accessibility/**/*.tsx",
+    "tests/knowledge-review/**/*.ts",
+    "tests/knowledge-review/**/*.tsx",
     "scripts/build-smoke.mts",
     "tests/smoke/**/*.ts",
     "tests/smoke/**/*.mts"

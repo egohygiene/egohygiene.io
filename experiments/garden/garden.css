@@ -1,0 +1,139 @@
+:root {
+  color: #1d392e;
+  background: #f6f6ed;
+  font:
+    100% / 1.55 system-ui,
+    sans-serif;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+main {
+  max-width: 68rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+header {
+  color: #f6f6ed;
+  background:
+    radial-gradient(circle at 98% 104%, #39633d 0 22%, transparent 22.2%),
+    radial-gradient(circle at 98% 104%, #315840 0 33%, transparent 33.2%), #1d4338;
+  padding: clamp(1.2rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  margin: 0.4rem 0 1rem;
+}
+h2 {
+  font-size: 2rem;
+  margin: 2rem 0 0.5rem;
+}
+h3 {
+  font-size: 1.55rem;
+  margin: 1rem 0 0.5rem;
+}
+a {
+  color: #164d3d;
+  text-underline-offset: 0.2em;
+}
+.topic {
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.notice {
+  margin-top: 1rem;
+  color: white;
+}
+nav,
+search:not([hidden]) {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+label {
+  display: grid;
+  flex: 1 1 10rem;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+label:first-child {
+  flex-grow: 2;
+}
+button,
+select,
+input,
+nav a {
+  font: inherit;
+  background: white;
+  border: 1px solid #5c725c;
+  border-radius: 0.7rem;
+  color: inherit;
+  box-sizing: border-box;
+  min-height: 2.8rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+}
+select,
+input {
+  width: 100%;
+}
+nav a {
+  display: inline-block;
+  text-transform: capitalize;
+}
+button {
+  color: white;
+  background: #1d4338;
+}
+button,
+summary {
+  cursor: pointer;
+}
+summary {
+  padding-block: 0.65rem;
+}
+:focus-visible {
+  outline: 3px solid #753695;
+  outline-offset: 3px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+article {
+  background: white;
+  padding: 1.35rem;
+  border-radius: 1rem;
+  min-width: 0;
+  border: 1px solid #d3dac7;
+}
+ul {
+  padding-inline-start: 1.25rem;
+}
+details {
+  border-top: 1px solid #d3dac7;
+  margin-top: 1.5rem;
+}
+footer {
+  margin-top: 2rem;
+}

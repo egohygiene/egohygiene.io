@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -73,6 +73,7 @@ export async function buildPublicSite(arguments_: string[] = []) {
         await build(
           mergeConfig(configuration(snapshot, intelligence), {
             plugins: probe ? [probe.plugin] : [],
+            build: { manifest: true },
           }),
         );
         await build(
@@ -94,7 +95,13 @@ export async function buildPublicSite(arguments_: string[] = []) {
         const publicInputDigest = createHash("sha256")
           .update(JSON.stringify({ store: snapshot.digest, intelligence: intelligence.digest }))
           .digest("hex");
-        const result = await writePublicSite(outputDirectory, renderer, publicInputDigest);
+        const manifest = JSON.parse(
+          await readFile(join(outputDirectory, ".vite/manifest.json"), "utf8"),
+        );
+        const styles: string[] = manifest["src/features/intelligence/views.ts"]?.css ?? [];
+        if (!styles.length) throw new Error("Missing static Intelligence styles");
+        await rm(join(outputDirectory, ".vite/manifest.json"));
+        const result = await writePublicSite(outputDirectory, renderer, publicInputDigest, styles);
         console.log(
           `Public rendering: ${result.pages} pages, ${result.sitemapEntries} sitemap entries and a noindex 404 artifact.`,
         );

@@ -43,3 +43,9 @@ Preserve intent/rationale here and implementation results in the owning receipt.
 [ADR 0020 — Commerce foundation](0020-commerce-foundation.md) proposes retaining static delivery and provider-confirmed options for #61 and #69.
 
 [ADR 0021 — Studio draft variants](0021-studio-draft-variants.md) proposes private draft options without creating sellable variants for #163.
+
+[ADR 0025 — Consent and optional scripts](0025-consent.md) evaluates c15t and the isolated permission checks for #19.
+
+[ADR 0026 — Visitor privacy and environmental evidence](0026-measurement.md) keeps analytics off under #13.
+
+[ADR 0027 — Funding the public work](0027-funding.md) proposes a self-funded baseline pending owner review under #14.

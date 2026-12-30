@@ -240,9 +240,18 @@ export async function writePublicSite(
   outputDirectory: string,
   renderer: PublicRenderer,
   publicInputDigest: string,
+  intelligenceStyles: readonly string[] = [],
 ) {
   const pages = validatePublicPages(renderer.listPublicPages(), renderer.publicOrigin);
   const template = await readFile(join(outputDirectory, "index.html"), "utf8");
+  const links = intelligenceStyles
+    .map((path) => {
+      if (!/^assets\/[a-zA-Z0-9_-]+\.css$/u.test(path))
+        throw new Error("Invalid scoped stylesheet");
+      return `<link rel="stylesheet" href="/${path}">`;
+    })
+    .join("");
+  const dashboardTemplate = template.replace("</head>", links + "</head>");
   for (const file of ["sitemap.xml", "public-routes.json"]) {
     if (await exists(join(outputDirectory, file)))
       throw new Error(`Generated discovery output collides with a copied public file: ${file}`);
@@ -258,7 +267,11 @@ export async function writePublicSite(
     const relativeFile = intelligencePathFile(page.pathname);
     if (relativeFile !== "index.html" && (await exists(join(outputDirectory, relativeFile))))
       throw new Error(`Generated route collides with a copied public file: ${relativeFile}`);
-    const html = renderPageDocument(template, page.pathname, rendered);
+    const html = renderPageDocument(
+      isIntelligencePath(page.pathname) ? dashboardTemplate : template,
+      page.pathname,
+      rendered,
+    );
     outputs.set(relativeFile, html);
     receipt.push({
       pathname: page.pathname,
