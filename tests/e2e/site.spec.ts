@@ -774,3 +774,34 @@ test.describe("Flow Lab", () => {
     await expect(page).toHaveURL("/flowlab");
   });
 });
+
+test("the store defers Intelligence until navigation", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (/\/assets\/views-.*\.(js|css)$/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto("/store", { waitUntil: "networkidle" });
+  expect(requests).toEqual([]);
+  await page.locator('.site-nav__link[href="/intelligence/"]').click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "From intention to impact." }),
+  ).toBeVisible();
+  for (const ext of [".js", ".css"]) expect(requests.some((url) => url.endsWith(ext))).toBe(true);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/store\/?$/);
+  await expect(page.locator("main h1").first()).toBeVisible();
+});
+
+test.describe("static Intelligence", () => {
+  test.use({ javaScriptEnabled: false });
+  test("dashboard styles survive without JavaScript", async ({ page }) => {
+    await page.goto("/intelligence/dashboard/");
+    await expect(page.locator("main h1").first()).toBeVisible();
+    expect(
+      await page
+        .locator('link[rel="stylesheet"][href*="/views-"]')
+        .first()
+        .evaluate((link: HTMLLinkElement) => !!link.sheet),
+    ).toBe(true);
+  });
+});

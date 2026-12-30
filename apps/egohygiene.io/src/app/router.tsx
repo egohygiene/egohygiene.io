@@ -1,12 +1,9 @@
-import { intelligenceEndpointRoutes } from "../content/intelligence-routes";
-import {
-  IntelligenceEndpoint,
-  IntelligenceAlias,
-} from "../features/intelligence/endpoints/IntelligenceEndpoint";
 import type { ReactElement } from "react";
-import type { RouteObject } from "react-router-dom";
+import { matchRoutes, type RouteObject } from "react-router-dom";
+import { intelligenceEndpointRoutes } from "../content/intelligence-routes";
 
 import { fixedPublicRoutes } from "../content/publication";
+import { FlowLabPage } from "../features/flowlab/FlowLabPage";
 import {
   IncomprisPage,
   StoreArtistPage,
@@ -16,8 +13,6 @@ import {
   StoreProductPage,
 } from "../features/store";
 import { RootLayout } from "../layouts/RootLayout";
-import { IntelligencePage } from "../features/intelligence/IntelligencePage";
-import { FlowLabPage } from "../features/flowlab/FlowLabPage";
 import { AboutPage } from "../pages/AboutPage";
 import { AccessibilityPage } from "../pages/AccessibilityPage";
 import { EcosystemPage } from "../pages/EcosystemPage";
@@ -73,8 +68,10 @@ const studioRoutes: RouteObject[] =
 
 // The fixed page paths and their publication metadata are declared together.
 // Both adapters consume this route table; importing it never reads a browser global.
-const fixedPages: Record<(typeof fixedPublicRoutes)[number]["page"], ReactElement> = {
-  intelligence: <IntelligencePage />,
+type IntelligenceViews = typeof import("../features/intelligence/views");
+const loadIntelligence = () => import("../features/intelligence/views");
+type FixedPage = (typeof fixedPublicRoutes)[number]["page"];
+const fixedPages: Record<Exclude<FixedPage, "intelligence">, ReactElement> = {
   home: <HomePage />,
   about: <AboutPage />,
   flowlab: <FlowLabPage />,
@@ -89,40 +86,65 @@ const fixedPages: Record<(typeof fixedPublicRoutes)[number]["page"], ReactElemen
   catalog: <StoreCatalogPage />,
 };
 
-export const routes: RouteObject[] = [
-  {
-    id: "root",
-    path: "/",
-    element: <RootLayout />,
-    errorElement: <RouteErrorPage />,
-    children: [
-      ...intelligenceEndpointRoutes.flatMap(({ id, path, aliases }): RouteObject[] => [
+export function createRoutes(views?: IntelligenceViews): RouteObject[] {
+  function intelligence(render: (module: IntelligenceViews) => ReactElement) {
+    if (views) return { element: render(views) };
+    return { lazy: async () => ({ element: render(await loadIntelligence()) }) };
+  }
+  return [
+    {
+      id: "root",
+      path: "/",
+      element: <RootLayout />,
+      errorElement: <RouteErrorPage />,
+      children: [
+        ...intelligenceEndpointRoutes.flatMap(({ id, path, aliases }): RouteObject[] => [
+          {
+            id: `intelligence:${id}`,
+            path: path.slice(1),
+            ...intelligence(({ IntelligenceEndpoint }) => <IntelligenceEndpoint id={id} />),
+          },
+          ...aliases.map((alias) => ({
+            id: `intelligence-alias:${id}:${alias}`,
+            path: alias.slice(1),
+            ...intelligence(({ IntelligenceAlias }) => <IntelligenceAlias path={path} />),
+          })),
+        ]),
+        ...fixedPublicRoutes.map(
+          ({ path, page }): RouteObject => ({
+            id: `page:${page}`,
+            ...(path === "/" ? { index: true as const } : { path: path.slice(1) }),
+            ...(page === "intelligence"
+              ? intelligence(({ IntelligencePage }) => <IntelligencePage />)
+              : { element: fixedPages[page] }),
+          }),
+        ),
+        { id: "artist", path: "store/incompris/artists/:artistSlug", element: <StoreArtistPage /> },
+        ...previewRoutes,
+        ...studioRoutes,
+        { id: "store-product", path: "store/products/:slug", element: <StoreProductPage /> },
+        { id: "store-design", path: "store/designs/:slug", element: <StoreDesignPage /> },
         {
-          id: `intelligence:${id}`,
-          path: path.slice(1),
-          element: <IntelligenceEndpoint id={id} />,
+          id: "store-collection",
+          path: "store/collections/:slug",
+          element: <StoreCollectionPage />,
         },
-        ...aliases.map((alias) => ({
-          id: `intelligence-alias:${id}:${alias}`,
-          path: alias.slice(1),
-          element: <IntelligenceAlias path={path} />,
-        })),
-      ]),
-      ...fixedPublicRoutes.map(
-        ({ path, page }): RouteObject => ({
-          id: `page:${page}`,
-          ...(path === "/" ? { index: true as const } : { path: path.slice(1) }),
-          element: fixedPages[page],
-        }),
-      ),
-      { id: "artist", path: "store/incompris/artists/:artistSlug", element: <StoreArtistPage /> },
-      ...previewRoutes,
-      ...studioRoutes,
-      { id: "store-product", path: "store/products/:slug", element: <StoreProductPage /> },
-      { id: "store-design", path: "store/designs/:slug", element: <StoreDesignPage /> },
-      { id: "store-collection", path: "store/collections/:slug", element: <StoreCollectionPage /> },
-      { id: "ecosystem-product", path: ":product", element: <ProductPage /> },
-      { id: "not-found", path: "*", element: <NotFoundPage /> },
-    ],
-  },
-];
+        { id: "ecosystem-product", path: ":product", element: <ProductPage /> },
+        { id: "not-found", path: "*", element: <NotFoundPage /> },
+      ],
+    },
+  ];
+}
+
+export const routes = createRoutes();
+
+// Only a direct Intelligence visit needs the views before hydration. Keep
+// matching static content in place while that module and its styles load.
+export async function initialRoutes(pathname: string) {
+  const match = matchRoutes(routes, pathname)?.at(-1)?.route.id;
+  return match === "page:intelligence" ||
+    match?.startsWith("intelligence:") ||
+    match?.startsWith("intelligence-alias:")
+    ? createRoutes(await loadIntelligence())
+    : routes;
+}

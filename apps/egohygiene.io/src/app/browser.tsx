@@ -5,11 +5,11 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { App } from "./App";
 import { AppProviders } from "./providers";
 import { identifierPrefix, prerenderedPathAttribute } from "./rendering";
-import { routes } from "./router";
+import { initialRoutes } from "./router";
 
 /** Reuse matching generated markup; a host's SPA fallback must never hydrate another page. */
-export function mountBrowserApp(rootElement: HTMLElement, options: RootOptions = {}) {
-  const router = createBrowserRouter(routes);
+export async function mountBrowserApp(rootElement: HTMLElement, options: RootOptions = {}) {
+  const router = createBrowserRouter(await initialRoutes(window.location.pathname));
   const app = (
     <StrictMode>
       <AppProviders router={router}>

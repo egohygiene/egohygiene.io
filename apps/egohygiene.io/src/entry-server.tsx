@@ -12,13 +12,15 @@ import {
 import { App } from "./app/App";
 import { AppProviders } from "./app/providers";
 import { identifierPrefix } from "./app/rendering";
-import { routes } from "./app/router";
+import { createRoutes } from "./app/router";
 import { getPublicRoutes, PUBLIC_ORIGIN, resolvePageMetadata } from "./content/publication";
 import { storeCatalog, storefrontCuration } from "./content/store";
 import { defaultLocale } from "./i18n/config";
 import { resources } from "./i18n/resources";
 
 export { PUBLIC_ORIGIN as publicOrigin } from "./content/publication";
+
+export const routes = createRoutes(await import("./features/intelligence/views"));
 
 const input = {
   catalog: storeCatalog,
