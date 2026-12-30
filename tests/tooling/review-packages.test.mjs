@@ -78,6 +78,17 @@ test("a real private tarball installs and builds in a clean external React consu
   assert.match(result.tarball.version, /-review\.0$/u);
   assert.match(result.tarball.sha256, /^[0-9a-f]{64}$/u);
   assert.equal(result.tarball.files.length, 7);
+  assert.deepEqual(Object.keys(result.installed).sort(), [
+    "@egohygiene/design-tokens",
+    "@types/react",
+    "@types/react-dom",
+    "csstype",
+    "react",
+    "react-dom",
+    "scheduler",
+  ]);
+  assert.equal(result.installed[result.tarball.name], result.tarball.version);
+  assert.equal(result.installed.react, result.toolchain.react);
   assert.equal(result.cssProperties, 49);
   assert.equal(result.chromium, null);
 });

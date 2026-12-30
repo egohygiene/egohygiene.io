@@ -1,4 +1,4 @@
-/** Offline package rehearsal for #18. Only the temporary candidate gets built and packed. */
+/** Offline package rehearsal for #18. All build and pack outputs stay in disposable directories. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -101,6 +101,12 @@ function compile(directory, options, files) {
   run(directory, process.execPath, [require.resolve("typescript/bin/tsc"), "--project", "."]);
 }
 
+function npmPack(cwd, args) {
+  // npm 11 reports an array. npm 12 keys the receipts by package name.
+  const output = run(cwd, "npm", ["pack", "--offline", "--ignore-scripts", "--json", ...args]);
+  return Object.values(JSON.parse(output));
+}
+
 function pack(directory, version) {
   const stage = join(directory, "candidate");
   const src = join(stage, "src");
@@ -131,16 +137,7 @@ function pack(directory, version) {
   compile(stage, { declaration: true, outDir: "dist", types: [] }, ["src/index.ts"]);
   copyFileSync(join(src, "generated.css"), join(stage, "dist/styles.css"));
   writeFileSync(join(stage, "dist/styles.css.d.ts"), "export {};\n");
-  const [packed] = JSON.parse(
-    run(stage, "npm", [
-      "pack",
-      "--offline",
-      "--ignore-scripts",
-      "--json",
-      "--pack-destination",
-      directory,
-    ]),
-  );
+  const [packed] = npmPack(stage, ["--pack-destination", directory]);
   const files = packed.files.map((entry) => entry.path).sort();
   assert.deepEqual(files, [
     "dist/generated.d.ts",
@@ -167,16 +164,32 @@ function pack(directory, version) {
 function install(directory, tarball) {
   const fixture = join(directory, "consumer");
   mkdirSync(fixture);
-  // npm packs copies of the already locked third-party React runtime and types.
-  // No consumer resolver points to the monorepo or to a workspace package.
-  const dependencies = { [candidate]: `file:${tarball}` };
+  // npm 11.19 tries to resolve development dependencies of local directories
+  // offline. Install only tarballs, including the frozen runtime and its types.
+  const manifests = new Map();
   for (const name of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
     const manifest = require.resolve(`${name}/package.json`);
-    dependencies[name] = `file:${dirname(manifest)}`;
+    manifests.set(name, manifest);
     for (const dep of Object.keys(JSON.parse(read(manifest)).dependencies ?? {})) {
       assert.ok(["scheduler", "csstype"].includes(dep), "Review React dependency changes");
-      dependencies[dep] = `file:${dirname(createRequire(manifest).resolve(`${dep}/package.json`))}`;
+      manifests.set(dep, createRequire(manifest).resolve(`${dep}/package.json`));
     }
+  }
+  const vendor = join(directory, "vendor");
+  for (const [name, manifest] of manifests) {
+    cpSync(dirname(manifest), join(vendor, name), {
+      recursive: true,
+      filter: (path) => !path.endsWith(`${sep}node_modules`),
+    });
+  }
+  const archives = npmPack(
+    vendor,
+    Array.from(manifests.keys(), (name) => `./${name}`),
+  );
+  assert.deepEqual(new Set(archives.map(({ name }) => name)), new Set(manifests.keys()));
+  const dependencies = { [candidate]: `file:${tarball}` };
+  for (const { name, filename } of archives) {
+    dependencies[name] = `file:${join(vendor, filename)}`;
   }
   json(join(fixture, "package.json"), {
     name: "external-review",
@@ -188,14 +201,19 @@ function install(directory, tarball) {
     "install",
     "--offline",
     "--ignore-scripts",
-    "--install-links",
     "--no-audit",
     "--no-fund",
     "--no-package-lock",
   ]);
+  const installed = {};
   for (const name of Object.keys(dependencies)) {
     const path = join(fixture, "node_modules", name);
     assert.equal(realpathSync(path), path, `Unexpected link for ${name}`);
+    const manifest = JSON.parse(read(join(path, "package.json")));
+    assert.equal(manifest.name, name);
+    if (manifests.has(name))
+      assert.equal(manifest.version, JSON.parse(read(manifests.get(name))).version);
+    installed[name] = manifest.version;
   }
   for (const file of ["index.html", "main.tsx", "server.mjs", "unused.js"]) {
     copyFileSync(join(root, "tests/package-review", file), join(fixture, file));
@@ -204,7 +222,7 @@ function install(directory, tarball) {
     "main.tsx",
   ]);
   run(fixture, process.execPath, ["server.mjs"]);
-  return fixture;
+  return { fixture, installed };
 }
 
 async function browserCheck(fixture) {
@@ -251,7 +269,7 @@ export async function reviewPackages({ browser = false } = {}) {
     scratch.path,
     packages.find((row) => row.name === candidate).version,
   );
-  const fixture = install(scratch.path, tarball);
+  const { fixture, installed } = install(scratch.path, tarball);
   const { output } = await build({
     root: fixture,
     configFile: false,
@@ -283,6 +301,7 @@ export async function reviewPackages({ browser = false } = {}) {
   return {
     packages,
     tarball: receipt,
+    installed,
     cssProperties: declarations.length,
     toolchain: {
       node: process.version,

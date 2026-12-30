@@ -47,12 +47,16 @@ metadata. The trial manifest has `private: true` and `license: UNLICENSED`.
 No workspace manifest, lockfile or workspace build directory changes.
 
 The [React consumer](../../tests/package-review/main.tsx) installs the
-actual tarball offline with npm lifecycle scripts disabled. npm also packs
-local copies of the frozen React runtime, declarations and their dependencies.
-The fixture rejects links to workspace modules. TypeScript and Vite run as
+actual tarball offline with npm lifecycle scripts disabled. The command
+first packs temporary copies of the frozen React runtime, declarations and
+their dependencies. Installing all seven packages from tarballs avoids
+npm 11.19.0 resolving development dependencies of local directories offline.
+The fixture rejects links to workspace modules and checks installed versions
+against the frozen inputs. TypeScript and Vite run as
 build tools outside the fixture. Chromium intercepts requests and serves
 only the generated fixture files. The temporary tree is discarded on exit.
-The JSON report on stdout contains manifest and tarball hashes.
+The JSON report on stdout includes installed versions, manifest hashes and
+the candidate tarball hash.
 
 ## Candidate contract and evidence
 
@@ -70,7 +74,9 @@ Node 24.21.0, npm 11.9.0, TypeScript 5.9.3, Vite 8.2.0 and React 19.2.8
 passed the local fixture. The unused entry excluded the token payload.
 The React entry retained all 49 CSS properties and Chromium 151.0.7922.34
 computed `rgb(123, 44, 191)` for the accent matching JavaScript `#7b2cbf`.
-Compatibility outside this matrix remains unverified.
+Repeating the Chromium check with npm 11.19.0 produced the same candidate
+hash, CSS property count and computed color. Compatibility outside this
+matrix remains unverified.
 
 ## Before any release
 
