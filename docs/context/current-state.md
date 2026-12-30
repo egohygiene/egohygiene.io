@@ -1,5 +1,28 @@
 # Current handoff
 
+## Sprint 3 · storefront and discovery · 2026-12-30
+
+[PR #197](https://github.com/egohygiene/egohygiene.io/pull/197) follows
+merged #196 at `b9c3fde`. Use [#193](https://github.com/egohygiene/egohygiene.io/issues/193)
+for outstanding acceptance and the [provenance ledger](provenance.md)
+for exact revisions. Verify current checks on GitHub before release.
+
+The public build defers Intelligence on shop visits and explains privacy
+and download measurement at /privacy. Visitor analytics remain off. All
+46 pages pass local inspection. All eight aggregate size limits still fail
+under #185, #29 and #52. The [per-visit sample](../development/storefront-transfer-185.md)
+measures a separate cost. Normal publication and checkout remain gated.
+
+The private [package rehearsal](../development/package-review-18.md),
+[consent study](../architecture/decisions/0025-consent.md),
+[proposed funding policy](../architecture/decisions/0027-funding.md),
+[knowledge pages](../architecture/decisions/0018-knowledge-source-boundary.md),
+[garden preview](../development/garden-review-7.md) and
+[launch rehearsal](../development/launch-playbook-5.md) have no release
+side effects. #111 and #112 meet their local software scope. No real
+taxonomy decisions, music rights, financial commitments, services,
+directory submissions or live garden membership are implied.
+
 ## Sprint 2 · website and discovery · 2026-12-29
 
 Review [draft #196](https://github.com/egohygiene/egohygiene.io/pull/196)
