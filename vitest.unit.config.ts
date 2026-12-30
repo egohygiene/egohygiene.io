@@ -19,6 +19,7 @@ export default defineConfig({
       "@egohygiene/design-tokens": resolve("./packages/design-tokens/src/index.ts"),
       "@egohygiene/icons": resolve("./packages/icons/src/index.ts"),
       "@egohygiene/i18n": resolve("./packages/i18n/src/index.ts"),
+      "@egohygiene/schemas/knowledge": resolve("./packages/schemas/src/knowledge.ts"),
       "@egohygiene/schemas": resolve("./packages/schemas/src/index.ts"),
       "@egohygiene/themes": resolve("./packages/themes/src/index.ts"),
       "@egohygiene/ui": resolve("./packages/ui/src/index.tsx"),
