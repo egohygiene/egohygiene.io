@@ -13,7 +13,12 @@ test("static detail routes use only reviewed nodes and resolve every internal li
   for (const [file, body] of files) {
     if (!file.endsWith(".html")) continue;
     assert.match(body, /noindex,nofollow/);
-    assert.doesNotMatch(body, /Hidden example|Draft example|<script|<iframe/);
+    const script = '<script defer="" src="/term-audio.js"></script>';
+    if (body.includes("<audio")) assert(body.includes(script));
+    assert.doesNotMatch(
+      body.includes("<audio") ? body.replace(script, "") : body,
+      /Hidden example|Draft example|<script|<iframe/,
+    );
     for (const [, target] of body.matchAll(/href="\/([^"]+)"/gu)) {
       if (target === "review.css") continue;
       assert(

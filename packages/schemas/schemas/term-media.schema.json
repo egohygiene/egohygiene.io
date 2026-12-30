@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "egohygiene.term-media/v1"
+    },
+    "recordings": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,79}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "creator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "provider": {
+            "type": "string",
+            "const": "first-party"
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "pattern": "^\\/recordings\\/[a-z][a-z0-9-]{0,79}$"
+          },
+          "preview": {
+            "type": "string",
+            "pattern": "^\\/audio\\/[a-z][a-z0-9-]{0,79}\\.(wav|mp3|ogg)$"
+          },
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "mood": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "bpm": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 500
+          },
+          "rights": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "cleared"
+              },
+              "credit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "creatorReceipt": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "independentReceipt": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,79}$"
+              },
+              "reviewedOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "permission": {
+                "type": "string",
+                "enum": ["link", "preview"]
+              }
+            },
+            "required": [
+              "status",
+              "credit",
+              "source",
+              "creatorReceipt",
+              "independentReceipt",
+              "reviewedOn",
+              "permission"
+            ],
+            "additionalProperties": false
+          },
+          "terms": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          },
+          "synapses": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,79}$"
+            }
+          }
+        },
+        "required": ["id", "title", "creator", "provider", "canonicalUrl", "rights", "terms"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion", "recordings"],
+  "additionalProperties": false
+}

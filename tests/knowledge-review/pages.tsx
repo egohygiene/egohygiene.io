@@ -1,16 +1,54 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { windPreview } from "../../apps/egohygiene.io/src/features/flowlab/wind";
 import {
   ChakraLinks,
   discoveryPages,
 } from "../../apps/egohygiene.io/src/features/knowledge/Discovery";
 import { knowledgePages } from "../../apps/egohygiene.io/src/features/knowledge/KnowledgePages";
-import { discovery, index } from "./fixture";
+import {
+  recordingPages,
+  TermAudio,
+} from "../../apps/egohygiene.io/src/features/knowledge/TermAudio";
+import { createTermMedia } from "../../packages/knowledge/src/index.ts";
+import { discovery, index, sampleMedia } from "./fixture";
 
 export function documents() {
   const files = new Map<string, string | Uint8Array>();
+  for (const recording of sampleMedia.recordings)
+    files.set(
+      recording.preview.slice(1),
+      windPreview({
+        title: recording.title,
+        world: "",
+        feel: "",
+        context: "",
+        rhythm: "",
+        sounds: "wind",
+        vocal: "",
+        mood: "",
+        texture: "",
+        impossible: "",
+        notes: "",
+      }),
+    );
+  for (const recording of sampleMedia.recordings)
+    files.set(
+      `audio/${recording.id}.vtt`,
+      "WEBVTT\n\n00:00:00.000 --> 00:00:03.000\n[Soft wind rises and fades.]\n",
+    );
+  const media = createTermMedia(
+    index,
+    sampleMedia,
+    new Set([...files.keys()].map((name) => "/" + name)),
+  );
   const pages = knowledgePages(index, (node) =>
-    node.kind === "synapse" ? <ChakraLinks discovery={discovery} id={node.id} /> : null,
+    node.kind === "term" ? (
+      <TermAudio media={media} id={node.id} />
+    ) : node.kind === "synapse" ? (
+      <ChakraLinks discovery={discovery} id={node.id} />
+    ) : null,
   ).filter((page) => page.path !== "/synapses");
+  pages.push(...recordingPages(media));
   pages.push(...discoveryPages(index, discovery, 2));
   for (const page of pages) {
     const file = page.path.slice(1) + "/index.html";
@@ -40,6 +78,10 @@ export function documents() {
             <a href="/chakras">Chakras</a>
           </nav>
           <main id="main">{page.body}</main>
+          {(page.path.startsWith("/recordings/") ||
+            media.tracks.some((track) =>
+              track.terms.some((term) => page.path === `/glossary/${term.slug}`),
+            )) && <script defer src="/term-audio.js"></script>}
         </body>
       </html>,
     );

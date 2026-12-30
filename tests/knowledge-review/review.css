@@ -127,3 +127,33 @@ time {
   font-variant-numeric: tabular-nums;
   font-size: 0.9rem;
 }
+audio {
+  display: block;
+  max-width: 100%;
+  width: min(100%, 25rem);
+}
+article {
+  padding: 0.85rem 1.2rem;
+  margin-block: 1rem;
+  background: #fffef9;
+  border-left: 4px solid #96365e;
+}
+article h3,
+article p {
+  margin: 0.25rem 0;
+}
+article details {
+  margin: 0.45rem 0;
+}
+[hidden] {
+  display: none;
+}
+button {
+  background: #124f56;
+  color: white;
+  font: inherit;
+  border-radius: 0.3rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  border: none;
+}

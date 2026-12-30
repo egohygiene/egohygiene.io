@@ -83,3 +83,34 @@ export const discovery = createDiscovery(index, {
     { synapse: "pause", publishedOn: "2026-05-13" },
   ],
 });
+
+// Fictional metadata and review identifiers. No public release is approved.
+export function recording(id: string, title: string, terms: string[]) {
+  return {
+    id,
+    title,
+    creator: "Foley workshop",
+    provider: "first-party",
+    canonicalUrl: "/recordings/" + id,
+    preview: "/audio/" + id + ".wav",
+    mood: "Quiet",
+    terms,
+    synapses: ["window"],
+    rights: {
+      status: "cleared",
+      credit: "Generated wind · local test only",
+      source: "fixture-wind",
+      creatorReceipt: "example-creator",
+      independentReceipt: "example-review",
+      reviewedOn: "2026-12-30",
+      permission: "preview",
+    },
+  };
+}
+export const sampleMedia = {
+  schemaVersion: "egohygiene.term-media/v1",
+  recordings: [
+    recording("breeze", "A passing breeze", ["listening", "stillness"]),
+    recording("dusk", "Wind at dusk", ["listening"]),
+  ],
+};

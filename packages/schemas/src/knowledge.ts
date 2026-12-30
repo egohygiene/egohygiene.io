@@ -118,3 +118,59 @@ export const synapseDiscoverySchema = z
     (data) => new Set(data.entries.map((item) => item.synapse)).size === data.entries.length,
     "Repeated Synapse",
   );
+
+const identifiers = z
+  .array(identifier)
+  .max(100)
+  .refine((ids) => new Set(ids).size === ids.length, "Duplicate media endpoint");
+const credit = z.string().trim().min(1).max(160);
+export const termRecordingSchema = z
+  .strictObject({
+    id: identifier,
+    title: credit,
+    creator: credit,
+    provider: z.literal("first-party"),
+    canonicalUrl: z.string().regex(/^\/recordings\/[a-z][a-z0-9-]{0,79}$/u),
+    preview: z
+      .string()
+      .regex(/^\/audio\/[a-z][a-z0-9-]{0,79}\.(wav|mp3|ogg)$/u)
+      .optional(),
+    genre: credit.optional(),
+    mood: credit.optional(),
+    bpm: z.number().int().positive().max(500).optional(),
+    rights: z.strictObject({
+      status: z.literal("cleared"),
+      credit,
+      source: identifier,
+      creatorReceipt: identifier,
+      independentReceipt: identifier,
+      reviewedOn: z.iso.date(),
+      permission: z.enum(["link", "preview"]),
+    }),
+    terms: identifiers.refine((ids) => ids.length > 0, "A recording must link to a term"),
+    synapses: identifiers.optional(),
+  })
+  .refine(
+    (item) => item.canonicalUrl === "/recordings/" + item.id,
+    "Unexpected canonical recording path",
+  )
+  .refine(
+    (item) =>
+      !item.preview ||
+      (item.rights.permission === "preview" && item.preview.split(".")[0] === "/audio/" + item.id),
+    "Preview requires matching identity and permission",
+  )
+  .refine(
+    (item) => item.rights.creatorReceipt !== item.rights.independentReceipt,
+    "Separate reviews required",
+  );
+export const termMediaSchema = z
+  .strictObject({
+    schemaVersion: z.literal("egohygiene.term-media/v1"),
+    recordings: z.array(termRecordingSchema).max(500),
+  })
+  .refine(
+    (input) => new Set(input.recordings.map((track) => track.id)).size === input.recordings.length,
+    "Duplicate recording",
+  );
+export type TermRecording = z.infer<typeof termRecordingSchema>;

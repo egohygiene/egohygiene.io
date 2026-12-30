@@ -13,16 +13,20 @@ createServer((request, response) => {
     response.writeHead(404, { "Content-Type": "text/plain" }).end("Review page unavailable");
     return;
   }
-  const type = name.endsWith(".css")
-    ? "text/css"
-    : name.endsWith(".wav")
-      ? "audio/wav"
-      : "text/html; charset=utf-8";
+  const type = name.endsWith(".js")
+    ? "text/javascript"
+    : name.endsWith(".vtt")
+      ? "text/vtt"
+      : name.endsWith(".css")
+        ? "text/css"
+        : name.endsWith(".wav")
+          ? "audio/wav"
+          : "text/html; charset=utf-8";
   response.writeHead(200, {
     "Content-Type": type,
     "Cache-Control": "no-store",
     "Content-Security-Policy":
-      "default-src 'none'; style-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'",
   });
   response.end(body);
 }).listen(port, host, () => console.log("Knowledge review on http://127.0.0.1:4352/glossary"));

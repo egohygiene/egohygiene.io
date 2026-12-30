@@ -65,3 +65,34 @@ Every result links to /synapses/{slug}. The 12 numbered pillars and sample
 categories are test identities only. Approved corpus and release stay under
 #23 and #22. Start the review with `node tests/knowledge-review/serve.mjs`
 and run `pnpm exec playwright test --config=tests/knowledge-review/playwright.config.ts`.
+
+## Term recordings · #112
+
+The [optional v1 projection](../../../packages/schemas/schemas/term-media.schema.json)
+connects one first-party recording to reviewed terms and optional Synapses by
+ID. Every referenced node must be visible. The source owner records artist
+credit, provenance, review date, permitted use and distinct creator and
+independent review references. Keep identities, signed agreements and masters
+outside the public projection. Validate the receipts and the exact approved
+files independently before release. The schema checks structure only.
+
+The static builder rejects bad input. The optional website adapter can omit
+a failed projection and retain ordinary definitions. A link-only clearance
+cannot carry a preview. The first-party canonical URL is always
+`/recordings/{id}`. A playable entry also needs a local, matching audio file
+and caption asset. Missing assets leave the recording link and credit.
+Revoke by removing the projection entry, preview and captions, rebuilding
+and confirming expiry across any deployed caches.
+
+After explicit Play, a small local script attaches the file and caption
+sources and hands focus to native controls. A closed disclosure pauses
+the file. The direct link remains available without scripting or on error.
+Setting preload alone allowed early WebKit requests in local testing.
+No third-party players, requests, playback telemetry or automatic starts.
+
+Only the offline review includes the synthetic rights references, two
+non-musical wind effects made by the existing Flow Lab fixture and their
+text descriptions. These examples grant no rights over a creator recording.
+Run `node --test tests/tooling/term-media.test.mjs`, `pnpm test:unit TermAudio`
+and the browser checks above. Author-approved content, transcripts and
+deployment remain separate from the local software acceptance.

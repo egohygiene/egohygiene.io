@@ -6,6 +6,7 @@ import {
   type KnowledgeRelationship,
   knowledgeDatasetSchema,
   synapseDiscoverySchema,
+  termMediaSchema,
 } from "@egohygiene/schemas/knowledge";
 
 export type {
@@ -166,3 +167,40 @@ export function createDiscovery(index: Index, input: unknown) {
     },
   });
 }
+
+// Reject the entire optional projection on any invalid endpoint, permission or identity.
+// The website can still render its ordinary glossary from the original index.
+export function createTermMedia(index: Index, input: unknown, available: ReadonlySet<string>) {
+  const { recordings } = termMediaSchema.parse(input);
+  function resolve(id: string, kind: "synapse" | "term") {
+    const node = index.getById(id);
+    if (node?.kind !== kind) throw new Error("Unknown or unreviewed media endpoint");
+    return node;
+  }
+  const tracks = Object.freeze(
+    recordings.map((item) =>
+      Object.freeze({
+        id: item.id,
+        title: item.title,
+        creator: item.creator,
+        rights: item.rights.credit,
+        canonicalUrl: item.canonicalUrl,
+        genre: item.genre,
+        mood: item.mood,
+        bpm: item.bpm,
+        preview:
+          item.preview && available.has(item.preview) && available.has(`/audio/${item.id}.vtt`)
+            ? item.preview
+            : undefined,
+        terms: Object.freeze(item.terms.map((id) => resolve(id, "term"))),
+        synapses: Object.freeze((item.synapses ?? []).map((id) => resolve(id, "synapse"))),
+      }),
+    ),
+  );
+  return Object.freeze({
+    tracks,
+    forTerm: (id: string) =>
+      Object.freeze(tracks.filter((track) => track.terms.some((term) => term.id === id))),
+  });
+}
+export type TermMedia = ReturnType<typeof createTermMedia>;
