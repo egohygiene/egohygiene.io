@@ -23,7 +23,13 @@ export function ReferenceList({ nodes }: { nodes: readonly KnowledgeNode[] }) {
     </ul>
   );
 }
-export function detail(index: Index, kind: Kind, slug: string): Page | undefined {
+type Supplement = (node: KnowledgeNode) => ReactNode;
+export function detail(
+  index: Index,
+  kind: Kind,
+  slug: string,
+  supplement?: Supplement,
+): Page | undefined {
   const node = index.getBySlug(kind, slug);
   if (!node) return undefined;
   const related = new Set(
@@ -40,6 +46,7 @@ export function detail(index: Index, kind: Kind, slug: string): Page | undefined
         </p>
         <h1>{node.title}</h1>
         {node.summary && <p>{node.summary}</p>}
+        {supplement?.(node)}
         {kinds.map((key) => {
           const links = index.list(key).filter((item) => related.has(item.id));
           return links.length ? (
@@ -54,7 +61,7 @@ export function detail(index: Index, kind: Kind, slug: string): Page | undefined
   };
 }
 const kinds = Object.keys(paths) as Kind[];
-export function knowledgePages(index: Index): Page[] {
+export function knowledgePages(index: Index, supplement?: Supplement): Page[] {
   const pages: Page[] = [];
   for (const kind of kinds) {
     const entries = index.list(kind);
@@ -69,7 +76,7 @@ export function knowledgePages(index: Index): Page[] {
       ),
     });
     for (const item of entries) {
-      const page = detail(index, kind, item.slug);
+      const page = detail(index, kind, item.slug, supplement);
       if (!page) throw new Error("Missing reviewed entry");
       pages.push(page);
     }

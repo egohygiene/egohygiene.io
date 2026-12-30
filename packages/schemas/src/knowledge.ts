@@ -79,3 +79,42 @@ export type KnowledgeKind = z.infer<typeof knowledgeKindSchema>;
 export type KnowledgeNode = Readonly<z.infer<typeof knowledgeNodeSchema>>;
 export type KnowledgeRelationship = Readonly<z.infer<typeof knowledgeRelationshipSchema>>;
 export type KnowledgeDataset = z.infer<typeof knowledgeDatasetSchema>;
+
+// Optional public projection, separate from the v1 ontology and private editorial notes.
+export const chakraIdSchema = z.enum([
+  "root",
+  "sacral",
+  "navel",
+  "heart",
+  "throat",
+  "brow",
+  "crown",
+]);
+export type ChakraId = z.infer<typeof chakraIdSchema>;
+export const synapseDiscoverySchema = z
+  .strictObject({
+    schemaVersion: z.literal("egohygiene.synapse-discovery/v1"),
+    entries: z
+      .array(
+        z.strictObject({
+          synapse: identifier,
+          publishedOn: z.iso.date(),
+          association: z
+            .strictObject({
+              ids: z
+                .array(chakraIdSchema)
+                .min(1)
+                .max(7)
+                .refine((ids) => new Set(ids).size === ids.length, "Repeated chakra"),
+              review: z.literal("author-reviewed"),
+              receipt: identifier,
+            })
+            .optional(),
+        }),
+      )
+      .max(1000),
+  })
+  .refine(
+    (data) => new Set(data.entries.map((item) => item.synapse)).size === data.entries.length,
+    "Repeated Synapse",
+  );

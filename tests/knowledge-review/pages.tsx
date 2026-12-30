@@ -1,10 +1,18 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import {
+  ChakraLinks,
+  discoveryPages,
+} from "../../apps/egohygiene.io/src/features/knowledge/Discovery";
 import { knowledgePages } from "../../apps/egohygiene.io/src/features/knowledge/KnowledgePages";
-import { index } from "./fixture";
+import { discovery, index } from "./fixture";
 
 export function documents() {
   const files = new Map<string, string | Uint8Array>();
-  for (const page of knowledgePages(index)) {
+  const pages = knowledgePages(index, (node) =>
+    node.kind === "synapse" ? <ChakraLinks discovery={discovery} id={node.id} /> : null,
+  ).filter((page) => page.path !== "/synapses");
+  pages.push(...discoveryPages(index, discovery, 2));
+  for (const page of pages) {
     const file = page.path.slice(1) + "/index.html";
     if (files.has(file)) throw new Error("Duplicate knowledge route");
     const html = renderToStaticMarkup(
@@ -29,6 +37,7 @@ export function documents() {
             <a href="/glossary">Glossary</a>
             <a href="/synapses">Synapses</a>
             <a href="/pillars">Pillars</a>
+            <a href="/chakras">Chakras</a>
           </nav>
           <main id="main">{page.body}</main>
         </body>

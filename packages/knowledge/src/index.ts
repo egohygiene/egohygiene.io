@@ -1,11 +1,15 @@
 import {
+  type ChakraId,
+  chakraIdSchema,
   type KnowledgeKind,
   type KnowledgeNode,
   type KnowledgeRelationship,
   knowledgeDatasetSchema,
+  synapseDiscoverySchema,
 } from "@egohygiene/schemas/knowledge";
 
 export type {
+  ChakraId,
   KnowledgeDataset,
   KnowledgeKind,
   KnowledgeNode,
@@ -103,6 +107,62 @@ export function createKnowledgeIndex(input: unknown, options: { allowSynthetic?:
         frontier = next;
       }
       return Object.freeze(selected);
+    },
+  });
+}
+
+const labels: Record<ChakraId, readonly [string, string, string]> = {
+  root: ["Root", "Mūlādhāra", "What helps you feel at home?"],
+  sacral: ["Sacral", "Svādhiṣṭhāna", "Where do you notice a change in your creative rhythm?"],
+  navel: ["Navel", "Maṇipūra", "Which choice feels like your own?"],
+  heart: ["Heart", "Anāhata", "When did you last feel heard?"],
+  throat: ["Throat", "Viśuddha", "What would you like to say aloud?"],
+  brow: ["Brow", "Ājñā", "Which detail changed your perspective?"],
+  crown: ["Crown", "Sahasrāra", "What connects this moment to something larger?"],
+};
+export const chakraFramework = Object.freeze({
+  version: "egohygiene.chakras/v1",
+  source: "https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english",
+  definitions: Object.freeze(
+    chakraIdSchema.options.map((id) => {
+      const [label, name, prompt] = labels[id];
+      return Object.freeze({ id, label, name, prompt });
+    }),
+  ),
+});
+type Index = ReturnType<typeof createKnowledgeIndex>;
+export function createDiscovery(index: Index, input: unknown) {
+  const data = synapseDiscoverySchema.parse(input);
+  const entries = new Map(data.entries.map((entry) => [entry.synapse, entry]));
+  for (const id of entries.keys()) {
+    if (index.getById(id)?.kind !== "synapse")
+      throw new Error("Expected a reviewed public Synapse");
+  }
+  const newest = Object.freeze(
+    [...index.list("synapse")].sort(
+      (a, b) =>
+        compare(entries.get(b.id)?.publishedOn ?? "", entries.get(a.id)?.publishedOn ?? "") ||
+        compare(a.slug, b.slug),
+    ),
+  );
+  function associations(id: string) {
+    return Object.freeze(
+      chakraFramework.definitions.filter((item) =>
+        entries.get(id)?.association?.ids.includes(item.id),
+      ),
+    );
+  }
+  return Object.freeze({
+    newest,
+    associations,
+    publishedOn: (id: string) => entries.get(id)?.publishedOn,
+    forChakra: (id: ChakraId) =>
+      Object.freeze(newest.filter((node) => entries.get(node.id)?.association?.ids.includes(id))),
+    forGroup: (id: string) => {
+      const kind = index.getById(id)?.kind;
+      if (kind !== "tag" && kind !== "pillar") throw new Error("Unknown category or pillar");
+      const ids = new Set(index.relationships(id).flatMap((edge) => [edge.source, edge.target]));
+      return Object.freeze(newest.filter((node) => ids.has(node.id)));
     },
   });
 }

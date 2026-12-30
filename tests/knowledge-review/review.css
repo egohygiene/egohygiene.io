@@ -88,3 +88,42 @@ li {
   border-bottom: 1px solid #cdd2c9;
   padding: 0.25rem 0;
 }
+details {
+  margin-block: 1rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: 0.6rem;
+  color: #185561;
+}
+.chakras,
+.results {
+  padding: 0;
+  list-style: none;
+}
+.chakras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.85rem;
+}
+.chakras li {
+  padding: 0.6rem 1.05rem;
+  background: #fffef9;
+  border-top: 3px solid #96365e;
+}
+.chakras p {
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0.8rem;
+}
+.results li {
+  display: flex;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}

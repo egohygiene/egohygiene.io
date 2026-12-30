@@ -37,3 +37,31 @@ Run `node --test tests/tooling/knowledge-{boundary,review}.test.mjs` and
 Continue to defer public distribution under #18 and reviewed routing under
 #22 until an attributed corpus has been accepted. Retire the preview by
 removing the local output folder. Never copy it into the website build.
+
+## Optional chakra discovery · #111
+
+The v1 knowledge record stays unchanged. The optional
+[Synapse projection](../../../packages/schemas/schemas/synapse-discovery.schema.json)
+maps an existing reviewed public Synapse ID to its original publication date.
+Omit the association for no label. An association needs one to seven distinct
+IDs, an author review and a public-safe receipt reference. Keep actual review
+material private. Synthetic receipts exercise validation only. Never infer an
+association, convert a personal reflection or equate a receipt string with
+human approval. Missing publication records sort last, ties by immutable
+slug. Category tags and pillar relationships read the same index.
+
+Version `egohygiene.chakras/v1` uses stable English IDs as slugs. It presents
+one spiritual lens inspired by Pūrṇānanda’s [Ṣaṭcakranirūpaṇa](https://www.wisdomlib.org/hinduism/book/shat-cakra-nirupana-english),
+a description of six centers and the lotus above them. Traditions vary.
+The order is Root, Sacral, Navel, Heart, Throat, Brow and Crown. The English
+navigation labels and original writing prompts are editorial aids. The
+[definitions](../../../packages/knowledge/src/index.ts) include the Sanskrit
+names. No health, diagnostic or scientific interpretation is intended.
+A changed meaning or identifier requires a new version and author review.
+
+The static review includes /chakras, its seven detail paths, /synapses and
+category and pillar filters. Page one uses the base path, then /page/2 etc.
+Every result links to /synapses/{slug}. The 12 numbered pillars and sample
+categories are test identities only. Approved corpus and release stay under
+#23 and #22. Start the review with `node tests/knowledge-review/serve.mjs`
+and run `pnpm exec playwright test --config=tests/knowledge-review/playwright.config.ts`.
