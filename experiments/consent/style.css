@@ -1,0 +1,83 @@
+/* Semantic Identity token slots with the workspace's light palette as fallback. */
+:root {
+  font:
+    100% / 1.5 system-ui,
+    sans-serif;
+  color: var(--eh-color-foreground, #1f1633);
+  background: var(--eh-color-background, #f6f1ff);
+  --action: var(--eh-color-accentStrong, #7b2cbf);
+}
+:root.palette-demo {
+  --eh-color-background: #d9f5ee;
+  --action: #095e54;
+}
+body {
+  margin: 0;
+  padding: clamp(0.75rem, 4vw, 2.5rem);
+}
+main {
+  max-width: 42rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin-inline: auto;
+  background: var(--eh-color-surface, white);
+  border-radius: 1.5rem;
+  overflow-wrap: anywhere;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+legend {
+  font-weight: 700;
+  padding: 0;
+}
+label,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+label,
+button,
+summary {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+input {
+  flex: none;
+  accent-color: var(--action);
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-block-start: 1.25rem;
+}
+button {
+  flex: 1 1 auto;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 0.65rem;
+  color: white;
+  background: var(--action);
+}
+:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid currentColor;
+}
+button:focus-visible {
+  outline-color: var(--eh-color-foreground, #1f1633);
+}
+summary {
+  color: var(--action);
+  font-weight: 600;
+}
